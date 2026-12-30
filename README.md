@@ -1,32 +1,34 @@
 # EU Source Monitor
 
-A conservative, source-bound European politics and policy monitor for GitHub Actions. It scans official feed candidates and OpenAlex metadata four times per day, stores exact evidence, separates uncertain matches and numbers into a review queue, and builds cumulative reading aids for a general reader.
+A conservative, source-bound European politics and policy monitor for GitHub Actions. It scans official feed candidates, allowlisted official HTML/XHTML pages, and OpenAlex metadata four times per day, stores exact evidence, separates uncertain matches and numbers into a review queue, and builds cumulative reading aids for a general reader.
 
 > **No AI-written factual summaries.** The monitor does not call an LLM. Main findings contain exact normalized substrings from the marked feed field or OpenAlex metadata field. The separate reading brief uses exact excerpts and navigational plain-language labels only. It does not infer relevance, fill in missing context, or turn a metadata link into a claim that full text was read.
 
-> **Validation status.** The 18-query expansion has offline phrase/reference checks, but its live recall, precision, endpoints, and collection time still require validation in your GitHub environment. Several older live feed endpoints and all live Cellar routes also remain subject to validation. The included example is an offline fixture run, not a live current-awareness digest. Cellar is disabled in the main pipeline.
+> **Validation status.** The 34-query register and official-page expansion have offline phrase, reference, safety, deadline, and scale checks. Live recall, precision, endpoints, actual page yield, and GitHub timing still require validation in your repository. [Run #7](https://github.com/vevirm/eutest/actions/runs/52768412008/job/163326647185) on the previous version took 206.681 seconds to collect and did not test official-page scanning. Several older feed endpoints and all live Cellar routes also remain subject to validation. Included examples are offline fixtures, not live current-awareness digests. Cellar is disabled in the main pipeline.
 
 ## What is included
 
 - Four scheduled runs per day: **00:20, 06:20, 12:20, and 18:20 UTC**, plus manual dispatch.
 - Nine enabled official-feed candidates and five disabled/unverified source candidates in `config/sources.json`. New endpoints remain subject to live validation.
 - **34 exact query rules across 26 topics**: the original 16 queries plus 18 feed-only expansion queries for democracy/rule of law, migration/asylum, jobs/social rights, public health, agriculture/food/fisheries, regions/cohesion, trade/economic security, foreign policy/sanctions, justice/home affairs, tax/competition, transport/infrastructure, environment/circular economy, education/youth, institutions/citizens, consumer rights, data protection/rights, media/culture, and civil protection/preparedness.
-- The original 16 query objects, all 10 OpenAlex-enabled queries, sources, schedules, lookback, and collection settings are unchanged. The expansion adds official-feed candidate phrases only; it does not add new OpenAlex queries.
+- The original 16 query objects, all 10 OpenAlex-enabled queries, sources, schedules, 183-day lookback, 20-minute collection cap, and 25-minute job timeout are preserved. The query expansion adds official-feed candidate phrases only; it does not add new OpenAlex queries.
 - OpenAlex title/abstract candidate search followed by local exact matching. API stemming does not decide inclusion.
-- OA and non-OA OpenAlex metadata, including reconstructed abstracts, with every entry labeled metadata-only. Source-provided abstracts and official feed summaries can be read as labeled excerpts; no publisher full text is retrieved by the main pipeline.
+- OA and non-OA OpenAlex metadata, including reconstructed abstracts, with every entry labeled metadata-only. The OpenAlex channel does not retrieve publisher full text.
+- An append-only inventory of matched, unmatched, and same-host discovered official items, plus a rotating official-page scanner for allowlisted HTTPS HTML/XHTML. It round-robins sources, stores exact excerpts and hashes rather than complete pages, and keeps every page match in review.
 - Advertised locations and OpenAlex cached-content links labeled as metadata until an actual download is recorded.
 - Documented EU Cellar REST, notification, and read-only SPARQL utilities, disabled by default pending live validation.
-- Append-only JSONL evidence, deduplication state, collector status, dated Markdown archives, and a separate quarantine file.
+- Append-only JSONL evidence, feed-item inventory, deduplication state, collector status, dated Markdown archives, and a separate quarantine file.
 - A cumulative easy-read DOCX and a separate cumulative EU politics reading brief, both rebuilt from complete history after every monitor attempt.
-- **95 offline tests** covering false-positive fixtures, ambiguous numbers, secret redaction, failed collectors, second-run deduplication, accumulation, and deterministic output.
+- **119 offline tests** covering false-positive fixtures, ambiguous numbers, secret redaction, failed collectors, source-fair page rotation, discovery retry and cap omissions, non-HTML skips, cross-sentence review, evidence-limited quotes, deadlines, second-run deduplication, accumulation, and deterministic output.
 
 ## Runtime limit and persistent rotation
 
 - The GitHub Actions **job timeout is 25 minutes**. The internal collection budget is **20 minutes maximum**, reserving about 5 minutes for preflight tests, output, state, and commit. It is not a required duration: a run can finish earlier. The internal cutoff is designed to finish and commit before GitHub's hard job limit.
 - There is **no fixed 3-source or 4-topic cap**. A fast run can attempt all 9 enabled sources across all 26 topics: 234 feed tasks plus the unchanged 10 OpenAlex tasks, before disabled/run statuses. Feed and OpenAlex tasks are interleaved within each topic, and each feed is fetched at most once per run. More tasks can increase collection time; deferred work remains **NOT SCANNED**.
-- ID-based source and topic cursors persist in `data/state.json`. A provisional cursor advance is saved before collection so a hard stop cannot pin the same batch. A partial run resumes at the first unattempted item; after a full scan, the starting order rotates.
-- Deadline checks occur before collectors and during feed items, OpenAlex pages, and OpenAlex works. Network timeouts are capped by the remaining collection budget.
-- `deferred` always means **NOT SCANNED**, never a successful check. Budget exhaustion makes the run `incomplete` while still saving partial evidence, output, and cursors. GitHub's 25-minute limit remains the hard backstop.
+- After feed/OpenAlex collection, the official-page phase can attempt up to **2,000 pages** from current feeds, up to **20,000 recent inventory URLs** (newest eligible first), and persisted discovery backlog. Older URLs above that ceiling are reported **NOT SCANNED**. Tasks are round-robined across sources. It discovers at most 25 same-host article links per current-feed page and 600 per run, stores at most 2,000 backlog tasks, and uses a one-second start-to-start minimum per host. These are work ceilings, not promises that every page will be read.
+- ID-based source, topic, and page cursors persist in `data/state.json`. A provisional cursor advance is saved before collection so a hard stop cannot pin the same batch. A partial run resumes at the first unattempted item; after a full scan, the starting order rotates. Discovery state is checkpointed every 25 page attempts and at phase end.
+- Deadline checks occur before collectors and during feed items, OpenAlex pages and works, official-page fetches, link discovery, and query matching. Network timeouts are capped by the remaining collection budget. The monitor does not sleep merely to fill 20 minutes; an honest early finish is allowed, and unattempted work is marked **NOT SCANNED**.
+- `deferred` and `skipped` always mean **NOT SCANNED**, never a successful check. Budget exhaustion, failed or skipped pages, discovery- or history-cap omissions, and evidence-limited matches make the run `incomplete` while still saving partial evidence, output, and cursors. GitHub's 25-minute limit remains the hard backstop.
 - **No AI service or Mistral connection.** The collector makes no LLM, Vibe, or Mistral API calls and needs no AI API key. OpenAlex is a separate service, and its key is not a Mistral key. GitHub and OpenAlex have their own terms and limits.
 
 ## Upload and activate
@@ -47,7 +49,7 @@ Do not upload `OPENALEX_API_KEY`, any `.env` file, or a Mistral/API key. No AI-s
 
 ### 3. Upload `test.yml` into that hidden `workflows` folder
 
-Open the newly created `.github/workflows/` folder. Choose **Add file → Upload files**, select `test.yml` from the extracted visible `github-workflows/` folder, and commit it into `.github/workflows/test.yml`. Confirm that both hidden workflow files are present and match the visible reference copies.
+Open the newly created `.github/workflows/` folder. Choose **Add file → Upload files**, select `test.yml` from the extracted visible `github-workflows/` folder, and commit it into `.github/workflows/test.yml`. Confirm that both hidden workflow files are present and byte-match the visible reference copies. When updating an existing repository, upload `.github/workflows/monitor.yml` separately as well as `github-workflows/monitor.yml`; omitting the hidden copy previously caused consistency-test failures.
 
 ### 4. Add the OpenAlex secret
 
@@ -63,7 +65,7 @@ OpenAlex documents either an `api_key` query parameter or `Authorization: Bearer
 1. Enable Actions if GitHub asks you to do so.
 2. Open **Actions → EU source monitor → Run workflow**.
 3. Inspect the run log and then `output/latest.md`, `output/eu-politics-brief.md`, and `output/eu-source-monitor-easy-read.docx` on the default branch.
-4. Treat the first expansion run as a **live endpoint, recall, precision, and timing validation run**. An `INCOMPLETE RUN` banner is expected if an unverified feed fails or the 20-minute collection budget is exhausted. Failed and deferred collectors are listed explicitly; partial output is committed before the workflow returns failure. The earlier approximately 3-minute run did not test this expansion.
+4. Treat the first coverage run as a **live endpoint, recall, precision, page-yield, and timing validation run**. An `INCOMPLETE RUN` banner is expected if a feed or page fails, a page, history, or discovery ceiling leaves work unattempted, the 20-minute collection budget is exhausted, or an exact page quote exceeds the storage limit. Failed, skipped, deferred, cap-omitted, and evidence-limited work is listed explicitly; partial output is committed before the workflow returns failure. The earlier approximately 3-minute run did not test official-page scanning. A red run can therefore contain useful committed evidence, but it is not a complete coverage claim.
 
 The workflow needs permission to push `data/` and `output/`. If your repository or organization restricts this, allow **Settings → Actions → General → Workflow permissions → Read and write permissions**, or adapt the workflow to your branch-protection rules. Scheduled workflows run from the default branch and GitHub can delay them.
 
@@ -71,27 +73,28 @@ The workflow needs permission to push `data/` and `output/`. If your repository 
 
 | Path | Purpose |
 | --- | --- |
-| `output/latest.md` | New main finding records, collector status, and links to review |
+| `output/latest.md` | New main finding records, collector/page status, inventory, and links to review |
 | `output/stockpile.md` | Full reading view of all stored main finding records |
-| `output/review.md` | Ambiguous candidates and quarantined numbers, with reasons and exact evidence |
+| `output/review.md` | Ambiguous candidates, official-page extracts, and quarantined numbers, with reasons and exact evidence |
 | `output/archive/` | Dated run digests, including partial runs |
-| `output/index.json` | Machine-readable run summary and per-collector counts |
+| `output/index.json` | Machine-readable run summary, per-collector counts, and per-page coverage |
 | `output/eu-source-monitor-easy-read.docx` | Cumulative compact Word index of all stored main/review records and run coverage history |
 | `output/eu-source-monitor-easy-read.json` | DOCX manifest with record counts, run IDs, and SHA-256 |
 | `output/eu-politics-brief.md` | Cumulative extractive reading brief with every main/review record and coverage gap |
 | `output/eu-politics-brief.json` | Brief manifest with counts, run IDs, byte size, and SHA-256 |
 | `data/findings.jsonl` | Append-only main evidence records |
-| `data/review.jsonl` | Append-only review evidence records |
-| `data/source-status.jsonl` | Append-only collector status history |
-| `data/state.json` | Deduplication state, persistent source/topic cursors, and the last 200 run summaries |
+| `data/review.jsonl` | Append-only review evidence records, including official-page excerpts |
+| `data/feed-items.jsonl` | Append-only matched, unmatched, and discovered official-item inventory |
+| `data/source-status.jsonl` | Append-only collector and per-page status history |
+| `data/state.json` | Deduplication state, persistent source/topic/page cursors, discovery backlog, and up to 200 compact run summaries |
 
-`new_findings` and `new_review` count **records**, not unique publications. Several query or numeric records can refer to one source item. `COMPLETE (collectors finished)` in the non-rotating offline demo and `COMPLETE (attempted collectors finished)` in a rotating run mean no attempted collector reported a failure or truncation; neither means comprehensive coverage. `deferred` always means **NOT SCANNED**.
+`new_findings` and `new_review` count **records**, not unique publications. Several query or numeric records can refer to one source item. `COMPLETE (collectors finished)` in the non-rotating offline demo and `COMPLETE (attempted collectors finished)` in a rotating run mean no attempted collector reported a failure or truncation; neither means comprehensive coverage. `deferred` always means **NOT SCANNED**. `skipped` means an attempted response was not read, for example because it was not explicit HTML/XHTML, and makes the page phase incomplete. Discovery- and history-cap omissions are also **NOT SCANNED**; evidence-limited matches are **NOT STORED** as review records and make the run incomplete. Full per-run statuses remain in `output/index.json` and append-only `data/source-status.jsonl`; compact copies in `state.json` omit the duplicated status arrays to prevent thousands of page attempts from inflating the state file.
 
 ## Cumulative easy-read DOCX
 
 After every monitor attempt, GitHub Actions rebuilds `output/eu-source-monitor-easy-read.docx` from the complete append-only JSONL history. Earlier main findings, review records, and run coverage gaps remain listed; new appends appear on the next build. There is no record cap and rebuilding does not duplicate unchanged records.
 
-The Word document includes every main record with all stored exact quotes and hashes. Review records are listed compactly with their reasons and record IDs; complete review evidence stays in `data/review.jsonl` and `output/review.md`. Every non-ok collector status remains in the run history, including **NOT SCANNED**, **PARTIAL**, **ERROR**, and **DISABLED** gaps. The companion `output/eu-source-monitor-easy-read.json` manifest records counts and the DOCX SHA-256.
+The Word document includes every main record with all stored exact quotes and hashes. Review records are listed compactly with their reasons and record IDs; complete review evidence stays in `data/review.jsonl` and `output/review.md`. Official-page reviews are labeled as automatically normalized exact-phrase extracts, including cross-sentence matches, not complete-page copies or automatic main findings. Every non-ok collector/page status remains in the run history, including **NOT SCANNED**, **PARTIAL**, **ERROR**, **SKIPPED**, and **DISABLED** gaps. The companion `output/eu-source-monitor-easy-read.json` manifest records inventory/page counts, latest deep-scan totals, run IDs, and the DOCX SHA-256.
 
 To rebuild locally after a monitor run:
 
@@ -105,7 +108,7 @@ The workflow commits the DOCX and manifest with `data/` and `output/`. A DOCX-ge
 
 After every monitor attempt, the workflow separately runs `python -m scripts.politics_brief --data-dir data --output-dir output`. This brief is **not** produced by `python -m eu_monitor` itself and is separate from the existing evidence digest.
 
-The brief is an **extractive reading aid, not an AI-written summary**. It preserves every stored main and review record, earlier runs, and every non-ok coverage status. Exact normalized source/metadata excerpts are shown in blockquotes. “In plain language” labels only explain the topic, query, source, and date navigation; they add no facts. OpenAlex abstracts are labeled abstract metadata, official feed summaries are labeled feed summaries, and neither is called publisher full text. Abstract-only and cross-field matches remain in review with their reasons.
+The brief is an **extractive reading aid, not an AI-written summary**. It preserves every stored main and review record, earlier runs, and every non-ok coverage status. Exact normalized source/metadata excerpts are shown in blockquotes. “In plain language” labels only explain the topic, query, source, and date navigation; they add no facts. OpenAlex abstracts are labeled abstract metadata and official feed summaries are labeled feed summaries. Official-page entries are exact extracts from automatically normalized HTML/XHTML, not complete-page copies. Abstract-only, cross-field, cross-sentence, and official-page matches remain in review with their reasons. Inventory, discovery, skip, backlog, retry, deferral, and rate-limit totals are shown in the run summaries and manifest.
 
 To rebuild locally after a monitor run:
 
@@ -117,7 +120,7 @@ The outputs are `output/eu-politics-brief.md` and `output/eu-politics-brief.json
 
 ## Offline demo and tests
 
-Python 3.12 or newer is recommended. The monitor and tests use only the Python standard library. The current package passes **95 offline tests**. Production rotation is enabled in `config/settings.json`; the frozen demo deliberately disables rotation and its deadline so its reproducible 9-main/31-review example remains unchanged.
+Python 3.12 or newer is recommended. The monitor and tests use only the Python standard library. The current package passes **119 offline tests**. Production rotation and official-page scanning are enabled in `config/settings.json`; the frozen demo deliberately disables rotation, its deadline, and official-page scanning so its reproducible 9-main/31-review example remains unchanged.
 
 ```bash
 python -m compileall -q eu_monitor scripts tests
@@ -157,10 +160,11 @@ The frozen run has 9 main finding records and 31 review records. Its fixtures co
 ## Evidence rules in one minute
 
 - **Official feeds:** every required phrase group must occur in one normalized sentence. Item URLs must be HTTPS and allowlisted. Missing/unparsed/future dates and incomplete evidence go to review.
-- **OpenAlex:** OA and non-OA metadata are candidates, but main inclusion requires every group in the title plus explicit European context. Abstract-only or cross-field matches, datasets, software, data papers, retracted works, and pulled works go to review. Every entry is labeled metadata-only; the main pipeline retrieves no full text. Human promotions cannot bypass retraction, date, context, the configured OA rule, or exact-phrase rules.
-- **Quotes:** HTML tags are removed, entities decoded once, and whitespace collapsed. Each quote records its field, evidence scope, character span, field hash, quote hash, and substring verification. OpenAlex abstracts are reconstructed from the inverted index and labeled as metadata, not publisher full text.
+- **Official pages:** only explicit HTML/XHTML responses on allowlisted HTTPS hosts are read. Main/article scope is preferred when detectable. Body-only and cross-sentence exact-phrase matches always remain in review with no numeric promotion. Complete page text is not copied into JSONL. Non-HTML, missing-media-type, failed, deferred, and discovery- or history-cap-omitted work is explicitly not scanned. Overlong evidence that cannot be stored is labeled evidence-limited and makes the run incomplete.
+- **OpenAlex:** OA and non-OA metadata are candidates, but main inclusion requires every group in the title plus explicit European context. Abstract-only or cross-field matches, datasets, software, data papers, retracted works, and pulled works go to review. Every entry is labeled metadata-only; the OpenAlex channel retrieves no publisher full text. Human promotions cannot bypass retraction, date, context, the configured OA rule, or exact-phrase rules.
+- **Quotes:** HTML tags are removed, entities decoded once, and whitespace collapsed. Each quote records its field, evidence scope, character span, field hash, quote hash, and substring verification. OpenAlex abstracts are reconstructed from the inverted index and labeled as metadata, not publisher full text. A cached exact-phrase prefilter only avoids unnecessary sentence work; the original exact matcher still decides every quote.
 - **Numbers:** explicit unit scaling uses `Decimal`. A main numeric fact needs explicit geography and reference/comparison period. Multiple geographies, multiple periods, vague dates, `respectively`, conflicting price bases, and change-direction mapping go to review. No derived indicator is calculated.
-- **Failure:** fetch errors, rejected feed items, invalid metadata, and truncated OpenAlex results make the run visibly incomplete.
+- **Failure:** fetch errors, rejected feed items, invalid metadata, truncated OpenAlex results, skipped pages, discovery- or history-cap omissions, and evidence-limited page matches make the run visibly incomplete.
 - **Failure scope:** response-level metadata failures make the run incomplete; item-level evidence ambiguity normally creates a review record instead.
 
 See [`docs/EVIDENCE.md`](docs/EVIDENCE.md) for the precise rules and [`docs/QUERY_GUIDE.md`](docs/QUERY_GUIDE.md) for adding or testing phrases.
@@ -190,7 +194,9 @@ Downloads receive SHA-256 sidecars. GROBID XML is labeled machine-readable and i
 - The 18 expansion queries have offline reference and synthetic precision checks, not live recall/precision validation. Each reference in `config/queries.json` records whether it was full-page inspected, snippet-only, blocked/unreadable, or returned 403. Blocked pages were not retried through mirrors or proxies. Inspect the first live review queue before trusting the expansion.
 - Enabled does not mean live-verified. Check each source's `validation` note in `config/sources.json` and the collector banner after the first run.
 - The rolling lookback is 183 days, approximating six calendar months. OpenAlex requests 100 candidates per page and up to 20 pages per leaf date slice (2,000 per slice). A multi-day slice reporting more than 2,000 candidates is split into disjoint smaller date ranges; a single day over that capacity remains **TRUNCATED**. Every leaf slice's reported/fetched counts are stored in `output/index.json`. The 20-minute budget can still leave work partial or **NOT SCANNED**. RSS feeds can omit older items without exposing a truncation flag, so the window is not a complete six-month backfill.
-- Disabled Eurostat, CORDIS, and Cellar routes leave coverage gaps. Exact English phrases miss paraphrases, other languages, images, and PDFs that are not exposed through the configured metadata.
+- Disabled Eurostat, CORDIS, and Cellar routes leave coverage gaps. Exact English phrases miss paraphrases, other languages, images, tables, PDFs, and page text that automated extraction cannot isolate. Official-page scanning reads HTML/XHTML only and does not execute JavaScript or bypass a challenge.
+- Earlier versions did not save every unmatched feed item. The first coverage run cannot reconstruct official items that were never stored; current feeds, previous evidence, and new discoveries build a broader append-only page history over subsequent runs.
+- Page, history, and discovery caps, per-host waiting, timeouts, evidence limits, and the 20-minute deadline can leave official pages unattempted, omitted, or only partially scanned. The history ceiling is not a complete historical backfill. Round-robin source order improves fairness but does not prove comprehensive coverage. Inspection caps, omissions, and deferred samples remain visible in the run summary.
 - A source-bound quote verifies what the marked source or metadata record said, not whether the underlying claim is true. OpenAlex is an aggregator, and a repository name is not labeled as the publisher.
 - Open-access and license fields are metadata, not legal advice. Check the actual source and license before reuse.
 - Append-only history and dated archives grow over time. Review retention and repository size periodically; do not silently delete contrary or failed-run evidence.
@@ -200,5 +206,5 @@ Downloads receive SHA-256 sidecars. GROBID XML is labeled machine-readable and i
 - [`docs/EVIDENCE.md`](docs/EVIDENCE.md): inclusion, quarantine, hashes, storage, and deduplication
 - [`docs/QUERY_GUIDE.md`](docs/QUERY_GUIDE.md): phrase groups, false positives, promotions, and query validation
 - [`docs/SOURCES.md`](docs/SOURCES.md): source register and current validation notes
-- [`docs/ACCESS.md`](docs/ACCESS.md): OpenAlex, open-access routes, Cellar REST/feeds/SPARQL
+- [`docs/ACCESS.md`](docs/ACCESS.md): official-page limits, OpenAlex, open-access routes, Cellar REST/feeds/SPARQL
 - [`docs/VALIDATION.md`](docs/VALIDATION.md): first-live-run checklist and validation log template

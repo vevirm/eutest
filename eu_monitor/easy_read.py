@@ -69,7 +69,7 @@ def _status_rank(status: dict[str, Any]) -> str:
 
 def _derive_run_summary(run_id: str, statuses: list[dict[str, Any]]) -> dict[str, Any]:
     states = Counter(_status_rank(item) for item in statuses)
-    incomplete = any(states.get(state, 0) for state in ("error", "incomplete", "truncated"))
+    incomplete = any(states.get(state, 0) for state in ("error", "incomplete", "truncated", "deferred", "skipped"))
     recorded = [_text(item.get("recorded_at"), "") for item in statuses if item.get("recorded_at")]
     counts = [item.get("counts") or {} for item in statuses]
     return {
@@ -410,6 +410,14 @@ def _add_review_record(builder: _DocxBuilder, record: dict[str, Any]) -> None:
         keep_next=True,
     )
     builder.paragraph(text="Reasons: " + _text(", ".join(record.get("reasons", [])), "not recorded"), bold=True, size=18, color="9C0006", after=45, keep_next=True)
+    if record.get("record_type") == "page_candidate_review":
+        builder.paragraph(
+            text="Official-page exact-phrase match held for review. Text was automatically normalized; cross-sentence matches are labeled. No numeric facts were promoted and the complete page was not copied into JSONL. Exact excerpts and hashes are in data/review.jsonl and output/review.md.",
+            size=17,
+            italic=True,
+            after=45,
+            keep_next=True,
+        )
     if record.get("parent_record_id"):
         builder.paragraph(text="Parent main record: " + _text(record.get("parent_record_id")), size=16, after=45, keep_next=True)
     number = record.get("number")
@@ -440,6 +448,7 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
     output_dir.mkdir(parents=True, exist_ok=True)
     findings = read_jsonl(data_dir / "findings.jsonl")
     reviews = read_jsonl(data_dir / "review.jsonl")
+    feed_items = read_jsonl(data_dir / "feed-items.jsonl")
     statuses = read_jsonl(data_dir / "source-status.jsonl")
     state = _read_optional_json(data_dir / "state.json")
     current = _read_optional_json(output_dir / "index.json")
@@ -457,12 +466,15 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
         statuses_by_run[_text(status.get("run_id"), "unassigned")].append(status)
     findings_by_run: dict[str, list[dict[str, Any]]] = defaultdict(list)
     reviews_by_run: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    feed_items_by_run: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in findings:
         findings_by_run[_run_id(record)].append(record)
     for record in reviews:
         reviews_by_run[_run_id(record)].append(record)
+    for record in feed_items:
+        feed_items_by_run[_run_id(record)].append(record)
 
-    run_ids = set(statuses_by_run) | set(findings_by_run) | set(reviews_by_run) | set(summaries)
+    run_ids = set(statuses_by_run) | set(findings_by_run) | set(reviews_by_run) | set(feed_items_by_run) | set(summaries)
     derived = {run_id: _derive_run_summary(run_id, statuses_by_run.get(run_id, [])) for run_id in run_ids}
     ordered_run_ids = sorted(
         run_ids,
@@ -487,12 +499,20 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
     builder.bullet("Main findings are source-bound records with exact normalized evidence quotes and hashes.")
     builder.bullet("Review records are not silent rejections. Every stored review record is listed with its reasons; complete review quotes remain in data/review.jsonl and output/review.md.")
     builder.bullet("NOT SCANNED, PARTIAL, ERROR, and DISABLED entries remain in the run history. They are not successful checks.")
-    builder.bullet("OpenAlex entries are metadata-only. No full text was retrieved or read by the main pipeline, and no paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used.")
+    builder.bullet("OpenAlex entries are metadata-only. No publisher full text was retrieved through OpenAlex, and no paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used.")
+    builder.bullet("Official-page review entries contain exact excerpts from automatically normalized HTML/XHTML page text. They are not complete-page copies, independent verification, or automatic main findings.")
+    builder.bullet("The feed-item inventory preserves unmatched and discovered official item metadata so later rotating page scans can cover them. Inventory inclusion is not a relevance finding.")
     builder.bullet("This is a compact cumulative index, not a replacement for the complete JSONL and Markdown evidence. Use Word's Navigation Pane to jump between headings.")
 
     builder.heading("Latest run at a glance", 1)
     lookback = latest.get("lookback") or {}
     rotation = latest.get("rotation") or {}
+    deep = latest.get("deep_scan") or rotation.get("deep_scan") or {}
+    feed_item_urls = {
+        str((record.get("item") or {}).get("url") or "")
+        for record in feed_items
+        if (record.get("item") or {}).get("url")
+    }
     summary_rows = [
         ["Run ID", latest_run_id],
         ["Started", _text(latest.get("started_at"))],
@@ -504,6 +524,14 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
         ["All stored review records", str(len(reviews))],
         ["Collection seconds", _text(rotation.get("elapsed_seconds"), "not recorded")],
         ["Budget exhausted", _text(rotation.get("budget_exhausted"), "not recorded")],
+        ["Feed-item inventory versions", str(len(feed_items))],
+        ["Distinct inventory URLs", str(len(feed_item_urls))],
+        ["Official-page deep scan", _text(deep.get("status"), "not recorded")],
+        ["Page attempts / read",  f"{_text(deep.get('attempted_pages'), '0')} / {_text(deep.get('successful_pages'), '0')}"],
+        ["Page skipped / failed / deferred", f"{_text(deep.get('skipped_pages'), '0')} / {_text(deep.get('failed_pages'), '0')} / {_text(deep.get('deferred_pages'), '0')}"],
+        ["History URLs omitted at cap", _text(deep.get("history_urls_omitted"), "0")],
+        ["Discovered / saved backlog / retry", f"{_text(deep.get('discovered_tasks'), '0')} / {_text(deep.get('discovered_backlog_tasks'), '0')} / {_text(deep.get('retry_backlog_tasks'), '0')}"],
+        ["Per-host rate-limit wait seconds", _text(deep.get("rate_limit_wait_seconds"), "0")],
     ]
     builder.table(["Measure", "Result"], summary_rows, [3000, 6500], font_size=19)
 
@@ -526,6 +554,30 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
             size=18,
             after=60,
         )
+        builder.paragraph(
+            text=(
+                f"New feed-item inventory versions: {_text(totals.get('new_feed_item_versions'), '0')} | "
+                f"Inventory versions first ingested in this run: {len(feed_items_by_run.get(run_id, []))}"
+            ),
+            size=17,
+            color="595959",
+            after=55,
+        )
+        deep = summary.get("deep_scan") or (summary.get("rotation") or {}).get("deep_scan") or {}
+        if deep:
+            builder.paragraph(
+                text=(
+                    f"Official-page scan: {_text(deep.get('status'))}; attempted {_text(deep.get('attempted_pages'), '0')}, "
+                    f"read {_text(deep.get('successful_pages'), '0')}, skipped {_text(deep.get('skipped_pages'), '0')}, "
+                    f"failed {_text(deep.get('failed_pages'), '0')}, deferred {_text(deep.get('deferred_pages'), '0')}; "
+                    f"history-cap omissions {_text(deep.get('history_urls_omitted'), '0')}; "
+                    f"discovered {_text(deep.get('discovered_tasks'), '0')}, backlog {_text(deep.get('discovered_backlog_tasks'), '0')}, "
+                    f"retry {_text(deep.get('retry_backlog_tasks'), '0')}; rate-limit wait {_text(deep.get('rate_limit_wait_seconds'), '0')} seconds."
+                ),
+                size=17,
+                color="595959",
+                after=55,
+            )
         builder.paragraph(
             text="Collector outcomes: " + (", ".join(f"{state}={count}" for state, count in sorted(state_counts.items())) if state_counts else "no collector statuses stored"),
             size=18,
@@ -566,6 +618,7 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
         for record in ordered_records:
             _add_review_record(builder, record)
 
+    latest_deep = latest.get("deep_scan") or (latest.get("rotation") or {}).get("deep_scan") or {}
     docx_bytes = builder.render(title="EU Source Monitor cumulative easy-read record", subject=f"Cumulative records through {latest_run_id}", now=now)
     docx_path = output_dir / DOCX_NAME
     _atomic_write_bytes(docx_path, docx_bytes)
@@ -584,11 +637,27 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
             "runs": len(ordered_run_ids),
             "status_records": len(statuses),
             "gap_status_records": sum(_is_gap(item) for item in statuses),
+            "feed_item_versions": len(feed_items),
+            "feed_item_unique_urls": len(feed_item_urls),
+            "page_review_records": sum(record.get("record_type") == "page_candidate_review" for record in reviews),
+            "page_scan_status_records": sum(item.get("phase") == "deep_scan" and str(item.get("id", "")).startswith("page:") for item in statuses),
+            "skipped_page_status_records": sum(item.get("phase") == "deep_scan" and item.get("status") == "skipped" for item in statuses),
+            "discovered_page_status_records": sum(item.get("phase") == "deep_scan" and item.get("origin") == "discovered_official_link" for item in statuses),
             "hyperlinks": len(builder.links),
+        },
+        "latest_deep_scan": {
+            key: latest_deep.get(key)
+            for key in (
+                "status", "tasks_total", "attempted_pages", "successful_pages",
+                "skipped_pages", "failed_pages", "deferred_pages", "history_urls_omitted", "discovered_tasks",
+                "discovered_backlog_tasks", "retry_backlog_tasks", "discovery_links_not_followed",
+                "rate_limit_wait_seconds", "elapsed_seconds", "budget_exhausted",
+            )
+            if key in latest_deep
         },
         "run_ids_newest_first": ordered_run_ids,
         "accumulation": "Rebuilt from complete append-only JSONL inputs; no record cap; identical inputs and fixed now produce identical DOCX bytes.",
-        "complete_evidence_files": ["data/findings.jsonl", "data/review.jsonl", "data/source-status.jsonl", "output/stockpile.md", "output/review.md"],
+        "complete_evidence_files": ["data/findings.jsonl", "data/review.jsonl", "data/feed-items.jsonl", "data/source-status.jsonl", "output/stockpile.md", "output/review.md"],
     }
     write_json(output_dir / MANIFEST_NAME, manifest)
     return manifest

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Iterable
 
 from .util import normalize_space, sha256_text
@@ -50,6 +51,7 @@ class PhraseMatch:
         }
 
 
+@lru_cache(maxsize=1024)
 def phrase_pattern(phrase: str) -> re.Pattern[str]:
     pieces = [re.escape(piece) for piece in re.split(r"\s+", phrase.strip()) if piece]
     body = r"\s+".join(pieces)
@@ -79,6 +81,18 @@ def group_matches(fields: dict[str, str], groups: list[list[str]]) -> tuple[bool
             return False, per_group
         per_group.append(matches)
     return True, per_group
+
+
+def groups_present(fields: dict[str, str], groups: list[list[str]]) -> bool:
+    """Fast boolean prefilter with the same phrase boundaries as group_matches."""
+    for group in groups:
+        if not any(
+            phrase_pattern(phrase).search(text or "")
+            for text in fields.values()
+            for phrase in group
+        ):
+            return False
+    return True
 
 
 def groups_match_in_text(text: str, field: str, groups: list[list[str]]) -> tuple[bool, list[PhraseMatch]]:

@@ -5,7 +5,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from eu_monitor.easy_read import DOCX_NAME, MANIFEST_NAME, build_easy_read_docx, inspect_docx
+from eu_monitor.easy_read import DOCX_NAME, MANIFEST_NAME, _derive_run_summary, build_easy_read_docx, inspect_docx
 from eu_monitor.util import read_json, read_jsonl, write_json
 from scripts import easy_read_docx
 
@@ -72,6 +72,15 @@ def new_review() -> dict:
 
 
 class EasyReadTests(unittest.TestCase):
+    def test_derived_run_with_deferred_or_skipped_status_is_incomplete(self):
+        for state in ("deferred", "skipped"):
+            with self.subTest(state=state):
+                derived = _derive_run_summary(f"run-{state}", [
+                    {"status": "ok", "recorded_at": "2026-12-30T10:00:00Z"},
+                    {"status": state, "recorded_at": "2026-12-30T10:01:00Z"},
+                ])
+                self.assertEqual(derived["status"], "incomplete")
+
     def test_cumulative_docx_preserves_history_and_appends_without_duplicates(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

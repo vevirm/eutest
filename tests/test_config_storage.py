@@ -99,6 +99,39 @@ class StorageTests(unittest.TestCase):
             self.assertTrue(state["seen"]["findings"]["b"]["recovered"])
             self.assertEqual(len(read_jsonl(recovered.paths["findings"])), 2)
 
+    def test_feed_item_inventory_deduplicates_and_recovers_after_crash(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data_dir = Path(temporary)
+            storage = Storage(data_dir)
+            first = {"feed_item_version_id": "feed-a", "ingest": {"run_id": "run-1"}}
+            self.assertTrue(storage.append_feed_item(first))
+            self.assertFalse(storage.append_feed_item({"feed_item_version_id": "feed-a"}))
+            append_jsonl(storage.paths["feed_items"], {"feed_item_version_id": "feed-b", "ingest": {"run_id": "run-1"}})
+            recovered = Storage(data_dir)
+            self.assertFalse(recovered.append_feed_item({"feed_item_version_id": "feed-b"}))
+            self.assertEqual(len(recovered.all_feed_items()), 2)
+            recovered.save_state()
+            state = read_json(recovered.state_path)
+            self.assertTrue(state["seen"]["feed_items"]["feed-b"]["recovered"])
+
+    def test_finish_run_compacts_state_but_preserves_full_status_history(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data_dir = Path(temporary)
+            storage = Storage(data_dir)
+            statuses = [
+                {"run_id": "run-1", "id": f"page:{index}", "status": "ok", "detail": "x" * 500}
+                for index in range(100)
+            ]
+            for status in statuses:
+                storage.append_status(status)
+            summary = {"run_id": "run-1", "status": "complete", "statuses": statuses}
+            storage.finish_run(summary)
+            state = read_json(storage.state_path)
+            self.assertNotIn("statuses", state["runs"][0])
+            self.assertEqual(state["runs"][0]["status_records"], 100)
+            self.assertEqual(len(summary["statuses"]), 100)
+            self.assertEqual(len(read_jsonl(storage.paths["status"])), 100)
+
     def test_record_append_does_not_rewrite_state_and_still_recovers(self):
         with tempfile.TemporaryDirectory() as temporary:
             data_dir = Path(temporary)

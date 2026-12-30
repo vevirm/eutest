@@ -44,6 +44,109 @@ def html_to_text(value: str | None) -> str:
     return normalize_space("".join(parser.parts))
 
 
+class _ArticleTextExtractor(HTMLParser):
+    """Prefer main/article text and exclude detectable site chrome.
+
+    This is deliberately conservative extraction, not a claim that every page's
+    complete article was isolated. The chosen scope is stored with each result.
+    """
+
+    block_tags = {"p", "br", "div", "li", "tr", "h1", "h2", "h3", "h4", "section"}
+    ignored_tags = {"script", "style", "noscript", "svg", "nav", "footer", "aside", "form", "button", "select"}
+    capture_tags = {"main", "article"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.main_parts: list[str] = []
+        self.stack: list[tuple[str, bool, bool]] = []
+        self.ignored_depth = 0
+        self.main_depth = 0
+        self.link_records: list[dict[str, Any]] = []
+        self.active_links: list[dict[str, Any]] = []
+
+    def _space(self) -> None:
+        if self.ignored_depth:
+            return
+        self.parts.append(" ")
+        if self.main_depth:
+            self.main_parts.append(" ")
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        captured = tag in self.capture_tags
+        if captured:
+            self.main_depth += 1
+        ignored = tag in self.ignored_tags or (tag == "header" and not self.main_depth)
+        if ignored:
+            self.ignored_depth += 1
+        self.stack.append((tag, ignored, captured))
+        if tag == "a" and not self.ignored_depth:
+            href = next((value or "" for key, value in attrs if key.lower() == "href"), "").strip()
+            if href:
+                record = {"href": href, "parts": [], "main": bool(self.main_depth)}
+                self.link_records.append(record)
+                self.active_links.append(record)
+        if tag in self.block_tags:
+            self._space()
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag == "a" and self.active_links:
+            self.active_links.pop()
+        match_index = next(
+            (index for index in range(len(self.stack) - 1, -1, -1) if self.stack[index][0] == tag),
+            None,
+        )
+        if match_index is not None:
+            removed = self.stack[match_index:]
+            del self.stack[match_index:]
+            for _, ignored, captured in removed:
+                if ignored:
+                    self.ignored_depth = max(0, self.ignored_depth - 1)
+                if captured:
+                    self.main_depth = max(0, self.main_depth - 1)
+        if tag in self.block_tags:
+            self._space()
+
+    def handle_data(self, data: str) -> None:
+        if self.ignored_depth:
+            return
+        self.parts.append(data)
+        if self.main_depth:
+            self.main_parts.append(data)
+        for link in self.active_links:
+            link["parts"].append(data)
+
+
+def html_to_article_content(value: str | None) -> tuple[str, str, list[dict[str, str]]]:
+    """Return normalized text, its scope, and links inside that same scope."""
+    if not value:
+        return "", "empty", []
+    parser = _ArticleTextExtractor()
+    parser.feed(value)
+    parser.close()
+    main_text = normalize_space("".join(parser.main_parts))
+    used_main = len(main_text) >= 80
+    text = main_text if used_main else normalize_space("".join(parser.parts))
+    scope = "main_or_article" if used_main else "body_without_detected_navigation"
+    links = []
+    for record in parser.link_records:
+        if used_main and not record["main"]:
+            continue
+        links.append({
+            "href": str(record["href"]),
+            "text": normalize_space("".join(record["parts"])),
+        })
+    return text, scope, links
+
+
+def html_to_article_text(value: str | None) -> tuple[str, str]:
+    """Return normalized page text and the extraction scope actually used."""
+    text, scope, _ = html_to_article_content(value)
+    return text, scope
+
+
 @dataclass
 class FeedItem:
     item_id: str

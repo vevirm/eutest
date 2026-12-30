@@ -89,7 +89,7 @@ def _reading_lines(record: dict[str, Any]) -> tuple[list[str], dict[str, int]]:
     so that useful source-provided abstract text is not hidden by quarantine.
     """
     lines: list[str] = []
-    counts = {"quotes": 0, "abstract_fields": 0, "summary_fields": 0, "complete_abstract_fields": 0}
+    counts = {"quotes": 0, "page_quotes": 0, "abstract_fields": 0, "summary_fields": 0, "complete_abstract_fields": 0}
     evidence = record.get("evidence") or {}
     quotes = evidence.get("quotes") or []
     abstract_field = _field_text(record, "abstract")
@@ -110,6 +110,8 @@ def _reading_lines(record: dict[str, Any]) -> tuple[list[str], dict[str, int]]:
             lines.extend(_blockquote(_quote_text(quote)))
             lines.append("")
             counts["quotes"] += 1
+            if scope == "official_page_text":
+                counts["page_quotes"] += 1
     else:
         lines.append("- **No exact reading excerpt is stored in this record.** Inspect the complete evidence file before relying on it.")
         lines.append("")
@@ -154,10 +156,16 @@ def _record_lines(record: dict[str, Any]) -> tuple[list[str], dict[str, int]]:
         lines.append(f"- **Review reasons (not silently promoted):** {_md(', '.join(str(reason) for reason in reasons))}.")
     if record.get("parent_record_id"):
         lines.append(f"- **Parent main record:** `{_md(record.get('parent_record_id'))}`.")
-    if (record.get("source") or {}).get("metadata_provider") == "OpenAlex":
+    quote_scopes = {
+        quote.get("evidence_scope")
+        for quote in (record.get("evidence") or {}).get("quotes") or []
+    }
+    if record.get("record_type") == "page_candidate_review" or "official_page_text" in quote_scopes:
+        lines.append("- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.")
+    elif (record.get("source") or {}).get("metadata_provider") == "OpenAlex":
         lines.append("- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.")
     elif (record.get("evidence") or {}).get("source_fields"):
-        lines.append("- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.")
+        lines.append("- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.")
     lines.append("")
     reading, counts = _reading_lines(record)
     lines.extend(reading)
@@ -184,6 +192,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
     output_dir.mkdir(parents=True, exist_ok=True)
     findings = read_jsonl(data_dir / "findings.jsonl")
     reviews = read_jsonl(data_dir / "review.jsonl")
+    feed_items = read_jsonl(data_dir / "feed-items.jsonl")
     statuses = read_jsonl(data_dir / "source-status.jsonl")
     state = _read_optional_json(data_dir / "state.json")
     current = _read_optional_json(output_dir / "index.json")
@@ -198,13 +207,16 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
     statuses_by_run: dict[str, list[dict[str, Any]]] = defaultdict(list)
     findings_by_run: dict[str, list[dict[str, Any]]] = defaultdict(list)
     reviews_by_run: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    feed_items_by_run: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for status in statuses:
         statuses_by_run[_text(status.get("run_id"), "unassigned")].append(status)
     for record in findings:
         findings_by_run[_run_id(record)].append(record)
     for record in reviews:
         reviews_by_run[_run_id(record)].append(record)
-    run_ids = set(statuses_by_run) | set(findings_by_run) | set(reviews_by_run) | set(summaries)
+    for record in feed_items:
+        feed_items_by_run[_run_id(record)].append(record)
+    run_ids = set(statuses_by_run) | set(findings_by_run) | set(reviews_by_run) | set(feed_items_by_run) | set(summaries)
     derived = {run_id: _derive_run_summary(run_id, statuses_by_run.get(run_id, [])) for run_id in run_ids}
     ordered_run_ids = sorted(run_ids, key=lambda run_id: _run_sort_key(run_id, summaries.get(run_id) or derived[run_id], statuses_by_run.get(run_id, [])), reverse=True)
     latest_run_id = ordered_run_ids[0] if ordered_run_ids else _text(current.get("run_id"), "no-run")
@@ -224,22 +236,40 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         "",
         "This is a **cumulative, extractive reading aid** for a general reader. It keeps all stored main findings and review records, including earlier runs and NOT SCANNED gaps. It does not call an LLM and does not invent facts, context, numbers, or relevance.",
         "",
-        "The **In plain language** label explains how to read an entry. The blockquotes are exact normalized source or metadata excerpts, not model-written summaries. OpenAlex abstracts are labeled as abstract metadata, never publisher full text. Official feed summaries are not full article text.",
+        "The **In plain language** label explains how to read an entry. The blockquotes are exact normalized source or metadata excerpts, not model-written summaries. OpenAlex abstracts are labeled as abstract metadata, never publisher full text. Official feed summaries are not full article text. Official-page entries are exact extracts from automatically normalized page text, not complete-page copies.",
         "",
-        "Review entries remain visible with their reasons. An abstract-only or cross-field match is not silently promoted. Complete normalized fields, hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files.",
+        "Review entries remain visible with their reasons. An abstract-only, cross-field, cross-sentence, or official-page body-only match is not silently promoted. Complete normalized feed fields, exact page excerpts, hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files. Complete page text is not copied into JSONL.",
+        "",
+        "The append-only feed-item inventory keeps unmatched and same-host discovered official items available for later rotating page scans. Inventory inclusion means only that an item was observed, not that it matched a query or was independently verified.",
         "",
         "## Latest run at a glance",
         "",
     ])
     totals = latest.get("totals") or {}
     rotation = latest.get("rotation") or {}
+    feed_item_urls = {
+        str((record.get("item") or {}).get("url") or "")
+        for record in feed_items
+        if (record.get("item") or {}).get("url")
+    }
     lines.extend([
         f"- **Run ID:** `{_md(latest_run_id)}`; **status:** `{_md(latest.get('status'))}`.",
         f"- **Started:** {_md(latest.get('started_at'))}; **completed:** {_md(latest.get('completed_at'))}.",
         f"- **New main records:** {_md(totals.get('new_findings'), '0')}; **new review records:** {_md(totals.get('new_review'), '0')}.",
         f"- **All stored main records:** {len(findings)}; **all stored review records:** {len(reviews)}.",
+        f"- **Feed-item inventory:** {len(feed_items)} versions and {len(feed_item_urls)} distinct URLs; **new versions this run:** {_md(totals.get('new_feed_item_versions'), '0')}.",
         f"- **Collection seconds:** {_md(rotation.get('elapsed_seconds'), 'not recorded')}; **budget exhausted:** {_md(rotation.get('budget_exhausted'), 'not recorded')}.",
         "",
+    ])
+    deep = latest.get("deep_scan") or rotation.get("deep_scan") or {}
+    if deep:
+        lines.extend([
+            f"- **Official-page deep scan:** {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, NOT SCANNED {_md(deep.get('deferred_pages'), '0')}.",
+            f"- **Deep-scan tasks:** {_md(deep.get('current_feed_tasks'), '0')} current-feed and {_md(deep.get('history_tasks'), '0')} append-only history; **history URLs omitted at cap:** {_md(deep.get('history_urls_omitted'), '0')}; **body-only candidates:** {_md(deep.get('body_only_candidates'), '0')}; **new review records:** {_md(deep.get('new_review_records'), '0')}.",
+            f"- **Discovery and politeness:** {_md(deep.get('discovered_tasks'), '0')} newly queued, {_md(deep.get('discovered_backlog_tasks'), '0')} saved backlog, {_md(deep.get('retry_backlog_tasks'), '0')} retries, {_md(deep.get('discovery_links_not_followed'), '0')} eligible links not followed at caps; **per-host wait:** {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds.",
+            "",
+        ])
+    lines.extend([
         "## Run and coverage history",
         "",
         "Every run found in append-only status history is included. Successful collector outcomes are summarized; every non-ok status is repeated with its detail.",
@@ -259,7 +289,15 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
             "",
             "Collector outcomes: " + (", ".join(f"{state}={count}" for state, count in sorted(state_counts.items())) if state_counts else "no collector statuses stored"),
             "",
+            f"New feed-item inventory versions: {_md(run_totals.get('new_feed_item_versions'), '0')} | Inventory versions first ingested in this run: {len(feed_items_by_run.get(run_id, []))}",
+            "",
         ])
+        deep = summary.get("deep_scan") or (summary.get("rotation") or {}).get("deep_scan") or {}
+        if deep:
+            lines.extend([
+                f"Official-page scan: {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, deferred {_md(deep.get('deferred_pages'), '0')}; history-cap omissions {_md(deep.get('history_urls_omitted'), '0')}; discovered {_md(deep.get('discovered_tasks'), '0')}, backlog {_md(deep.get('discovered_backlog_tasks'), '0')}, retry {_md(deep.get('retry_backlog_tasks'), '0')}; rate-limit wait {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds.",
+                "",
+            ])
         gaps = [item for item in run_statuses if _is_gap(item)]
         if not gaps:
             lines.extend(["- No disabled, deferred, error, incomplete, or truncated collector status is recorded for this run.", ""])
@@ -268,7 +306,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         if gaps:
             lines.append("")
 
-    aggregate = {"quotes": 0, "abstract_fields": 0, "summary_fields": 0, "complete_abstract_fields": 0}
+    aggregate = {"quotes": 0, "page_quotes": 0, "abstract_fields": 0, "summary_fields": 0, "complete_abstract_fields": 0}
     for heading, records_by_run, records, empty_message in (
         ("Main findings: every stored record", findings_by_run, findings, "No main finding records are stored."),
         ("Review queue: every stored record", reviews_by_run, reviews, "No review records are stored."),
@@ -294,10 +332,11 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         "## Evidence and access boundaries",
         "",
         "- [Latest run digest](latest.md) · [full main stockpile](stockpile.md) · [full review view](review.md) · [cumulative easy-read DOCX](eu-source-monitor-easy-read.docx).",
-        "- [Complete main JSONL](../data/findings.jsonl) · [complete review JSONL](../data/review.jsonl) · [collector status history](../data/source-status.jsonl).",
+        "- [Complete main JSONL](../data/findings.jsonl) · [complete review JSONL](../data/review.jsonl) · [feed-item inventory](../data/feed-items.jsonl) · [collector status history](../data/source-status.jsonl).",
         "- No paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used. Inaccessible material remains NOT SCANNED or review material, not guessed content.",
         "",
     ])
+    latest_deep = latest.get("deep_scan") or (latest.get("rotation") or {}).get("deep_scan") or {}
     content = "\n".join(lines).rstrip() + "\n"
     atomic_write_text(output_dir / BRIEF_NAME, content)
     digest = sha256_bytes(content.encode("utf-8"))
@@ -316,15 +355,32 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
             "runs": len(ordered_run_ids),
             "status_records": len(statuses),
             "gap_status_records": sum(_is_gap(item) for item in statuses),
+            "feed_item_versions": len(feed_items),
+            "feed_item_unique_urls": len(feed_item_urls),
+            "page_review_records": sum(record.get("record_type") == "page_candidate_review" for record in reviews),
+            "page_scan_status_records": sum(item.get("phase") == "deep_scan" and str(item.get("id", "")).startswith("page:") for item in statuses),
+            "skipped_page_status_records": sum(item.get("phase") == "deep_scan" and item.get("status") == "skipped" for item in statuses),
+            "discovered_page_status_records": sum(item.get("phase") == "deep_scan" and item.get("origin") == "discovered_official_link" for item in statuses),
             "exact_reading_quotes": aggregate["quotes"],
+            "official_page_reading_quotes": aggregate["page_quotes"],
             "records_with_abstract_metadata": aggregate["abstract_fields"],
             "records_with_feed_summary_metadata": aggregate["summary_fields"],
             "complete_abstract_fields_rendered": aggregate["complete_abstract_fields"],
         },
+        "latest_deep_scan": {
+            key: latest_deep.get(key)
+            for key in (
+                "status", "tasks_total", "attempted_pages", "successful_pages",
+                "skipped_pages", "failed_pages", "deferred_pages", "history_urls_omitted", "discovered_tasks",
+                "discovered_backlog_tasks", "retry_backlog_tasks", "discovery_links_not_followed",
+                "rate_limit_wait_seconds", "elapsed_seconds", "budget_exhausted",
+            )
+            if key in latest_deep
+        },
         "run_ids_newest_first": ordered_run_ids,
         "accumulation": "Rebuilt from complete append-only JSONL inputs; every main/review record and every non-ok status is retained; identical inputs and fixed now produce identical bytes.",
         "summary_method": "Extractive source wording only. Plain-language labels are navigational and add no facts; no LLM or generated factual summary is used.",
-        "complete_evidence_files": ["data/findings.jsonl", "data/review.jsonl", "data/source-status.jsonl", "output/stockpile.md", "output/review.md"],
+        "complete_evidence_files": ["data/findings.jsonl", "data/review.jsonl", "data/feed-items.jsonl", "data/source-status.jsonl", "output/stockpile.md", "output/review.md"],
     }
     write_json(output_dir / BRIEF_MANIFEST_NAME, manifest)
     return manifest

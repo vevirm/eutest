@@ -9,6 +9,7 @@ This document describes the code's actual default behavior. The configuration fi
 | `source_bound` | An exact normalized substring passed the configured inclusion rules | Independent verification of the underlying claim |
 | `review` | A candidate or number failed a rule, or its mapping is ambiguous | Proof that the item is irrelevant or false |
 | `official_feed_title` / `official_feed_summary` | Text normalized from the marked official feed field | Full article text or a live page fetched after the feed |
+| `official_page_text` | Exact excerpt from automatically normalized, allowlisted HTTPS HTML/XHTML | Complete page text, independent verification, or automatic main-digest eligibility |
 | `openalex_title_metadata` | Title returned by OpenAlex | Publisher full text |
 | `openalex_abstract_metadata` | Abstract reconstructed from OpenAlex's inverted index | Publisher full text or independently checked abstract prose |
 | Metadata-only access route | OpenAlex advertised a landing page, PDF, or cached-content URL | That the monitor downloaded or read that content |
@@ -26,6 +27,15 @@ No LLM-generated factual summary is used in any evidence record, Markdown digest
 4. HTML tags are removed, script/style/noscript/SVG content is ignored, entities are decoded once, and whitespace is collapsed.
 5. Sentence boundaries are a heuristic. A quote is accepted only when it is an exact substring of the normalized field.
 
+### Official HTML/XHTML pages
+
+1. After feed and OpenAlex collection, the page phase builds unique tasks from current feed items, recent append-only official-item history, and persisted same-host discoveries. OpenAlex records and numeric duplicates do not consume the official-page history allowance.
+2. Every request remains on the source's exact HTTPS item-host allowlist, including redirects. Only explicit `text/html` and `application/xhtml+xml` responses are read. PDFs, other media types, and missing `Content-Type` values are `skipped` / **NOT SCANNED**, not parsed by another route.
+3. Script, style, navigation, and footer content are excluded where detectable; main/article scope is preferred. The extraction scope, normalized character count, and normalized-text SHA-256 are recorded.
+4. A cached exact-phrase prefilter avoids sentence scanning when a required group is absent. The original exact matcher still decides every quote and phrase boundary.
+5. Body-only and cross-sentence matches remain review records. Exact excerpts and hashes are stored, but complete page text is not copied into JSONL. No page record is automatically promoted and no numeric fact is promoted from page text.
+6. Current-feed pages can yield same-host article links inside the detected text scope. Discovered items enter the append-only inventory even when nothing matches, and failed or unattempted discoveries remain in a retry backlog. Off-host links and obvious non-HTML links are not followed.
+
 ### OpenAlex
 
 1. The API candidate search uses `search.title_and_abstract` and publication-date bounds. The delivered configuration sets `require_oa` to `false`, so OA and non-OA metadata are candidates; setting it to `true` adds the `is_oa:true` filter. Neither setting grants full-text access.
@@ -36,7 +46,7 @@ No LLM-generated factual summary is used in any evidence record, Markdown digest
 
 ### Stored audit material
 
-Every main or candidate-review record stores the complete normalized fields used for matching under:
+Every feed/OpenAlex main or candidate-review record stores the complete normalized fields used for matching under:
 
 ```text
 evidence.source_fields.<field>.text
@@ -46,7 +56,9 @@ evidence.source_fields.<field>.normalization
 evidence.source_fields.<field>.evidence_scope
 ```
 
-Each quote stores its field, normalized character span, exact text, quote hash, field hash, matched phrase spans, evidence scope, and `source_substring_verified`.
+Official-page review records are deliberately different: they store each exact excerpt, its span and hashes, plus the complete normalized page's SHA-256, character count, normalization, and extraction scope. `complete_text_stored: false` makes the boundary explicit; the complete page text is not copied into JSONL.
+
+Each quote stores its field, normalized character span, exact text, quote hash, field hash, matched phrase spans, evidence scope, and `source_substring_verified`. For an official-page quote, `field_sha256` is the hash of the complete normalized page text even though that complete text is not embedded in the record.
 
 You can recompute hashes without network access:
 
@@ -79,7 +91,11 @@ A feed item becomes a main finding only when all of these hold:
 - Its publication timestamp is present, parseable, not in the future, and inside the lookback window.
 - Quote count, quote length, source-field length, and substring verification pass.
 
-Numeric extraction runs only on the selected evidence quotes, not on an entire article or fields that did not match.
+Numeric extraction runs only on the selected feed evidence quotes, not on an entire article or fields that did not match.
+
+### Official-page review boundary
+
+An official-page exact-phrase match becomes `page_candidate_review`, never an automatic main finding. This applies even when one page sentence contains every required group; page evidence is not independently promoted, and matches already eligible from feed fields are not duplicated. Cross-sentence matches retain partial exact quotes and the additional reason `required_phrases_do_not_share_one_sentence`. Missing discovered-page dates and quote-limit truncation remain explicit review reasons. An overlong quote that cannot be stored within the evidence limit is counted as evidence-limited and makes the page and run incomplete rather than silently disappearing. Page scanning performs no numeric extraction or promotion.
 
 ## 4. OpenAlex inclusion
 
@@ -158,25 +174,28 @@ The raw number, normalized value, unit, scale, metric type, geography, periods, 
 - `ok`: the collector task finished without a reported truncation or rejected item.
 - `disabled`: intentionally not collected; this is a coverage gap, not a successful scan of that source.
 - `deferred`: **NOT SCANNED**. This is not a successful check and must not be counted as one.
-- `error`: the collector failed. The run is incomplete.
+- `error`: the collector or page fetch failed. The run is incomplete.
+- `skipped`: an attempted official-page response was not read because it was not explicit HTML/XHTML or lacked `Content-Type`. Its content is **NOT SCANNED**, and the page phase is incomplete.
 - `incomplete` / `truncated`: results are partial. The run is incomplete.
 - `COMPLETE (collectors finished)`: in the non-rotating demo, no enabled collector reported failure or truncation.
 - `COMPLETE (attempted collectors finished)`: in a rotating run, no attempted collector reported failure or truncation. Neither complete label is a comprehensiveness guarantee.
 
-Feed rejections, response-level metadata failures, fetch errors, OpenAlex leaf-slice truncation or reported/fetched mismatch, and internal budget exhaustion make the run incomplete. Item-level evidence ambiguity normally creates a review record instead. The workflow commits full or partial `data/` and `output/` before returning a failure.
+Feed rejections, response-level metadata failures, fetch errors, skipped pages, OpenAlex leaf-slice truncation or reported/fetched mismatch, page/history/discovery caps that leave work unattempted, and internal budget exhaustion make the run incomplete. Item-level evidence ambiguity normally creates a review record instead. The workflow commits full or partial `data/` and `output/` before returning a failure.
 
-Production uses a 25-minute Actions job timeout and a 20-minute internal collection budget. Rotation has no fixed source/topic batch cap. ID-based cursors persist in `data/state.json`; a provisional advance is saved before collection, and a partial run resumes at the first unattempted source or topic. Feed and OpenAlex tasks are interleaved, with deadline checks during items, date slices, pages, and works. OpenAlex splits multi-day result sets into disjoint inclusive date slices when a leaf would exceed 2,000 works; each slice audit is preserved in `output/index.json`. Deferred tasks, truncated slices, and partial counts remain visible in `output/latest.md` and `output/index.json`.
+Production uses a 25-minute Actions job timeout and a 20-minute internal collection budget. Rotation has no fixed source/topic batch cap. ID-based source, topic, and page cursors persist in `data/state.json`; a provisional advance is saved before collection, and a partial run resumes at the first unattempted item. Feed and OpenAlex tasks are interleaved. After those collectors, official-page tasks are round-robined across sources so one large history cannot starve other feeds. The page phase can attempt up to 2,000 pages, draw on up to 20,000 recent unique history URLs plus current feed and persisted discovery tasks, discover at most 25 links per current-feed page and 600 per run, and retain at most 2,000 discovery backlog tasks. The history ceiling selects newest eligible unique URLs first; older omitted URLs are reported **NOT SCANNED**, with a count and sample. These are ceilings, not coverage guarantees or a complete historical backfill.
+
+Deadline checks occur during feed items, OpenAlex date slices/pages/works, page fetches, link discovery, and query matching. Network timeouts are capped by the remaining budget. Discovery state is checkpointed every 25 page attempts and at phase end. The monitor does not sleep or repeat work merely to fill 20 minutes; honest early completion is allowed. OpenAlex splits multi-day result sets into disjoint inclusive date slices when a leaf would exceed 2,000 works; each slice audit is preserved in `output/index.json`. Deferred tasks, skipped pages, truncated slices, history-cap omissions, discovery backlog, and partial counts remain visible in `output/latest.md` and `output/index.json`.
 
 `main`, `new_main`, `review`, and `new_review` are record counts. Numeric reviews are included in collector review counts and in the run totals.
 
 ## 7. Append-only storage and deduplication
 
-- `data/findings.jsonl` and `data/review.jsonl` are append-only.
-- A record ID is SHA-256 over a stable JSON deduplication key.
-- Exact repeated records are not appended again.
-- Changed evidence can produce a new record version; older evidence is not silently rewritten.
-- State is checkpointed at rotation boundaries and run finish; production rotation also checkpoints after each topic. It is not rewritten after every record. On restart, JSONL is reconciled into deduplication state to recover from a stop between a JSONL append and the next checkpoint.
-- `data/state.json` keeps the last 200 run summaries and the persistent source/topic rotation cursors with `last_run_id`.
+- `data/findings.jsonl`, `data/review.jsonl`, `data/feed-items.jsonl`, and `data/source-status.jsonl` are append-only.
+- A record ID is SHA-256 over a stable JSON deduplication key. Feed-item inventory versions have their own stable identity and version hashes.
+- Exact repeated records or inventory versions are not appended again. Unmatched feed items and same-host discovered items are retained so later page scans are not limited to items that already produced a finding.
+- Changed evidence can produce a new record or inventory version; older evidence is not silently rewritten. Inventory inclusion is not a relevance decision.
+- State is checkpointed at rotation boundaries and run finish; production rotation also checkpoints after each topic, and page discovery checkpoints every 25 attempts and at phase end. It is not rewritten after every record. On restart, JSONL is reconciled into deduplication state to recover from a stop between a JSONL append and the next checkpoint.
+- `data/state.json` keeps up to 200 compact run summaries and the persistent source/topic/page cursors with `last_run_id`. Full status arrays are not duplicated in state; they remain in `source-status.jsonl` and each run's `output/index.json`.
 - Run archive name collisions receive a numeric suffix before the rotation cursor's `last_run_id` is saved.
 - GitHub Actions concurrency prevents overlapping monitor runs on the same ref.
 
@@ -185,18 +204,18 @@ Deduplication is evidence-based, not a claim that two different works or claims 
 ## 8. Cumulative easy-read DOCX
 
 - After every monitor attempt, the workflow runs `python -m scripts.easy_read_docx --data-dir data --output-dir output`, including after an incomplete monitor run. A DOCX-generation failure is returned only after the output commit step.
-- The DOCX is rebuilt from the complete append-only `data/findings.jsonl`, `data/review.jsonl`, and `data/source-status.jsonl` inputs. Rebuilding the binary document does not replace history: old records remain because their JSONL records remain, and new appends appear on the next build. No record cap or silent review truncation is applied.
-- Every main record is listed with all of its stored exact evidence quotes and hashes. Every review record is listed compactly with its type, query, reasons, parent where applicable, and record ID. Complete review quotes, numeric context, access metadata, and hashes remain in `data/review.jsonl` and `output/review.md`; the DOCX is a compact index, not a replacement for those evidence files.
-- Run coverage history comes from append-only collector statuses, not only the last 200 summaries in `state.json`. Every non-ok status is repeated with its detail, including **NOT SCANNED**, **PARTIAL**, **ERROR**, and **DISABLED** coverage gaps. Successful collector outcomes are summarized by count.
-- `output/eu-source-monitor-easy-read.json` records the latest run, record/run/status counts, hyperlink count, byte size, and DOCX SHA-256. Invalid JSONL fails visibly instead of being skipped. Identical inputs and a fixed `--now` produce identical DOCX bytes, which makes accumulation and deduplication testable.
+- The DOCX is rebuilt from the complete append-only `data/findings.jsonl`, `data/review.jsonl`, `data/feed-items.jsonl`, and `data/source-status.jsonl` inputs. Rebuilding the binary document does not replace history: old records remain because their JSONL records remain, and new appends appear on the next build. No record cap or silent review truncation is applied.
+- Every main record is listed with all of its stored exact evidence quotes and hashes. Every review record is listed compactly with its type, query, reasons, parent where applicable, and record ID. Official-page reviews are labeled as normalized exact-phrase extracts, not complete-page copies or automatic main findings. Complete review quotes, numeric context, access metadata, and hashes remain in `data/review.jsonl` and `output/review.md`; the DOCX is a compact index, not a replacement for those evidence files.
+- Run coverage history comes from append-only collector and per-page statuses, not only the compact summaries in `state.json`. Every non-ok status is repeated with its detail, including **NOT SCANNED**, **PARTIAL**, **ERROR**, **SKIPPED**, and **DISABLED** coverage gaps. Successful collector and page outcomes are summarized by count. Inventory, discovery, skip, backlog, retry, and deferral totals are shown.
+- `output/eu-source-monitor-easy-read.json` records the latest run, record/run/status/inventory counts, latest page-scan totals, hyperlink count, byte size, and DOCX SHA-256. Invalid JSONL fails visibly instead of being skipped. Identical inputs and a fixed `--now` produce identical DOCX bytes, which makes accumulation and deduplication testable.
 - The DOCX does not independently verify sources, establish comprehensive coverage, retrieve full text, or bypass paywalls, logins, CAPTCHAs, rate limits, or bot controls.
 
 ## 9. Cumulative EU politics reading brief
 
 - After every monitor attempt, a separate workflow step runs `python -m scripts.politics_brief --data-dir data --output-dir output`. The brief is not generated by `python -m eu_monitor` itself and does not replace `latest.md`, `stockpile.md`, or `review.md`.
-- `output/eu-politics-brief.md` is rebuilt from the complete append-only JSONL history. Every main and review record is listed, earlier runs remain visible, and every non-ok collector status is repeated with its detail. There is no record cap or silent review truncation.
+- `output/eu-politics-brief.md` is rebuilt from the complete append-only findings, review, feed-item inventory, and status JSONL history. Every main and review record is listed, earlier runs remain visible, and every non-ok collector/page status is repeated with its detail. There is no record cap or silent review truncation.
 - The brief is **extractive**, not an AI-written factual summary. Blockquotes contain exact normalized source/metadata excerpts. “In plain language” labels identify the topic, query, source, and date to help navigation; they add no facts, context, numbers, or relevance decisions.
-- All stored exact quotes are rendered. Source-provided OpenAlex abstracts are labeled `abstract metadata`, never publisher full text. Official feed summaries are labeled `feed summary`, never full article text. When an abstract-only/cross-field review record has no stored abstract quote, its complete normalized abstract field is rendered with that same metadata label so useful source-provided information is not discarded.
-- Review reasons, parent links, record IDs, and audit links remain visible. Complete normalized fields, hashes, access metadata, and numeric context remain in `data/findings.jsonl`, `data/review.jsonl`, `output/stockpile.md`, and `output/review.md`.
-- `output/eu-politics-brief.json` records counts, run IDs, byte size, and SHA-256. Invalid JSONL fails visibly. Identical inputs and a fixed `--now` produce identical bytes.
+- All stored exact quotes are rendered. Source-provided OpenAlex abstracts are labeled `abstract metadata`, never publisher full text. Official feed summaries are labeled `feed summary`, never full article text. Official-page quotes are labeled as automatically normalized HTML/XHTML excerpts, not complete-page copies. When an abstract-only/cross-field review record has no stored abstract quote, its complete normalized abstract field is rendered with the abstract-metadata label so useful source-provided information is not discarded.
+- Review reasons, parent links, record IDs, and audit links remain visible. Complete normalized feed/OpenAlex fields, exact page excerpts and page-text hashes, access metadata, and numeric context remain in `data/findings.jsonl`, `data/review.jsonl`, `output/stockpile.md`, and `output/review.md`. Complete page text is not copied into JSONL.
+- `output/eu-politics-brief.json` records record/run/status/inventory counts, latest page-scan totals, run IDs, byte size, and SHA-256. Invalid JSONL fails visibly. Identical inputs and a fixed `--now` produce identical bytes.
 - The brief does not independently verify sources, establish comprehensive coverage, retrieve full text, or bypass paywalls, logins, CAPTCHAs, rate limits, or bot controls.

@@ -3,8 +3,9 @@
 The hard part is recall with precision. This repository therefore separates **candidate discovery** from **local inclusion**:
 
 1. An official feed or OpenAlex supplies candidates.
-2. Local exact phrase rules decide whether the candidate has inspectable evidence.
-3. Ambiguity goes to review instead of being resolved by a model.
+2. The official-page phase reads bounded current, historical, and same-host discovered HTML/XHTML pages and can supply body-only candidates.
+3. Local exact phrase rules decide whether the candidate has inspectable evidence.
+4. Ambiguity goes to review instead of being resolved by a model.
 
 OpenAlex documentation explains its search fields, phrase behavior, and stemming: [Search works](https://docs.openalex.org/api-entities/works/search-works).
 
@@ -73,7 +74,7 @@ Bare terms such as `AI`, `security`, `industry`, `money`, `research`, `digital`,
 | `media_culture` | Media and culture | Feed | Named media-law, culture-programme, and disinformation terminology |
 | `civil_protection_preparedness` | Civil protection and preparedness | Feed | Named civil-protection and crisis-preparedness mechanisms; no generic disaster keyword |
 
-The register now contains **34 queries across 26 distinct topics**. The original 16 query objects and all 10 OpenAlex-enabled queries are unchanged; the 18 additions are feed-only. The phrases and reference notes are in [`config/queries.json`](../config/queries.json). The register is a starting point, not a complete map of European politics and policy.
+The register now contains **34 queries across 26 distinct topics**. The original 16 query objects and all 10 OpenAlex-enabled queries are unchanged; the 18 additions are feed-only. All 34 feed-enabled queries also run against scanned official-page text, but page-only and cross-sentence matches remain in review. The phrases and reference notes are in [`config/queries.json`](../config/queries.json). The register is a starting point, not a complete map of European politics and policy.
 
 ### Expansion reference-audit status
 
@@ -107,7 +108,7 @@ These fixtures are in `tests/fixtures/` and are replayed by `tests/test_pipeline
 6. **Separate concepts.** Do not combine careers, foresight, research infrastructure, and open science merely because they occur in one report.
 7. **Add local rules and references.** Update `required_groups`, the candidate `openalex.search`, `rationale`, and `references[].validation` in `config/queries.json`.
 8. **Run validation and tests twice.** The second identical run must not duplicate records.
-9. **Validate live.** Inspect the first live collector status and review queue before trusting the query.
+9. **Validate live.** Inspect the first live collector and official-page statuses, discovery omissions, and review queue before trusting the query.
 
 The project allows at most five `AND`/`OR`/`NOT` operators in one OpenAlex search. This is a **project limit**, not an OpenAlex hard maximum; OpenAlex documents a lower-rate tier for broader Boolean searches. Split broad concepts into separate queries rather than weakening local evidence rules.
 
@@ -147,7 +148,7 @@ python -m scripts.easy_read_docx --data-dir /tmp/eu-monitor-query-check/data --o
 python -m scripts.politics_brief --data-dir /tmp/eu-monitor-query-check/data --output-dir /tmp/eu-monitor-query-check/output --now 2026-12-30T10:00:00Z
 ```
 
-Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **95 offline tests**.
+Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **119 offline tests**.
 
 ## 8. Known false-negative risks
 
@@ -155,6 +156,8 @@ Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politi
 - English-only configuration misses non-English publications.
 - The rolling 183-day lookback can still miss high-volume results when a single day exceeds the 2,000-work leaf-slice capacity or the 20-minute budget stops collection. These cases remain **TRUNCATED**/**PARTIAL** or **NOT SCANNED**. RSS feeds may expose only recent items and cannot backfill the whole window.
 - Feed coverage depends on what each publisher includes in RSS/Atom.
+- Earlier versions did not inventory every unmatched feed item. The first coverage run can therefore use current feeds and previously stored evidence, but cannot reconstruct official items that earlier runs never saved. The append-only inventory and discovery backlog build broader page history over subsequent runs.
+- Official-page scanning reads explicit HTML/XHTML only. Page/history/discovery caps, per-host waiting, evidence limits, and the collection deadline can leave pages or links unattempted. Skips, cap omissions, and deferrals are labeled **NOT SCANNED** and make the run incomplete. The history ceiling selects the newest eligible unique URLs first and reports older omitted URLs with a sample; it is not a comprehensive historical backfill.
 - Conservative numeric and context rules intentionally reject some true but ambiguous matches.
 
-A quiet run is not proof that nothing relevant was published.
+A quiet or green run is not proof that nothing relevant was published.

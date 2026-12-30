@@ -6,14 +6,14 @@ Documentation review date: **2026-12-30**. “Inspected” below describes docum
 
 The ratings concern **source provenance**, not political agreement and not a guarantee that an underlying claim is true:
 
-- **5/5 — primary official:** the institution publishes the material or operates the official repository/metadata service itself.
-- **4/5 — established aggregator:** useful discovery metadata, but original publication, context, and access routes require separate checks.
+- **5/5: primary official:** the institution publishes the material or operates the official repository/metadata service itself.
+- **4/5: established aggregator:** useful discovery metadata, but original publication, context, and access routes require separate checks.
 
 A high provenance rating does not compensate for an unverified endpoint, an exact-match false positive, or an ambiguous number.
 
 ## Configured feed candidates
 
-The machine-readable register is [`config/sources.json`](../config/sources.json). Only `rss` and `atom` sources can currently be enabled in the main pipeline.
+The machine-readable register is [`config/sources.json`](../config/sources.json). Only `rss` and `atom` sources can currently be enabled as feed collectors in the main pipeline. Their allowlisted official item URLs also supply the separate bounded HTML/XHTML page phase. Feed endpoint validation and official-page validation are separate checks; a working feed does not prove that its item pages were read.
 
 | ID | Publisher | Provenance | Default | Development inspection and remaining validation |
 | --- | --- | --- | --- | --- |

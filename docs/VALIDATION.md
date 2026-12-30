@@ -75,11 +75,25 @@ For a live run, compare both manifests' counts with the JSONL line counts, open 
 
 Schedules are 00:20, 06:20, 12:20, and 18:20 UTC. GitHub can delay scheduled workflows. Manual dispatch is the correct first validation method.
 
-The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. `deferred` means **NOT SCANNED**. Budget exhaustion makes the run incomplete.
+The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. After base collection, the official-page phase can attempt up to 2,000 current, historical, and discovered pages, round-robined across sources. Page, history, and discovery ceilings are work limits, not coverage guarantees. `deferred` and `skipped` content means **NOT SCANNED**. Budget exhaustion, page/history/discovery-cap omissions, failed pages, and evidence-limited matches make the run incomplete. The history ceiling selects newest eligible URLs first; older omissions are **NOT SCANNED**, so this is not a complete historical backfill. The monitor does not sleep or repeat fetches merely to fill 20 minutes; honest early completion is allowed.
 
-The workflow runs compilation, config validation, and all **95 tests** before the monitor. It then rebuilds the cumulative easy-read DOCX and the separate cumulative politics brief after every monitor attempt. It commits full or partial `data/` and `output/` before returning a monitor, DOCX-generation, brief-generation, or commit failure. A red run can therefore still contain useful diagnostic output; do not treat committed partial output as complete. The monitor and both reading-aid builders make no LLM, Vibe, Mistral, or other AI-service calls.
+The workflow runs compilation, config validation, and all **119 tests** before the monitor. It then rebuilds the cumulative easy-read DOCX and the separate cumulative politics brief after every monitor attempt. It commits full or partial `data/` and `output/` before returning a monitor, DOCX-generation, brief-generation, or commit failure. A red run can therefore still contain useful diagnostic output; do not treat committed partial output as complete. The monitor and both reading-aid builders make no LLM, Vibe, Mistral, or other AI-service calls.
 
-The first expansion run must also measure actual collection time and inspect all 26 topics. The configuration grows from 82 to 244 collector tasks before disabled/run statuses: 72 to 234 feed tasks, with the same 10 OpenAlex tasks. Offline synthetic output stress at 854 main records, 6,577 review records, 390 statuses, and five runs took about 5 to 6 seconds combined for both builders in this environment. That is not a live collection timing or a GitHub runner guarantee. The 20-minute collection budget is a maximum, not a target duration.
+Previous expansion [run #7](https://github.com/vevirm/eutest/actions/runs/52768412008/job/163326647185) attempted all 34 feed queries, 10 OpenAlex queries, 26 topics, and 9 enabled sources. Collection took 206.681 seconds and the overall job took about 3m52s. It added 6 main and 9 review records. That run used the previous version and **did not test official-page scanning**, so it is not validation of this coverage package.
+
+The first coverage run must measure base and page-phase time separately and inspect all 26 topics. The base configuration has 244 collector tasks before disabled/run statuses: 234 feed tasks and the same 10 OpenAlex tasks. Page work can add up to 2,000 attempts and per-page statuses. Inspect attempted, read, skipped, failed, and deferred pages, plus inventory growth, discoveries, backlog, retries, cap omissions, evidence-limited matches, and per-host waits. The 20-minute collection budget is a maximum, not a target duration. Offline synthetic scale results are reported separately below and are not live collection or GitHub timing.
+
+### Offline results for this coverage package
+
+- The project preflight compiled successfully, validated 14 sources and 34 queries, and passed all **119 tests**. Clean ZIP extraction and clean-update checks are repeated during packaging.
+- A synthetic queue attempted **2,000 pages across all 9 enabled sources**, with 222 or 223 page statuses per source. All 2,000 simulated HTML pages were read, 2,000 inventory versions were present, and 2,001 page/aggregate statuses were produced. The simulated clock advanced 222.1 seconds, including 122.1 seconds of per-host waiting. The harness wall time was 4.104 seconds with bulk-loaded inventory and bulk-written statuses. This is not live network, production-fsync, or GitHub timing.
+- A simulated one-minute deadline stopped a five-page queue after two attempts: one page was read, one was partial, and three were deferred. The run was incomplete and the remainder was **NOT SCANNED**.
+- A discovery check queued two same-host links but attempted only the parent at a one-page ceiling. Both discoveries and two deferred tasks remained in backlog. The next run attempted the three historical tasks and stored two page-review records. A third identical run added zero reviews and zero inventory versions; the inventory stayed at three versions.
+- A separate two-URL history-ceiling test retained the two newest eligible unique URLs, reported the one older omitted URL and its sample, and marked the run incomplete / **NOT SCANNED**.
+- Output stress used **854 main records, 6,579 review records, 2,404 statuses, 2,003 feed-item versions, and 10 runs**. The brief took 1.028 seconds and was 13,433,527 bytes; the DOCX took 1.274 seconds and was 542,362 bytes. All 7,433 record IDs and all 68 gap-status IDs and details were present in both outputs. Repeated builds were byte-identical.
+- A synthetic worst-case matcher benchmark, where every query had its required groups somewhere in the page, took 0.957 seconds for 100,000 characters and 4.763 seconds for 500,000 characters across all 34 feed queries. This is CPU-only and not a network or runner guarantee.
+
+These checks establish queue, deadline, accumulation, and rendering behavior against synthetic inputs. They do **not** establish live endpoint access, recall, precision, actual page yield, comprehensive coverage, or GitHub timing.
 
 ## 3. Collector-by-collector checks
 
@@ -89,12 +103,14 @@ For every enabled source, record:
 - Whether the response is the intended RSS/Atom feed, not an HTML challenge or unrelated XML.
 - Feed/item rejections, missing or future dates, disallowed redirect/item hosts, and parsing errors.
 - Number of candidates, main records, review records, and numeric reviews.
-- Whether the item text is title/summary metadata or actual full text. The current feed collector does not fetch full article pages.
-- False positives in review and obvious false negatives found by manually checking recent official pages.
+- Whether the item text is title/summary metadata or an exact excerpt from a separately fetched official HTML/XHTML page. Feed summaries and page excerpts are not represented as complete article text.
+- For the page phase: current/history/discovered task counts, attempted/read/skipped/failed/deferred pages, body-only candidates, new review records, inventory versions, discovered links, saved backlog, retries, cap omissions, evidence-limited matches, and per-host waits.
+- Whether round-robin ordering gave each enabled source real page work before the deadline or page ceiling.
+- False positives in review and obvious false negatives found by manually checking recent official pages and same-host links.
 
-`ok` means the collector task finished without a reported error or truncation. It does not prove comprehensive coverage. `disabled` is a coverage gap. `deferred` means **NOT SCANNED** and must never be counted as a successful check. `error`, `incomplete`, and `truncated` make the run incomplete; budget exhaustion also makes it incomplete even when some tasks finished successfully.
+`ok` means the collector or page task finished without a reported error, truncation, skip, cap omission, or evidence-limited match. It does not prove comprehensive coverage. `disabled` is a coverage gap. `deferred` and `skipped` mean **NOT SCANNED** and must never be counted as successful checks. `error`, `incomplete`, and `truncated` make the run incomplete; budget exhaustion, history- or discovery-cap omissions, and evidence-limited matches also make it incomplete even when some tasks finished successfully.
 
-For a rotating run, inspect the **Rotation and time budget** section for attempted and deferred sources, topics, feed queries, and OpenAlex queries, plus the next persistent cursors. A partial task is labeled `incomplete`, and its counts are partial.
+For a rotating run, inspect the **Rotation and time budget** and **Official-page deep scan** sections for attempted and deferred sources, topics, feed queries, OpenAlex queries, and pages, plus the next persistent cursors. A partial task is labeled `incomplete`, and its counts are partial. Open several `page_candidate_review` records and verify that each exact excerpt occurs on the marked official page and that the extraction/evidence label is accurate.
 
 Response-level metadata failures and rejected feed items make a run incomplete. Item-level ambiguity normally goes to review instead. Check both the banner and per-collector statuses; a nonzero finding count does not cancel a failure.
 
@@ -106,14 +122,17 @@ Both ENISA candidates, Eurostat Euro-indicators, Eurostat statistics updates, an
 
 The 18 new feed-only queries cover 18 additional subject areas and bring the register to 34 queries across 26 topics. Their official reference register in `config/queries.json` distinguishes full-page inspection, snippet-only inspection, blocked/unreadable pages, and 403 responses. These are terminology checks, not live feed validation. Blocked pages must not be retried through mirrors, proxies, or other bypasses.
 
-On the first live expansion run:
+On the first live coverage run:
 
-- Confirm that every new topic is attempted or explicitly marked **NOT SCANNED**.
-- Measure actual collection seconds and inspect rotation/deferred tasks against the 20-minute maximum.
+- Confirm that every new topic is attempted or explicitly marked **NOT SCANNED**. Run #7 did not complete a comprehensive precision or missed-item audit.
+- Measure actual base-collection and page-phase seconds and inspect rotation/deferred tasks against the 20-minute maximum.
 - Sample main records from every new subject area and open their marked official URLs.
-- Inspect the review queue for acronym collisions, generic phrase matches, non-European context, and abstract-only/cross-field matches.
-- Manually check recent official pages for obvious relevant items missed by the exact phrases.
-- Treat `tests/fixtures/politics_precision.json` as synthetic regression material only, never as live evidence.
+- Sample official-page review records from each source that produced them. Verify the exact excerpt, normalized-page hash, extraction scope, and review reason.
+- Confirm that unmatched current feed items enter `data/feed-items.jsonl`, discovered no-match items are retained, and a repeated identical offline run adds no duplicate records or inventory versions.
+- Inspect the review queue for acronym collisions, generic phrase matches, non-European context, abstract-only/cross-field matches, cross-sentence page matches, and body-only page matches.
+- Inspect skipped pages, history- and discovery-cap omissions, evidence-limited matches, backlog, retries, and deferred samples. Do not describe them as covered.
+- Manually check recent official pages and same-host links for obvious relevant items missed by the exact phrases or page discovery.
+- Treat `tests/fixtures/politics_precision.json` and all page fixtures as synthetic regression material only, never as live evidence.
 
 ## 4. OpenAlex checks
 

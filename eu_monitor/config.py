@@ -51,6 +51,50 @@ def validate_config(config: dict[str, Any]) -> None:
             raise ValueError("openalex.per_page must be an integer from 1 to 100")
         if type(max_pages) is not int or not 1 <= max_pages <= 20:
             raise ValueError("openalex.max_pages must be an integer from 1 to 20 per date slice")
+    deep_scan = settings.get("deep_scan", {"enabled": False})
+    if not isinstance(deep_scan, dict) or type(deep_scan.get("enabled", False)) is not bool:
+        raise ValueError("deep_scan.enabled must be a boolean")
+    if deep_scan.get("enabled", False):
+        if not rotation.get("enabled", False):
+            raise ValueError("deep_scan.enabled requires rotation.enabled so inventory and page work cannot be ignored")
+        integer_limits = {
+            "max_pages_per_run": (1, 2000),
+            "max_page_bytes": (1024, 20_000_000),
+            "min_text_characters": (80, 10_000),
+            "max_text_characters": (1000, 2_000_000),
+            "history_max_urls": (0, 100_000),
+            "max_quotes_per_query": (1, 5),
+            "max_discovered_links_per_page": (0, 100),
+            "max_discovered_tasks_per_run": (0, 5000),
+            "max_stored_backlog_tasks": (1, 10_000),
+        }
+        defaults = {
+            "max_pages_per_run": 2000,
+            "max_page_bytes": 3_000_000,
+            "min_text_characters": 200,
+            "max_text_characters": 500_000,
+            "history_max_urls": 20000,
+            "max_quotes_per_query": 3,
+            "max_discovered_links_per_page": 25,
+            "max_discovered_tasks_per_run": 600,
+            "max_stored_backlog_tasks": 2000,
+        }
+        for key, (minimum, maximum) in integer_limits.items():
+            value = deep_scan.get(key, defaults[key])
+            if type(value) is not int or not minimum <= value <= maximum:
+                raise ValueError(f"deep_scan.{key} must be an integer from {minimum} to {maximum}")
+        minimum_text = deep_scan.get("min_text_characters", 200)
+        maximum_text = deep_scan.get("max_text_characters", 500_000)
+        if minimum_text >= maximum_text:
+            raise ValueError("deep_scan.min_text_characters must be smaller than max_text_characters")
+        for key in ("include_history", "discover_article_links"):
+            if type(deep_scan.get(key, True)) is not bool:
+                raise ValueError(f"deep_scan.{key} must be a boolean")
+        if deep_scan.get("discover_article_links", True) and not deep_scan.get("include_history", True):
+            raise ValueError("deep_scan.discover_article_links requires include_history so no-match discoveries are not repeatedly rediscovered")
+        host_interval = deep_scan.get("min_seconds_between_host_fetches", 1.0)
+        if isinstance(host_interval, bool) or not isinstance(host_interval, (int, float)) or not 0 <= host_interval <= 60:
+            raise ValueError("deep_scan.min_seconds_between_host_fetches must be a number from 0 to 60")
     if not any(source.get("enabled", False) for source in config["sources"]):
         raise ValueError("At least one source must be enabled")
     if not any(query.get("enabled", False) for query in config["queries"]):

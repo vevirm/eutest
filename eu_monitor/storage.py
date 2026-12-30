@@ -14,6 +14,7 @@ class Storage:
             "findings": self.data_dir / "findings.jsonl",
             "review": self.data_dir / "review.jsonl",
             "status": self.data_dir / "source-status.jsonl",
+            "feed_items": self.data_dir / "feed-items.jsonl",
         }
         self.state_path = self.data_dir / "state.json"
         self.state = self._load_state()
@@ -25,7 +26,8 @@ class Storage:
         else:
             state = {}
         state.setdefault("version", 1)
-        state.setdefault("seen", {"findings": {}, "review": {}})
+        state.setdefault("seen", {"findings": {}, "review": {}, "feed_items": {}})
+        state["seen"].setdefault("feed_items", {})
         state.setdefault("runs", [])
         state.setdefault("rotation", {"source_cursor": None, "topic_cursor": None, "last_run_id": None})
         return state
@@ -38,12 +40,38 @@ class Storage:
                 rid = record.get("record_id")
                 if rid and rid not in seen:
                     seen[rid] = {"first_run_id": record.get("ingest", {}).get("run_id", "recovered"), "recovered": True}
+        feed_item_seen = self.state["seen"].setdefault("feed_items", {})
+        for record in read_jsonl(self.paths["feed_items"]):
+            version_id = record.get("feed_item_version_id")
+            if version_id and version_id not in feed_item_seen:
+                feed_item_seen[version_id] = {
+                    "first_run_id": record.get("ingest", {}).get("run_id", "recovered"),
+                    "recovered": True,
+                }
 
     def save_state(self) -> None:
         write_json(self.state_path, self.state)
 
     def all_records(self, kind: str) -> list[dict[str, Any]]:
         return read_jsonl(self.paths[kind])
+
+    def all_feed_items(self) -> list[dict[str, Any]]:
+        return read_jsonl(self.paths["feed_items"])
+
+    def append_feed_item(self, record: dict[str, Any]) -> bool:
+        """Append one exact feed-item version, including unmatched items."""
+        version_id = record.get("feed_item_version_id")
+        if not version_id:
+            raise ValueError("feed_item_version_id is required")
+        seen = self.state["seen"].setdefault("feed_items", {})
+        if version_id in seen:
+            return False
+        append_jsonl(self.paths["feed_items"], record)
+        seen[version_id] = {
+            "first_run_id": record.get("ingest", {}).get("run_id"),
+            "first_seen_at": isoformat(utc_now()),
+        }
+        return True
 
     def append_record(self, kind: str, record: dict[str, Any]) -> bool:
         """Append and deduplicate in memory; rotation checkpoints persist state.
@@ -75,6 +103,15 @@ class Storage:
         self.save_state()
 
     def finish_run(self, summary: dict[str, Any]) -> None:
-        self.state.setdefault("runs", []).append(summary)
-        self.state["runs"] = self.state["runs"][-200:]
+        # output/index.json keeps the full run. The state file is a compact
+        # cursor/dedup cache; append-only source-status.jsonl remains the complete
+        # status history even when a run attempts thousands of pages.
+        runs = [*self.state.setdefault("runs", []), summary][-200:]
+        compact_runs = []
+        for run in runs:
+            compact = {key: value for key, value in run.items() if key != "statuses"}
+            compact["status_records"] = len(run.get("statuses") or [])
+            compact["status_history_file"] = "data/source-status.jsonl"
+            compact_runs.append(compact)
+        self.state["runs"] = compact_runs
         self.save_state()

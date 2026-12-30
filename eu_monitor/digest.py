@@ -61,7 +61,7 @@ def _rotation_lines(summary: dict[str, Any]) -> list[str]:
         values = rotation.get(key) or []
         return _md(", ".join(str(value) for value in values) if values else "none")
 
-    return [
+    lines = [
         "## Rotation and time budget",
         "",
         f"- **Internal collection budget:** {_md(rotation.get('collection_budget_minutes'))} minutes; **budget exhausted:** {_md(rotation.get('budget_exhausted'))}; **elapsed:** {_md(rotation.get('elapsed_seconds'))} seconds.",
@@ -75,6 +75,22 @@ def _rotation_lines(summary: dict[str, Any]) -> list[str]:
         "- There is no fixed source-count or topic-count cap. Fast runs attempt everything; slow runs save partial output and resume from the first unattempted item. **Deferred always means NOT SCANNED.**",
         "",
     ]
+    deep = summary.get("deep_scan") or rotation.get("deep_scan") or {}
+    if deep:
+        def deep_value(key: str, default: str = "0") -> str:
+            return _md(_text(deep.get(key), default))
+
+        lines.extend([
+            "### Official-page deep scan",
+            "",
+            f"- **Status:** {deep_value('status')}; **tasks:** {deep_value('tasks_total')}; **attempted:** {deep_value('attempted_pages')}; **read:** {deep_value('successful_pages')}; **skipped:** {deep_value('skipped_pages')}; **failed:** {deep_value('failed_pages')}; **NOT SCANNED:** {deep_value('deferred_pages')}.",
+            f"- **Current-feed tasks:** {deep_value('current_feed_tasks')}; **append-only history tasks:** {deep_value('history_tasks')}; **history URLs omitted at cap:** {deep_value('history_urls_omitted')}; **body-only candidates:** {deep_value('body_only_candidates')}; **new review records:** {deep_value('new_review_records')}.",
+            f"- **Discovered:** {deep_value('discovered_tasks')}; **saved backlog:** {deep_value('discovered_backlog_tasks')}; **retries:** {deep_value('retry_backlog_tasks')}; **eligible links not followed at caps:** {deep_value('discovery_links_not_followed')}; **per-host wait seconds:** {deep_value('rate_limit_wait_seconds')}.",
+            f"- **Phase seconds:** {deep_value('elapsed_seconds', 'not recorded')}; **next page cursor:** `{_md(deep.get('next_cursor'))}`.",
+            "- Official-page body-only and cross-sentence matches remain in review with exact excerpts and normalized-text hashes. Complete page text is not copied into JSONL. Deferred, skipped, history-capped, and discovery-capped work is NOT SCANNED. Sources are round-robined and discovered no-match items remain in the append-only inventory.",
+            "",
+        ])
+    return lines
 
 
 def _group_findings(records: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -214,9 +230,10 @@ def render_latest(summary: dict[str, Any], new_findings: list[dict[str, Any]], n
         f"- **Started:** {_md(summary.get('started_at'))}; **completed:** {_md(summary.get('completed_at'))}.",
         f"- **Mode:** {_md(summary.get('mode'))}.",
         f"- **New main findings:** {totals.get('new_findings', 0)}; **new review records:** {totals.get('new_review', 0)}; **total stockpiled findings:** {totals.get('all_findings', 0)}.",
+        f"- **New feed-item inventory versions:** {totals.get('new_feed_item_versions', 0)}; **all inventory versions:** {totals.get('all_feed_item_versions', 0)}; **distinct source/item IDs:** {totals.get('all_feed_item_unique_source_items', 0)}.",
         "",
         _status_banner(summary),
-        "The main digest contains exact normalized source substrings only. It does not contain model-written summaries. Ambiguous matches and numbers are in [review.md](review.md); the full append-only reading view is [stockpile.md](stockpile.md). Complete normalized source fields and their hashes are preserved in [data/findings.jsonl](../data/findings.jsonl) for audit.",
+        "The main digest contains exact normalized source substrings only. It does not contain model-written summaries. Ambiguous matches and numbers are in [review.md](review.md); the full append-only reading view is [stockpile.md](stockpile.md). Complete normalized feed fields and their hashes are preserved in [data/findings.jsonl](../data/findings.jsonl). Official-page scans store exact excerpts and hashes, not complete page text. Unmatched and discovered items are preserved in [data/feed-items.jsonl](../data/feed-items.jsonl).",
         "",
         "## Collector status",
         "",
@@ -277,6 +294,8 @@ def render_review(summary: dict[str, Any], reviews: list[dict[str, Any]]) -> str
             lines.append("- **Full-text status:** OpenAlex metadata only; no full text was retrieved or read by the main pipeline.")
         else:
             lines.append(f"- **Type:** `{_md(record.get('record_type'))}`; **publisher:** {_md(source.get('publisher'))}; **source ID:** `{_md(source.get('id'))}`.")
+        if record.get("record_type") == "page_candidate_review":
+            lines.append("- **Official-page evidence boundary:** Automatically normalized HTML/XHTML text; exact-phrase body-only or cross-sentence match held for review. No numeric facts were promoted. Exact excerpts and hashes are stored, not the complete page.")
         if record.get("parent_record_id"):
             lines.append(f"- **Parent main record:** `{_md(record.get('parent_record_id'))}`; its complete normalized source fields are in `data/findings.jsonl`.")
         lines.append(f"- **Published:** {_md(item.get('publication_date'))}; **retrieved:** {_md(item.get('retrieved_at'))}.")

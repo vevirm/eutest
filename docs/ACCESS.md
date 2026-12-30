@@ -55,7 +55,7 @@ Use these routes manually or through their documented public interfaces:
 4. **Author or institution:** request a lawful copy when metadata is incomplete or automated access is unavailable.
 5. **DOI resolution:** a DOI can identify and locate a work, but it does not guarantee open access. DOI and Zenodo downloads are not implemented or live-verified in this repository.
 
-The main pipeline currently quotes configured feed fields and OpenAlex metadata only. It is not a general web crawler, PDF text extractor, or full-text publication reader.
+The main pipeline quotes configured feed fields, OpenAlex metadata, and exact excerpts from bounded official-page scans. Page requests are limited to allowlisted HTTPS HTML/XHTML item pages and same-host links discovered in their detected article scope. The scanner does not execute JavaScript, extract PDF text, recursively crawl the web, or bypass a challenge. Page matches remain in review, and complete page text is not copied into JSONL. It is not a general web crawler or full-text publication reader.
 
 ## 4. Cellar REST resources
 

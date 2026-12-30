@@ -8,7 +8,14 @@ from .digest import render_latest, render_review, render_stockpile
 from .feeds import parse_feed
 from .http import fetch_bytes
 from .openalex import OpenAlexClient
-from .pipeline import _feed_candidate, _openalex_candidate, _finalize_record
+from .pipeline import (
+    _feed_candidate,
+    _feed_item_record,
+    _openalex_candidate,
+    _finalize_record,
+    _source_record,
+)
+from .deep_scan import run_deep_scan
 from .rotation import (
     DeadlineExceeded,
     RunDeadline,
@@ -24,6 +31,8 @@ from .util import (
     isoformat,
     redact,
     safe_component,
+    sha256_text,
+    stable_json,
     utc_now,
     write_json,
 )
@@ -31,6 +40,37 @@ from .util import (
 
 def _topic_slug(topic: str) -> str:
     return safe_component(topic, maximum=80).lower()
+
+
+def _feed_inventory_record(
+    item: Any,
+    source: dict[str, Any],
+    *,
+    run_id: str,
+    retrieved_at: str,
+    mode: str,
+) -> dict[str, Any]:
+    """Store an exact feed-item version even when no query matched it."""
+    identity = [source["id"], item.item_id]
+    version = [
+        *identity,
+        item.url or "",
+        item.title,
+        item.summary,
+        item.published_raw or "",
+        item.fields.get("title", ""),
+        item.fields.get("summary", ""),
+        item.metadata,
+    ]
+    return {
+        "feed_item_id": sha256_text(stable_json(identity)),
+        "feed_item_version_id": sha256_text(stable_json(version)),
+        "source": _source_record(source, fixture=mode == "offline_fixture"),
+        "item": _feed_item_record(item, retrieved_at),
+        "fields": dict(item.fields),
+        "metadata": dict(item.metadata),
+        "ingest": {"run_id": run_id, "mode": mode},
+    }
 
 
 def _empty_feed_counts() -> dict[str, int]:
@@ -44,6 +84,8 @@ def _empty_feed_counts() -> dict[str, int]:
         "no_match": 0,
         "outside_lookback": 0,
         "new_main": 0,
+        "inventory_items": 0,
+        "new_inventory_items": 0,
     }
 
 
@@ -115,6 +157,7 @@ def run_rotating_pipeline(
     statuses: list[dict[str, Any]] = []
     new_findings: list[dict[str, Any]] = []
     new_reviews: list[dict[str, Any]] = []
+    new_feed_item_versions: list[dict[str, Any]] = []
     secrets = (api_key,) if api_key else ()
 
     def status(identifier: str, state: str, detail: str, **extra: Any) -> None:
@@ -145,6 +188,12 @@ def run_rotating_pipeline(
         is_new = storage.append_record("review", record)
         if is_new:
             new_reviews.append(record)
+        return is_new
+
+    def store_feed_item(record: dict[str, Any]) -> bool:
+        is_new = storage.append_feed_item(record)
+        if is_new:
+            new_feed_item_versions.append(record)
         return is_new
 
     for source in config["sources"]:
@@ -271,6 +320,20 @@ def run_rotating_pipeline(
                             content = result.content
                         deadline.check()
                         parsed = parse_feed(content, allowed_item_hosts=set(source["allowed_item_hosts"]))
+                        for item in parsed.items:
+                            deadline.check()
+                            if item.published and item.published < start:
+                                continue
+                            inventory = _feed_inventory_record(
+                                item,
+                                source,
+                                run_id=run_id,
+                                retrieved_at=retrieved_at,
+                                mode=mode,
+                            )
+                            counts["inventory_items"] += 1
+                            if store_feed_item(inventory):
+                                counts["new_inventory_items"] += 1
                         feed_cache[sid] = {"parsed": parsed}
                     parsed = feed_cache[sid]["parsed"]
                     counts["items"] = len(parsed.items)
@@ -308,6 +371,7 @@ def run_rotating_pipeline(
                         f"main candidates={counts['main']}, new main={counts['new_main']}, "
                         f"review={counts['review']} (numeric={counts['numeric_review']}), "
                         f"new review={counts['new_review']}, outside lookback={counts['outside_lookback']}; "
+                        f"inventory items={counts['inventory_items']}, new inventory versions={counts['new_inventory_items']}; "
                         f"rejected items={len(parsed.rejections)}."
                     )
                     task_status(task, state, detail, counts=counts, rejections=parsed.rejections)
@@ -449,18 +513,72 @@ def run_rotating_pipeline(
     else:
         status("cellar", "disabled", "Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper")
 
+    deep_settings = settings.get("deep_scan", {})
+    deep_summary: dict[str, Any] = {
+        "enabled": bool(deep_settings.get("enabled", False)),
+        "status": "disabled",
+        "tasks_total": 0,
+        "attempted_pages": 0,
+        "successful_pages": 0,
+        "failed_pages": 0,
+        "deferred_pages": 0,
+        "body_only_candidates": 0,
+        "new_review_records": 0,
+        "budget_exhausted": False,
+    }
+    if deep_settings.get("enabled", False):
+        if budget_exhausted or deadline.expired():
+            deep_summary["status"] = "deferred"
+            status(
+                "deep_scan",
+                "deferred",
+                "NOT SCANNED: the base rotation exhausted the internal collection budget before official-page scanning started",
+                phase="deep_scan",
+            )
+        else:
+            deep_summary = run_deep_scan(
+                config=config,
+                storage=storage,
+                feed_cache=feed_cache,
+                source_order=source_order,
+                deadline=deadline,
+                run_id=run_id,
+                retrieved_at=retrieved_at,
+                mode=mode,
+                fixture_dir=fixture_dir,
+                start=start,
+                emit_status=status,
+                store_review=store_review,
+                store_feed_item=store_feed_item,
+                secrets=secrets,
+            )
+            if deep_summary.get("budget_exhausted"):
+                budget_exhausted = True
+
     final_source_cursor = cursor_after_attempts(source_order, attempted_sources, id_key="id")
     final_topic_cursor = cursor_after_attempts(topic_order, attempted_topics, id_key=lambda value: value)
     storage.advance_rotation(run_id=run_id, source_cursor=final_source_cursor, topic_cursor=final_topic_cursor)
 
-    incomplete = budget_exhausted or any(entry["status"] in {"error", "incomplete", "truncated"} for entry in statuses)
+    incomplete = budget_exhausted or any(
+        entry["status"] in {"error", "incomplete", "truncated", "deferred"} for entry in statuses
+    ) or (
+        bool(deep_summary.get("enabled"))
+        and deep_summary.get("status") not in {"complete", "disabled"}
+    )
     all_findings = storage.all_records("findings")
     all_reviews = storage.all_records("review")
+    all_feed_items = storage.all_feed_items()
     totals = {
         "new_findings": len(new_findings),
         "new_review": len(new_reviews),
         "all_findings": len(all_findings),
         "all_review": len(all_reviews),
+        "new_feed_item_versions": len(new_feed_item_versions),
+        "all_feed_item_versions": len(all_feed_items),
+        "all_feed_item_unique_source_items": len({
+            (str((record.get("source") or {}).get("id") or ""), str((record.get("item") or {}).get("item_id") or ""))
+            for record in all_feed_items
+        }),
     }
     rotation_summary = {
         "enabled": True,
@@ -481,6 +599,7 @@ def run_rotating_pipeline(
         "next_source_cursor": final_source_cursor,
         "next_topic_cursor": final_topic_cursor,
         "deferred_meaning": "NOT SCANNED; no successful check is claimed",
+        "deep_scan": deep_summary,
     }
     summary = {
         "run_id": run_id,
@@ -492,6 +611,7 @@ def run_rotating_pipeline(
         "totals": totals,
         "lookback": {"start": start_date, "end": end_date, "days": int(settings.get("lookback_days", 2))},
         "rotation": rotation_summary,
+        "deep_scan": deep_summary,
     }
     latest = render_latest(summary, new_findings, new_reviews, totals)
     atomic_write_text(output_dir / "latest.md", latest)

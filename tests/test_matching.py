@@ -5,6 +5,7 @@ from eu_monitor.matching import (
     find_phrase,
     group_matches,
     groups_match_in_text,
+    groups_present,
     matched_sentence_quotes,
 )
 
@@ -52,6 +53,14 @@ class PhraseMatchingTests(unittest.TestCase):
         self.assertTrue(all_match)
         same_title, _ = groups_match_in_text(fields["title"], "title", [["Moldova"], ["disbursed"]])
         self.assertFalse(same_title)
+
+    def test_fast_prefilter_has_the_same_group_semantics(self):
+        fields = {"title": "Moldova   funding", "summary": "Disbursed funding was announced."}
+        groups = [["Moldova funding"], ["disbursed"]]
+        self.assertTrue(groups_present(fields, groups))
+        self.assertEqual(groups_present(fields, groups), group_matches(fields, groups)[0])
+        self.assertFalse(groups_present(fields, [["Moldova funding"], ["missing"]]))
+        self.assertFalse(groups_present({"title": "XNIS2"}, [["NIS2"]]))
 
     def test_european_context_does_not_stem_europe_to_european(self):
         self.assertEqual(context_matches({"title": "European innovation policy"}), [])
