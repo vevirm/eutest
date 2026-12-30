@@ -1,0 +1,1752 @@
+{
+  "rotation": {
+    "last_run_id": "20261230T121413Z",
+    "source_cursor": "parliament_press",
+    "topic_cursor": "Money and budget"
+  },
+  "runs": [
+    {
+      "completed_at": "2026-12-30T12:14:20Z",
+      "lookback": {
+        "days": 2,
+        "end": "2026-12-30",
+        "start": "2026-12-28"
+      },
+      "mode": "live",
+      "rotation": {
+        "attempted_feed_queries": [
+          "security_nis2",
+          "security_cyber_resilience",
+          "security_hybrid_threats",
+          "security_defence",
+          "money_eu_budget",
+          "money_recovery_and_ukraine",
+          "money_ecb_and_eurostat",
+          "research_horizon",
+          "research_era_and_open_science",
+          "research_foresight",
+          "research_careers",
+          "industry_policy",
+          "industry_eurostat",
+          "digital_laws",
+          "energy_climate",
+          "enlargement"
+        ],
+        "attempted_openalex_queries": [
+          "security_nis2",
+          "security_cyber_resilience",
+          "security_defence",
+          "research_horizon",
+          "research_era_and_open_science",
+          "research_foresight",
+          "research_careers",
+          "industry_policy",
+          "digital_laws",
+          "energy_climate"
+        ],
+        "attempted_sources": [
+          "commission_presscorner",
+          "parliament_press",
+          "council_press",
+          "ecb_press",
+          "europol_news",
+          "enisa_news",
+          "enisa_press_releases"
+        ],
+        "attempted_topics": [
+          "Security",
+          "Money and budget",
+          "Research",
+          "Research and foresight",
+          "Industry",
+          "Digital",
+          "Energy and climate",
+          "Enlargement and external action"
+        ],
+        "budget_exhausted": false,
+        "collection_budget_minutes": 20,
+        "deferred_feed_queries": [],
+        "deferred_meaning": "NOT SCANNED; no successful check is claimed",
+        "deferred_openalex_queries": [],
+        "deferred_queries": [],
+        "deferred_sources": [],
+        "deferred_topics": [],
+        "elapsed_seconds": 6.804,
+        "enabled": true,
+        "next_source_cursor": "parliament_press",
+        "next_topic_cursor": "Money and budget",
+        "source_order": [
+          "commission_presscorner",
+          "parliament_press",
+          "council_press",
+          "ecb_press",
+          "europol_news",
+          "enisa_news",
+          "enisa_press_releases"
+        ],
+        "topic_order": [
+          "Security",
+          "Money and budget",
+          "Research",
+          "Research and foresight",
+          "Industry",
+          "Digital",
+          "Energy and climate",
+          "Enlargement and external action"
+        ]
+      },
+      "run_id": "20261230T121413Z",
+      "started_at": "2026-12-30T12:14:13Z",
+      "status": "incomplete",
+      "statuses": [
+        {
+          "detail": "Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled",
+          "id": "eurostat_euro_indicators",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "status": "disabled"
+        },
+        {
+          "detail": "Catalogue RSS opened successfully, but it covers dataset updates rather than general policy news; disabled by default",
+          "id": "eurostat_statistics_update",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "status": "disabled"
+        },
+        {
+          "detail": "CORDIS documents RSS/XML/CSV/JSON/SPARQL services; exact current feed URL is not verified, so disabled",
+          "id": "cordis",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "status": "disabled"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 24,
+            "numeric_review": 0,
+            "outside_lookback": 4,
+            "processed_items": 6,
+            "review": 0
+          },
+          "detail": "Processed 6/10 item(s) for topic Security; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=4; rejected items=0.",
+          "id": "feed:commission_presscorner:security",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "commission_presscorner",
+          "status": "ok",
+          "task_key": "feed:commission_presscorner:security",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "fetched": 4,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 2,
+            "numeric_review": 0,
+            "processed": 4,
+            "rejected": 2,
+            "reported": 4,
+            "review": 2
+          },
+          "detail": "OpenAlex reported 4 candidate(s); fetched 4 unique work(s) with max_pages=2. Processed 4/4 work(s); main candidates=0, new main=0, review=2 (numeric=0), new review=2, rejected=2.",
+          "id": "openalex:security_nis2",
+          "query_id": "security_nis2",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:security_nis2",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Security; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:parliament_press:security",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "parliament_press",
+          "status": "ok",
+          "task_key": "feed:parliament_press:security",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "fetched": 16,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 1,
+            "numeric_review": 0,
+            "processed": 16,
+            "rejected": 15,
+            "reported": 16,
+            "review": 1
+          },
+          "detail": "OpenAlex reported 16 candidate(s); fetched 16 unique work(s) with max_pages=2. Processed 16/16 work(s); main candidates=0, new main=0, review=1 (numeric=0), new review=1, rejected=15.",
+          "id": "openalex:security_cyber_resilience",
+          "query_id": "security_cyber_resilience",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:security_cyber_resilience",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Security; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:council_press:security",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "council_press",
+          "status": "ok",
+          "task_key": "feed:council_press:security",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "fetched": 1,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "numeric_review": 0,
+            "processed": 1,
+            "rejected": 1,
+            "reported": 1,
+            "review": 0
+          },
+          "detail": "OpenAlex reported 1 candidate(s); fetched 1 unique work(s) with max_pages=2. Processed 1/1 work(s); main candidates=0, new main=0, review=0 (numeric=0), new review=0, rejected=1.",
+          "id": "openalex:security_defence",
+          "query_id": "security_defence",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:security_defence",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "items": 15,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 15,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/15 item(s) for topic Security; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=15; rejected items=0.",
+          "id": "feed:ecb_press:security",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "ecb_press",
+          "status": "ok",
+          "task_key": "feed:ecb_press:security",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 40,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 10,
+            "review": 0
+          },
+          "detail": "Processed 10/10 item(s) for topic Security; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=0; rejected items=0.",
+          "id": "feed:europol_news:security",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "europol_news",
+          "status": "ok",
+          "task_key": "feed:europol_news:security",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "items": 0,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "HTTP 404 for https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+          "id": "feed:enisa_news:security",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_news",
+          "status": "error",
+          "task_key": "feed:enisa_news:security",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "items": 0,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+          "id": "feed:enisa_press_releases:security",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_press_releases",
+          "status": "error",
+          "task_key": "feed:enisa_press_releases:security",
+          "topic": "Security"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 18,
+            "numeric_review": 0,
+            "outside_lookback": 4,
+            "processed_items": 6,
+            "review": 0
+          },
+          "detail": "Processed 6/10 item(s) for topic Money and budget; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=4; rejected items=0.",
+          "id": "feed:commission_presscorner:money-and-budget",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "commission_presscorner",
+          "status": "ok",
+          "task_key": "feed:commission_presscorner:money-and-budget",
+          "topic": "Money and budget"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Money and budget; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:parliament_press:money-and-budget",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "parliament_press",
+          "status": "ok",
+          "task_key": "feed:parliament_press:money-and-budget",
+          "topic": "Money and budget"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Money and budget; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:council_press:money-and-budget",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "council_press",
+          "status": "ok",
+          "task_key": "feed:council_press:money-and-budget",
+          "topic": "Money and budget"
+        },
+        {
+          "counts": {
+            "items": 15,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 15,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/15 item(s) for topic Money and budget; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=15; rejected items=0.",
+          "id": "feed:ecb_press:money-and-budget",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "ecb_press",
+          "status": "ok",
+          "task_key": "feed:ecb_press:money-and-budget",
+          "topic": "Money and budget"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 30,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 10,
+            "review": 0
+          },
+          "detail": "Processed 10/10 item(s) for topic Money and budget; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=0; rejected items=0.",
+          "id": "feed:europol_news:money-and-budget",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "europol_news",
+          "status": "ok",
+          "task_key": "feed:europol_news:money-and-budget",
+          "topic": "Money and budget"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 18,
+            "numeric_review": 0,
+            "outside_lookback": 4,
+            "processed_items": 6,
+            "review": 0
+          },
+          "detail": "Processed 6/10 item(s) for topic Research; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=4; rejected items=0.",
+          "id": "feed:commission_presscorner:research",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "commission_presscorner",
+          "status": "ok",
+          "task_key": "feed:commission_presscorner:research",
+          "topic": "Research"
+        },
+        {
+          "counts": {
+            "fetched": 29,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 25,
+            "numeric_review": 0,
+            "processed": 29,
+            "rejected": 4,
+            "reported": 29,
+            "review": 25
+          },
+          "detail": "OpenAlex reported 29 candidate(s); fetched 29 unique work(s) with max_pages=2. Processed 29/29 work(s); main candidates=0, new main=0, review=25 (numeric=0), new review=25, rejected=4.",
+          "id": "openalex:research_horizon",
+          "query_id": "research_horizon",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:research_horizon",
+          "topic": "Research"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Research; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:parliament_press:research",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "parliament_press",
+          "status": "ok",
+          "task_key": "feed:parliament_press:research",
+          "topic": "Research"
+        },
+        {
+          "counts": {
+            "fetched": 1,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 1,
+            "numeric_review": 0,
+            "processed": 1,
+            "rejected": 0,
+            "reported": 1,
+            "review": 1
+          },
+          "detail": "OpenAlex reported 1 candidate(s); fetched 1 unique work(s) with max_pages=2. Processed 1/1 work(s); main candidates=0, new main=0, review=1 (numeric=0), new review=1, rejected=0.",
+          "id": "openalex:research_era_and_open_science",
+          "query_id": "research_era_and_open_science",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:research_era_and_open_science",
+          "topic": "Research"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Research; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:council_press:research",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "council_press",
+          "status": "ok",
+          "task_key": "feed:council_press:research",
+          "topic": "Research"
+        },
+        {
+          "counts": {
+            "fetched": 1,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "numeric_review": 0,
+            "processed": 1,
+            "rejected": 1,
+            "reported": 1,
+            "review": 0
+          },
+          "detail": "OpenAlex reported 1 candidate(s); fetched 1 unique work(s) with max_pages=2. Processed 1/1 work(s); main candidates=0, new main=0, review=0 (numeric=0), new review=0, rejected=1.",
+          "id": "openalex:research_careers",
+          "query_id": "research_careers",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:research_careers",
+          "topic": "Research"
+        },
+        {
+          "counts": {
+            "items": 15,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 15,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/15 item(s) for topic Research; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=15; rejected items=0.",
+          "id": "feed:ecb_press:research",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "ecb_press",
+          "status": "ok",
+          "task_key": "feed:ecb_press:research",
+          "topic": "Research"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 30,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 10,
+            "review": 0
+          },
+          "detail": "Processed 10/10 item(s) for topic Research; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=0; rejected items=0.",
+          "id": "feed:europol_news:research",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "europol_news",
+          "status": "ok",
+          "task_key": "feed:europol_news:research",
+          "topic": "Research"
+        },
+        {
+          "counts": {
+            "fetched": 29,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 3,
+            "numeric_review": 0,
+            "processed": 29,
+            "rejected": 26,
+            "reported": 29,
+            "review": 3
+          },
+          "detail": "OpenAlex reported 29 candidate(s); fetched 29 unique work(s) with max_pages=2. Processed 29/29 work(s); main candidates=0, new main=0, review=3 (numeric=0), new review=3, rejected=26.",
+          "id": "openalex:research_foresight",
+          "query_id": "research_foresight",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:research_foresight",
+          "topic": "Research and foresight"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 6,
+            "numeric_review": 0,
+            "outside_lookback": 4,
+            "processed_items": 6,
+            "review": 0
+          },
+          "detail": "Processed 6/10 item(s) for topic Research and foresight; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=4; rejected items=0.",
+          "id": "feed:commission_presscorner:research-and-foresight",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "commission_presscorner",
+          "status": "ok",
+          "task_key": "feed:commission_presscorner:research-and-foresight",
+          "topic": "Research and foresight"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Research and foresight; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:parliament_press:research-and-foresight",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "parliament_press",
+          "status": "ok",
+          "task_key": "feed:parliament_press:research-and-foresight",
+          "topic": "Research and foresight"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Research and foresight; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:council_press:research-and-foresight",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "council_press",
+          "status": "ok",
+          "task_key": "feed:council_press:research-and-foresight",
+          "topic": "Research and foresight"
+        },
+        {
+          "counts": {
+            "items": 15,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 15,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/15 item(s) for topic Research and foresight; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=15; rejected items=0.",
+          "id": "feed:ecb_press:research-and-foresight",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "ecb_press",
+          "status": "ok",
+          "task_key": "feed:ecb_press:research-and-foresight",
+          "topic": "Research and foresight"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 10,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 10,
+            "review": 0
+          },
+          "detail": "Processed 10/10 item(s) for topic Research and foresight; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=0; rejected items=0.",
+          "id": "feed:europol_news:research-and-foresight",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "europol_news",
+          "status": "ok",
+          "task_key": "feed:europol_news:research-and-foresight",
+          "topic": "Research and foresight"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 12,
+            "numeric_review": 0,
+            "outside_lookback": 4,
+            "processed_items": 6,
+            "review": 0
+          },
+          "detail": "Processed 6/10 item(s) for topic Industry; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=4; rejected items=0.",
+          "id": "feed:commission_presscorner:industry",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "commission_presscorner",
+          "status": "ok",
+          "task_key": "feed:commission_presscorner:industry",
+          "topic": "Industry"
+        },
+        {
+          "counts": {
+            "fetched": 1,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 1,
+            "numeric_review": 0,
+            "processed": 1,
+            "rejected": 0,
+            "reported": 1,
+            "review": 1
+          },
+          "detail": "OpenAlex reported 1 candidate(s); fetched 1 unique work(s) with max_pages=2. Processed 1/1 work(s); main candidates=0, new main=0, review=1 (numeric=0), new review=1, rejected=0.",
+          "id": "openalex:industry_policy",
+          "query_id": "industry_policy",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:industry_policy",
+          "topic": "Industry"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Industry; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:parliament_press:industry",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "parliament_press",
+          "status": "ok",
+          "task_key": "feed:parliament_press:industry",
+          "topic": "Industry"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Industry; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:council_press:industry",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "council_press",
+          "status": "ok",
+          "task_key": "feed:council_press:industry",
+          "topic": "Industry"
+        },
+        {
+          "counts": {
+            "items": 15,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 15,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/15 item(s) for topic Industry; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=15; rejected items=0.",
+          "id": "feed:ecb_press:industry",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "ecb_press",
+          "status": "ok",
+          "task_key": "feed:ecb_press:industry",
+          "topic": "Industry"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 20,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 10,
+            "review": 0
+          },
+          "detail": "Processed 10/10 item(s) for topic Industry; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=0; rejected items=0.",
+          "id": "feed:europol_news:industry",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "europol_news",
+          "status": "ok",
+          "task_key": "feed:europol_news:industry",
+          "topic": "Industry"
+        },
+        {
+          "counts": {
+            "fetched": 28,
+            "main": 3,
+            "new_main": 3,
+            "new_review": 17,
+            "numeric_review": 0,
+            "processed": 28,
+            "rejected": 8,
+            "reported": 28,
+            "review": 17
+          },
+          "detail": "OpenAlex reported 28 candidate(s); fetched 28 unique work(s) with max_pages=2. Processed 28/28 work(s); main candidates=3, new main=3, review=17 (numeric=0), new review=17, rejected=8.",
+          "id": "openalex:digital_laws",
+          "query_id": "digital_laws",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:digital_laws",
+          "topic": "Digital"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 6,
+            "numeric_review": 0,
+            "outside_lookback": 4,
+            "processed_items": 6,
+            "review": 0
+          },
+          "detail": "Processed 6/10 item(s) for topic Digital; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=4; rejected items=0.",
+          "id": "feed:commission_presscorner:digital",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "commission_presscorner",
+          "status": "ok",
+          "task_key": "feed:commission_presscorner:digital",
+          "topic": "Digital"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Digital; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:parliament_press:digital",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "parliament_press",
+          "status": "ok",
+          "task_key": "feed:parliament_press:digital",
+          "topic": "Digital"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Digital; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:council_press:digital",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "council_press",
+          "status": "ok",
+          "task_key": "feed:council_press:digital",
+          "topic": "Digital"
+        },
+        {
+          "counts": {
+            "items": 15,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 15,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/15 item(s) for topic Digital; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=15; rejected items=0.",
+          "id": "feed:ecb_press:digital",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "ecb_press",
+          "status": "ok",
+          "task_key": "feed:ecb_press:digital",
+          "topic": "Digital"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 10,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 10,
+            "review": 0
+          },
+          "detail": "Processed 10/10 item(s) for topic Digital; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=0; rejected items=0.",
+          "id": "feed:europol_news:digital",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "europol_news",
+          "status": "ok",
+          "task_key": "feed:europol_news:digital",
+          "topic": "Digital"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 6,
+            "numeric_review": 0,
+            "outside_lookback": 4,
+            "processed_items": 6,
+            "review": 0
+          },
+          "detail": "Processed 6/10 item(s) for topic Energy and climate; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=4; rejected items=0.",
+          "id": "feed:commission_presscorner:energy-and-climate",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "commission_presscorner",
+          "status": "ok",
+          "task_key": "feed:commission_presscorner:energy-and-climate",
+          "topic": "Energy and climate"
+        },
+        {
+          "counts": {
+            "fetched": 13,
+            "main": 4,
+            "new_main": 4,
+            "new_review": 10,
+            "numeric_review": 5,
+            "processed": 13,
+            "rejected": 4,
+            "reported": 13,
+            "review": 10
+          },
+          "detail": "OpenAlex reported 13 candidate(s); fetched 13 unique work(s) with max_pages=2. Processed 13/13 work(s); main candidates=4, new main=4, review=10 (numeric=5), new review=10, rejected=4.",
+          "id": "openalex:energy_climate",
+          "query_id": "energy_climate",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": null,
+          "status": "ok",
+          "task_key": "openalex:energy_climate",
+          "topic": "Energy and climate"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Energy and climate; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:parliament_press:energy-and-climate",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "parliament_press",
+          "status": "ok",
+          "task_key": "feed:parliament_press:energy-and-climate",
+          "topic": "Energy and climate"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Energy and climate; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:council_press:energy-and-climate",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "council_press",
+          "status": "ok",
+          "task_key": "feed:council_press:energy-and-climate",
+          "topic": "Energy and climate"
+        },
+        {
+          "counts": {
+            "items": 15,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 15,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/15 item(s) for topic Energy and climate; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=15; rejected items=0.",
+          "id": "feed:ecb_press:energy-and-climate",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "ecb_press",
+          "status": "ok",
+          "task_key": "feed:ecb_press:energy-and-climate",
+          "topic": "Energy and climate"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 10,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 10,
+            "review": 0
+          },
+          "detail": "Processed 10/10 item(s) for topic Energy and climate; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=0; rejected items=0.",
+          "id": "feed:europol_news:energy-and-climate",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "europol_news",
+          "status": "ok",
+          "task_key": "feed:europol_news:energy-and-climate",
+          "topic": "Energy and climate"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 6,
+            "numeric_review": 0,
+            "outside_lookback": 4,
+            "processed_items": 6,
+            "review": 0
+          },
+          "detail": "Processed 6/10 item(s) for topic Enlargement and external action; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=4; rejected items=0.",
+          "id": "feed:commission_presscorner:enlargement-and-external-action",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "commission_presscorner",
+          "status": "ok",
+          "task_key": "feed:commission_presscorner:enlargement-and-external-action",
+          "topic": "Enlargement and external action"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Enlargement and external action; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:parliament_press:enlargement-and-external-action",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "parliament_press",
+          "status": "ok",
+          "task_key": "feed:parliament_press:enlargement-and-external-action",
+          "topic": "Enlargement and external action"
+        },
+        {
+          "counts": {
+            "items": 20,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 20,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/20 item(s) for topic Enlargement and external action; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=20; rejected items=0.",
+          "id": "feed:council_press:enlargement-and-external-action",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "council_press",
+          "status": "ok",
+          "task_key": "feed:council_press:enlargement-and-external-action",
+          "topic": "Enlargement and external action"
+        },
+        {
+          "counts": {
+            "items": 15,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 0,
+            "numeric_review": 0,
+            "outside_lookback": 15,
+            "processed_items": 0,
+            "review": 0
+          },
+          "detail": "Processed 0/15 item(s) for topic Enlargement and external action; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=15; rejected items=0.",
+          "id": "feed:ecb_press:enlargement-and-external-action",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "ecb_press",
+          "status": "ok",
+          "task_key": "feed:ecb_press:enlargement-and-external-action",
+          "topic": "Enlargement and external action"
+        },
+        {
+          "counts": {
+            "items": 10,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 0,
+            "no_match": 10,
+            "numeric_review": 0,
+            "outside_lookback": 0,
+            "processed_items": 10,
+            "review": 0
+          },
+          "detail": "Processed 10/10 item(s) for topic Enlargement and external action; main candidates=0, new main=0, review=0 (numeric=0), new review=0, outside lookback=0; rejected items=0.",
+          "id": "feed:europol_news:enlargement-and-external-action",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "rejections": [],
+          "run_id": "20261230T121413Z",
+          "source_id": "europol_news",
+          "status": "ok",
+          "task_key": "feed:europol_news:enlargement-and-external-action",
+          "topic": "Enlargement and external action"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+          "id": "feed:enisa_news:money-and-budget",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_news",
+          "status": "deferred",
+          "task_key": "feed:enisa_news:money-and-budget",
+          "topic": "Money and budget"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+          "id": "feed:enisa_press_releases:money-and-budget",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_press_releases",
+          "status": "deferred",
+          "task_key": "feed:enisa_press_releases:money-and-budget",
+          "topic": "Money and budget"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+          "id": "feed:enisa_news:research",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_news",
+          "status": "deferred",
+          "task_key": "feed:enisa_news:research",
+          "topic": "Research"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+          "id": "feed:enisa_press_releases:research",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_press_releases",
+          "status": "deferred",
+          "task_key": "feed:enisa_press_releases:research",
+          "topic": "Research"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+          "id": "feed:enisa_news:research-and-foresight",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_news",
+          "status": "deferred",
+          "task_key": "feed:enisa_news:research-and-foresight",
+          "topic": "Research and foresight"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+          "id": "feed:enisa_press_releases:research-and-foresight",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_press_releases",
+          "status": "deferred",
+          "task_key": "feed:enisa_press_releases:research-and-foresight",
+          "topic": "Research and foresight"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+          "id": "feed:enisa_news:industry",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_news",
+          "status": "deferred",
+          "task_key": "feed:enisa_news:industry",
+          "topic": "Industry"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+          "id": "feed:enisa_press_releases:industry",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_press_releases",
+          "status": "deferred",
+          "task_key": "feed:enisa_press_releases:industry",
+          "topic": "Industry"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+          "id": "feed:enisa_news:digital",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_news",
+          "status": "deferred",
+          "task_key": "feed:enisa_news:digital",
+          "topic": "Digital"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+          "id": "feed:enisa_press_releases:digital",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_press_releases",
+          "status": "deferred",
+          "task_key": "feed:enisa_press_releases:digital",
+          "topic": "Digital"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+          "id": "feed:enisa_news:energy-and-climate",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_news",
+          "status": "deferred",
+          "task_key": "feed:enisa_news:energy-and-climate",
+          "topic": "Energy and climate"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+          "id": "feed:enisa_press_releases:energy-and-climate",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_press_releases",
+          "status": "deferred",
+          "task_key": "feed:enisa_press_releases:energy-and-climate",
+          "topic": "Energy and climate"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+          "id": "feed:enisa_news:enlargement-and-external-action",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_news",
+          "status": "deferred",
+          "task_key": "feed:enisa_news:enlargement-and-external-action",
+          "topic": "Enlargement and external action"
+        },
+        {
+          "detail": "NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+          "id": "feed:enisa_press_releases:enlargement-and-external-action",
+          "query_id": null,
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "source_id": "enisa_press_releases",
+          "status": "deferred",
+          "task_key": "feed:enisa_press_releases:enlargement-and-external-action",
+          "topic": "Enlargement and external action"
+        },
+        {
+          "detail": "Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper",
+          "id": "cellar",
+          "recorded_at": "2026-12-30T12:14:13Z",
+          "run_id": "20261230T121413Z",
+          "status": "disabled"
+        }
+      ],
+      "totals": {
+        "all_findings": 7,
+        "all_review": 60,
+        "new_findings": 7,
+        "new_review": 60
+      }
+    }
+  ],
+  "seen": {
+    "findings": {
+      "44f1899ce3f64da67feb0110b999d044900ede4f01ee7d387a2956f623fcbab9": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "53944f7402028523fdcfac303a18e4c3b818987410d71a469812117ccbf5c686": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "5da6a9d0c3973461a36300bb213d82ce873f109233aedb90d27ee640d390e3e6": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "7f8507ce96a4d6a8ef21bf252d77f6452e4193197949eb265aca2ab17f23ae20": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "8d2e61f84a9465887ad7b051867c5ec126bdb0280b29e9fb102993c8662a37c4": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "a76e9e8d3770fc2a71531ac2774388b1fd6390b3ddeda0c6b1626fa9f6559b33": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "c64e2dd533f59b955f84e9494c23696e97e2b3c3aaf81b4bbd299e1856e62b43": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      }
+    },
+    "review": {
+      "044664c930cfb2128726363d736e1bd87cdb06d1da44d949dfad652f319309be": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:19Z"
+      },
+      "0bf5746597e2abfc0200372473f13f15cb1bb77e5d4a0e01494e34c439be67a1": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "14b0d125a58af198fc7c5adf889ed761a85da82ec57ab60a52b52c48cca97a07": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "160b4387e6bdad3e7f4ec64609e92e4716259d7ed6a0cd610892e7930f43e9ad": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "17cd5ac39a029712b6a9e97ff25e229b20b651e6792517ed732cfd6943a477f0": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "1d8233b49c91e87cf2fb59809b7b0ad4faccadb41b8874e64384598a31504684": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "22b2561032a6e6c8d0496947d6b298a98f0f0e8ebd8644490e92bbbdc4e9ddab": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "24616ef60169c9744e9b199a73bd300a04c2e10cdcf1b3581995d58d0d755fc5": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "24fa185c33370552accba8d5cbc951a45af9c59096b040100a9b60a1a8157964": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "25c91ad04464098fa3cc635e6a276150f90c62f26b573711c41a56c78e1a2ff1": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "2a7d0ef779af9bc1acc78e7f5c6bd4716073e46c9d84afef630d00903d482bac": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "2e17feb85400297593ea5b7741f99273b8c15747162b234e488f00856a99ea6d": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "3315cce5b78b32aacdc7f3375c430ada72a000040d789c566568218fc976eb9b": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "35222fca5445ef84ec0ba8b0c60bbd8face0af06abeea3e5294261dc9888ed93": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "3c0b73c6c76a536e00d9dfbc914cd2648448a1bd934f75c08fd1d4c95d1468c0": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "3d13f557f1c749fe3dd1311ee758f2a6eb042d9b4aa27e64da13b683810cecf0": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "51b008ad87f08c2d272114689a23652fed9c9af4ddafc9d6c3f661b67cd07606": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "603838582d829b43d82927862aeb595adb9f8bb29dea97ee20ee930638dea420": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "666f76c5708eb914a77f2c44c0b7dcc0153a066d93adc92ef9f3b4a12692be5a": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:17Z"
+      },
+      "6c813bded8568c1bedd8e59baf9ff6ecccdc7d09f22bc017839c0dc02e096f21": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:17Z"
+      },
+      "6fd83efa9c75a6bdaad4bb4e9fdc69d61c8e8a46a24cb5b04f1dcba2809751ca": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:14Z"
+      },
+      "732e6720215323aab50c912b25254366033a2f71c8e5a43378aeb633621c0cfd": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "7a4939c9426c6d64889c8d9f8eb5bb67aa83b1b6fec36779b7bb143781614564": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "7f0eca8f733e42bb9a5f6c6f7d4cdd35d024f35ecab0fc50bdd267a228e1754f": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:14Z"
+      },
+      "8615aae45726c96c43b1576be2aea04cedd8c20943cbc74edbf375d4303aca86": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "87802f085b6bdef697ec7ed23396958fabccd60057068dc2a94eb68965d88c6d": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "89c72c719a6dd94c9b98faa1015dec5c9d932325bad74c28f10a96cb69e689a2": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "8a0ab38f300fd0d20546841549b27efb3213d80d00f98ed62fa742ffd2247563": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "8dd757bfe16e0a808ce02df2ccdd2cdbe1f7c0074ab732aa1b080bf8e8da3215": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "8faaa4da5a2cf5f1f900400d28cafe485ed623d8df3941b1126bcf9785f57085": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "8fffd4ad5a814ff55713f2fb2c694ae4032192b273de117a6361fd4fbf9fcd29": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "98a64227fca682fee335f571e7670a69b3f95160b435427700b86f75adc450a3": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "99fb86a4330ef62de0117cb4a6d5f56dc99bdeeac6fe90f0c0dc7c5098f2fadb": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "a3cfff453f21407f90591c5524df521d5ffc6a1cd305ce7efa635ddaf91a735f": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "a7642d1a7fab481c69e10eabb5e083f97ad260273246c1292176a57365da7703": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "a8d4c3682f4eefbc456020cb637970365806b01a4b7fb189481a6f02f16c0cef": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:19Z"
+      },
+      "ab02002d669f2864814cc1166f670a1c62c5296d6a8331bbc983dba9eb6c33fe": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "ad4608bb65a7ff1e2f3842a88b807b08fc20c47f40b498fefac2334c3015dba9": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "b3f3681394464192f7d939a00bb9b7e6544fc0c072943b0ace412529bb3a0275": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:19Z"
+      },
+      "b651c609a3bd5843fc75b44594f8fabf921e36ab1b3c734f59f350dd19003914": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "b7ba39ed77d4237849198e11fa9ad43ba2a95842971d64a2b551b579f707f0dc": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:14Z"
+      },
+      "b81045942b6914dbf970468e6a827aef47b007726948acff6166f8aa01c7b211": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "b81e6399e15ed430caffef27a4f5636c447158e6a8dd6d11d67b7a239f6d54b1": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "bed0b835f72607966348146f49e9eeeaf1370b2b8454e7b59623c36307408693": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "bfb45ae919ce31a997edbe768f1a8f69621014605a222746c25dc305c6d5bbe8": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:17Z"
+      },
+      "c0c5e9f1026d84915afb9964bdd6626830c3109a720f6d93947e163f42ddcd73": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "c189721ed1e9f7d692e1304182600d90ae1222c851b997a8f374239d93c2e02e": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "cddbdf1aa5dc0e6ea22289ae83cc7bdb9adb68a35297b0842ee84c094cb4ab37": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:19Z"
+      },
+      "d03cdb52282a4d7e5910537d0941d9b9f7f6809e5514089c84f63cce3ca91406": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "d24228ba45bd05a5909782dd75d84cc2aed89bf26eb59adf08221dd9ba7d416a": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "d5bf113021921b950d96d66b0d44e549799078e5d77a0960daa6b7e30ea51597": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "d73d5bc7946dabc5b7493809272f54672f4acf8677cef22dd956c0a070ffff33": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "d93a248b42d42f0d3b33e87c3f0fb91136e93b83a66be29f305cacf581657aaf": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "ddcf6e6f98ca29f6e4536fc1fef5d86e352b0692648544523a1e7c46ad0405a7": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "e2b4905a08f17e463ad649df746d92267e71d278de8c664867576f49368d1fb6": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "e6b2815a1fc2ae5f59fb6fb2ac69ca3e0fd14f8d2a363cf47d34e8a4b7d1d70b": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      },
+      "ed66f3ceaf8b4dcda0ec5b882beaafa2a6861e1e57d4b194d57b34bb874f0330": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "eff19a8d46eaa20e92cabd755e769094484a6ce6899449afefb60ba5a356e8d6": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "f4c3654977cbff4842d4d290f31c80123befbf11f5b3f62190560c1ce543b3f0": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:20Z"
+      },
+      "f535ded285d3fc1a38f5f1fc248f4015a83ed5ba84aa4b12bc6fbc89ad0d406d": {
+        "first_run_id": "20261230T121413Z",
+        "first_seen_at": "2026-12-30T12:14:18Z"
+      }
+    }
+  },
+  "version": 1
+}
