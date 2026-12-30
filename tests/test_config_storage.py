@@ -28,7 +28,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_production_and_demo_configs_are_valid(self):
         production = load_config(ROOT / "config")
-        self.assertEqual(len(production["queries"]), 16)
+        self.assertEqual(len(production["queries"]), 34)
         self.assertEqual(len(self.config["sources"]), 3)
         self.assertEqual(len(production["sources"]), 14)
         self.assertEqual(sum(bool(source.get("enabled")) for source in production["sources"]), 9)

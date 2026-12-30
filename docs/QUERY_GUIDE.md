@@ -54,8 +54,32 @@ Bare terms such as `AI`, `security`, `industry`, `money`, `research`, `digital`,
 | `digital_laws` | Digital | Feed + OpenAlex | Named digital legislation |
 | `energy_climate` | Energy and climate | Feed + OpenAlex | Named energy and carbon-policy instruments |
 | `enlargement` | Enlargement/external action | Feed | Accession and current enlargement-package terminology |
+| `democracy_rule_of_law` | Democracy and rule of law | Feed | Named rule-of-law and democracy instruments; no bare politics or democracy keyword |
+| `migration_asylum` | Migration and asylum | Feed | Named migration, asylum, border, and return instruments from official terminology |
+| `jobs_social_rights` | Jobs and social rights | Feed | Named social-rights laws and explicit working-condition concepts; broad jobs wording is not used |
+| `public_health` | Public health | Feed | Named health unions, data infrastructure, medicines initiatives, and programmes |
+| `agriculture_food_fisheries` | Farming, food, and fisheries | Feed | Named agricultural, food, fisheries, and rural-development policies and programmes |
+| `regions_cohesion` | Regions and cohesion | Feed | Named cohesion funds and explicit regional-cooperation terminology |
+| `trade_economic_security` | Trade and economic security | Feed | Named trade agreements and economic-security instruments rather than generic trade words |
+| `foreign_policy_sanctions` | Foreign policy and sanctions | Feed | Explicit external-action, sanctions, and humanitarian-policy terminology |
+| `justice_home_affairs` | Justice and home affairs | Feed | Named justice agencies, legal instruments, and anti-crime policies |
+| `tax_competition` | Tax and competition | Feed | Named tax, customs, state-aid, and competition instruments; no bare money keyword |
+| `transport_infrastructure` | Transport and infrastructure | Feed | Named transport networks, funding facilities, and mobility policies |
+| `environment_circular_economy` | Environment and circular economy | Feed | Named environmental laws, strategies, and circular-economy instruments |
+| `education_youth` | Education and youth | Feed | Named education, youth, mobility, and participation programmes |
+| `institutions_citizens` | EU institutions and citizens | Feed | Named citizen-participation, election, parliamentary, and accountability mechanisms |
+| `consumer_rights` | Consumer rights | Feed | Named consumer-safety, repair, and consumer-law instruments |
+| `data_protection_rights` | Data protection and fundamental rights | Feed | Named data-protection laws, institutions, and fundamental-rights instruments |
+| `media_culture` | Media and culture | Feed | Named media-law, culture-programme, and disinformation terminology |
+| `civil_protection_preparedness` | Civil protection and preparedness | Feed | Named civil-protection and crisis-preparedness mechanisms; no generic disaster keyword |
 
-The phrases and reference notes are in [`config/queries.json`](../config/queries.json). The register is a starting point, not a complete map of European policy.
+The register now contains **34 queries across 26 distinct topics**. The original 16 query objects and all 10 OpenAlex-enabled queries are unchanged; the 18 additions are feed-only. The phrases and reference notes are in [`config/queries.json`](../config/queries.json). The register is a starting point, not a complete map of European politics and policy.
+
+### Expansion reference-audit status
+
+Each new reference records its exact URL and inspection level in `config/queries.json`: full-page inspected, snippet-only, blocked/unreadable, or 403. The audit corrected unsupported or ambiguous wording, including consumer-green-transition, EU-Ukraine defence, circular-economy, MEDIA Programme, Parliament plenary, Ombudsman, and migration-border phrases. Blocked pages were not retried through mirrors or proxies.
+
+These checks support terminology selection only. They do **not** establish live feed recall, live precision, comprehensive topic coverage, or acceptable collection time. `tests/fixtures/politics_precision.json` contains 12 synthetic negative cases for regression testing, not live results or source evidence. Validate the first GitHub run and inspect its review queue before trusting the expansion.
 
 ## 3. What the false-positive fixtures teach
 
@@ -116,7 +140,14 @@ python -m eu_monitor \
   --now 2026-12-30T09:52:17Z
 ```
 
-Repeat the last command against the same directories and confirm zero new records. Then inspect `latest.md`, `review.md`, and the raw JSONL field/quote hashes.
+Repeat the last monitor command against the same directories and confirm zero new records. Then run:
+
+```bash
+python -m scripts.easy_read_docx --data-dir /tmp/eu-monitor-query-check/data --output-dir /tmp/eu-monitor-query-check/output --now 2026-12-30T10:00:00Z
+python -m scripts.politics_brief --data-dir /tmp/eu-monitor-query-check/data --output-dir /tmp/eu-monitor-query-check/output --now 2026-12-30T10:00:00Z
+```
+
+Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **95 offline tests**.
 
 ## 8. Known false-negative risks
 

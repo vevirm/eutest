@@ -1,0 +1,90 @@
+{
+  "label": "Synthetic offline matcher fixtures only; not live results and not source evidence",
+  "positive_phrase_per_new_query": true,
+  "negative_cases": [
+    {
+      "query_id": "public_health",
+      "title": "EU4Healthy news",
+      "summary": "A general health item without the named program.",
+      "expected": "no_match",
+      "reason": "EU4Health must not match the longer word EU4Healthy"
+    },
+    {
+      "query_id": "tax_competition",
+      "title": "VATicAN city",
+      "summary": "A placeholder with no named tax policy.",
+      "expected": "no_match",
+      "reason": "VAT must respect word boundaries"
+    },
+    {
+      "query_id": "jobs_social_rights",
+      "title": "Disconnected work",
+      "summary": "A general workplace item.",
+      "expected": "no_match",
+      "reason": "The approved phrase is right to disconnect, not a bare disconnect variant"
+    },
+    {
+      "query_id": "institutions_citizens",
+      "title": "European election",
+      "summary": "A singular variant not in the approved phrase list.",
+      "expected": "no_match",
+      "reason": "Exact matching does not stem elections to election"
+    },
+    {
+      "query_id": "media_culture",
+      "title": "Creative",
+      "summary": "A bare culture word is not enough.",
+      "expected": "no_match",
+      "reason": "Creative Europe must not match bare Creative"
+    },
+    {
+      "query_id": "migration_asylum",
+      "title": "Energy solidarity mechanism",
+      "summary": "A general energy item without named migration terminology.",
+      "expected": "no_match",
+      "reason": "Bare solidarity mechanism was replaced by longer official migration phrases"
+    },
+    {
+      "query_id": "migration_asylum",
+      "title": "External borders report",
+      "summary": "A general border item without the approved migration context.",
+      "expected": "no_match",
+      "reason": "Bare external borders was replaced by longer official migration phrases"
+    },
+    {
+      "query_id": "foreign_policy_sanctions",
+      "title": "EU-Ukraine Security and Defence Partnership",
+      "summary": "An outdated partnership name used only as a synthetic negative fixture.",
+      "expected": "no_match",
+      "reason": "Current official results use Defence Industrial Partnership wording"
+    },
+    {
+      "query_id": "environment_circular_economy",
+      "title": "Circular economy package",
+      "summary": "An unverified exact phrase used only as a synthetic negative fixture.",
+      "expected": "no_match",
+      "reason": "The supported phrases are Circular Economy Act and circular economy action plan"
+    },
+    {
+      "query_id": "institutions_citizens",
+      "title": "EU Ombudsman",
+      "summary": "A short-name variant used only as a synthetic negative fixture.",
+      "expected": "no_match",
+      "reason": "The inspected official name is European Ombudsman"
+    },
+    {
+      "query_id": "consumer_rights",
+      "title": "Empowering Consumers in the Green Transition",
+      "summary": "An incorrect preposition used only as a synthetic negative fixture.",
+      "expected": "no_match",
+      "reason": "Official terminology uses empowering consumers for the green transition"
+    },
+    {
+      "query_id": "media_culture",
+      "title": "Media Programme",
+      "summary": "Generic media wording without any approved program name.",
+      "expected": "no_match",
+      "reason": "Bare Media Programme was replaced by specific Creative Europe MEDIA wording"
+    }
+  ]
+}
