@@ -549,7 +549,6 @@ def run_rotating_pipeline(
                 start=start,
                 emit_status=status,
                 store_review=store_review,
-                store_feed_item=store_feed_item,
                 secrets=secrets,
             )
             if deep_summary.get("budget_exhausted"):

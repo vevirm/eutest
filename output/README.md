@@ -5,7 +5,7 @@ The monitor writes:
 - `latest.md`: new main records, collector status, feed-item inventory, and official-page coverage for the latest run.
 - `stockpile.md`: the accumulated main-record reading view.
 - `review.md`: ambiguous candidates, official-page exact-phrase extracts, and quarantined numbers with exact evidence and reasons.
-- `index.json`: latest machine-readable run summary, collector counts, page attempts, skips, deferrals, discovery backlog, and retries.
+- `index.json`: latest machine-readable run summary, collector counts, page attempts, skips, deferrals, simplified page scope, and legacy-discovery exclusions.
 - `eu-source-monitor-easy-read.docx`: cumulative compact Word index of every stored main and review record plus run coverage history.
 - `eu-source-monitor-easy-read.json`: DOCX manifest with counts, run IDs, byte size, and SHA-256.
 - `eu-politics-brief.md`: cumulative extractive reading brief for a general reader, with every stored main/review record and non-ok coverage status.

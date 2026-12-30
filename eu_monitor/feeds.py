@@ -62,8 +62,6 @@ class _ArticleTextExtractor(HTMLParser):
         self.stack: list[tuple[str, bool, bool]] = []
         self.ignored_depth = 0
         self.main_depth = 0
-        self.link_records: list[dict[str, Any]] = []
-        self.active_links: list[dict[str, Any]] = []
 
     def _space(self) -> None:
         if self.ignored_depth:
@@ -81,19 +79,11 @@ class _ArticleTextExtractor(HTMLParser):
         if ignored:
             self.ignored_depth += 1
         self.stack.append((tag, ignored, captured))
-        if tag == "a" and not self.ignored_depth:
-            href = next((value or "" for key, value in attrs if key.lower() == "href"), "").strip()
-            if href:
-                record = {"href": href, "parts": [], "main": bool(self.main_depth)}
-                self.link_records.append(record)
-                self.active_links.append(record)
         if tag in self.block_tags:
             self._space()
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
-        if tag == "a" and self.active_links:
-            self.active_links.pop()
         match_index = next(
             (index for index in range(len(self.stack) - 1, -1, -1) if self.stack[index][0] == tag),
             None,
@@ -115,14 +105,12 @@ class _ArticleTextExtractor(HTMLParser):
         self.parts.append(data)
         if self.main_depth:
             self.main_parts.append(data)
-        for link in self.active_links:
-            link["parts"].append(data)
 
 
-def html_to_article_content(value: str | None) -> tuple[str, str, list[dict[str, str]]]:
-    """Return normalized text, its scope, and links inside that same scope."""
+def html_to_article_text(value: str | None) -> tuple[str, str]:
+    """Return normalized page text and the extraction scope actually used."""
     if not value:
-        return "", "empty", []
+        return "", "empty"
     parser = _ArticleTextExtractor()
     parser.feed(value)
     parser.close()
@@ -130,20 +118,6 @@ def html_to_article_content(value: str | None) -> tuple[str, str, list[dict[str,
     used_main = len(main_text) >= 80
     text = main_text if used_main else normalize_space("".join(parser.parts))
     scope = "main_or_article" if used_main else "body_without_detected_navigation"
-    links = []
-    for record in parser.link_records:
-        if used_main and not record["main"]:
-            continue
-        links.append({
-            "href": str(record["href"]),
-            "text": normalize_space("".join(record["parts"])),
-        })
-    return text, scope, links
-
-
-def html_to_article_text(value: str | None) -> tuple[str, str]:
-    """Return normalized page text and the extraction scope actually used."""
-    text, scope, _ = html_to_article_content(value)
     return text, scope
 
 

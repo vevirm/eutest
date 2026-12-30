@@ -15,12 +15,6 @@
     "max_quotes_per_query": 3,
     "include_history": true,
     "history_max_urls": 20000,
-    "discover_article_links": true,
-    "max_discovered_links_per_page": 25,
-    "max_discovered_tasks_per_run": 5000,
-    "max_stored_backlog_tasks": 5000,
-    "max_discovery_depth": 2,
-    "discover_from_history": true,
     "min_seconds_between_host_fetches": 1.0
   },
   "lookback_days": 183,

@@ -7,8 +7,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from eu_monitor.config import load_config, validate_config
-from eu_monitor.deep_scan import _discovered_url, _page_key, build_page_tasks, run_deep_scan
-from eu_monitor.feeds import FeedItem, ParseResult, html_to_article_content, html_to_article_text
+from eu_monitor.deep_scan import _page_key, build_page_tasks, run_deep_scan
+from eu_monitor.feeds import FeedItem, ParseResult, html_to_article_text
 from eu_monitor.http import FetchResult, SourceFetchError
 from eu_monitor.easy_read import DOCX_NAME, build_easy_read_docx, inspect_docx
 from eu_monitor.pipeline import run_pipeline
@@ -56,6 +56,9 @@ LINK_PAGE_HTML = b"""<!doctype html><html><head><title>Council update</title></h
 <p><a href="/en/press/third-official-page/">Third Council update</a></p>
 <p><a href="https://evil.example/offsite">External link</a></p>
 <p><a href="/en/press/download.pdf">PDF download</a></p>
+<p><a href="/en/press/image.avif">Image</a></p>
+<p><a href="/en/press/report.pdf/@@download/file">PDF file download</a></p>
+<p><a href="/en/advanced-search?q=power sector">Search with spaces</a></p>
 </main><footer>Footer text</footer></body></html>"""
 
 
@@ -69,10 +72,6 @@ def settings(**overrides):
         "max_quotes_per_query": 3,
         "include_history": False,
         "history_max_urls": 100,
-        "discover_article_links": False,
-        "max_discovered_links_per_page": 25,
-        "max_discovered_tasks_per_run": 600,
-        "max_stored_backlog_tasks": 2000,
         "min_seconds_between_host_fetches": 0.0,
     }
     deep.update(overrides)
@@ -207,117 +206,89 @@ class DeepScanTests(unittest.TestCase):
             self.assertEqual(statuses[-1]["id"], "deep_scan")
             self.assertEqual(statuses[-1]["status"], "ok")
 
-    def test_article_link_extraction_uses_text_scope_and_allowlist(self):
-        text, scope, links = html_to_article_content(LINK_PAGE_HTML.decode("utf-8"))
-        self.assertEqual(scope, "main_or_article")
-        self.assertGreaterEqual(len(text), 80)
-        hrefs = [link["href"] for link in links]
-        self.assertIn("/en/press/second-official-page/", hrefs)
-        self.assertIn("/en/press/third-official-page/", hrefs)
-        self.assertNotIn("/navigation", hrefs)
-        allowed = set(SOURCE["allowed_item_hosts"])
-        self.assertEqual(
-            _discovered_url("/en/press/second-official-page/#section", URL, allowed),
-            SECOND_URL,
-        )
-        self.assertIsNone(_discovered_url("https://evil.example/offsite", URL, allowed))
-        self.assertIsNone(_discovered_url("https://www.consilium.europa.eu@evil.example/offsite", URL, allowed))
 
-    def test_discovers_only_same_host_article_links_and_keeps_body_matches_in_review(self):
+
+
+
+    def test_article_links_are_not_followed_and_legacy_backlog_is_retained(self):
         with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            storage = Storage(root / "data")
+            storage.state["deep_scan"] = {
+                "cursor": "page:council_press:removed-crawler-cursor",
+                "discovered_backlog": [{"url": SECOND_URL, "source_id": "council_press"}],
+            }
+            storage.save_state()
             summary, statuses, storage = self.direct_run(
-                Path(temporary),
-                config(include_history=True, discover_article_links=True),
+                root,
+                config(include_history=True),
                 feed_cache(item()),
-                html_by_url={URL: LINK_PAGE_HTML, SECOND_URL: PAGE_HTML, THIRD_URL: PAGE_HTML},
+                html=LINK_PAGE_HTML,
             )
             self.assertEqual(summary["status"], "complete", statuses)
-            self.assertEqual(summary["attempted_pages"], 3)
-            self.assertEqual(summary["successful_pages"], 3)
-            self.assertEqual(summary["discovered_tasks"], 2)
-            self.assertEqual(summary["discovered_link_tasks"], 2)
-            self.assertEqual(summary["discovered_non_html_links"], 1)
-            self.assertEqual(summary["discovered_backlog_tasks"], 0)
+            self.assertEqual(summary["attempted_pages"], 1)
+            self.assertEqual(summary["successful_pages"], 1)
+            self.assertEqual(summary["recursive_discovery"], "disabled")
+            self.assertEqual(summary["legacy_backlog_entries_excluded"], 1)
             attempted_urls = {
                 status.get("url") for status in statuses
                 if str(status.get("id", "")).startswith("page:") and status.get("url")
             }
-            self.assertEqual(attempted_urls, {URL, SECOND_URL, THIRD_URL})
-            self.assertNotIn("https://evil.example/offsite", attempted_urls)
-            records = storage.all_records("review")
-            self.assertEqual(len(records), 2)
-            self.assertEqual({record["item"]["url"] for record in records}, {SECOND_URL, THIRD_URL})
-            for record in records:
-                self.assertEqual(record["record_type"], "page_candidate_review")
-                self.assertEqual(record["item"]["discovery"]["from_url"], URL)
-                self.assertIn("publication_date_missing_or_unparsed", record["reasons"])
-                self.assertEqual(record["numbers"], [])
+            self.assertEqual(attempted_urls, {URL})
+            self.assertNotIn(SECOND_URL, attempted_urls)
+            self.assertNotIn(THIRD_URL, attempted_urls)
+            self.assertNotIn("discovered_backlog", storage.state["deep_scan"])
+            self.assertEqual(len(storage.state["deep_scan"]["legacy_discovered_backlog_excluded"]), 1)
+            disabled = next(status for status in statuses if status["id"] == "deep_scan_discovery")
+            self.assertEqual(disabled["status"], "disabled")
+            self.assertIn("direct feed-history URLs only", disabled["detail"])
 
-    def test_bounded_second_level_discovery_preserves_depth_and_stops_at_cap(self):
-        fourth = "https://www.consilium.europa.eu/en/press/fourth-official-page/"
-        fifth = "https://www.consilium.europa.eu/en/press/fifth-official-page/"
-        second_html = b"""<html><body><main><p>Routine second-level update with enough readable article text for this fixture.</p>
-<p><a href="/en/press/fourth-official-page/">Fourth update</a></p></main></body></html>"""
-        fourth_html = b"""<html><body><main><p>Routine fourth-level update with enough readable article text for this fixture.</p>
-<p><a href="/en/press/fifth-official-page/">Must not be followed at depth two</a></p></main></body></html>"""
+    def test_legacy_discovered_history_is_excluded_before_history_cap(self):
         with tempfile.TemporaryDirectory() as temporary:
-            summary, statuses, storage = self.direct_run(
-                Path(temporary),
-                config(
-                    include_history=True,
-                    discover_article_links=True,
-                    max_discovery_depth=2,
-                ),
-                feed_cache(item()),
-                html_by_url={
-                    URL: LINK_PAGE_HTML,
-                    SECOND_URL: second_html,
-                    THIRD_URL: NO_MATCH_HTML,
-                    fourth: fourth_html,
-                    fifth: NO_MATCH_HTML,
+            storage = Storage(Path(temporary) / "data")
+            direct = {
+                "feed_item_version_id": "direct",
+                "source": {"id": "council_press"},
+                "item": {
+                    "item_id": "direct",
+                    "title": "Direct feed history",
+                    "url": SECOND_URL,
+                    "publication_date_raw": isoformat(NOW),
                 },
+                "fields": {"title": "Direct feed history", "summary": "Direct"},
+                "ingest": {"run_id": "run-1"},
+            }
+            legacy = {
+                "feed_item_version_id": "legacy",
+                "source": {"id": "council_press"},
+                "item": {
+                    "item_id": "legacy",
+                    "title": "Crawler-era link",
+                    "url": THIRD_URL,
+                    "content_type": "official_linked_page",
+                    "discovery": {"from_url": URL},
+                    "publication_date_raw": isoformat(NOW),
+                },
+                "metadata": {"discovered_from": URL},
+                "fields": {"title": "Crawler-era link", "summary": "Legacy"},
+                "ingest": {"run_id": "run-9"},
+            }
+            self.assertTrue(storage.append_feed_item(direct))
+            self.assertTrue(storage.append_feed_item(legacy))
+            audit = {}
+            tasks = build_page_tasks(
+                config=config(include_history=True, history_max_urls=1),
+                storage=storage,
+                feed_cache={},
+                source_order=[SOURCE],
+                start=NOW - timedelta(days=1),
+                audit=audit,
             )
-            self.assertEqual(summary["attempted_pages"], 4)
-            self.assertEqual(summary["successful_pages"], 4)
-            self.assertEqual(summary["discovered_tasks"], 3)
-            self.assertEqual(summary["tasks_total"], 4)
-            self.assertEqual(summary["max_discovery_depth"], 2)
-            self.assertEqual(summary["discovery_depth_links_not_followed"], 1)
-            self.assertEqual(summary["status"], "incomplete")
-            depth_status = next(
-                status for status in statuses
-                if status.get("url") == fourth and str(status.get("id", "")).startswith("page:")
-            )
-            self.assertEqual(depth_status["status"], "incomplete")
-            self.assertIn("NOT SCANNED", depth_status["detail"])
-            self.assertEqual(statuses[-1]["status"], "incomplete")
-            inventory = storage.all_feed_items()
-            self.assertEqual(len(inventory), 3)
-            self.assertEqual(sorted(record["metadata"]["depth"] for record in inventory), [1, 1, 2])
-            self.assertNotIn(fifth, {record["item"]["url"] for record in inventory})
-
-    def test_discovery_cap_omissions_are_incomplete_and_visible(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            summary, statuses, _ = self.direct_run(
-                Path(temporary),
-                config(
-                    include_history=True,
-                    discover_article_links=True,
-                    max_discovered_links_per_page=1,
-                ),
-                feed_cache(item()),
-                html_by_url={URL: LINK_PAGE_HTML, SECOND_URL: PAGE_HTML},
-            )
-            self.assertEqual(summary["discovered_tasks"], 1)
-            self.assertEqual(summary["discovery_links_not_followed"], 1)
-            self.assertEqual(summary["status"], "incomplete")
-            parent_status = next(
-                item for item in statuses
-                if item.get("url") == URL and str(item.get("id", "")).startswith("page:")
-            )
-            self.assertEqual(parent_status["status"], "incomplete")
-            self.assertIn("NOT SCANNED", parent_status["detail"])
-            self.assertEqual(statuses[-1]["status"], "incomplete")
+            self.assertEqual([task["url"] for task in tasks], [SECOND_URL])
+            self.assertEqual(audit["history_urls_omitted"], 0)
+            self.assertEqual(audit["legacy_discovered_urls_excluded"], 1)
+            self.assertEqual(audit["legacy_discovered_url_sample"], [THIRD_URL])
+            self.assertEqual(len(storage.all_feed_items()), 2)
 
     def test_overlong_page_quote_is_not_silently_dropped(self):
         long_sentence = "The Rule of Law Report " + ("context " * 400) + "was discussed."
@@ -403,34 +374,6 @@ class DeepScanTests(unittest.TestCase):
             page_status = next(item for item in second_statuses if item["id"].startswith("page:"))
             self.assertEqual(page_status["url"], SECOND_URL)
 
-    def test_discovered_backlog_survives_page_limit_and_resumes(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            config_value = config(max_pages_per_run=1, include_history=True, discover_article_links=True)
-            cache = feed_cache(item())
-            first, _, storage = self.direct_run(
-                root, config_value, cache, html=LINK_PAGE_HTML,
-            )
-            self.assertTrue(first["page_limit_exhausted"])
-            self.assertEqual(first["attempted_pages"], 1)
-            self.assertEqual(first["discovered_tasks"], 2)
-            self.assertEqual(first["deferred_pages"], 2)
-            self.assertEqual(first["discovered_backlog_tasks"], 2)
-            self.assertEqual(len(storage.state["deep_scan"]["discovered_backlog"]), 2)
-
-            second, second_statuses, storage = self.direct_run(
-                root, config_value, cache, html=NO_MATCH_HTML, run_id="second-run",
-            )
-            self.assertEqual(second["attempted_pages"], 1)
-            self.assertEqual(second["stored_backlog_tasks"], 2)
-            self.assertEqual(second["discovered_backlog_tasks"], 1)
-            self.assertEqual(second["deferred_pages"], 2)
-            page_status = next(
-                status for status in second_statuses
-                if str(status.get("id", "")).startswith("page:")
-            )
-            self.assertIn(page_status["url"], {SECOND_URL, THIRD_URL})
-            self.assertEqual(len(storage.state["deep_scan"]["discovered_backlog"]), 1)
 
     def test_host_rate_limit_uses_deadline_clock(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -693,51 +636,14 @@ class DeepScanTests(unittest.TestCase):
                 for item in statuses
             ))
 
-    def test_failed_discovered_page_is_retried_from_inventory_without_rediscovery(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            config_value = config(include_history=True, discover_article_links=True)
-            cache = feed_cache(item())
-
-            def fail_second(url, **kwargs):
-                if url == SECOND_URL:
-                    raise SourceFetchError("synthetic failure")
-                pages = {URL: LINK_PAGE_HTML, THIRD_URL: NO_MATCH_HTML}
-                return fetched(pages.get(url, NO_MATCH_HTML), url)
-
-            first, _, storage = self.direct_run(
-                root, config_value, cache, fetcher=fail_second, run_id="first-run"
-            )
-            self.assertEqual(first["failed_pages"], 1)
-            self.assertEqual(first["retry_backlog_tasks"], 1)
-            self.assertEqual(first["discovered_backlog_tasks"], 1)
-            self.assertEqual(first["new_discovered_inventory_items"], 2)
-            self.assertEqual(len(storage.all_feed_items()), 2)
-
-            second, second_statuses, storage = self.direct_run(
-                root,
-                config_value,
-                cache,
-                html_by_url={URL: LINK_PAGE_HTML, SECOND_URL: PAGE_HTML, THIRD_URL: NO_MATCH_HTML},
-                run_id="second-run",
-            )
-            attempted_urls = [
-                item["url"] for item in second_statuses
-                if str(item.get("id", "")).startswith("page:") and item.get("url")
-            ]
-            self.assertEqual(attempted_urls.count(SECOND_URL), 1)
-            self.assertEqual(attempted_urls.count(THIRD_URL), 1)
-            self.assertEqual(second["new_discovered_inventory_items"], 0)
-            self.assertEqual(second["discovered_tasks"], 0)
-            self.assertEqual(second["retry_backlog_tasks"], 0)
-            self.assertEqual(len(storage.all_feed_items()), 2)
 
     def test_production_config_and_invalid_deep_scan_limits(self):
         production = load_config(ROOT / "config")
         self.assertTrue(production["settings"]["deep_scan"]["enabled"])
         self.assertEqual(production["settings"]["deep_scan"]["max_pages_per_run"], 2000)
         self.assertEqual(production["settings"]["deep_scan"]["history_max_urls"], 20000)
-        self.assertTrue(production["settings"]["deep_scan"]["discover_article_links"])
+        self.assertNotIn("discover_article_links", production["settings"]["deep_scan"])
+        self.assertNotIn("max_discovery_depth", production["settings"]["deep_scan"])
         self.assertEqual(production["settings"]["deep_scan"]["min_seconds_between_host_fetches"], 1.0)
         self.assertEqual(production["settings"]["openalex"]["per_page"], 100)
         self.assertEqual(production["settings"]["openalex"]["max_pages"], 20)
@@ -755,20 +661,12 @@ class DeepScanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "smaller than"):
             validate_config(invalid)
         invalid = copy.deepcopy(production)
-        invalid["settings"]["deep_scan"]["discover_article_links"] = "yes"
-        with self.assertRaisesRegex(ValueError, "discover_article_links"):
-            validate_config(invalid)
-        invalid = copy.deepcopy(production)
-        invalid["settings"]["deep_scan"]["include_history"] = False
-        with self.assertRaisesRegex(ValueError, "requires include_history"):
+        invalid["settings"]["deep_scan"]["include_history"] = "yes"
+        with self.assertRaisesRegex(ValueError, "include_history"):
             validate_config(invalid)
         invalid = copy.deepcopy(production)
         invalid["settings"]["deep_scan"]["min_seconds_between_host_fetches"] = -1
         with self.assertRaisesRegex(ValueError, "min_seconds_between_host_fetches"):
-            validate_config(invalid)
-        invalid = copy.deepcopy(production)
-        invalid["settings"]["deep_scan"]["max_stored_backlog_tasks"] = 0
-        with self.assertRaisesRegex(ValueError, "max_stored_backlog_tasks"):
             validate_config(invalid)
 
     def test_end_to_end_offline_run_accumulates_without_duplicates(self):

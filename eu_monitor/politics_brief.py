@@ -242,7 +242,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         "",
         "Review entries remain visible with their reasons. An abstract-only, cross-field, cross-sentence, or official-page body-only match is not silently promoted. Complete normalized feed fields, exact page excerpts, hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files. Complete page text is not copied into JSONL.",
         "",
-        "The append-only feed-item inventory keeps unmatched and same-host discovered official items available for later rotating page scans. Inventory inclusion means only that an item was observed, not that it matched a query or was independently verified.",
+        "The append-only feed-item inventory keeps unmatched feed items and crawler-era records. Only current feed URLs and direct feed-history URLs are reused for rotating page scans; legacy linked-only records are retained but excluded. Inventory inclusion means only that an item was observed, not that it matched a query or was independently verified.",
         "",
         "## Latest run at a glance",
         "",
@@ -267,8 +267,8 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
     if deep:
         lines.extend([
             f"- **Official-page deep scan:** {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, NOT SCANNED {_md(deep.get('deferred_pages'), '0')}.",
-            f"- **Deep-scan tasks:** {_md(deep.get('current_feed_tasks'), '0')} current-feed and {_md(deep.get('history_tasks'), '0')} append-only history; **history URLs omitted at cap:** {_md(deep.get('history_urls_omitted'), '0')}; **body-only candidates:** {_md(deep.get('body_only_candidates'), '0')}; **new review records:** {_md(deep.get('new_review_records'), '0')}.",
-            f"- **Discovery and politeness:** {_md(deep.get('discovered_tasks'), '0')} newly queued, {_md(deep.get('discovered_backlog_tasks'), '0')} saved backlog, {_md(deep.get('retry_backlog_tasks'), '0')} retries, {_md(deep.get('discovery_links_not_followed'), '0')} eligible links not followed at caps; **per-host wait:** {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds.",
+            f"- **Deep-scan tasks:** {_md(deep.get('current_feed_tasks'), '0')} current-feed and {_md(deep.get('history_tasks'), '0')} direct feed-history; **history URLs omitted at cap:** {_md(deep.get('history_urls_omitted'), '0')}; **body-only candidates:** {_md(deep.get('body_only_candidates'), '0')}; **new review records:** {_md(deep.get('new_review_records'), '0')}.",
+            f"- **Page scope:** {_md(deep.get('page_scope'), 'not recorded')}. **Legacy discovered URLs excluded:** {_md(deep.get('legacy_discovered_urls_excluded'), '0')}; **legacy backlog entries excluded:** {_md(deep.get('legacy_backlog_entries_excluded'), '0')}; **per-host wait:** {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds. No links are followed.",
             "",
         ])
     lines.extend([
@@ -297,7 +297,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         deep = summary.get("deep_scan") or (summary.get("rotation") or {}).get("deep_scan") or {}
         if deep:
             lines.extend([
-                f"Official-page scan: {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, deferred {_md(deep.get('deferred_pages'), '0')}; history-cap omissions {_md(deep.get('history_urls_omitted'), '0')}; discovered {_md(deep.get('discovered_tasks'), '0')}, backlog {_md(deep.get('discovered_backlog_tasks'), '0')}, retry {_md(deep.get('retry_backlog_tasks'), '0')}; rate-limit wait {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds.",
+                f"Official-page scan: {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, deferred {_md(deep.get('deferred_pages'), '0')}; history-cap omissions {_md(deep.get('history_urls_omitted'), '0')}; scope {_md(deep.get('page_scope'), 'not recorded')}; legacy discovered URLs excluded {_md(deep.get('legacy_discovered_urls_excluded'), '0')}; rate-limit wait {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds.",
                 "",
             ])
         gaps = [item for item in run_statuses if _is_gap(item)]
@@ -372,9 +372,9 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         "latest_deep_scan": {
             key: latest_deep.get(key)
             for key in (
-                "status", "tasks_total", "attempted_pages", "successful_pages",
-                "skipped_pages", "failed_pages", "deferred_pages", "history_urls_omitted", "discovered_tasks",
-                "discovered_backlog_tasks", "retry_backlog_tasks", "discovery_links_not_followed",
+                "status", "page_scope", "recursive_discovery", "tasks_total", "attempted_pages", "successful_pages",
+                "skipped_pages", "failed_pages", "deferred_pages", "history_urls_omitted",
+                "legacy_discovered_urls_excluded", "legacy_backlog_entries_excluded",
                 "rate_limit_wait_seconds", "elapsed_seconds", "budget_exhausted",
             )
             if key in latest_deep

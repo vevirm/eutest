@@ -84,14 +84,12 @@ class ConfigTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "At least one source"):
             validate_config(config)
 
-    def test_recursive_discovery_and_storage_limits_are_validated(self):
+    def test_simplified_page_scope_and_storage_limits_are_validated(self):
         production = load_config(ROOT / "config")
         self.assertEqual(production["settings"]["storage_max_jsonl_bytes"], 40_000_000)
-        self.assertEqual(production["settings"]["deep_scan"]["max_discovery_depth"], 2)
-        self.assertTrue(production["settings"]["deep_scan"]["discover_from_history"])
-        production["settings"]["deep_scan"]["discover_article_links"] = False
-        with self.assertRaisesRegex(ValueError, "Recursive or history discovery"):
-            validate_config(production)
+        self.assertNotIn("discover_article_links", production["settings"]["deep_scan"])
+        self.assertNotIn("max_discovery_depth", production["settings"]["deep_scan"])
+        self.assertNotIn("max_stored_backlog_tasks", production["settings"]["deep_scan"])
 
         invalid_storage = load_config(ROOT / "config")
         invalid_storage["settings"]["storage_max_jsonl_bytes"] = 50_000_000

@@ -503,7 +503,8 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
     builder.bullet("NOT SCANNED, PARTIAL, ERROR, and DISABLED entries remain in the run history. They are not successful checks.")
     builder.bullet("OpenAlex entries are metadata-only. No publisher full text was retrieved through OpenAlex, and no paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used.")
     builder.bullet("Official-page review entries contain exact excerpts from automatically normalized HTML/XHTML page text. They are not complete-page copies, independent verification, or automatic main findings.")
-    builder.bullet("The feed-item inventory preserves unmatched and discovered official item metadata so later rotating page scans can cover them. Inventory inclusion is not a relevance finding.")
+    builder.bullet("The feed-item inventory preserves unmatched feed items and crawler-era records. Only current feed URLs and direct feed-history URLs are page-scan candidates; legacy discovered records are retained but excluded. Inventory inclusion is not a relevance finding.")
+    builder.bullet("Recursive link discovery is disabled. A complete run means the simplified, explicitly listed scope finished, not that all linked pages or the whole EU web presence were covered.")
     builder.bullet("This is a compact cumulative index, not a replacement for the complete JSONL and Markdown evidence. Use Word's Navigation Pane to jump between headings.")
 
     builder.heading("Latest run at a glance", 1)
@@ -532,7 +533,8 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
         ["Page attempts / read",  f"{_text(deep.get('attempted_pages'), '0')} / {_text(deep.get('successful_pages'), '0')}"],
         ["Page skipped / failed / deferred", f"{_text(deep.get('skipped_pages'), '0')} / {_text(deep.get('failed_pages'), '0')} / {_text(deep.get('deferred_pages'), '0')}"],
         ["History URLs omitted at cap", _text(deep.get("history_urls_omitted"), "0")],
-        ["Discovered / saved backlog / retry", f"{_text(deep.get('discovered_tasks'), '0')} / {_text(deep.get('discovered_backlog_tasks'), '0')} / {_text(deep.get('retry_backlog_tasks'), '0')}"],
+        ["Page scope", _text(deep.get("page_scope"), "not recorded")],
+        ["Legacy discovered URLs / backlog excluded", f"{_text(deep.get('legacy_discovered_urls_excluded'), '0')} / {_text(deep.get('legacy_backlog_entries_excluded'), '0')}"],
         ["Per-host rate-limit wait seconds", _text(deep.get("rate_limit_wait_seconds"), "0")],
     ]
     builder.table(["Measure", "Result"], summary_rows, [3000, 6500], font_size=19)
@@ -573,8 +575,9 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
                     f"read {_text(deep.get('successful_pages'), '0')}, skipped {_text(deep.get('skipped_pages'), '0')}, "
                     f"failed {_text(deep.get('failed_pages'), '0')}, deferred {_text(deep.get('deferred_pages'), '0')}; "
                     f"history-cap omissions {_text(deep.get('history_urls_omitted'), '0')}; "
-                    f"discovered {_text(deep.get('discovered_tasks'), '0')}, backlog {_text(deep.get('discovered_backlog_tasks'), '0')}, "
-                    f"retry {_text(deep.get('retry_backlog_tasks'), '0')}; rate-limit wait {_text(deep.get('rate_limit_wait_seconds'), '0')} seconds."
+                    f"scope {_text(deep.get('page_scope'), 'not recorded')}; "
+                    f"legacy discovered URLs excluded {_text(deep.get('legacy_discovered_urls_excluded'), '0')}; "
+                    f"rate-limit wait {_text(deep.get('rate_limit_wait_seconds'), '0')} seconds."
                 ),
                 size=17,
                 color="595959",
@@ -650,9 +653,9 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
         "latest_deep_scan": {
             key: latest_deep.get(key)
             for key in (
-                "status", "tasks_total", "attempted_pages", "successful_pages",
-                "skipped_pages", "failed_pages", "deferred_pages", "history_urls_omitted", "discovered_tasks",
-                "discovered_backlog_tasks", "retry_backlog_tasks", "discovery_links_not_followed",
+                "status", "page_scope", "recursive_discovery", "tasks_total", "attempted_pages", "successful_pages",
+                "skipped_pages", "failed_pages", "deferred_pages", "history_urls_omitted",
+                "legacy_discovered_urls_excluded", "legacy_backlog_entries_excluded",
                 "rate_limit_wait_seconds", "elapsed_seconds", "budget_exhausted",
             )
             if key in latest_deep

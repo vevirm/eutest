@@ -3,7 +3,7 @@
 The hard part is recall with precision. This repository therefore separates **candidate discovery** from **local inclusion**:
 
 1. An official feed or OpenAlex supplies candidates.
-2. The official-page phase reads bounded current, historical, and same-host discovered HTML/XHTML pages and can supply body-only candidates.
+2. The official-page phase reads bounded current-feed and direct feed-history HTML/XHTML pages and can supply body-only candidates. It does not follow links.
 3. Local exact phrase rules decide whether the candidate has inspectable evidence.
 4. Ambiguity goes to review instead of being resolved by a model.
 
@@ -108,7 +108,7 @@ These fixtures are in `tests/fixtures/` and are replayed by `tests/test_pipeline
 6. **Separate concepts.** Do not combine careers, foresight, research infrastructure, and open science merely because they occur in one report.
 7. **Add local rules and references.** Update `required_groups`, the candidate `openalex.search`, `rationale`, and `references[].validation` in `config/queries.json`.
 8. **Run validation and tests twice.** The second identical run must not duplicate records.
-9. **Validate live.** Inspect the first live collector and official-page statuses, discovery omissions, and review queue before trusting the query.
+9. **Validate live.** Inspect the first live collector and official-page statuses, direct-history omissions, the disabled recursive-discovery boundary, and the review queue before trusting the query.
 
 The project allows at most five `AND`/`OR`/`NOT` operators in one OpenAlex search. This is a **project limit**, not an OpenAlex hard maximum; OpenAlex documents a lower-rate tier for broader Boolean searches. Split broad concepts into separate queries rather than weakening local evidence rules.
 
@@ -148,7 +148,7 @@ python -m scripts.easy_read_docx --data-dir /tmp/eu-monitor-query-check/data --o
 python -m scripts.politics_brief --data-dir /tmp/eu-monitor-query-check/data --output-dir /tmp/eu-monitor-query-check/output --now 2026-12-30T10:00:00Z
 ```
 
-Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **124 offline tests**.
+Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **120 offline tests**.
 
 ## 8. Known false-negative risks
 
@@ -156,8 +156,8 @@ Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politi
 - English-only configuration misses non-English publications.
 - The rolling 183-day lookback can still miss high-volume results when a single day exceeds the 2,000-work leaf-slice capacity or the 20-minute budget stops collection. These cases remain **TRUNCATED**/**PARTIAL** or **NOT SCANNED**. RSS feeds may expose only recent items and cannot backfill the whole window.
 - Feed coverage depends on what each publisher includes in RSS/Atom.
-- Earlier versions did not inventory every unmatched feed item. The first coverage run can therefore use current feeds and previously stored evidence, but cannot reconstruct official items that earlier runs never saved. The append-only inventory and discovery backlog build broader page history over subsequent runs.
-- Official-page scanning reads explicit HTML/XHTML only, up to 8,000,000 bytes per response. Recursive same-host discovery is limited to depth 2, 25 links per page, 5,000 per run, and 5,000 saved backlog tasks. Page/history/discovery caps, per-host waiting, evidence limits, and the collection deadline can leave pages or links unattempted. Skips, cap omissions, and deferrals are labeled **NOT SCANNED** and make the run incomplete. The history ceiling selects the newest eligible unique URLs first and reports older omitted URLs with a sample; it is not a comprehensive historical backfill.
+- Earlier versions did not inventory every unmatched feed item. The simplified monitor can use current feeds and previously stored direct feed evidence, but cannot reconstruct official items that earlier runs never saved. Legacy crawler-era records remain preserved but excluded from page tasks.
+- Official-page scanning reads explicit HTML/XHTML only, up to 8,000,000 bytes per response, and never follows article links. Page/direct-history caps, per-host waiting, evidence limits, and the collection deadline can leave in-scope pages unattempted. Skips, cap omissions, and deferrals are labeled **NOT SCANNED** and make the run incomplete. The history ceiling selects the newest eligible unique direct feed URLs first and reports older omitted URLs with a sample; it is not a comprehensive historical backfill. Linked-only pages are outside scope and recursive discovery is marked `disabled`.
 - Conservative numeric and context rules intentionally reject some true but ambiguous matches.
 
 A quiet or green run is not proof that nothing relevant was published.
