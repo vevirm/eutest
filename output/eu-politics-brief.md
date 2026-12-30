@@ -1,34 +1,124 @@
 # EU politics reading brief
 
-Generated: 2026-12-30T14:22:42Z | Latest run: `20261230T141913Z`
+Generated: 2026-12-30T16:40:42Z | Latest run: `20261230T163459Z`
 
-> **Latest reported status: COMPLETE.** This means attempted collectors finished without a reported failure or truncation; it is not a guarantee of comprehensive coverage.
+> **Latest reported status: INCOMPLETE OR UNKNOWN.** Treat this brief as partial. Deferred, disabled, failed, and truncated work is not a successful scan.
 
 ## How to read this brief
 
 This is a **cumulative, extractive reading aid** for a general reader. It keeps all stored main findings and review records, including earlier runs and NOT SCANNED gaps. It does not call an LLM and does not invent facts, context, numbers, or relevance.
 
-The **In plain language** label explains how to read an entry. The blockquotes are exact normalized source or metadata excerpts, not model-written summaries. OpenAlex abstracts are labeled as abstract metadata, never publisher full text. Official feed summaries are not full article text.
+The **In plain language** label explains how to read an entry. The blockquotes are exact normalized source or metadata excerpts, not model-written summaries. OpenAlex abstracts are labeled as abstract metadata, never publisher full text. Official feed summaries are not full article text. Official-page entries are exact extracts from automatically normalized page text, not complete-page copies.
 
-Review entries remain visible with their reasons. An abstract-only or cross-field match is not silently promoted. Complete normalized fields, hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files.
+Review entries remain visible with their reasons. An abstract-only, cross-field, cross-sentence, or official-page body-only match is not silently promoted. Complete normalized feed fields, exact page excerpts, hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files. Complete page text is not copied into JSONL.
+
+The append-only feed-item inventory keeps unmatched and same-host discovered official items available for later rotating page scans. Inventory inclusion means only that an item was observed, not that it matched a query or was independently verified.
 
 ## Latest run at a glance
 
-- **Run ID:** `20261230T141913Z`; **status:** `complete`.
-- **Started:** 2026-12-30T14:19:13Z; **completed:** 2026-12-30T14:22:40Z.
-- **New main records:** 6; **new review records:** 9.
-- **All stored main records:** 860; **all stored review records:** 6586.
-- **Collection seconds:** 206.681; **budget exhausted:** False.
+- **Run ID:** `20261230T163459Z`; **status:** `incomplete`.
+- **Started:** 2026-12-30T16:34:59Z; **completed:** 2026-12-30T16:40:39Z.
+- **New main records:** 0; **new review records:** 101.
+- **All stored main records:** 860; **all stored review records:** 6687.
+- **Feed-item inventory:** 234 versions and 234 distinct URLs; **new versions this run:** 234.
+- **Collection seconds:** 339.354; **budget exhausted:** False.
+
+- **Official-page deep scan:** incomplete; attempted 234, read 171, skipped 3, failed 60, NOT SCANNED 0.
+- **Deep-scan tasks:** 112 current-feed and 0 append-only history; **history URLs omitted at cap:** 0; **body-only candidates:** 101; **new review records:** 101.
+- **Discovery and politeness:** 122 newly queued, 6 saved backlog, 6 retries, 0 eligible links not followed at caps; **per-host wait:** 16.544 seconds.
 
 ## Run and coverage history
 
 Every run found in append-only status history is included. Successful collector outcomes are summarized; every non-ok status is repeated with its detail.
+
+### Run `20261230T163459Z`: incomplete
+
+New main: 0 | New review: 101 | Started: 2026-12-30T16:34:59Z | Completed: 2026-12-30T16:40:39Z
+
+Collector outcomes: disabled=6, error=60, incomplete=1, ok=415, skipped=3
+
+New feed-item inventory versions: 234 | Inventory versions first ingested in this run: 234
+
+Official-page scan: incomplete; attempted 234, read 171, skipped 3, failed 60, deferred 0; history-cap omissions 0; discovered 122, backlog 6, retry 6; rate-limit wait 16.544 seconds.
+
+- **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
+- **DISABLED, coverage gap:** `eurostat_statistics_update` [disabled]. Catalogue RSS opened successfully, but it covers dataset updates rather than general policy news; disabled by default
+- **DISABLED, coverage gap:** `cordis` [disabled]. CORDIS documents RSS/XML/CSV/JSON/SPARQL services; exact current feed URL is not verified, so disabled
+- **DISABLED, coverage gap:** `cellar` [disabled]. Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper
+- **NOT SCANNED:** `page:commission_presscorner:271ec1fabc6a70dc9019772f` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:541bc6168522af2ec2345917` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49336/
+- **NOT SCANNED:** `page:council_press:7f39189ae4d717c9c1e3b835` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/
+- **NOT SCANNED:** `page:commission_presscorner:05bb2454bde8ff1ce9a2058c` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:fbc2094a833487b796c207a7` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49337/
+- **NOT SCANNED:** `page:council_press:0f5531f6c047fa072cee70ba` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-russia-s-destabilising-activities/
+- **NOT SCANNED:** `page:commission_presscorner:71c06b73467554dd239b307d` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:32da2250b877524788ec075e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261216IPR49430/
+- **NOT SCANNED:** `page:council_press:192a9387880e0310eb738010` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/
+- **NOT SCANNED:** `page:europol_news:4e5020e6a4edfcecd5e7a607` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 145 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:63145e989836d3f0c5f022aa` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:319a26d39f23972c13a8b885` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261204IPR49240/
+- **NOT SCANNED:** `page:council_press:15cf0259a0a0baae6f5d68a1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-the-situation-in-the-democratic-republic-of-the-congo/
+- **NOT SCANNED:** `page:ecb_press:8c35ab384cf793a4cd2f19e8` [skipped]. NOT SCANNED: official item returned application/pdf; the page scanner reads explicit HTML/XHTML responses only
+- **NOT SCANNED:** `page:commission_presscorner:c79297a33965b0beeac124f8` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:658215ff0bf2af826092eb4e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49324/
+- **NOT SCANNED:** `page:council_press:c4d7853e6c20b76b4d95f789` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/22/yemen-eu-27-statement-on-the-humanitarian-situation/
+- **NOT SCANNED:** `page:edps_news:be5a4c0d419cef5e9e2b786f` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 159 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:1f305797f9952022b3544368` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:e8494950627d462aa3a811e4` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261216IPR49438/
+- **NOT SCANNED:** `page:council_press:2dc31d14f1b2f6444118dade` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/
+- **NOT SCANNED:** `page:commission_presscorner:6e30cea87648ede9ba9d0b52` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:ada0d2845b19e435513cf176` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261214IPR49385/
+- **NOT SCANNED:** `page:council_press:70686768d99d1540a1889f31` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/council-approves-eu-uk-fishing-deal-for-2027/
+- **NOT SCANNED:** `page:commission_presscorner:b7fb8a809bc99f36cd17c1aa` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:d1107839369502f5732db136` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49335/
+- **NOT SCANNED:** `page:council_press:a672d5684510c8dfa52e5241` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-albania-provisionally-close-negotiations-on-trans-european-networks/
+- **NOT SCANNED:** `page:commission_presscorner:ad100861fbff2dd1d33d1906` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:61566ec8ca19706f2e1f38b9` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49329/
+- **NOT SCANNED:** `page:council_press:cd22f378c0e2bb867a84fd3e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/guatemala-council-upholds-restrictive-measures-for-another-year/
+- **NOT SCANNED:** `page:edps_news:87e4784fc759d839e8a62280` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 170 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:03544da3099dcbeaafe3f470` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:4965a77c1810f917132f3f4d` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49323/
+- **NOT SCANNED:** `page:council_press:7c312e97c4bb5f41f0531814` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/european-peace-facility-council-adopts-20-million-package-to-support-the-army-of-the-republic-of-north-macedonia/
+- **NOT SCANNED:** `page:europol_news:f34e4105e625848762661740` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 199 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:5339d2f2b6c14edeb5f0e635` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49333/
+- **NOT SCANNED:** `page:council_press:d546fe11fdc2d870b2567443` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/
+- **NOT SCANNED:** `page:parliament_press:87d535dd006210e7b213a3df` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49334/
+- **NOT SCANNED:** `page:council_press:4afe1e003db88912240cdce1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/
+- **NOT SCANNED:** `page:parliament_press:a9860a305b20718c6010c643` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49327/
+- **NOT SCANNED:** `page:council_press:54a1a20f7579c738b7cbb7be` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/simplification-council-greenlights-law-to-cut-red-tape-for-small-packaging-producers/
+- **NOT SCANNED:** `page:parliament_press:6d717552e8e39da02e943d66` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49328/
+- **NOT SCANNED:** `page:council_press:fabaf9ca3fb6b15c40153df2` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/
+- **NOT SCANNED:** `page:ecb_press:a6ea598a526f28dc243a4d3e` [skipped]. NOT SCANNED: official item returned application/pdf; the page scanner reads explicit HTML/XHTML responses only
+- **NOT SCANNED:** `page:parliament_press:24ecd84647a1fba0aef11db8` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49332/
+- **NOT SCANNED:** `page:council_press:96117d092a8bd9a8c6141ce0` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/
+- **NOT SCANNED:** `page:parliament_press:fee38779d1f20e9ea0c002aa` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49330/
+- **NOT SCANNED:** `page:council_press:b6a463196f8525e5d43623f0` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/european-council-conclusions-16-december-2026/
+- **NOT SCANNED:** `page:parliament_press:5d06941f19d3f6ecdca545e4` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49331/
+- **NOT SCANNED:** `page:council_press:2324b5c94c0f5314c0cbd94f` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/pablo-hernandez-de-cos-appointed-president-of-the-european-central-bank/
+- **NOT SCANNED:** `page:parliament_press:ff93fa6e9422ebd8040ea5ca` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49322/
+- **NOT SCANNED:** `page:council_press:e8bdf5cb13befe77939d8963` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/eu-priorities-for-2027-competitiveness-resilience-and-affordability/
+- **NOT SCANNED:** `page:parliament_press:81e76556806ddfe4427d1874` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261123IPR49036/
+- **NOT SCANNED:** `page:council_press:3cf50bdbc0c6fd99d7653ba1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/joint-press-release-following-the-eu-india-leaders-meeting/
+- **NOT SCANNED:** `page:parliament_press:c94b8601ab8c22e55f61a674` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261214IPR49384/
+- **NOT SCANNED:** `page:council_press:91c55453625df6582003cd11` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/press-remarks-by-president-antonio-costa-ahead-of-the-eu-india-leaders-meeting/
+- **NOT SCANNED:** `page:eea_press:0beab0a7d6aceb8cea3f29b8` [error]. OFFICIAL PAGE NOT SCANNED: Official page yielded only 81 readable characters; minimum is 200
+- **NOT SCANNED:** `page:eea_press:9622c8597495219c430fe097` [skipped]. NOT SCANNED: official item returned application/pdf; the page scanner reads explicit HTML/XHTML responses only
+- **NOT SCANNED:** `page:eea_press:43fb2635f680935e1e87136f` [error]. OFFICIAL PAGE NOT SCANNED: Response exceeded 3000000 bytes
+- **NOT SCANNED:** `page:eea_press:96b2a1e5b44d4b2f418a56e4` [error]. OFFICIAL PAGE NOT SCANNED: Response exceeded 3000000 bytes
+- **NOT SCANNED:** `page:eea_press:ae705d58381cac0e0e7b6a9d` [error]. OFFICIAL PAGE NOT SCANNED: Response exceeded 3000000 bytes
+- **NOT SCANNED:** `page:eea_press:9fdaad8c8fde3fe355a0687b` [error]. OFFICIAL PAGE NOT SCANNED: Response exceeded 3000000 bytes
+- **NOT SCANNED:** `page:eea_press:3bb1efc1f82b1d24041e6fbd` [error]. OFFICIAL PAGE NOT SCANNED: Response exceeded 3000000 bytes
+- **NOT SCANNED:** `deep_scan` [incomplete]. Official-page phase: attempted=234, read=171, failed=60, skipped non-HTML=3, deferred=0, body-only candidates=101, new review=101, current tasks=112, history tasks=0, history URLs omitted at cap=0, discovered tasks=122, newly queued=122, new discovered inventory=122, saved backlog=6, retry backlog=6, eligible links not followed at configured caps=0, obvious non-HTML links skipped=12, rate-limit wait seconds=16.544. Body-only and cross-sentence matches remain in review. Complete page text was not copied into JSONL. Coverage gap: Failed, skipped, or deferred pages are NOT SCANNED.
 
 ### Run `20261230T141913Z`: complete
 
 New main: 6 | New review: 9 | Started: 2026-12-30T14:19:13Z | Completed: 2026-12-30T14:22:40Z
 
 Collector outcomes: disabled=6, ok=244
+
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
 
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
@@ -43,6 +133,8 @@ New main: 0 | New review: 0 | Started: 2026-12-30T13:25:56Z | Completed: 2026-12
 
 Collector outcomes: disabled=6, ok=82
 
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
+
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
@@ -56,6 +148,8 @@ New main: 572 | New review: 4936 | Started: 2026-12-30T12:59:35Z | Completed: 20
 
 Collector outcomes: disabled=6, ok=82
 
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
+
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
@@ -68,6 +162,8 @@ Collector outcomes: disabled=6, ok=82
 New main: 275 | New review: 1581 | Started: 2026-12-30T12:44:00Z | Completed: 2026-12-30T12:45:27Z
 
 Collector outcomes: disabled=6, incomplete=6, ok=76
+
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
 
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
@@ -88,6 +184,8 @@ New main: 0 | New review: 0 | Started: 2026-12-30T12:21:25Z | Completed: 2026-12
 
 Collector outcomes: disabled=6, ok=50
 
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
+
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Official RSS documentation inspected; direct automated reading was blocked
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Official RSS documentation inspected; direct automated reading was blocked
 - **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
@@ -100,6 +198,8 @@ Collector outcomes: disabled=6, ok=50
 New main: 7 | New review: 60 | Started: 2026-12-30T12:14:13Z | Completed: 2026-12-30T12:14:20Z
 
 Collector outcomes: deferred=14, disabled=4, error=2, ok=50
+
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
 
 - **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
 - **DISABLED, coverage gap:** `eurostat_statistics_update` [disabled]. Catalogue RSS opened successfully, but it covers dataset updates rather than general policy news; disabled by default
@@ -134,7 +234,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `c9aee9be9d257db40c3dadc79bbb8e5a07ca9be717692e2bbfcaa3dfd972f595`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated 2026-12-07. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** fundamental rights.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -150,7 +250,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `f2cecc7774007596b620facf35478a0f441f2aee13e80b0214bfe19766b3ea0c`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated 2026-12-21. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** fundamental rights.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -166,7 +266,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `8c8b50898d27ff4a56446ad989705ab412b8f3b58d0806bbc6d50ef4131b1293`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated 2026-12-21. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** fundamental rights.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -182,7 +282,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `54e2a3efe78bd93f61d86ce29a2355592e9bcc73b2a75206026b1a8af777e5ad`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under EU institutions and citizens with query `institutions_citizens`. It comes from European Parliament and is dated 2026-12-15. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Sakharov Prize.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -198,7 +298,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `c8b0097d24755b41f8f5208e2c29f1d5b1a330f2b320af386b5afdb3c7539ebe`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Foreign policy and sanctions with query `foreign_policy_sanctions`. It comes from Council of the European Union and is dated 2026-12-18. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** EU restrictive measures.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -214,7 +314,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `03447bd279070291c259473a7e579269bf01eadc893727fe71f96a622db0e082`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Migration and asylum with query `migration_asylum`. It comes from European Data Protection Supervisor and is dated 2026-12-21. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** European Border and Coast Guard Agency, Frontex.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -15462,7 +15562,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `f0c8c1d89b8bc1b68bf3a5cc14c9998eb638d34ade9d2c9848301e654992151d`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Enlargement and external action with query `enlargement`. It comes from Council of the European Union and is dated 2026-12-18. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** accession negotiations.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -15478,7 +15578,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `3064ef16f23aed45af528584eb27407102ac94a2e96b35e31c8748884ce8d722`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Enlargement and external action with query `enlargement`. It comes from Council of the European Union and is dated 2026-12-18. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** accession negotiations.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -15686,7 +15786,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `5ea113463c76c4e3d5a5f91dba47ec62c635e6ba44a4ed55a421a274625189e5`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Parliament and is dated 2026-12-15. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Single Market.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -15846,7 +15946,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `91285d3116c2dbd144182ee2aee43f068dd0ae5a17625e82a7020d204e539b65`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Money and budget with query `money_eu_budget`. It comes from European Parliament and is dated 2026-12-14. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** EU budget.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -15862,7 +15962,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `b56c36758f2b0090f7e00ceecb44c696086cb0ecf4d12847bfa064207256596b`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Money and budget with query `money_recovery_and_ukraine`. It comes from European Commission and is dated 2026-12-27. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Recovery and Resilience Facility.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -15878,7 +15978,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `311e9a21d859290c4fe17fd78dcfe776607e53e6d4d47648ba8751da4ea52f35`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Money and budget with query `money_recovery_and_ukraine`. It comes from European Commission and is dated 2026-12-23. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** NextGenerationEU.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -17758,7 +17858,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **Record ID:** `a2c4c25665b690a4366e360f0439d8bf2c6a53861810f44dddf64a33e8eeb13b`; **status:** `source_bound`; **type:** `feed_finding`.
 - **In plain language:** This entry is filed under Security with query `security_defence`. It comes from Council of the European Union and is dated 2026-12-18. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** European Peace Facility.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -18910,9 +19010,2052 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 
 - **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
 
-## Review queue: every stored record (6586)
+## Review queue: every stored record (6687)
 
 Entries are grouped by first ingest run. All stored exact quotes are shown; no record cap or silent review truncation is applied. Complete source fields remain in the linked evidence files.
+
+### Run `20261230T163459Z`: 101 record(s)
+
+### [https://www.eea.europa.eu/en/analysis/indicators/economic-losses-from-climate-related](<https://www.eea.europa.eu/en/analysis/indicators/economic-losses-from-climate-related>)
+
+- **Topic/query:** Civil protection and preparedness / civil_protection_preparedness; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `6e2998d25e11e9346caa1330be042b79dc32ca3d1e938fdd16f663caa04f7f55`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Civil protection and preparedness with query `civil_protection_preparedness`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Union Civil Protection Mechanism.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `ce3fbc5ae5aa487c5f6bed25869d2672d68509bcee8d66bc37db670809409547`.
+
+> Article 6 of the European Union Civil Protection Mechanism (2013, UCPM) requires EU Member States to further develop risk assessments at national or appropriate sub-national level, assess their risk-management capability and further develop and refine disaster-risk-management planning.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `97e7fce991acd4acf521c12ccf3d327a6174ca628176be25ab0c3f79369c7115`.
+
+> 3) ↵ EC, 2021, Commission Staff Working Document — Closing the climate protection gap - Scoping policy and data gaps, SWD(2021) 123 final. ↵ EC and Climate Resilience Dialogue, 2024, Climate Resilience Dialogue Final Report, European Commission, Brussels. ↵ EEA, 2026, Climate resilience in Europe, 2025 - progress and challenges, European Environment Agency, Luxembourg. a b EU, 2013, Decision No 1313/2013/EU of the European Parliament and of the Council of 17 December 2013 on a Union Civil Protection Mechanism, OJ L 347, 20.12.2013, p.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [One of the EEA briefings](<https://www.eea.europa.eu/en/analysis/publications/critical-raw-materials-the-role-of-circularity-in-a-sustainable-and-resilient-europe>)
+
+- **Topic/query:** Consumer rights / consumer_rights; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `8d822d850d8b26588f623daf6b36f5fc3475d70cb68fe94329a6cc06e2ffff48`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Consumer rights with query `consumer_rights`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Right to Repair.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `4dc4175d20367dab1607416a437b669271e50c7c8d1acf7fa884542436c33b56`.
+
+> The ‘right to repair’ directive (Directive (EU) 2024/1799) aims to support this sector and make the repair of goods more attractive to consumers.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [second EEA briefing 'Prosperity within limits'](<https://www.eea.europa.eu/en/analysis/publications/prosperity-within-resource-limits-the-case-for-a-more-circular-europe>)
+
+- **Topic/query:** Consumer rights / consumer_rights; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `d59eff8178c4de807a852422eeb82b09d8459c1fa4126e1b5b612ea587622672`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Consumer rights with query `consumer_rights`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Right to Repair, consumer rights.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `8f310a927a95d6c9a06dc00980255a2207d6e4fda803ed15c43cf84f770e141d`.
+
+> Extending product lifetimes through longer use, reuse, repair and remanufacturing, including the consumer rights established by the Right to Repair Directive (EU) 2024/1799.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `80a55cf68a5ed6388b076ce49cf09744b344eb2d26ffd4aafe12de98bc80872e`.
+
+> The EU has begun to build this link into policy through the Ecodesign for Sustainable Products Regulation, the Right to Repair Directive and the Critical Raw Materials Act.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `df8d4d4e06fb7b192f2fec3e7156aec52c82b9e5deff1ccdb2e302ab63fc3406`.
+
+> ECOS, 2025, ‘Europe is getting closer to a universal Right to Repair’ (https://ecostandard.org/europe-is-getting-closer-to-a-universal-right-to-repair/) accessed 8 October 2026.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read more](<https://www.edps.europa.eu/press-publications/press-news/blog/shaping-future-data-protection-edps-and-dpos-meet-amsterdam_en>)
+
+- **Topic/query:** Data protection and fundamental rights / data_protection_rights; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `a1d71dba725616ba71d5d80c2cd2507b9247d0601b93e7a3e3be4364e07f2d9e`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Data Protection Supervisor.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `1ceb0651dc5f286855a557bc8c6c9842a7559bf1300ea4f3afd058a5fa41d749`.
+
+> Opening remarks: AI, automated decision-making In his opening remarks, Wojciech Wiewiórowski, European Data Protection Supervisor, drew attention to the ongoing legislative developments that lay the foundations for AI-powered, data-driven policing in the EU and signal a wider trend not limited to law enforcement.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read more](<https://www.edps.europa.eu/press-publications/publications/newsletters/newsletter-124_en>)
+
+- **Topic/query:** Data protection and fundamental rights / data_protection_rights; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `f56d243cb570bf254b453badc8745c06786b1666e2eeef803fff9dbc946c43e2`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Charter of Fundamental Rights, GDPR, fundamental rights.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `81d1f16656238279341e0d91659bf32f7ab27ee91b084db5172db429caab572a`.
+
+> In this issue EU-Interpol cooperation requires effective safeguards Contemporary challenges, ancient wisdom: EDPS and Oxford bring philosophy to AI policy A new Practice Hub and an award for the EDPS at the Global Privacy Assembly Sign up for Data Protection Day 2027: Protecting the vulnerable EU KIDS Act: Safety by design for everyone TechSonar 2026-2027: Six trends to watch EU-US border information exchange: Real oversight on both sides of the Atlantic Putting jobseekers in charge of their data on EURES EU-Interpol cooperation requires effective safeguards Interpol connects police forces across 196 countries, which vary widely in their respect for fundamental rights, democracy and the rule of law.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `750d8dc51aafcde6c6924ea480a7431f886ae8b3e0adf4b70966a0abece63d96`.
+
+> It welcomes that most of its 2021 recommendations have been taken on board, but regrets that its call for an in-depth fundamental rights impact assessment went unheeded.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `8ccf3c72dbb4a64afb26b7c9a7b53444300dfeb5da5f78cf5a5e2d483ff198e5`.
+
+> AI’s transformative power is undeniable, he writes, but efficiency and innovation must not come at the cost of fundamental rights.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the Opinion](<https://www.edps.europa.eu/data-protection/our-work/publications/opinions/2026-12-22-opinion-442026-regulation-european-border-and-coast-guard-recast>)
+
+- **Topic/query:** Data protection and fundamental rights / data_protection_rights; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `e91abb192694449e43f525ec544a2bdebe26937167520ebf0c4e468383cdf191`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** fundamental rights.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `f1784523f55b99093c70a28016e4b6d707813314b039f570cd5b86db56ebf96a`.
+
+> While the EDPS acknowledges the need to strengthen Frontex’s mandate, it must be accompanied by a clear and comprehensive legal framework that provides sufficient safeguards to protect fundamental rights.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the press release](<https://www.edps.europa.eu/press-publications/press-news/press-releases/2026/edps-clarifies-when-eu-institutions-may-rely-derogations-transfer-personal-data-outside-eu_en>)
+
+- **Topic/query:** Data protection and fundamental rights / data_protection_rights; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `1f160fbb7e77a727a84840fb5c762dfbac59c2acb9106a0d53b7f98fb7898a0c`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Data Protection Supervisor.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `49071798f28d3c9dd3502eeb5202a4d38b5a9e9d1a39f140abf4839f0b944626`.
+
+> 2026 The European Data Protection Supervisor (EDPS) has today published its Supervisory guidance on the use of derogations for transfers by EU institutions, bodies, offices and agencies (EUIs) under Article 50 of Regulation (EU) 2018/1725, the data protection regulation for EUIs.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `5e74aa53eb0d4250e4af1453698e2e4ccd930d0fb24c5e8ba903d60984a68aea`.
+
+> Wojciech Wiewiórowski, European Data Protection Supervisor, said: “In an era of global data flows, EUIs must navigate complex rules while fulfilling their mandates.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `83ba0562a29da1c64a004a35ee82fb4e990af94c5f347561be63445dd567fbbf`.
+
+> The rules for data protection in the EU institutions, as well as the duties of the European Data Protection Supervisor (EDPS), are set out in Regulation (EU) 2018/1725.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the press release](<https://www.edps.europa.eu/press-publications/press-news/press-releases/2026/edps-calls-comprehensive-safeguards-accompany-expansion-frontexs-mandate>)
+
+- **Topic/query:** Data protection and fundamental rights / data_protection_rights; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `24ec4ea2fbb24174f4069f10f2de0f1956c9e1dd714ee3ed5c0ce7b774ef1c75`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Data Protection Supervisor, fundamental rights.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d1ab508c9e9a0e043e4ec38ac8eea19936e5f61be6b9ca77cdb31f0e1ddf7a75`.
+
+> In its Opinion published on 22 December 2026, the European Data Protection Supervisor (EDPS) acknowledges the need to strengthen the mandate of the European Border and Coast Guard Agency (Frontex) to ensure its operational effectiveness and capacity to protect the EU’s external borders.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `faec9e19f9907eebfc6ffd0887bed9c5753e52206aeacfc1870d83f83e7df0ad`.
+
+> At the same time, it stresses that the substantial expansion of Frontex’s mandate must be accompanied by a clear and comprehensive legal framework that provides sufficient safeguards to protect fundamental rights.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `87b5bbef19923f094a0f62df9a108305e2907861d2b9e62246929600b11e1452`.
+
+> Wojciech Wiewiórowski, Supervisor, said: “The expansion of the Agency’s mandate should go hand in hand with strong protections for fundamental rights, especially given the vulnerable situation of the individuals concerned.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the press release](<https://www.edps.europa.eu/press-publications/press-news/press-releases/2026/edps-publishes-first-exit-report-ai-regulatory-sandbox-pilot-project_en>)
+
+- **Topic/query:** Data protection and fundamental rights / data_protection_rights; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `ce59285c7c2f05d92a2097c674830b82fd0376b42f5ab64e977f9e7bbda5a3ca`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Data Protection Supervisor, fundamental rights.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c0c745e73f8ba4d46b7e8f55f2dd986f554fb2470664c480265c3c0a4908c42e`.
+
+> 2026 The European Data Protection Supervisor (EDPS) has closed its first AI regulatory sandbox pilot project and published its Exit Report today.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `943cfc84fecef2e9a7db2fa30c13eff2642f1204a78e7407c7ca6a292925f1be`.
+
+> It helped us understand how to supervise high-risk AI systems more effectively in practice, what it would entail for the EDPS to be able to offer an AI regulatory sandbox in the future, and how to ensure, in a concrete case, that experimentation never comes at the expense of fundamental rights.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `0a33d742bb9896e75224157df2efe3310b1d5c12ba32bdebbfcd520edd10afa1`.
+
+> The EU’s approach to AI must lead by example, proving that innovation and the protection of fundamental rights can go hand in hand.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the report](<https://www.edps.europa.eu/data-protection/our-work/publications/reports/2026-12-21-edps-ai-regulatory-sandbox-pilot-project-exit-report-regulatory-learnings-and-preliminary-recommendations_en>)
+
+- **Topic/query:** Data protection and fundamental rights / data_protection_rights; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `f2d2574d43de36167f15a9363bcdcebf804a42ac96575515d67faa657a10daa6`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** fundamental rights.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `4072ede76519920d0bf1ba0ba0f4c89fbf4d2ec208b5c2b09520f74b25228d1f`.
+
+> The EDPS believes the Sandbox Pilot findings will be of practical value to market surveillance authorities, to providers and deployers of high-risk AI systems, and the wider ecosystem, including academia, civil-society organisations, fundamental rights bodies, workers’ representatives, EU stakeholders and the international community.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `7829e500b9a69cb2926e6c363e6e5f37d26211d64119e6114d9738e3dccab6e4`.
+
+> This input helped the Participant to refine bias testing and mitigation, improve data governance related to bias, risk management and human oversight, and strengthen its fundamental rights and data protection impact assessments.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [open, fair and transparent selection procedure](<https://www.eea.europa.eu/en/about/archived/key-partners/eu-partners/call-for-expression-of-interest-for-members-of-the-european-scientific-advisory-board-on-climate-change>)
+
+- **Topic/query:** Data protection and fundamental rights / data_protection_rights; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `3a593d49d9f19cf40f9f45eff8121d5e445c10b47a523bf5d771a81f65cf980c`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Data protection and fundamental rights with query `data_protection_rights`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Data Protection Supervisor.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `02f50ebbd7df26cbc6b65f6a47fbc8d022ab38e083c2498ca3f7a2fd133d1da6`.
+
+> Applicants are entitled to have recourse at any time to the European Data Protection Supervisor (http://www.edps.europa.eu; EDPS@edps.europa.eu) if they consider that their rights under Regulation (EC) No 1725/2018 have been infringed as a result of the processing of their personal data by the EEA.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Financial stability implications of AI adoption in the financial industry and the real economy](<https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202611_01~dd6e15a84a.en.html>)
+
+- **Topic/query:** Digital / digital_laws; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `110baacfc90e2f0c437682abba4e2477ac98093f7dd1216319b6a4a17805be20`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `085496ea8c743f66677947d1339316284657385e233e746aa2b0a54838ba77f0`.
+
+> Model risks, particularly those related to explainability and reliability, are being addressed through prudential supervisory expectations for AI-based internal models.[19] Third-party dependencies and concentration risks are covered by DORA[20] and complemented for some AI-specific risks by the AI Act.[21] The AI Act also provides cross-sectoral safeguards, including for certain applications in financial services, such as creditworthiness assessments.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `6f30da7b9ec3aa7ff403ad4686595a7404e2433a0c3f1c0bf090aaa23f3e9e61`.
+
+> See “AI Act: implications for the EU banking and payments sector”, European Banking Authority, 2025.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read more](<https://www.edps.europa.eu/press-publications/press-news/blog/shaping-future-data-protection-edps-and-dpos-meet-amsterdam_en>)
+
+- **Topic/query:** Digital / digital_laws; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `acb94bf94ace441b2ff28862d93acd959cf479122dbf5bfda6cf3199a11d85f5`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `62d0ced9d34fd354c0c7c682e75c0961e604a7f168e13896337d6c35d0ad792b`.
+
+> The Supervisor mentioned as a practical example the EDPS’s supervisory work in the AI regulatory sandbox under the AI Act and stressed the importance of focusing on real use cases.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the press release](<https://www.edps.europa.eu/press-publications/press-news/press-releases/2026/edps-publishes-first-exit-report-ai-regulatory-sandbox-pilot-project_en>)
+
+- **Topic/query:** Digital / digital_laws; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `bedcde48485368cee2809327e6063999446074070dcd49c975ff6f563bf9604a`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `127e92c1749ce5741d1a4dcdb5168a3a9cba2a5d816db9ebc4d86125ec2a2db7`.
+
+> The EDPS supported a prospective provider from the EU public administration, the European Commission, in the development of an innovative AI system in the area of employment/recruitment classified as high-risk under Annex III, point 4(a) of the AI Act: the Job Matching Application (JMA).
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `4101224c9996236f26917a20004a56a7bc2c3589144a7d97d9abaf8d363a0728`.
+
+> The pilot project did not assess the JMA in its entirety and did not provide a general assessment of the system’s overall compliance with the AI Act or the EU Data Protection Regulation (EUDPR).
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `7b03a8a920b0a01a7123218c0b6e75f9d48320a7c81fb743ac6e7fd3852c9c72`.
+
+> Through the pilot project, which ran for nine months from March to November 2026, the EDPS assessed for the first time how it could operationalise an AI regulatory sandbox under Article 57(3) of the AI Act.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the report](<https://www.edps.europa.eu/data-protection/our-work/publications/reports/2026-12-21-edps-ai-regulatory-sandbox-pilot-project-exit-report-regulatory-learnings-and-preliminary-recommendations_en>)
+
+- **Topic/query:** Digital / digital_laws; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `6a37e3e64bcf34eb27fd5a95b377345b11991f3565a449ebcd734f3226138bac`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `64993150c919065796704b13bc9e869aebfbc9d1171dbabf4b9133664f1b803a`.
+
+> Over a nine-month period (March–November 2026), the Sandbox Pilot stress tested for the first time how the EDPS could operationalise an AI regulatory sandbox established under Article 57(3) of the AI Act.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `decb233bbf79d23f8dcace7910454fa64a6b2305f36f8d1d33cc8280c99c3c95`.
+
+> As the JMA involves the processing of personal data, the EDPS acted both in its capacity as market surveillance authority under the AI Act, and as a data protection supervisory authority under the EUDPR.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `add8588c36224ba552360171e73f0d11ee23533d4377aedddb405317e8b75bd6`.
+
+> First, at the start of the exercise, part of the Participant’s compliance documentation under the AI Act was still under development, as the high-risk requirements are not yet applicable and the harmonised standards supporting them were not yet available.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)](<https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Central Bank; **published:** 2026-12-17; **run:** `20261230T163459Z`.
+- **Record ID:** `a94f511a3b3fdd3593c9462f5361cf7737c56f7369283e0df895c8096fe306b3`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Central Bank and is dated 2026-12-17. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Emissions Trading System.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `939079e4f79a4052e7929bcab143a50651def62b757d126f9d03e476fe955bfa`.
+
+> Projected inflation in 2028 and 2029 embeds an upward effect from the introduction of the EU Emissions Trading System 2 (ETS2).
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Clean energy technologies are driving job creation in the EU, but challenges remain around skill shortages and inclusion](<https://www.eea.europa.eu/en/newsroom/news/clean-energy-technologies-are-driving-job-creation-in-the-eu-but-challenges-remain-around-skill-shortages-and-inclusion>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** 2026-09-09; **run:** `20261230T163459Z`.
+- **Record ID:** `b231e28207f1039dcc031855cffd98750672f844833c0a681df2e23ed1ec0b1e`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated 2026-09-09. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Clean Industrial Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `7f2a69b9df7df9efdd01b11683472c9c8f34fb0261c54fd6b6be1a3b449cc892`.
+
+> This includes the Clean Industrial Deal, Net-Zero Industry Act, the proposed Industrial Accelerator Act and AccelerateEU, alongside a range of financial instruments and targeted initiatives, such as the Battery Booster strategy, which supports the scale-up of EU battery manufacturing capacity.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [December 2026 Eurosystem staff macroeconomic projections for the euro area](<https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `ee1015288b47cfc5bb808828155ba28985128c75f0afdf3eb68a118f310d5589`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism, Emissions Trading System.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `8cc331c8f132cfa7f07beee2a6de684178f431187fee84f8b90cc73c4d9811bd`.
+
+> The introduction of the EU Emissions Trading System 2 (ETS2) is expected to push up headline inflation by 0.2 percentage points in both 2028 and 2029.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `27dee1399d81a6c1b411872bf434b24c72accc68f00e839ebb2669d8a85459b9`.
+
+> Table A Technical assumptions December 2026 Revisions vs September 2026 2025 2026 2027 2028 2029 2026 2027 2028 Commodities: Oil price (USD/barrel) 69.1 96.0 83.0 73.8 71.2 7.3 6.4 0.4 Refining margins: petrol (USD/barrel) 12.4 17.1 9.7 8.5 8.8 -10.3 -25.0 -3.8 Refining margins: diesel (USD/barrel) 20.9 52.1 50.0 34.0 27.8 -2.6 6.5 -4.5 Natural gas prices (EUR/MWh) 36.2 59.1 67.8 39.4 28.9 15.9 56.6 30.0 Wholesale electricity prices (EUR/MWh) 83.6 128.2 135.3 87.3 76.6 17.9 50.0 19.4 EU Emissions Trading System 1 (ETS1) allowances (EUR/tonne of CO2) 73.9 79.7 86.6 89.6 92.9 1.6 4.0 3.7 EU Emissions Trading System 2 (ETS2) allowances (EUR/tonne of CO2) - - - 55.1 62.0 - - 19.7 Non-energy commodity prices, in USD (annual percentage change) 5.7 2.9 -3.5 1.0 0.8 -0.6 -6.5 1.1 Euro area farm gate prices (annual percentage change) 4.1 -4.7 2.3 -0.5 0.1 1.9 3.6 -0.4 Exchange rates: USD per EUR exchange rate 1.13 1.15 1.10 1.10 1.10 -1.1 -5.1 -5.1 Euro nominal effective exchange rate (EER40) (Q1 1999 = 100) 128.3 128.8 125.8 125.8 125.8 -0.6 -2.8 -2.8 Financial assumptions: Three-month EURIBOR (percentage per annum) 2.2 2.4 3.2 3.1 3.1 0.0 0.2 0.2 Ten-year government bond yields (percentage per annum) 3.1 3.6 4.0 4.1 4.2 0.1 0.2 0.1 Notes: Revisions are expressed as percentages for levels and as percentage points for growth rates and percentages per annum.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `953ce20383108fc80f03c0278d69d5346342e758078aa5a6e4d7e6dc0d9ee61d`.
+
+> Effects from other EU climate measures, such as the EU Carbon Border Adjustment Mechanism (CBAM), are considered negligible.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EEA Trends and Projections report](<https://www.eea.europa.eu/en/analysis/publications/trends-and-projections-in-europe-2026>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `75310937f7252c125474201eecad611bf3a1eb529680adaf8c85c1a8dbcdb451`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Emissions Trading System.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `1a6b4bfce8c8b2148065075e4a85141f25404d9bf205813ca7c05e95789e7121`.
+
+> EN PDF: TH-01-26-042-EN-N - ISBN: 978-92-9480-794-6 - ISSN: 1977-8449 - doi: 10.2800/7752783 Download PDF report 1Climate and energy package2Maps and charts3All versions4Press release Related reports Technical background document 2026 ETC report on approximated EU greenhouse gas inventory 2025 Updated climate and energy indicators Total net greenhouse gas emission trends and projections in Europe Progress towards national greenhouse gas emissions targets in Europe Greenhouse gas emissions under the EU Emissions Trading System Greenhouse gas emissions from land use, land use change and forestry in Europe Greenhouse gas emissions from agriculture in Europe Greenhouse gas emissions from energy use in buildings in Europe Greenhouse gas emission intensity of electricity generation in Europe Primary and final energy consumption in Europe Share of energy consumption from renewable sources in Europe Greenhouse gas emissions from transport in Europe Use of renewable energy for transport in Europe Share of buses and trains in inland passenger transport in Europe Datasets Preliminary dataset on EU greenhouse gas emissions Preliminary dataset on EU renewable energy shares Preliminary dataset on EU energy efficiency Dataset on national greenhouse gas emissions projections Greenhouse gas emissions under the Effort Sharing Legislation Integrated Climate and Energy Policies and Measures (PaMs) Renewable gross final energy consumption in the EU-27 by technology 2005-2025 This figure illustrates the renewable energy consumed in the EU 27 per technology.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `6dd564734dd8fbafe9dc8a3cd5936d9fd9a6aaff5f27e8979f09022d1d7bc05c`.
+
+> Evolution of ETS1 & 2 and ESR emissions and LULUCF removals and emissions by Member State In this graph, absolute changes of the Emissions Trading System (ETS1) from stationary installations, the ETS2 and the remaining part of emissions under the Effort Sharing Regulation (ESR), and Land Use, Land-Use Change, and Forestry (LULUCF) are expressed as percentage changes relative to the total net Greenhouse Gas (GHG) emissions of 2005.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Progress towards national greenhouse gas emissions targets in Europe](<https://www.eea.europa.eu/en/analysis/indicators/progress-towards-national-greenhouse-gas>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `c9c84cf3faad88908492ef753ddf277230b00e5c6ac77cbcb1da8b8af710eefa`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU ETS.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `81688a63119a1600197850c33e69ca51c6a29e2efcc81edb04c7ca7a4439decd`.
+
+> EU ETS emissions, as reported to the European Commission by operators of industrial installations and aircraft, are also used.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `5860f0338aff2ebbe2d20a036be4523291ba24ed043e7de85ced50cb5fe7dade`.
+
+> To fulfill the climate objectives, a twofold legal framework was put in place: The implementation of a cap-and-trade system with the EU Emissions Trading Scheme (EU ETS) for regulating emissions from energy-intensive industries and the power sector.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `566cafd50f53d216f7c4e3f7e52a4223f8e93511c5306b3f9d9fcb0fbdfd25f4`.
+
+> An effort to reduce emissions not covered by the EU ETS by about 10% compared with 2005 levels, shared between the EU Member States through differentiated annual national GHG targets under the ESD.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Share of buses and trains in inland passenger transport in Europe](<https://www.eea.europa.eu/en/analysis/indicators/share-of-buses-and-trains>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `1ad8e1fb420b9bb56ad64ed6ce2bf05f40361d5eb12cd7611b88b1877d450c36`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Emissions Trading System.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `0625594f9acd92d8fe67b33d5d3c498d2798bc5191d3507c36819bf10db54ca2`.
+
+> A new emissions trading system (ETS2) will introduce a carbon price for fossil fuels used in road transport, therefore encouraging low-emission mobility and, where alternatives exist, modal shift.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Share of energy consumption from renewable sources in Europe](<https://www.eea.europa.eu/en/analysis/indicators/share-of-energy-consumption-from>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `0d8a33df4118287050cb42cd1bf611af41f24ecb04d5483061953fdac55b4377`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** REPowerEU.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `88aacc03f0cf1cb8b54c0658b74c762a147aa1bb68025ab6df05aa034315a250`.
+
+> Three times faster deployment than over the past five years is needed to meet the RepowerEU goals.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Sustainability of Europe's mobility systems](<https://www.eea.europa.eu/en/analysis/publications/sustainability-of-europes-mobility-systems-2026?activeTab=6eb14f6d-f062-4d84-bba8-b98b33eeeea7>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `ba37d9f535fc0abd306261af20af2e565b101c8e8391792403693861e00d7b1b`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU ETS, Emissions Trading System.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `a528d59576889c05f877d3f1a4d3ff945ab956f6e2ef7c861d122d6fb34da661`.
+
+> EU legislation sets requirements for lower-emission vehicles, fuels and infrastructure, while carbon pricing through the EU Emissions Trading System (EU ETS) and ETS2 strengthens incentives to reduce emissions and fossil-fuel use.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Total net greenhouse gas emission trends and projections in Europe](<https://www.eea.europa.eu/en/analysis/indicators/total-greenhouse-gas-emission-trends>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `857ebb2d6336dd58630f58df49c7b8ba74c16d5682840af2a1fda543e8aaeea3`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU ETS, Emissions Trading System.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `a6e935cf7562bb3b9dddb45048e3bf19b776c6271a0a6810e50bcb220e8ce2c7`.
+
+> Effort Sharing, ETS, LULUCF trends and projections in the EU-27 Since 2005, GHG emissions covered by the EU Emission Trading System (EU ETS) have decreased by almost half, with emissions from combustion of fuels in the electricity and heat sector experiencing the largest drop.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `3cf56f7ee212d543db84359fde2416b06637070f6a8e469953bcd4e33bca010f`.
+
+> The EU ETS emissions, as reported to the European Commission by operators of industrial installations and aircrafts, are also used.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `1b69b41dcf489230a95d00766a2cc33cf6dc1b07b7dcf7c47adf3adb02c16526`.
+
+> Emission trading system emissions Emissions from the EU ETS are also presented in the indicator.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Trends and projections: EU on track for 2030 emissions targets, but progress must accelerate](<https://www.eea.europa.eu/en/newsroom/news/trends-and-projections-eu-still-on-track-for-2030-emissions-targets-but-faster-progress-needed>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** 2026-11-09; **run:** `20261230T163459Z`.
+- **Record ID:** `aa77fc1b45c8900848cfd847a5372407342707c6edc966316341e993897aad99`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated 2026-11-09. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU ETS, Emissions Trading System.
+- **Review reasons (not silently promoted):** evidence_quote_exceeds_2000_characters, official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `38848ee545147728018668e3ea7c164ca422efa26d7259b2d138c8581e183c98`.
+
+> Carbon pricing continues to drive emissions reductions Since 2005, the annual rate of EU total greenhouse gas emission reductions more than doubled, reflecting stronger climate policy and the growing impact of the EU's Emissions Trading System (ETS).
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `10a51fa6951122678b58e9280d9f8c03da91a1a7fbc7c2d0b2c242a03e03a072`.
+
+> Emissions from EU ETS sectors have fallen substantially faster than those regulated primarily through national measures under the Effort Sharing Regulation framework.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Where the road meets the wire: electrifying heavy-duty vehicles in Europe](<https://www.eea.europa.eu/en/analysis/publications/where-the-road-meets-the-wire-electrifying-heavy-duty-vehicles-in-the-eu>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `831d10f99179b98059777670efdc5e1c5eaab6bd43454489a5ca52be7e98f246`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Emissions Trading System.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `07624e19e706fce257a9c51693923d6558c597b4fd7ed0287f667efa71b8a49e`.
+
+> Economic incentives and price signals: the revised Eurovignette Directive, the extended exemption from infrastructure charges for zero emission vehicles and the upcoming EU Emissions Trading System for buildings and road transport (ETS2) improve the total cost of ownership (TCO) of electric HDVs relative to their internal combustion counterparts.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [second EEA briefing 'Prosperity within limits'](<https://www.eea.europa.eu/en/analysis/publications/prosperity-within-resource-limits-the-case-for-a-more-circular-europe>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `fedd313e97bd8763a6219ec8917ee4c4187a801a7abe05e0a435b6347d5ec291`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Clean Industrial Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `416ffd59ef8804d1b59f56a6494691dbeb388179859b70ba7d1ff33126a554e7`.
+
+> The Competitiveness Compass and the Clean Industrial Deal of the European Union position the circular economy as a driver of competitiveness, security and resilience.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d8ee03546e8414ba9362ef80f6b43211d9617dc244c4ee171b3fcb65baeebe73`.
+
+> The Critical Raw Materials Act (EU) 2024/1252 links recycling to reduced import dependency, and the Circular Economy Act supports a more single market in terms of resource use, in line with the Competitiveness Compass and Clean Industrial Deal goal of doubling the EU's circularity rate by 2030.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `0052fd26b9edc671ec532f8bfd4ab88dfe218f2e8ff752732451facfa7d6bfe2`.
+
+> EC, 2025, The new Clean Industrial Deal, Publications Office of the European Union, LU (https://data.europa.eu/doi/10.2873/8432126) accessed 5 May 2026.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [third EEA briefing 'Sustainable resource use'](<https://www.eea.europa.eu/en/analysis/publications/resource-use-targets-from-science-to-policy-practice>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `ac9bd7c3860d837da3fe16008455c845fbcc3280b063edcfdc8212ad31449dbd`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Clean Industrial Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d55f8b309bd0c52f2dfa159fa1e953d64df3eac9438d4a28d554b7f504b6381a`.
+
+> Others include targets on food waste and packaging waste prevention within the 2025 revision of the Waste Framework Directive and the 2025 Packaging and Packaging Waste regulation respectively; eco-design requirements (e.g. recycled content) for products such as packaging, batteries or even vehicles; and the Clean Industrial Deal.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `099896c01878686de76cd4ac526aaf52f29d080990dcaf2e03b3dcb9cad681b3`.
+
+> The Clean Industrial Deal positions circularity as a means to strengthen resource security and the resilience of EU industry.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [According to the latest EEA noise in Europe assessment](<https://www.eea.europa.eu/en/newsroom/news/europeans-exposed-to-harmful-noise-pollution-levels>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `447aa931eef5909b4cc9fe4b6e5f878a3114b6a9e2d4a9bb58851fb4a36e4ce5`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d5e98e2b319067c95eecf7129a70b963765ce08ec4925b245f1456d5f09ca887`.
+
+> This reduction falls short of the pace needed to meet the zero pollution action plan noise reduction objective.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Blood lead levels have fallen by 60% in Europe, but lead exposure still claims lives](<https://www.eea.europa.eu/en/newsroom/news/blood-lead-levels-have-fallen-by-60-in-europe-but-lead-exposure-still-claims-lives>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** 2026-11-12; **run:** `20261230T163459Z`.
+- **Record ID:** `7fa449aa415fe71235ea740fb23800f2a83949fc6a54b608daed41bb787f4e93`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated 2026-11-12. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `56766a7cbb2df91029faac19997c49957959cadd52557458cfa2dae9e42659a0`.
+
+> The EU’s Zero Pollution Action Plan aims to reduce pollution to levels no longer considered harmful to health and the environment.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Circularity can play crucial role to boost Europe’s competitiveness, resilience and prosperity](<https://www.eea.europa.eu/en/newsroom/news/circularity-can-play-crucial-role-to-boost-europes-competitiveness-resilience-and-prosperity>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** 2026-12-18; **run:** `20261230T163459Z`.
+- **Record ID:** `456f48e46b6a63a02f863c782ff464276a67f686d6070a8d46b285d710217dba`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated 2026-12-18. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Circular Economy Act.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e1a0c9d8e3d6046d7519afb5f4dcafaf0956deed611f485a82a8420b4b1a8591`.
+
+> The EEA's work on the series of these new briefings complements the European Commission’s Circular Economy Act, which was released earlier this week, on 15 December.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EEA air quality premature deaths indicator](<https://www.eea.europa.eu/en/analysis/indicators/health-impacts-of-exposure-to>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `c37e30c5c64b9a95553a4f44beb7d27b177005941a70d88e33a860c3d2bacbc0`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal, Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e33fa47f454e80c1c323e20401901b05a42d516d5031cfffef7bb2dcce4a4fdd`.
+
+> Premature deaths due to exposure to fine particulate matter in Europe Published 23 Nov 2026 The European Commission's zero pollution action plan (ZPAP) sets a target to reduce the health impacts of fine particulate matter (PM2.5) by at least 55% by 2030, compared to 2005.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `6d45ae2dbb3bf6ba132cf89e3fcd1231a93d9677e7d4e398b9f319bdee7e4933`.
+
+> Policy/environmental relevance The zero pollution action plan, adopted in the context of the European Green Deal, has, among other things, set the goal to reduce by 2030 the number of premature deaths in the EU attributable to air pollution by at least 55%, relative to 2005 levels and specified that this will be monitored via the premature deaths attributed to PM2.5.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `22394618241d3874b87d8d96759990888113a8f4c39c326623b66865aec1e4db`.
+
+> The European Green Deal’s call for revising the EU’s air quality standards and aligning them more closely with the World Health Organization (WHO) recommendations on air quality was achieved with the revised EU Ambient Air Quality Directive.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EEA briefing](<https://www.eea.europa.eu/en/analysis/publications/antimicrobial-resistance-in-europes-surface-waters>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `fac9f14c2fc46b9ff271f357f114a0a264e406863807335f470b63dda698572e`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `858b26e7725d9893f43bf24bc60c2a6fa35eb5a59609e2425777fbc91cce3a6b`.
+
+> This links closely to the objectives of the EU zero pollution action plan, which aims to reduce these pollutants to levels that no longer harm people or the environment.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EEA briefing 'Groundwater resilience'](<https://www.eea.europa.eu/en/analysis/publications/groundwater-resilience-securing-the-future-of-europes-water-resources>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `c00992483be56d06a3521b81fe8d72c5b68eaf1c9b391d4a68a6eb0964b812a5`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Water Resilience Strategy, Nature Restoration Regulation, Water Resilience Strategy, Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `1f76c4567f73ec8e0b490c5b37a62157c2d3c519aa4e534f1786019e6c125c30`.
+
+> It is based on data reported under the Water Framework Directive and published in the context of the European Union (EU) water resilience strategy.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `96d22a14430de95c6901272eed8b9d714a427c19985efdb81497af4ed67751c4`.
+
+> Pollution should be prevented at source and persistent contaminants phased out, in line with the objectives of the zero pollution action plan and broader zero pollution package (EEA and JRC, 2025).
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `462e4fc973e4131241fddd5ca3a2ed097bf65425685e1c45bd6ae3e9d0db29ea`.
+
+> It is also necessary to embed the ‘efficiency-first’ principle of the EU water resilience strategy across sectors (EC, 2025a).
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EEA briefing, ‘Single-use plastics — what the 2022 and 2023 data reveal’](<https://www.eea.europa.eu/en/analysis/publications/single-use-plastics-what-the-2022-and-2023-data-reveal>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `cd5fe89b24beaa72d3bf66cec830cbc35867a6395b144461d3e770ae555a9d13`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Circular Economy Act, Waste Framework Directive, Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `9d8fe3aa43f1d57be5c63936f700224a142cab2443bc1631e4a9bd7f6117b370`.
+
+> These include the European strategy for plastics, the SUP Directive, the Zero Pollution Action Plan and the recent Packaging and Packaging Waste Regulation.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c7b73412af9ed15378357b16d8c3ffbe46383af7d9eabc9a3e57b8482f73639c`.
+
+> The Circular Economy Act places significant emphasis on fostering a market for secondary raw materials, including also plastics recovered from waste streams, and intends to promote more harmonized Extended Producer Responsibility systems, covering also packaging.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `71bff33191e8228df799aa9cdbca536daf7d80cfc6a47f2f6712028a2d785405`.
+
+> This reflects the cost of beach clean-up, mostly borne by municipalities. ↵ Plastic litter reduces fish catches and fishing productivity (EC, 2018). ↵ Based on the comparison of different estimates. ↵ The Zero Pollution Action Plan includes targets to reduce plastic litter at sea by 50% and microplastics released into the environment by 30% by 2030.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EU makes progress towards 2030 zero-pollution targets, including continued decline of air pollution](<https://www.eea.europa.eu/en/newsroom/news/progressing-towards-2030-zero-pollution-targets>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** 2026-12-07; **run:** `20261230T163459Z`.
+- **Record ID:** `5402c69058df9d9fc9ebd93271f43316a26e28e74fcc650225798a3187830c31`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated 2026-12-07. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Nature Restoration Regulation, Waste Framework Directive, Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `5fad7188ae4e6af808acc580c92d5c7e93ed165e6a85651f53bd500e54a3eee0`.
+
+> In particular, the EU has already taken steps with the revisions of the Industrial Emissions Directive, the Ambient Air Quality Directive, the Urban Wastewater Treatment Directive, the Waste Framework Directive, the Water Framework Directive, as well as with the Soil Monitoring Law and the ‘One Substance, One Assessment′ laws.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `bf3cc3145d79708ffdeca04aa5a5f643b33cf638a986dd239094b2e16984a7f3`.
+
+> The Nature Restoration Regulation will also contribute to further reduce pollution pressures on ecosystems, and increase their overall resilience.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `659b6beee73de1e3f023243e174f72b17792746b679d81a430fda77f4b40db3b`.
+
+> For more information Zero Pollution Monitoring and Outlook report Fifth Clean Air Outlook report Clean Air Outlook report news item Zero Pollution Dashboard Zero Pollution Action Plan website EEA Zero Pollution Monitoring Dashboard EEA PFAS pollution monitoring in Europe website EEA report – PFAS pollution in Europe – who is paying?
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EU makes some progress towards 2030 environment goals, but overall outlook remains challenging](<https://www.eea.europa.eu/en/newsroom/news/eu-makes-some-progress-towards-2030-environment-goals-but-overall-outlook-remains-challenging>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** 2026-12-11; **run:** `20261230T163459Z`.
+- **Record ID:** `c65913523352bb86bc5a09a58e46be3b1f12bc9e75aff1c7987b0a0be91a7f59`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated 2026-12-11. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal, Nature Restoration Regulation.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d6be7e63259bf341a65a61c4261915be7ba8d7c3d001a1881c54acb4102fd55f`.
+
+> Although many initiatives under the European Green Deal, such as the Nature Restoration Regulation and the Soil Monitoring Law have now been adopted and their implementation is starting, their full environmental effect will materialise over time.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Greenhouse gas emission intensity of electricity generation in Europe](<https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-intensity-of-1>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `251f82eb0e6d3a73a67f40a091b8ff11b5bd9816591f77102f7f24a705f397cc`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d18763424523e77ed35efd7b5c3ef42507b77492bcb74ac59e5a864dd61de26e`.
+
+> This objective is at the heart of the European Green Deal and in line with the EU's commitment to global climate action under the Paris Agreement.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Greenhouse gas emissions from transport in Europe](<https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions-from-transport>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `5d386e25f447b00817e13797913a4a97bd244ee50a37e4d5fbbcd9f76a392ee4`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c3cf4f6845189e2be37262b831c97669eb8351b36c3dbdcecbdb59e7f780e876`.
+
+> Policy/environmental relevance Context description The European Green Deal (COM(2019) 640 final) sets out the aim to achieve a carbon neutral EU by 2050.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e7f69c1a52c99fe96c544c4fe44390d90b239fddd07a2423b27f58bacea76f22`.
+
+> COM(2020) 789 final ANNEX to the COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT, THE COUNCIL, THE EUROPEAN ECONOMIC AND SOCIAL COMMITTEE AND THE COMMITTEE OF THE REGIONS Sustainable and Smart Mobility Strategy – putting European transport on track for the future {SWD(2020) 331 final} The European Green Deal.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Lead in Europe — ending a toxic legacy](<https://www.eea.europa.eu/en/analysis/publications/lead-in-europe-ending-a-toxic-legacy>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `1286db21b9930dfb4e2978688ca50a08d947ae145a269d072af2973c080b171f`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal, Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `a6034ecb687c6895e82e13b3a1e38597d0492efc27f75c71211930786f5b8382`.
+
+> PARC supports implementation of the EU Chemicals Strategy for Sustainability and the European Green Deal's zero pollution action plan by strengthening the evidence base on human exposure to chemicals and associated health risks.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `fd9694cba0927e9ba36ce3f727bff85d130b783c3ea6ef8c68fe9d7d55e9e907`.
+
+> The EU’s zero pollution action plan aims to reduce the environmental presence of all pollutants, including lead, to levels that present no significant risk to human health and the environment.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `b4268310b138e304600c91adf92291f52abc33c5921b133ee23f7542fbddf897`.
+
+> Under the European Green Deal and the EU zero pollution action plan, progress depends not only on controlling current uses of lead but also on addressing the long-term environmental legacy created by decades of past emissions.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [More must be done to strengthen Europe’s groundwater resilience](<https://www.eea.europa.eu/en/newsroom/news/more-must-be-done-to-strengthen-europes-groundwater-resilience>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** 2026-11-20; **run:** `20261230T163459Z`.
+- **Record ID:** `36c3f105281bc9208f59b4c42287ebd52ebb1539b4cbd0bf09d70307ba52529c`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated 2026-11-20. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Water Resilience Strategy, Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `7c2aabf075d641013a8a95ac2e1f9b0e87cb8d50bb4261fed2f982133970a063`.
+
+> Key measures include preventing pollution at source and phasing out persistent contaminants, in line with the EU’s zero pollution action plan.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `47881d7e854c12f4bc48880201e0429a28358091b30c8d033dae46751c328379`.
+
+> Where groundwater is subject to over-abstraction, enforceable abstraction controls are important to reduce over-use together with applying the efficiency-first principle across water demanding sectors, as set out in the EU water resilience strategy.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [One Health approach](<https://www.eea.europa.eu/en/topics/at-a-glance/health/one-health>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `b255e27822282fd8880b449cf153b73751003eb0f29c99dff621a8b772437fcf`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c479c56e74455ee7a29f9c00eee68b20e266837c21c9847cbe53c539bde3eaf7`.
+
+> More recently, strategies and plans including the Zero Pollution Action Plan, the Biodiversity Strategy to 2030, the Farm to Fork Strategy, the EU Global Health Strategy and the recent Safe Hearts Plan have sought to apply a One Health framing when taking action across areas as diverse as chemical pollution, biodiversity loss, food systems sustainability and global health.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [One of the EEA briefings](<https://www.eea.europa.eu/en/analysis/publications/critical-raw-materials-the-role-of-circularity-in-a-sustainable-and-resilient-europe>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `7f10d3f059dd1cc34a97dbb3d9f7e5377c6d99b923f676f7480b3e81b46d8de8`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Circular Economy Act.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `5f97b0b00c6c2659907cf965d10317bacb79f3acd0976eee05e7d5efaea4405e`.
+
+> The recently published proposal for a Circular Economy Act sets out measures to accelerate the transition to a circular economy, strengthen competitiveness and reduce dependence on imported raw materials.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `719d8bce2d3dc4891bd20455f6d0a453d5798f42e35dffc512c0469c90d58a3e`.
+
+> Against this background, the following actions warrant particular attention: Given their high CRM content, electrical and electronic equipment, electric vehicle batteries and renewable energy technologies should be given particular attention in the implementation of the Circular Economy Act.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `cea148c612baf5566b4632f498f11c6bd6b0797c5a5b05f19521c306676f8c59`.
+
+> The Circular Economy Act and other related policy instruments provide a strong basis for implementing transformative change in this area.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Progress towards national greenhouse gas emissions targets in Europe](<https://www.eea.europa.eu/en/analysis/indicators/progress-towards-national-greenhouse-gas>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `14fc8acb05e06bf449e6f63c5f946dfb15d206fee87e107b67b89db71432bd05`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `414d3d08f970a277791fac41399b3a484ee648007eabd1eb0dfb6d80b15de818`.
+
+> Towards 2030, the ‘Fit for 55’ legislative package, a key element of the European Green Deal, sets the EU on a path to reach its climate targets in a fair, cost-effective, and competitive way.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Share of buses and trains in inland passenger transport in Europe](<https://www.eea.europa.eu/en/analysis/indicators/share-of-buses-and-trains>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `04fce7b48f7f80fa5c36a557c076138e6a912214d2737ba7ea5fa2571c1c2f96`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `881d01ad75c87f3ecbe9c06278ec80d792850f7272d26b3e6836e97911ec2059`.
+
+> The EU Sustainable and Smart Mobility Strategy adopted in 2020 under the European Green Deal calls for decisive action to shift towards more sustainable transport modes.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `6908078617778bd58fdeecb603f555f12724a21e321865b78d2c91df9215b1f9`.
+
+> These targets are embedded in the following European Commission priorities: ‘a European Green Deal’, ‘a Europe fit for the digital age’ and ‘an economy that works for people’.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Sustainability of Europe's mobility systems](<https://www.eea.europa.eu/en/analysis/publications/sustainability-of-europes-mobility-systems-2026?activeTab=6eb14f6d-f062-4d84-bba8-b98b33eeeea7>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `760ce475c84366f1d13e4830ef9ffe98057031a9676a3a54b4a106dff0a0c2a6`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e44bf5b4a2be40e33bb01c468daadfac66f52c58a2ace91b3e41f6e1241baf3a`.
+
+> In parallel, the European Commission’s zero pollution action plan aims to cut by 2030 premature deaths from air pollution by more than 55% compared to 2005 and the share of people chronically disturbed by transport noise by 30% compared to 2017.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Total net greenhouse gas emission trends and projections in Europe](<https://www.eea.europa.eu/en/analysis/indicators/total-greenhouse-gas-emission-trends>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `d8e76af3a273cb9d72467fca448bee8defca345f38c1f2fad5bc7f716fdf9f24`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d1fc9202a6235ba7b8ee95519e865b78761be169460152e3e4fba7c659580b3e`.
+
+> With the launch of the European Green Deal and more ambitious climate targets under the European Climate Law, the Directive was revised further in 2023.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `1be55a322d6db5473d53d329122c952b176be9ae44f0dcb2397913bcb2f1430b`.
+
+> Towards 2030, the ‘Fit for 55’ legislative” package, a key element of the European Green Deal, sets the EU on a path to reach its climate targets in a fair, cost-effective, and competitive way.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e1e7e59573f94d0f0b77c4a6483da58a7309d5911648f3824258a9897c43f1ab`.
+
+> European Green Deal UNFCCC UNFCCC reporting guidelines on annual inventories Accuracy and uncertainties Methodology uncertainty Greenhouse gas inventories (a) Difference in methodologies between countries Since Member States use different national methodologies, national activity data or country-specific emission factors in accordance with IPCC and UNFCCC guidelines, these different methodologies are reflected in the EU GHG inventory data.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Updated data shows over 220,000 premature deaths attributable to fine particle air pollution](<https://www.eea.europa.eu/en/newsroom/news/updated-data-shows-over-220-000-premature-deaths-attributable-to-fine-particle-air-pollution>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** 2026-11-23; **run:** `20261230T163459Z`.
+- **Record ID:** `bd098e9d06d4c81a803fa1e9a16d7a61b9070b27b4ab576a7ee954ed6cc02b20`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated 2026-11-23. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `9373e0a9e4831eeb6ac87180b167083cb7e7ad9027cbe38e87efb17747aa71a1`.
+
+> This means the EU is already on track to achieve the EU 2030 zero pollution action plan target to reduce the number of premature deaths caused by air pollution by 55%.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Use of renewable energy for transport in Europe](<https://www.eea.europa.eu/en/analysis/indicators/use-of-renewable-energy-for>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `117066bc0d9a61ed41569f412e76ae0a6e8e39eaabdd45fc3016f72e21e2d6d8`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `a80dec3c8a940467959c555a8f49582244442eda69bfd5466e35344741354597`.
+
+> Policy/environmental relevance The European Green Deal sets out the aim for a carbon neutral EU by 2050.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Zero Pollution Monitoring Dashboard](<https://www.eea.europa.eu/en/european-zero-pollution-dashboards/zero-pollution>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `53512e8df1dccf4dc62e0ff4d5f393520303defb77238daae0cd67270d20f7ae`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal, Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `56af77cb8bac2a3fb16a947a0136d159e04dc398d6f2fca57a912d59d3523255`.
+
+> Zero pollution monitoring assessment Modified 07 Dec 2026 ImageGabriele Pardini, WaterPIX /EEA The zero pollution action plan is a cornerstone of the EU’s ambitions to reduce pollution, protect the environment and improve the well-being and health of citizens under the European Green Deal.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [https://www.eea.europa.eu/en/analysis/indicators/use-of-collective-transport-modes](<https://www.eea.europa.eu/en/analysis/indicators/use-of-collective-transport-modes>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `63de0ff9c29434ba26cb73e96c0e7db408aa836237750d19e738f9a8b789a1f3`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Green Deal.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `63c186fd8bcefc56f7595aee7cc27b0e7c506aa486c804b633153ea312daca1b`.
+
+> Share of rail and inland waterways in freight transport in Europe Published 26 Nov 2026 Under the 2020 European Green Deal, the EU Sustainable and Smart Mobility Strategy underlines the importance of a modal shift towards greener freight transport.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `6908078617778bd58fdeecb603f555f12724a21e321865b78d2c91df9215b1f9`.
+
+> These targets are embedded in the following European Commission priorities: ‘a European Green Deal’, ‘a Europe fit for the digital age’ and ‘an economy that works for people’.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [https://www.eea.europa.eu/en/analysis/publications/monitoring-report-on-progress-towards-the-8th-eap-objectives-2026](<https://www.eea.europa.eu/en/analysis/publications/monitoring-report-on-progress-towards-the-8th-eap-objectives-2026>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `6bd4f08cc9cfc871e067ea0f1af8127489487b904c572dc9b46a57c286045026`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Zero Pollution Action Plan.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `558a3475fc62ea48d3d2269758a6265746e2db0481aff15208f97184255771e6`.
+
+> Premature deaths attributable to exposure to fine particulate matter (PM₂.₅), EU The figure shows the premature deaths (and the 95% confidence interval) attributed to long-term exposure to PM 2.5 above the WHO guideline level of 5 µg/m 3 in EU-27 in the period 2005-2024, and the Zero Pollution Action Plan target (by 2030, minimum 55% reduction of the premature deaths occurred in 2005).
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [second EEA briefing 'Prosperity within limits'](<https://www.eea.europa.eu/en/analysis/publications/prosperity-within-resource-limits-the-case-for-a-more-circular-europe>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `93eccf4536a95fe03c536ad49ea8392577a94117467a5db0aeacd0d2693c2157`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Circular Economy Act, Ecodesign for Sustainable Products Regulation, Regulation (EU) 2024/1781, Waste Framework Directive, circular economy action plan.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `f0a66f05fe0bf834444b68793fe99376f6cdf9be11052dffb0a2b91f77ca37d4`.
+
+> Under the Circular Economy Action Plan, the EU aims to keep products and materials in use for as long as possible and recover them at end of life.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `899cdfbd698df2f773d753893c70cdcb3d586d73261dd19c2efc75e145dc12c9`.
+
+> Key regulatory levers include: Sustainable product design, through the Ecodesign for Sustainable Products Regulation (EU) 2024/1781, which sets requirements on durability, reparability, recyclability and recycled content, supported by the Digital Product Passport.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `65df7c8361329814d8ef89e448c3c44089b7eaba8cb2b1175d1bc7311f81f6bf`.
+
+> High-quality recycling and material recovery, guided by the waste hierarchy in the Waste Framework Directive 2008/98/EC and sector rules such as the Packaging and Packaging Waste Regulation (EU) 2025/40.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [third EEA briefing 'Sustainable resource use'](<https://www.eea.europa.eu/en/analysis/publications/resource-use-targets-from-science-to-policy-practice>)
+
+- **Topic/query:** Environment and circular economy / environment_circular_economy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `236d50444f0f0c79ae026223d67871408ec3fe6147b50983cb86a277d68ee198`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Environment and circular economy with query `environment_circular_economy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Circular Economy Act, Ecodesign for Sustainable Products Regulation, Waste Framework Directive.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `31bf937ce8a0fa5c29ff88050af106959427207274d43842de50b444c7396714`.
+
+> Examples include climate mitigation targets to guide the EU towards climate-neutrality and waste recycling targets within the Waste Framework Directive.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d55f8b309bd0c52f2dfa159fa1e953d64df3eac9438d4a28d554b7f504b6381a`.
+
+> Others include targets on food waste and packaging waste prevention within the 2025 revision of the Waste Framework Directive and the 2025 Packaging and Packaging Waste regulation respectively; eco-design requirements (e.g. recycled content) for products such as packaging, batteries or even vehicles; and the Clean Industrial Deal.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d6277db252bd4a75566eac30cde367070eb95e84d911c6cbe55841886a84399a`.
+
+> Moreover, the Circular Economy Act intends to set recovery targets for strategic raw materials such as aluminium, copper, rare earth elements, silicon metal, and tungsten.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EEA briefing 'Groundwater resilience'](<https://www.eea.europa.eu/en/analysis/publications/groundwater-resilience-securing-the-future-of-europes-water-resources>)
+
+- **Topic/query:** Farming food and fisheries / agriculture_food_fisheries; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `c801244ddd09f98c67135c82e541f21ff1d6635ec71da3bcb86283550ccca255`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Farming food and fisheries with query `agriculture_food_fisheries`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Common Agricultural Policy.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `9afe0cb0fe39e311e4ee2b77f51170a9aa80a611df24e8370726b58c5118c47f`.
+
+> For example, the EU Common Agricultural Policy (CAP), by only allowing payments to farmers when they meet certain conditions, aims to integrate the requirements of the Water Framework Directive and the Nitrates Directive on abstraction controls and the protection of waters against pollution, with a view to achieving more sustainable groundwater management (EU, 2021).
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `19daceb697037a66eb11b09e9d9354e4e58373ef4df0585b02ff910b6587e58a`.
+
+> EU, 2021, Regulation (EU) 2021/2115 of the European Parliament and of the Council of 2 December 2021 establishing rules on support for strategic plans to be drawn up by Member States under the common agricultural policy (CAP strategic plans) and financed by the European Agricultural Guarantee Fund (EAGF) and by the European Agricultural Fund for Rural Development (EAFRD) and repealing Regulations (EU) No 1305/2013 and (EU) No 1307/2013 (OJ L 435, 6.12.2021, pp.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [One Health approach](<https://www.eea.europa.eu/en/topics/at-a-glance/health/one-health>)
+
+- **Topic/query:** Farming food and fisheries / agriculture_food_fisheries; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `645b64f0e791751e844e2c7500997602805f7cc7d39843205db3d9148cbc5dac`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Farming food and fisheries with query `agriculture_food_fisheries`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Farm to Fork Strategy.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c479c56e74455ee7a29f9c00eee68b20e266837c21c9847cbe53c539bde3eaf7`.
+
+> More recently, strategies and plans including the Zero Pollution Action Plan, the Biodiversity Strategy to 2030, the Farm to Fork Strategy, the EU Global Health Strategy and the recent Safe Hearts Plan have sought to apply a One Health framing when taking action across areas as diverse as chemical pollution, biodiversity loss, food systems sustainability and global health.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [link](<https://www.eea.europa.eu/en/newsroom/photo-competitions>)
+
+- **Topic/query:** Industry / industry_eurostat; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `a6fc089cd400599a6aa1804d31b5d1ddd31780f0611678342b6af864ce3e96cd`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_eurostat`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** industrial production.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `4f92979918136dc451fd74f87c09f136909f65b2555ca507b7fd3c8e5ff0ae9e`.
+
+> As consumers, we enjoy numerous conveniences and benefits to our quality of life due to industrial production.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [‘Europe’s critical infrastructure under climate stress — lessons from 2026’](<https://www.eea.europa.eu/en/analysis/publications/europes-critical-infrastructure-under-climate-stress-lessons-from-2026>)
+
+- **Topic/query:** Industry / industry_eurostat; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `cc3e9650d6159b6efcb712cf22a87435f1e9d99f8be058eb59dada028805f286`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_eurostat`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** industrial production.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `7f9e8b6acbc0f2c5b274b50a958d04eca1a6bc59b6ea9c51525e81e14f4e0c29`.
+
+> They can include reduced operating capacity, passenger and freight delays, higher logistics or energy costs, industrial production losses and disruption to public services (EEA, 2024, ch.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)](<https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Central Bank; **published:** 2026-12-17; **run:** `20261230T163459Z`.
+- **Record ID:** `60cc5f8d5c90102965da2e2fa11db56505d8e4b6068e486fe520b809d2daf234`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Central Bank and is dated 2026-12-17. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Single Market.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `122b99b4abed453e8d8584360fd8dc1ea4fc906737fb1ff2b329701664a7d662`.
+
+> Simplifying and harmonising rules across the EU’s Single Market, accelerating the energy transition and completing the savings and investments union are key building blocks to make our economy more dynamic and resilient.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `6cb01803daa7b1698d7877971d11c05342e2adfb6d5f9745501cf8973f253a49`.
+
+> The adoption of new technologies by euro area firms and government spending on infrastructure and defence, as well as reforms to enhance productivity and complete the EU’s Single Market, may also drive up growth by more than expected.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Circularity can play crucial role to boost Europe’s competitiveness, resilience and prosperity](<https://www.eea.europa.eu/en/newsroom/news/circularity-can-play-crucial-role-to-boost-europes-competitiveness-resilience-and-prosperity>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Environment Agency; **published:** 2026-12-18; **run:** `20261230T163459Z`.
+- **Record ID:** `f6fe498e4c4be39d938e1354b5ef8b84acdb529b829ac890dba2d50a1bbd07e2`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Environment Agency and is dated 2026-12-18. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Single Market.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `2149961760d08f456c01ae626ccdf1839d00de93d3572332f8dbd880f6544cbd`.
+
+> The legislative proposal aims to establish a single market for secondary raw materials, increase the supply of high-quality recycled materials and stimulate demand for these materials within the EU.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Clean energy technologies are driving job creation in the EU, but challenges remain around skill shortages and inclusion](<https://www.eea.europa.eu/en/newsroom/news/clean-energy-technologies-are-driving-job-creation-in-the-eu-but-challenges-remain-around-skill-shortages-and-inclusion>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Environment Agency; **published:** 2026-09-09; **run:** `20261230T163459Z`.
+- **Record ID:** `399961a31725800a1dfcbdf4211fdc67899a96de1531eb24114118997f5076ba`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Environment Agency and is dated 2026-09-09. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Net-Zero Industry Act.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `7f2a69b9df7df9efdd01b11683472c9c8f34fb0261c54fd6b6be1a3b449cc892`.
+
+> This includes the Clean Industrial Deal, Net-Zero Industry Act, the proposed Industrial Accelerator Act and AccelerateEU, alongside a range of financial instruments and targeted initiatives, such as the Battery Booster strategy, which supports the scale-up of EU battery manufacturing capacity.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Europe’s industrial transformation — from environmental progress to clean competitiveness](<https://www.eea.europa.eu/en/analysis/publications/europes-industrial-transformation>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `3c7153df2b245a67a0384a6fed9864b717bc5a531edc8958100d35866367713c`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** industrial policy.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `3bf8ab011fa8cb2774f6541bf93cf3da0b283c7ebc284cfd2c2d300605d7e162`.
+
+> A coherent green industrial policy framework presents a critical opportunity for directionality for Europe by aligning competitiveness, environmental and climate objectives.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Frank Elderson: Interview with Milano Finanza](<https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Central Bank; **published:** 2026-12-10; **run:** `20261230T163459Z`.
+- **Record ID:** `3b539b2b9c87ce42b8ff9663fde2f0c8a73debc1029b27f0ea203e1f54879bf8`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Central Bank and is dated 2026-12-10. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Single Market.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `2db36e1ae237cbc8a124712b142cea4c2f9a267f3d2da50247c0a58921796934`.
+
+> Europe’s main problem is fragmentation: we still lack a genuine single market for banking.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [One of the EEA briefings](<https://www.eea.europa.eu/en/analysis/publications/critical-raw-materials-the-role-of-circularity-in-a-sustainable-and-resilient-europe>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `ce70ef6e4c11accd4c3b9e4e381fde3b44f6a3df0af0129a2d770c8494606f18`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Critical Raw Materials Act.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `2bad0dcdf392d30f7fe9530f8e67ccbc1bd3107a9346d4ed2b1da6ed859d3014`.
+
+> There are currently 34 CRMs defined under the Critical Raw Materials Act.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `1b518c492d6877e7f071d453b0dc2e41cd2f6b4c2c5a33898614443781403a57`.
+
+> Lodato, C., et al., 2026, Support to implementation of 2024/1252 Critical Raw Materials Act Article 26: National measures on circularity.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Strategic policy can drive a clean and competitive European industry](<https://www.eea.europa.eu/en/newsroom/news/strategic-policy-can-drive-a-clean-and-competitive-european-industry>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Environment Agency; **published:** 2026-10-20; **run:** `20261230T163459Z`.
+- **Record ID:** `9a0131e77a54f7069fdef44a9d12e9f2adfba51a2cef5529e16c1556bb93a112`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Environment Agency and is dated 2026-10-20. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** industrial policy.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `4d96ebaac78ae28d1246382cce7450ea8ecf748ed2e9a249365727818b36d783`.
+
+> EU industrial policy matters A clean industrial policy framework presents a critical opportunity to provide direction and align the EU’s competitiveness policies with environmental and climate objectives.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Where the road meets the wire: electrifying heavy-duty vehicles in Europe](<https://www.eea.europa.eu/en/analysis/publications/where-the-road-meets-the-wire-electrifying-heavy-duty-vehicles-in-the-eu>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `97a63436f16d72cc5cbe388793013cd4a6ee46dc24b7dd5b3ecb1c08b8fecae6`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Critical Raw Materials Act, Net-Zero Industry Act, industrial policy.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `a4d514df3c33c1171a0c39940236aebcb8f00adf11cfc40e379c4555f76a2b62`.
+
+> China remains the clear global leader in HDV electrification after more than a decade of sustained economic and industrial policy support.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c577418b41126f1928e8f30e80e703c7751c1247cac9c6ff7374f557c5aeebe3`.
+
+> This includes the EU Batteries Regulation, the Net-Zero Industry Act, the Critical Raw Materials Act and the RESourceEU Action Plan, alongside targeted financing to scale strategic projects.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [second EEA briefing 'Prosperity within limits'](<https://www.eea.europa.eu/en/analysis/publications/prosperity-within-resource-limits-the-case-for-a-more-circular-europe>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `7c380e0997c4ce396beb6beca44dd94cf66493c3ea7e4eba8702fdd91ac406cb`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Critical Raw Materials Act, Single Market.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d8ee03546e8414ba9362ef80f6b43211d9617dc244c4ee171b3fcb65baeebe73`.
+
+> The Critical Raw Materials Act (EU) 2024/1252 links recycling to reduced import dependency, and the Circular Economy Act supports a more single market in terms of resource use, in line with the Competitiveness Compass and Clean Industrial Deal goal of doubling the EU's circularity rate by 2030.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `80a55cf68a5ed6388b076ce49cf09744b344eb2d26ffd4aafe12de98bc80872e`.
+
+> The EU has begun to build this link into policy through the Ecodesign for Sustainable Products Regulation, the Right to Repair Directive and the Critical Raw Materials Act.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [the recommendations of the ECB High-Level Task Force on Simplification](<https://www.ecb.europa.eu/press/pubbydate/2025/html/ecb.simplification_supervisory_reporting_framework202512.en.html>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `6663d8ea4874bc74585a902d504fa40e7bd1579ac570a47b0fc04b3fc0a9c362`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Single Market.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c22e28fd8c0910b9bf74cf3b0356e6e7027e6f2d2b38e5dc990fea4c24d8b531`.
+
+> Finalise the savings and investment union – including completion of the banking union – to foster cross-border integration and allow for more efficient capital markets Relative to other large markets, EU banks face a competitive disadvantage owing to the lack of scale that results from an incomplete Single Market.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c1efc27fbc7144f6e7824ff0941856f9b067ac4969eba2b19100f50d3c0eb9da`.
+
+> As the European single market for banks has not been finalised, banks face obstacles with regard to market integration and cross-border consolidation, and the share of European banks that are active on a European scale remains low.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `08ba04f9984c0af9d89b83ac8f32c42cb6cf6fdbc99b5710499e729f48b06658`.
+
+> In particular, the incomplete single market for banks hampers EU competitiveness in a digitalised world, as it results in unexploited potential in terms of economies of scale and cross-border business.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [third EEA briefing 'Sustainable resource use'](<https://www.eea.europa.eu/en/analysis/publications/resource-use-targets-from-science-to-policy-practice>)
+
+- **Topic/query:** Industry / industry_policy; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `2b4a0040b96133f411af7224e8442cb6f89714de3a659f7317e5a52b49e8aec9`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Critical Raw Materials Act.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `3d992fb47a040f3100b2c7a86b90d834a9f6e7409784fdf7776b66e1bcfce1a3`.
+
+> This approach is illustrated by Regulation (EU) 2024/1252, which establishes a framework to ensure a secure and sustainable supply of critical raw materials (the Critical Raw Materials Act (CRMA)).
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `085c00d0a34d601c5c22389090c2f7ae6745abe36606ccfc38fcbe25e6c71c29`.
+
+> Targets that focus on materials linked to greater environmental impacts and supply chain vulnerabilities could also support the monitoring of progress towards the objectives of the Critical Raw Materials Act.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read more](<https://www.edps.europa.eu/press-publications/publications/newsletters/newsletter-124_en>)
+
+- **Topic/query:** Justice and home affairs / justice_home_affairs; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `61fcc2b22a624c2311c9a7f906277a1ecdefa655461ff8ab43d689e29a4edd47`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Eurojust, European Public Prosecutor’s Office, Europol.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d1ec6415143efd968e27ac6b360cf6ff788bf857447c7bd7debd35bd0fe39e20`.
+
+> It would give Europol, Eurojust, Frontex and the European Public Prosecutor’s Office a more effective framework for exchanging data, including direct access to certain Interpol databases.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the press release](<https://www.edps.europa.eu/press-publications/press-news/press-releases/2026/edps-calls-comprehensive-safeguards-accompany-expansion-frontexs-mandate>)
+
+- **Topic/query:** Justice and home affairs / justice_home_affairs; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `66ac82a28e267c1b1d4c3c8d0cf92a78e0e055ad344e4b0bb9e16b8c7ba67306`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Eurojust, Europol.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `ba8beee7040cc5eb2d428e57a7564e048dd45d90858c6bd10c648f008dbd0f15`.
+
+> The EDPS further recommends providing for additional safeguards and greater legal clarity, in particular by: clearly delineating the specific purposes for which personal data may be processed in connection with each of the Agency’s tasks, as well as the categories of data necessary for each purpose; specifying the purposes for which Europol and Eurojust may use an automated hit/no-hit system to query and access data held by Frontex and limiting it only to data linked to cross-border crimes; requiring that the subsequent transmissions of personal data following a ‘hit’ should take place only on the basis of a reasoned request demonstrating a link to specific criminal investigations or proceedings.. laying down specific data protection and information security safeguards for Frontex’s integrated return management platform (IRMA), through which biometric and health data may be exchanged; expressly prohibiting transfers of personal data to third countries when that data identifies, or enables the identification of, persons whose requests for access to international protection are under examination or who are at serious risk of being subjected to the death penalty, torture, or other inhuman or degrading treatment or punishment in the context of returns.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [communicated](<https://www.ecb.europa.eu/press/govcdec/otherdec/2025/html/ecb.gc250725~7913f7a897.en.html>)
+
+- **Topic/query:** Justice and home affairs / justice_home_affairs; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `1e66c4f1c5f29991aba29729d95ba8e174b6ced0a6b7ac5cb0a44557e645a046`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Authority for Anti-Money Laundering.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `4cc493feafb25365eb257ec35f2737ab2c4a15f501556e06b0b373d32704b6b8`.
+
+> ECB Banking Supervision Memorandum of Understanding (MoU) with Anti-Money Laundering Authority On 27 June 2025 the Governing Council did not object to a proposal by the Supervisory Board to endorse a MoU on cooperation and information exchange between the ECB and the newly established European Authority for Anti-Money Laundering and Countering the Financing of Terrorism (AMLA).
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [the recommendations of the ECB High-Level Task Force on Simplification](<https://www.ecb.europa.eu/press/pubbydate/2025/html/ecb.simplification_supervisory_reporting_framework202512.en.html>)
+
+- **Topic/query:** Justice and home affairs / justice_home_affairs; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `a4a2790ac5cca5f96c570d40f1f5a8d605a194bb9c20b8d3711db3293ae89e97`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Authority for Anti-Money Laundering.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `0e6213dd671d0b8719982e9937ab3dd0c81adf8cbb5d0a48fb2c1a649835bb8e`.
+
+> This solution could be expanded to include (i) countries not participating in the SSM and (ii) resolution data collections and authorities (such as the SRB) and non-banking supervisory data collections and authorities (such as the European Insurance and Occupational Pensions Authority, the European Securities and Markets Authority and the Authority for Anti-Money Laundering and Countering the Financing of Terrorism).
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read more](<https://www.edps.europa.eu/press-publications/publications/newsletters/newsletter-124_en>)
+
+- **Topic/query:** Migration and asylum / migration_asylum; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `003e01509d2e5f6b9a95e35e4698600c1c9a091a094abe6bb2c3a03d7991375b`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Migration and asylum with query `migration_asylum`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Frontex.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d1ec6415143efd968e27ac6b360cf6ff788bf857447c7bd7debd35bd0fe39e20`.
+
+> It would give Europol, Eurojust, Frontex and the European Public Prosecutor’s Office a more effective framework for exchanging data, including direct access to certain Interpol databases.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the Opinion](<https://www.edps.europa.eu/data-protection/our-work/publications/opinions/2026-12-22-opinion-442026-regulation-european-border-and-coast-guard-recast>)
+
+- **Topic/query:** Migration and asylum / migration_asylum; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `12e32dd6539c24b899dd3bda91b473a23be5a55d71bb415d1d0ef75c49ed6721`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Migration and asylum with query `migration_asylum`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Frontex.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `bfd31b671876ca4c9e67fcc2605a0b6dc11b11b782cb274b8a15937ae6792f96`.
+
+> The Proposal aims to reinforce the mandate of the European Border and Coast Guard (Frontex), in particular as regards the management of the EU’s external borders and the implementation of the common system for returns.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `f1784523f55b99093c70a28016e4b6d707813314b039f570cd5b86db56ebf96a`.
+
+> While the EDPS acknowledges the need to strengthen Frontex’s mandate, it must be accompanied by a clear and comprehensive legal framework that provides sufficient safeguards to protect fundamental rights.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `914eab81dc1b384dec22a779ea0cd3895c69a52319d2511fea2d56f09ff118bf`.
+
+> To this end, the EDPS makes a number of specific recommendations aimed at ensuring a high level of foreseeability, legal certainty, and accountability regarding the processing activities entrusted to Frontex.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read the press release](<https://www.edps.europa.eu/press-publications/press-news/press-releases/2026/edps-calls-comprehensive-safeguards-accompany-expansion-frontexs-mandate>)
+
+- **Topic/query:** Migration and asylum / migration_asylum; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `d75f4230424ff1ed91de677acbe681169c951e0ce47db36edc4ec0f0939a092e`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Migration and asylum with query `migration_asylum`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Border and Coast Guard Agency, Frontex.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `9d30655cedc33e0de9e560c5ee3f679a71c6c9b334f92ded51ee79e4678ff819`.
+
+> EDPS calls for comprehensive safeguards to accompany the expansion of Frontex’s mandate Press release 22 Dec.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d1ab508c9e9a0e043e4ec38ac8eea19936e5f61be6b9ca77cdb31f0e1ddf7a75`.
+
+> In its Opinion published on 22 December 2026, the European Data Protection Supervisor (EDPS) acknowledges the need to strengthen the mandate of the European Border and Coast Guard Agency (Frontex) to ensure its operational effectiveness and capacity to protect the EU’s external borders.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `faec9e19f9907eebfc6ffd0887bed9c5753e52206aeacfc1870d83f83e7df0ad`.
+
+> At the same time, it stresses that the substantial expansion of Frontex’s mandate must be accompanied by a clear and comprehensive legal framework that provides sufficient safeguards to protect fundamental rights.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)](<https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html>)
+
+- **Topic/query:** Money and budget / money_ecb_and_eurostat; **source:** European Central Bank; **published:** 2026-12-17; **run:** `20261230T163459Z`.
+- **Record ID:** `b3a0aed2b1a38ca201e9acc2ba2a7cda0501f1f449132777dbf9a24a57ff0f1a`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Money and budget with query `money_ecb_and_eurostat`. It comes from European Central Bank and is dated 2026-12-17. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** headline inflation, inflation excluding energy and food, key ECB interest rates.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `281a636a3e21a05fa9f1a4f70baf241aad64da7ae20db54eb6ada74bb475447d`.
+
+> The Governing Council today decided to raise the three key ECB interest rates by 25 basis points.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `8548104c01491ee7c04d51f801f2e32d1a58d1ae71b8190d5b7c6d42c110fde6`.
+
+> The new Eurosystem staff projections see headline inflation averaging 3.1 per cent in 2026 and 2027, 2.3 per cent in 2028 and 2.0 per cent in 2029.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c3bbbdc1a4b9cf6ebbfce3fc0ade89ca94fa4b51d0b81f45423013b1911e5da9`.
+
+> For inflation excluding energy and food, staff expect 2.4 per cent in 2026, 2.8 per cent in 2027, 2.4 per cent in 2028 and 2.3 per cent in 2029.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [December 2026 Eurosystem staff macroeconomic projections for the euro area](<https://www.ecb.europa.eu/press/projections/html/ecb.projections202612_eurosystemstaff~871a29237f.en.html>)
+
+- **Topic/query:** Money and budget / money_ecb_and_eurostat; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `2450fe753c5261a938d3b2096e4faeef94294dedf33c803ffe790e08b3c01c25`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Money and budget with query `money_ecb_and_eurostat`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** headline inflation, inflation excluding energy and food.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `5dd01e8865b9b07be31fe7e98f7369e801129c0e341379378c47f794169cf5d1`.
+
+> Headline inflation, as measured by the Harmonised Index of Consumer Prices (HICP), is expected to peak at 3.9% in the first quarter of 2027 and then fall to 2.4% by the fourth quarter of the year, owing to downward energy base effects and a decline in energy commodity prices.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `8cc331c8f132cfa7f07beee2a6de684178f431187fee84f8b90cc73c4d9811bd`.
+
+> The introduction of the EU Emissions Trading System 2 (ETS2) is expected to push up headline inflation by 0.2 percentage points in both 2028 and 2029.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `958360633da1dc1fbc2f4785e10ac53d2927781d208be9d3f1c0ded93ce312ae`.
+
+> The profile of headline inflation masks differences in the speed at which the energy shock is transmitted across the main components.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung](<https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html>)
+
+- **Topic/query:** Money and budget / money_ecb_and_eurostat; **source:** European Central Bank; **published:** 2026-12-24; **run:** `20261230T163459Z`.
+- **Record ID:** `db50005f612e0621ae4e1452b7ced8daeca529ad123af7a00f97159524c565f1`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Money and budget with query `money_ecb_and_eurostat`. It comes from European Central Bank and is dated 2026-12-24. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** key ECB interest rates.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `742d24c604bc97a46a2b8f014d7fe92235f4ab2638122bdb75533a09535fb240`.
+
+> Related topics Key ECB interest rates Forward guidance Monetary policy Policies Inflation Euro area Price stability Disclaimer Please note that related topic tags are currently available for selected content only.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Monetary policy decisions](<https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html>)
+
+- **Topic/query:** Money and budget / money_ecb_and_eurostat; **source:** European Central Bank; **published:** 2026-12-17; **run:** `20261230T163459Z`.
+- **Record ID:** `fe9fd73f7a0b46e0d98ea3fdd873e0caa7b9744b52184f02ad0f26ef450b6701`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Money and budget with query `money_ecb_and_eurostat`. It comes from European Central Bank and is dated 2026-12-17. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** deposit facility, headline inflation, inflation excluding energy and food, key ECB interest rates, main refinancing operations, marginal lending facility.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `66c38d0d53d34158cab046dd02067051c64f7f1927ee6d4635073f49fb8b83f6`.
+
+> PRESS RELEASE Monetary policy decisions 17 December 2026 The Governing Council today decided to raise the three key ECB interest rates by 25 basis points.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `954dfa54c4136f732b7823ca10dc36e99442059118c61f1120ab4bfc097c7fba`.
+
+> The new Eurosystem staff projections see headline inflation averaging 3.1% in 2026 and 2027, 2.3% in 2028 and 2.0% in 2029.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d0681ff93aa84ffb64eb168ecf4641b8332db7c45531fe7887c0515fdf4feea8`.
+
+> For inflation excluding energy and food, staff expect 2.4% in 2026, 2.8% in 2027, 2.4% in 2028 and 2.3% in 2029.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [press release](<https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html>)
+
+- **Topic/query:** Money and budget / money_ecb_and_eurostat; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `c1565d91259f2283eb01b4acaa62458c5d0f006c39a54623a38125f7d75aa004`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Money and budget with query `money_ecb_and_eurostat`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** deposit facility, headline inflation, inflation excluding energy and food, key ECB interest rates, main refinancing operations, marginal lending facility.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `66c38d0d53d34158cab046dd02067051c64f7f1927ee6d4635073f49fb8b83f6`.
+
+> PRESS RELEASE Monetary policy decisions 17 December 2026 The Governing Council today decided to raise the three key ECB interest rates by 25 basis points.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `954dfa54c4136f732b7823ca10dc36e99442059118c61f1120ab4bfc097c7fba`.
+
+> The new Eurosystem staff projections see headline inflation averaging 3.1% in 2026 and 2027, 2.3% in 2028 and 2.0% in 2029.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d0681ff93aa84ffb64eb168ecf4641b8332db7c45531fe7887c0515fdf4feea8`.
+
+> For inflation excluding energy and food, staff expect 2.4% in 2026, 2.8% in 2027, 2.4% in 2028 and 2.3% in 2029.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung](<https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html>)
+
+- **Topic/query:** Money and budget / money_recovery_and_ukraine; **source:** European Central Bank; **published:** 2026-12-24; **run:** `20261230T163459Z`.
+- **Record ID:** `a7000781da9058917244bcefeba021be18a004a277680ece8a7671ed1736ba88`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Money and budget with query `money_recovery_and_ukraine`. It comes from European Central Bank and is dated 2026-12-24. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** NextGenerationEU.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c951bb8d367c30867cbfbdda656028fb2b73d4c739e4ac9de824757a9ba2b0cc`.
+
+> The European NextGenerationEU programme helped us overcome the pandemic, and the German fiscal stimulus is now contributing to the resilience of the euro area economy.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Clean energy technologies are driving job creation in the EU, but challenges remain around skill shortages and inclusion](<https://www.eea.europa.eu/en/newsroom/news/clean-energy-technologies-are-driving-job-creation-in-the-eu-but-challenges-remain-around-skill-shortages-and-inclusion>)
+
+- **Topic/query:** Regions and cohesion / regions_cohesion; **source:** European Environment Agency; **published:** 2026-09-09; **run:** `20261230T163459Z`.
+- **Record ID:** `78eff6393c515b2cdc6f7c551ac7c5a908d4848f56643326c3fca709056def03`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Regions and cohesion with query `regions_cohesion`. It comes from European Environment Agency and is dated 2026-09-09. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** regional disparities.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `65a68645304fe46e55eeec6c38893b1a87ebca3558f9220278697a658f28a46a`.
+
+> An uneven distribution could deepen regional disparities unless policy ensures broader participation across territories.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Towards climate-resilient affordable housing in Europe](<https://www.eea.europa.eu/en/analysis/publications/towards-climate-resilient-affordable-housing-in-europe>)
+
+- **Topic/query:** Regions and cohesion / regions_cohesion; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `6b681ebf9252bfcde789e4d6cbe029a0fd9dba69fd66b88a8d80c4ca256955d0`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Regions and cohesion with query `regions_cohesion`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Regional Development Fund, cohesion policy.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d1636601d5c1ea396e0778c6b9cb9399b2d5af44b8190224fbc0b5db29909a4f`.
+
+> These include: the Energy Performance of Buildings Directive (Directive (EU) 2024/1275) (European Parliament, 2024); the Social Climate Fund (2026-2032, at least EUR 86.7 billion) (European Parliament, 2023); EU cohesion policy; the Council Recommendation on the New European Bauhaus, which asks Member States to embed its values, including sustainability, in policies and funding for the built environment (Council of the European Union, 2026).
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `c2d23269ed88d54112c7e4a47bc5ee47e7ddc8f8da295307adb0c20d8e7d646c`.
+
+> The project cost EUR 6.24 million (EUR 4.98 million from the European Regional Development Fund) and received an URBACT Good Practice award in 2024.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [second EEA briefing 'Prosperity within limits'](<https://www.eea.europa.eu/en/analysis/publications/prosperity-within-resource-limits-the-case-for-a-more-circular-europe>)
+
+- **Topic/query:** Regions and cohesion / regions_cohesion; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `c5e83f7e03cdd90b8d502aad6a94d5b390d2b3b48d89110338ca79408eaafff2`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Regions and cohesion with query `regions_cohesion`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** regional disparities.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `88b7f11e62807ac60a6e62eec6c7dd00905f39919883deb600cf134e0ab5b757`.
+
+> Furthermore, regional disparities exceed 15 to 25 percentage points in countries like Italy, Greece, Romania, and France (Eurostat, 2025a).
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [One Health approach](<https://www.eea.europa.eu/en/topics/at-a-glance/health/one-health>)
+
+- **Topic/query:** Research / research_horizon; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `ed283eb77d8347f2407a07b239fda4cc6efed438badba65d178929b8f754634b`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `d66973508fc89924ee41bf693724656d781e499989d59c801a86a3021de265dd`.
+
+> Lastly, advancing transdisciplinary One Health knowledge also represents a growing priority under Horizon Europe and the broader EU research and innovation agenda.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Competitive by nature: Europe’s long-term competitiveness through the lens of sustainability](<https://www.eea.europa.eu/en/analysis/publications/competitive-by-nature>)
+
+- **Topic/query:** Research and foresight / research_foresight; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `3d38dec389ce454b8c488507b3afa8bfd433c28da1924a3b2e1bdf86bd93f9ab`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Research and foresight with query `research_foresight`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** foresight, foresight process.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `cbcd4c5241690239da7a3b90603ce3222f562ff27e590bcbd1b91a3431d26f59`.
+
+> The foresight process for this report EU versus US labour productivity 1890-2022 The figure shows labour productivity levels in the EU compared with those in the United States from 1890 to 2022.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [One of the EEA briefings](<https://www.eea.europa.eu/en/analysis/publications/critical-raw-materials-the-role-of-circularity-in-a-sustainable-and-resilient-europe>)
+
+- **Topic/query:** Research and foresight / research_foresight; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `7ac226da6bb96b200aaa4a955fa2bb2029f08b120c93f33ed165dd550d6525f5`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Research and foresight with query `research_foresight`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** foresight, foresight study.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `a806122f022b4ed7920f8baaf24adf519bc3ee10d9eff6dfdc6ad4ac7946a086`.
+
+> Carrara, S., et al., 2023, Supply chain analysis and material demand forecast in strategic technologies and sectors in the EU: A foresight study, Publications Office of the European Union, Luxembourg, https://doi.org/10.2760/386650.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Read more](<https://www.edps.europa.eu/press-publications/publications/newsletters/newsletter-124_en>)
+
+- **Topic/query:** Research and foresight / research_foresight; **source:** European Data Protection Supervisor; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `345425f56607561435cdafe08639702bed0990a7bcb64609995502e36b5cf309`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Research and foresight with query `research_foresight`. It comes from European Data Protection Supervisor and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** foresight.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `5d2df02c04ee5b3ecaafb8762a2aa39ff43b95a0b128576c25eee2fa389abf8b`.
+
+> Read the press release Read the Opinion TechSonar 2026-2027: Six trends to watch TechSonar, the EDPS’s annual foresight report, tracks emerging technologies expected to gain relevance and shape our privacy over the next three to four years.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [second EEA briefing 'Prosperity within limits'](<https://www.eea.europa.eu/en/analysis/publications/prosperity-within-resource-limits-the-case-for-a-more-circular-europe>)
+
+- **Topic/query:** Research and foresight / research_foresight; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `e2e77bbcdf552b37433c4f9e6fe5e7a1485b4659a301977989fdcbc94ea1e5ff`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Research and foresight with query `research_foresight`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** foresight, strategic foresight.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `38b4840143e9eb9630861a103d36cc68e50a08e3a96145eb7bbb6a21614ada11`.
+
+> Launched following the outcomes from the Commission’s 2023 Strategic Foresight Report, the JRC’s Sustainable and Inclusive Well-being (SIWB) project gathered a dashboard of around 50 indicators and composite indices that track how well the EU delivers well-being in a fair and sustainable way.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Financial stability implications of AI adoption in the financial industry and the real economy](<https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202611_01~dd6e15a84a.en.html>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `8667ef3830359ca984fa9c38d4cdf8613598cbea3987190faf8f4a1bd4e167cf`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** cyber resilience.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `0121ba81eacb0f1b355e845ffda8b04c6f516110b84abe7ac1967ce587b1c0f1`.
+
+> See “Frontier AI models could strain cyber resilience in the financial system, ESRB warns”, press release, European Systemic Risk Board, 7 July 2026.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography](<https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** European Central Bank; **published:** 2026-12-09; **run:** `20261230T163459Z`.
+- **Record ID:** `2084e1db09ba6e78b0c6fa6f359764ace565a0b3d00006921890be665165dec6`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from European Central Bank and is dated 2026-12-09. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** cyber resilience.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `cced75aa66767195358ae6810a5faf2ef0fe1a11597013a47133847f85307d04`.
+
+> Strategic ownership by boards is vital to ensure sound credit underwriting, close cyber resilience gaps, maintain strong cyber hygiene and invest in the transition to quantum-resistant cryptography.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [report](<https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.depro261202.en.html>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** European Central Bank; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `ab7a6de63616ddd6dccdd2e23d0d974600e99ec75908fd8859125aa798244c0e`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from European Central Bank and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** cyber resilience.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `f495d3b710580efb95260882e2b26acde58ccd9e28897892910f6f8abea7c6db`.
+
+> Preparatory work also included the development of training materials and capability-building initiatives on key topics such as DESP components, onboarding procedures, offline functionalities and cyber resilience, helping to ensure that participating organisations are equipped for their role in the exercise.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography](<https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html>)
+
+- **Topic/query:** Security / security_hybrid_threats; **source:** European Central Bank; **published:** 2026-12-09; **run:** `20261230T163459Z`.
+- **Record ID:** `6a74e7ba28cdf4384405089b4eec64caafedda95c52a0a53a4e3556fae38d1c4`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_hybrid_threats`. It comes from European Central Bank and is dated 2026-12-09. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** hybrid threats.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `6408143b0e038f2db71f191d0b77c8778403057ff531ad4d00891256ed2d3ee4`.
+
+> See Tuominen, A. (2025), “Improving banks’ resilience to hybrid threats”, speech at the conference “The Current Hybrid Threat Environment and Financial Stability”, jointly organised by Commerzbank and the European Centre of Excellence for Countering Hybrid Threats, Frankfurt, 18 November, and Andaloro, L., Puga, M.L., Gardó, S., Klaus, B., Rupnik, U. and Weistroffer, C. (2026), “Financial stability implications of AI adoption in the financial industry and the real economy”, Financial Stability Review, ECB, November.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Share of energy consumption from renewable sources in Europe](<https://www.eea.europa.eu/en/analysis/indicators/share-of-energy-consumption-from>)
+
+- **Topic/query:** Tax and competition / tax_competition; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `0d0a90b5ee9ca38152a82721316fd40577115dd7f6d6d37fd6255e0165be80a9`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Tax and competition with query `tax_competition`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** State aid.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `77f60a25238361145d3c3c5441ce080f153d0d85fca4ce548b6bf55711263627`.
+
+> EU policies define sustainability and GHG emission saving criteria for bioenergy to be eligible for state aid and count towards national and the EU’s renewable energy targets. ↵ The trends in the deployment of solar photovoltaics and heat pumps also provides reasons for optimism.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Electric trucks gain ground as Europe faces the wider challenge of making transport sustainable](<https://www.eea.europa.eu/en/newsroom/news/electric-trucks-gain-ground-as-europe-faces-the-wider-challenge-of-making-transport-sustainable>)
+
+- **Topic/query:** Transport and infrastructure / transport_infrastructure; **source:** European Environment Agency; **published:** 2026-11-26; **run:** `20261230T163459Z`.
+- **Record ID:** `b31726381264962d25a5f282ff5212deaa04d66fac6a1897c62832529a961de9`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Transport and infrastructure with query `transport_infrastructure`. It comes from European Environment Agency and is dated 2026-11-26. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Trans-European Transport Network.
+- **Review reasons (not silently promoted):** official_page_body_only_match.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e7927f16375222506d7aa9579c4442d63a8f262bef9b745e4702e6d1772dde9a`.
+
+> Yet only around 3% of the trans-European transport network currently meets EU requirements for heavy-duty vehicle charging.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `8784e449587e81cab567d6644d6c2646e925d0d61ef98d2ea1e2ee22d4fd0b81`.
+
+> More than one in four new cars registered in the EU in 2025 was electric, led by battery electric models, and public charging now covers 73% of the trans-European transport network for cars and vans.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Greenhouse gas emissions from transport in Europe](<https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emissions-from-transport>)
+
+- **Topic/query:** Transport and infrastructure / transport_infrastructure; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `1888d923128c30a509f9222ad8b327ae85c9b8c07283bef43d1b987bdc51ce07`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Transport and infrastructure with query `transport_infrastructure`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Sustainable and Smart Mobility Strategy.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `fcbb62028a245e9fcd090ddc34bda2bb1044a6f3270322cddea039d9f70b6de9`.
+
+> In December 2020, the Commission published the ‘Sustainable and Smart Mobility Strategy’ (COM(2020) 789 final), laying out its vision to ensure that the EU transport system can achieve a green transformation.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `0eece1db11b00fcac069a943d8b1b999d5509a53377e9d2807d6bc4f859662a8`.
+
+> Proposal for a REGULATION OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL establishing the framework for achieving climate neutrality and amending Regulation (EU) 2018/1999 (European Climate Law) Sustainable and Smart Mobility Strategy.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e7f69c1a52c99fe96c544c4fe44390d90b239fddd07a2423b27f58bacea76f22`.
+
+> COM(2020) 789 final ANNEX to the COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT, THE COUNCIL, THE EUROPEAN ECONOMIC AND SOCIAL COMMITTEE AND THE COMMITTEE OF THE REGIONS Sustainable and Smart Mobility Strategy – putting European transport on track for the future {SWD(2020) 331 final} The European Green Deal.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Share of buses and trains in inland passenger transport in Europe](<https://www.eea.europa.eu/en/analysis/indicators/share-of-buses-and-trains>)
+
+- **Topic/query:** Transport and infrastructure / transport_infrastructure; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `77a057dfbef158977eff77054a01e10176c242698feb3e4d8cd9fa84624fbe8d`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Transport and infrastructure with query `transport_infrastructure`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Sustainable and Smart Mobility Strategy, TEN-T.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `881d01ad75c87f3ecbe9c06278ec80d792850f7272d26b3e6836e97911ec2059`.
+
+> The EU Sustainable and Smart Mobility Strategy adopted in 2020 under the European Green Deal calls for decisive action to shift towards more sustainable transport modes.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `0c5ab71f6cf58c42e8e35b673e0fe87de82900ec872cf3b78cb70092107eccc6`.
+
+> The revised TEN-T regulation and the rail capacity regulation aim to expand public transport availability, while the Alternative Fuels Infrastructure Regulation and the Clean Vehicles Directive support the transition to zero-emission bus fleets and the charging infrastructure they require.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e06882a375dbcc1624359d1f287e33f33ee263afa4b15ac64a8deedba4a90fef`.
+
+> The indicator is also relevant in the context of the Commission’s ‘Sustainable and Smart Mobility strategy’, adopted in 2020.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Where the road meets the wire: electrifying heavy-duty vehicles in Europe](<https://www.eea.europa.eu/en/analysis/publications/where-the-road-meets-the-wire-electrifying-heavy-duty-vehicles-in-the-eu>)
+
+- **Topic/query:** Transport and infrastructure / transport_infrastructure; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `91e4e8ce8095a7c25e7229dbea668dd6f61adee4a6983654d23ee823f128a2f3`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Transport and infrastructure with query `transport_infrastructure`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Clean Transport Corridors, TEN-T, Trans-European Transport Network.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `87a3a4b8c581f4a29cc3a5baddb8455f827d06206ab7b9474cf5ebc2a263096b`.
+
+> Charging infrastructure deployment: the Alternative Fuels Infrastructure Regulation (AFIR) mandates minimum coverage for high-power HDV charging infrastructure along the main EU transport corridors (Trans-European Transport Network (TEN-T) core and comprehensive networks), along with minimum recharging stations in urban nodes and in safe and secure parking lots.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `e512a202576a0072f920690c267d95b0762782d89209de59a4574e9f104d3945`.
+
+> To accelerate targeted deployment, the European Commission launched the Clean Transport Corridors Initiative (CTCI) in March 2025 to support coordination with Member States along TEN-T corridors.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `471fe8cad86c69caef9a3d22777397c0e056db40ef8b87d97fb8f386709e2a92`.
+
+> It requires publicly accessible recharging infrastructure to cover at least 15% of the TEN-T road network.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [https://www.eea.europa.eu/en/analysis/indicators/use-of-collective-transport-modes](<https://www.eea.europa.eu/en/analysis/indicators/use-of-collective-transport-modes>)
+
+- **Topic/query:** Transport and infrastructure / transport_infrastructure; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `2be487dd830591cb72051797be988c139d30b39e7848e42e32e379dc51098bcd`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Transport and infrastructure with query `transport_infrastructure`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Connecting Europe Facility, Sustainable and Smart Mobility Strategy, TEN-T, rail infrastructure.
+- **Review reasons (not silently promoted):** evidence_quote_limit_exceeded, official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `63c186fd8bcefc56f7595aee7cc27b0e7c506aa486c804b633153ea312daca1b`.
+
+> Share of rail and inland waterways in freight transport in Europe Published 26 Nov 2026 Under the 2020 European Green Deal, the EU Sustainable and Smart Mobility Strategy underlines the importance of a modal shift towards greener freight transport.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `48669338081819bc30bc9fab1f04e2a0a277cc149f8635496f0e74c1e0f352cc`.
+
+> Share of inland waterways and rail in total inland freight transport in the EU-27 The Sustainable and Smart Mobility Strategy calls for inland freight carried by road to shift to rail and inland waterways.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `8e4b369447036b1680a681ba65c735d369f718474422537b332a16c409287577`.
+
+> Achieving a significant shift to rail and waterways requires modernising and maintaining key rail infrastructure, waterway corridors and port and terminal areas (including multimodal), and deploying digital logistics to boost availability, reliability and competitiveness.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [‘Europe’s critical infrastructure under climate stress — lessons from 2026’](<https://www.eea.europa.eu/en/analysis/publications/europes-critical-infrastructure-under-climate-stress-lessons-from-2026>)
+
+- **Topic/query:** Transport and infrastructure / transport_infrastructure; **source:** European Environment Agency; **published:** -; **run:** `20261230T163459Z`.
+- **Record ID:** `d51c3c71b4457f9d2f6de00950883a85c4dd87c32cb7fcb9c3782150c401eb0c`; **status:** `review`; **type:** `page_candidate_review`.
+- **In plain language:** This entry is filed under Transport and infrastructure with query `transport_infrastructure`. It comes from European Environment Agency and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** rail infrastructure.
+- **Review reasons (not silently promoted):** official_page_body_only_match, publication_date_missing_or_unparsed.
+- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `313a883e8827795630842bb172dd01a07f8cf32d6f6c3a740a744bbcff975bde`.
+
+> High temperatures can disrupt roads and rail infrastructure, while drought and low water levels can constrain inland navigation.
+
+- **Scope:** `official_page_text`; **field:** `page_text`; **quote SHA-256:** `614b5ba4cc705b6282cfe83d77fb1012aa841121f7ff8b2d030422afb33ce231`.
+
+> An estimated EUR 400 million was allocated to restoring and strengthening affected road and rail infrastructure.
+
+- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).
 
 ### Run `20261230T141913Z`: 9 record(s)
 
@@ -18923,7 +21066,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -18944,7 +21087,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -18961,7 +21104,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -18982,7 +21125,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -18999,7 +21142,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -19016,7 +21159,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -19033,7 +21176,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -19050,7 +21193,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -19071,7 +21214,7 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 - **In plain language:** This entry is filed under Justice and home affairs with query `justice_home_affairs`. It comes from Europol and is dated -. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
 - **Exact matched phrase(s):** Eurojust, Europol.
 - **Review reasons (not silently promoted):** publication_date_missing_or_unparsed.
-- **Access/evidence boundary:** Official feed title/summary metadata only; the main pipeline did not fetch the full article page.
+- **Access/evidence boundary:** This record's quotes come only from official feed title/summary metadata. Any separate official-page scan is stored as a different record and status; the feed excerpt itself is not full article text.
 
 **Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
 
@@ -142444,5 +144587,5 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 ## Evidence and access boundaries
 
 - [Latest run digest](latest.md) · [full main stockpile](stockpile.md) · [full review view](review.md) · [cumulative easy-read DOCX](eu-source-monitor-easy-read.docx).
-- [Complete main JSONL](../data/findings.jsonl) · [complete review JSONL](../data/review.jsonl) · [collector status history](../data/source-status.jsonl).
+- [Complete main JSONL](../data/findings.jsonl) · [complete review JSONL](../data/review.jsonl) · [feed-item inventory](../data/feed-items.jsonl) · [collector status history](../data/source-status.jsonl).
 - No paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used. Inaccessible material remains NOT SCANNED or review material, not guessed content.
