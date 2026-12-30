@@ -1,35 +1,45 @@
 # EU politics reading brief
 
-Generated: 2026-12-30T18:56:12Z | Latest run: `20261230T185313Z`
+Generated: 2026-12-30T19:37:31Z | Latest run: `20261230T193705Z`
 
-> **Latest reported status: INCOMPLETE OR UNKNOWN.** Treat this brief as partial. Deferred, disabled, failed, and truncated work is not a successful scan.
+> **Latest reported status: COMPLETE.** This means attempted collectors finished without a reported failure or truncation; it is not a guarantee of comprehensive coverage.
 
 ## How to read this brief
 
 This is a **cumulative, extractive reading aid** for a general reader. It keeps all stored main findings and review records, including earlier runs and NOT SCANNED gaps. It does not call an LLM and does not invent facts, context, numbers, or relevance.
 
-The **In plain language** label explains how to read an entry. The blockquotes are exact normalized source or metadata excerpts, not model-written summaries. OpenAlex abstracts are labeled as abstract metadata, never publisher full text. Official feed summaries are not full article text. Official-page entries are exact extracts from automatically normalized page text, not complete-page copies.
+The **In plain language** label explains how to read an entry. The blockquotes are exact normalized source or metadata excerpts, not model-written summaries. OpenAlex abstracts are labeled as abstract metadata, never publisher full text. Official feed summaries are not full article text. Official HTML/XHTML and PDF entries are exact extracts from automatically normalized text, not complete-page or complete-PDF copies.
 
-Review entries remain visible with their reasons. An abstract-only, cross-field, cross-sentence, or official-page body-only match is not silently promoted. Complete normalized feed fields, exact page excerpts, hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files. Complete page text is not copied into JSONL.
+Review entries remain visible with their reasons. An abstract-only, cross-field, cross-sentence, or official-page body-only match is not silently promoted. Complete normalized feed fields, exact HTML/PDF excerpts, normalized-text and source-binary hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files. Complete page/PDF text and binary content are not copied into JSONL. PDF extraction uses pypdf without OCR or encryption bypass.
 
 The append-only feed-item inventory keeps unmatched feed items and crawler-era records. Only current feed URLs and direct feed-history URLs are reused for rotating page scans; legacy linked-only records are retained but excluded. Inventory inclusion means only that an item was observed, not that it matched a query or was independently verified.
 
 ## Latest run at a glance
 
-- **Run ID:** `20261230T185313Z`; **status:** `incomplete`.
-- **Started:** 2026-12-30T18:53:13Z; **completed:** 2026-12-30T18:56:08Z.
+- **Run ID:** `20261230T193705Z`; **status:** `complete`.
+- **Started:** 2026-12-30T19:37:05Z; **completed:** 2026-12-30T19:37:05Z.
 - **New main records:** 0; **new review records:** 0.
 - **All stored main records:** 860; **all stored review records:** 6840.
 - **Feed-item inventory:** 639 versions and 639 distinct URLs; **new versions this run:** 0.
-- **Collection seconds:** 174.681; **budget exhausted:** False.
-
-- **Official-page deep scan:** incomplete; attempted 112, read 56, skipped 2, failed 54, NOT SCANNED 0.
-- **Deep-scan tasks:** 112 current-feed and 0 direct feed-history; **history URLs omitted at cap:** 0; **body-only candidates:** 22; **new review records:** 0.
-- **Page scope:** current feed URLs and direct feed-history URLs only; recursive link discovery disabled. **Legacy discovered URLs excluded:** 527; **legacy backlog entries excluded:** 79; **per-host wait:** 0.0 seconds. No links are followed.
+- **Collection seconds:** not recorded; **budget exhausted:** not recorded.
 
 ## Run and coverage history
 
 Every run found in append-only status history is included. Successful collector outcomes are summarized; every non-ok status is repeated with its detail.
+
+### Run `20261230T193705Z`: complete
+
+New main: 0 | New review: 0 | Started: 2026-12-30T19:37:05Z | Completed: 2026-12-30T19:37:05Z
+
+Collector outcomes: disabled=5, ok=149
+
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
+
+- **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
+- **DISABLED, coverage gap:** `eurostat_statistics_update` [disabled]. Catalogue RSS opened successfully, but it covers dataset updates rather than general policy news; disabled by default
+- **DISABLED, coverage gap:** `cordis` [disabled]. CORDIS documents RSS/XML/CSV/JSON/SPARQL services; exact current feed URL is not verified, so disabled
 
 ### Run `20261230T185313Z`: incomplete
 
@@ -39,7 +49,7 @@ Collector outcomes: disabled=7, error=54, incomplete=1, ok=300, skipped=2
 
 New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
 
-Official-page scan: incomplete; attempted 112, read 56, skipped 2, failed 54, deferred 0; history-cap omissions 0; scope current feed URLs and direct feed-history URLs only; recursive link discovery disabled; legacy discovered URLs excluded 527; rate-limit wait 0.0 seconds.
+Official-page scan: incomplete; attempted 112, read 56, skipped 2, failed 54, deferred 0; history-cap omissions 0; scope current feed URLs and direct feed-history URLs only; recursive link discovery disabled; legacy discovered URLs excluded 527; rate-limit wait 0.0 seconds; PDF support not recorded; PDF documents read/failed/partial 0/0/0; PDF pages read 0.
 
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
@@ -114,7 +124,7 @@ Collector outcomes: disabled=7, error=54, incomplete=1, ok=300, skipped=2
 
 New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
 
-Official-page scan: incomplete; attempted 112, read 56, skipped 2, failed 54, deferred 0; history-cap omissions 0; scope current feed URLs and direct feed-history URLs only; recursive link discovery disabled; legacy discovered URLs excluded 527; rate-limit wait 0.0 seconds.
+Official-page scan: incomplete; attempted 112, read 56, skipped 2, failed 54, deferred 0; history-cap omissions 0; scope current feed URLs and direct feed-history URLs only; recursive link discovery disabled; legacy discovered URLs excluded 527; rate-limit wait 0.0 seconds; PDF support not recorded; PDF documents read/failed/partial 0/0/0; PDF pages read 0.
 
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
@@ -189,7 +199,7 @@ Collector outcomes: disabled=6, error=133, incomplete=215, ok=527, skipped=9
 
 New feed-item inventory versions: 405 | Inventory versions first ingested in this run: 405
 
-Official-page scan: incomplete; attempted 639, read 497, skipped 9, failed 133, deferred 0; history-cap omissions 0; scope not recorded; legacy discovered URLs excluded 0; rate-limit wait 95.425 seconds.
+Official-page scan: incomplete; attempted 639, read 497, skipped 9, failed 133, deferred 0; history-cap omissions 0; scope not recorded; legacy discovered URLs excluded 0; rate-limit wait 95.425 seconds; PDF support not recorded; PDF documents read/failed/partial 0/0/0; PDF pages read 0.
 
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
@@ -563,7 +573,7 @@ Collector outcomes: disabled=6, error=60, incomplete=1, ok=415, skipped=3
 
 New feed-item inventory versions: 234 | Inventory versions first ingested in this run: 234
 
-Official-page scan: incomplete; attempted 234, read 171, skipped 3, failed 60, deferred 0; history-cap omissions 0; scope not recorded; legacy discovered URLs excluded 0; rate-limit wait 16.544 seconds.
+Official-page scan: incomplete; attempted 234, read 171, skipped 3, failed 60, deferred 0; history-cap omissions 0; scope not recorded; legacy discovered URLs excluded 0; rate-limit wait 16.544 seconds; PDF support not recorded; PDF documents read/failed/partial 0/0/0; PDF pages read 0.
 
 - **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
 - **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
@@ -148171,4 +148181,4 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 
 - [Latest run digest](latest.md) · [full main stockpile](stockpile.md) · [full review view](review.md) · [cumulative easy-read DOCX](eu-source-monitor-easy-read.docx).
 - [Active main JSONL](../data/findings.jsonl) · [active review JSONL](../data/review.jsonl) · [feed-item inventory](../data/feed-items.jsonl) · [collector status history](../data/source-status.jsonl) · [earlier compressed history](../data/history/).
-- No paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used. Inaccessible material remains NOT SCANNED or review material, not guessed content.
+- No paywall, login, CAPTCHA, rate-limit, bot-control, or PDF-encryption bypass is used. PDF OCR is not configured. Inaccessible or unreadable material remains NOT SCANNED or review material, not guessed content.
