@@ -8,21 +8,22 @@
     "output/review.md"
   ],
   "counts": {
-    "gap_status_records": 50,
-    "hyperlinks": 7431,
-    "main_records": 854,
-    "review_records": 6577,
-    "runs": 5,
-    "status_records": 390
+    "gap_status_records": 56,
+    "hyperlinks": 7446,
+    "main_records": 860,
+    "review_records": 6586,
+    "runs": 6,
+    "status_records": 640
   },
   "document_label": null,
-  "docx_bytes": 1334320,
+  "docx_bytes": 1338260,
   "docx_file": "eu-source-monitor-easy-read.docx",
-  "docx_sha256": "950151a48587e6bfa11b9089011ceb86635d15956a88c5b634a62ca90be69b90",
-  "generated_at": "2026-12-30T13:28:48Z",
-  "latest_run_id": "20261230T132556Z",
+  "docx_sha256": "c84bf2071c0d0c0bea6aadb0d2c4d2236770d531bcdc10e852491fff7daa63e9",
+  "generated_at": "2026-12-30T14:22:40Z",
+  "latest_run_id": "20261230T141913Z",
   "latest_status": "complete",
   "run_ids_newest_first": [
+    "20261230T141913Z",
     "20261230T132556Z",
     "20261230T125935Z",
     "20261230T124400Z",

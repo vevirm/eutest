@@ -1,0 +1,38 @@
+{
+  "accumulation": "Rebuilt from complete append-only JSONL inputs; every main/review record and every non-ok status is retained; identical inputs and fixed now produce identical bytes.",
+  "brief_bytes": 14741078,
+  "brief_file": "eu-politics-brief.md",
+  "brief_sha256": "ce658c6482a59e9927d09ff91d06966259e63b1b4380e6df69570b4ad719ef7a",
+  "complete_evidence_files": [
+    "data/findings.jsonl",
+    "data/review.jsonl",
+    "data/source-status.jsonl",
+    "output/stockpile.md",
+    "output/review.md"
+  ],
+  "counts": {
+    "complete_abstract_fields_rendered": 0,
+    "exact_reading_quotes": 11577,
+    "gap_status_records": 56,
+    "main_records": 860,
+    "record_entries": 7446,
+    "records_with_abstract_metadata": 7262,
+    "records_with_feed_summary_metadata": 22,
+    "review_records": 6586,
+    "runs": 6,
+    "status_records": 640
+  },
+  "document_label": null,
+  "generated_at": "2026-12-30T14:22:42Z",
+  "latest_run_id": "20261230T141913Z",
+  "latest_status": "complete",
+  "run_ids_newest_first": [
+    "20261230T141913Z",
+    "20261230T132556Z",
+    "20261230T125935Z",
+    "20261230T124400Z",
+    "20261230T122125Z",
+    "20261230T121413Z"
+  ],
+  "summary_method": "Extractive source wording only. Plain-language labels are navigational and add no facts; no LLM or generated factual summary is used."
+}
