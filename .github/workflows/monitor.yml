@@ -45,6 +45,12 @@ jobs:
         continue-on-error: true
         run: python -m scripts.easy_read_docx --data-dir data --output-dir output
 
+      - name: Build cumulative EU politics reading brief
+        id: politics_brief
+        if: always() && steps.monitor.outcome != ''
+        continue-on-error: true
+        run: python -m scripts.politics_brief --data-dir data --output-dir output
+
       - name: Commit full or partial output
         if: always() && steps.monitor.outcome != ''
         id: commit
@@ -59,7 +65,7 @@ jobs:
           git commit -m "EU source monitor $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      - name: Return monitor, DOCX, or commit failure after output is committed
+      - name: Return monitor, DOCX, brief, or commit failure after output is committed
         if: always()
         run: |
           if [ "${{ steps.monitor.outcome }}" != "success" ]; then
@@ -68,6 +74,10 @@ jobs:
           fi
           if [ "${{ steps.easy_read.outcome }}" != "success" ]; then
             echo "Cumulative DOCX generation failed; any partial output was committed first"
+            exit 1
+          fi
+          if [ "${{ steps.politics_brief.outcome }}" != "success" ]; then
+            echo "EU politics brief generation failed; any partial output was committed first"
             exit 1
           fi
           if [ "${{ steps.commit.outcome }}" != "success" ]; then
