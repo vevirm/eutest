@@ -1,0 +1,58 @@
+name: Tests
+
+on:
+  push:
+    paths-ignore:
+      - "data/**"
+      - "output/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile, validate, and run unit tests
+        run: |
+          python -m compileall -q eu_monitor scripts tests
+          python -m eu_monitor --validate-only
+          python -m unittest discover -s tests -v
+
+      - name: Run the offline demo twice
+        run: |
+          rm -rf "$RUNNER_TEMP/eu-source-monitor-demo"
+          python -m eu_monitor \
+            --config-dir tests/fixtures/demo_config \
+            --fixture-dir tests/fixtures \
+            --data-dir "$RUNNER_TEMP/eu-source-monitor-demo/data" \
+            --output-dir "$RUNNER_TEMP/eu-source-monitor-demo/output" \
+            --now 2026-12-30T09:52:17Z
+          python -m eu_monitor \
+            --config-dir tests/fixtures/demo_config \
+            --fixture-dir tests/fixtures \
+            --data-dir "$RUNNER_TEMP/eu-source-monitor-demo/data" \
+            --output-dir "$RUNNER_TEMP/eu-source-monitor-demo/output" \
+            --now 2026-12-30T09:52:17Z
+          python - <<'PY'
+import json
+import os
+from pathlib import Path
+root = Path(os.environ["RUNNER_TEMP"]) / "eu-source-monitor-demo"
+summary = json.loads((root / "output" / "index.json").read_text(encoding="utf-8"))
+assert summary["status"] == "complete", summary["status"]
+assert summary["totals"]["new_findings"] == 0, summary["totals"]
+assert summary["totals"]["new_review"] == 0, summary["totals"]
+print("Offline deduplication smoke test passed")
+PY
