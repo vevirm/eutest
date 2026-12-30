@@ -74,6 +74,8 @@ The workflow needs permission to push `data/` and `output/`. If your repository 
 | `output/review.md` | Ambiguous candidates and quarantined numbers, with reasons and exact evidence |
 | `output/archive/` | Dated run digests, including partial runs |
 | `output/index.json` | Machine-readable run summary and per-collector counts |
+| `output/eu-source-monitor-easy-read.docx` | Cumulative compact Word index of all stored main/review records and run coverage history |
+| `output/eu-source-monitor-easy-read.json` | DOCX manifest with record counts, run IDs, and SHA-256 |
 | `data/findings.jsonl` | Append-only main evidence records |
 | `data/review.jsonl` | Append-only review evidence records |
 | `data/source-status.jsonl` | Append-only collector status history |
@@ -81,9 +83,23 @@ The workflow needs permission to push `data/` and `output/`. If your repository 
 
 `new_findings` and `new_review` count **records**, not unique publications. Several query or numeric records can refer to one source item. `COMPLETE (collectors finished)` in the non-rotating offline demo and `COMPLETE (attempted collectors finished)` in a rotating run mean no attempted collector reported a failure or truncation; neither means comprehensive coverage. `deferred` always means **NOT SCANNED**.
 
+## Cumulative easy-read DOCX
+
+After every monitor attempt, GitHub Actions rebuilds `output/eu-source-monitor-easy-read.docx` from the complete append-only JSONL history. Earlier main findings, review records, and run coverage gaps remain listed; new appends appear on the next build. There is no record cap and rebuilding does not duplicate unchanged records.
+
+The Word document includes every main record with all stored exact quotes and hashes. Review records are listed compactly with their reasons and record IDs; complete review evidence stays in `data/review.jsonl` and `output/review.md`. Every non-ok collector status remains in the run history, including **NOT SCANNED**, **PARTIAL**, **ERROR**, and **DISABLED** gaps. The companion `output/eu-source-monitor-easy-read.json` manifest records counts and the DOCX SHA-256.
+
+To rebuild locally after a monitor run:
+
+```bash
+python -m scripts.easy_read_docx --data-dir data --output-dir output
+```
+
+The workflow commits the DOCX and manifest with `data/` and `output/`. A DOCX-generation failure makes the run red after the output commit step. The document is a compact cumulative index, not independent source verification or a guarantee of comprehensive coverage.
+
 ## Offline demo and tests
 
-Python 3.12 or newer is recommended. The monitor and tests use only the Python standard library. The current package passes **83 offline tests**. Production rotation is enabled in `config/settings.json`; the frozen demo deliberately disables rotation and its deadline so its reproducible 9-main/31-review example remains unchanged.
+Python 3.12 or newer is recommended. The monitor and tests use only the Python standard library. The current package passes **87 offline tests**. Production rotation is enabled in `config/settings.json`; the frozen demo deliberately disables rotation and its deadline so its reproducible 9-main/31-review example remains unchanged.
 
 ```bash
 python -m compileall -q eu_monitor scripts tests

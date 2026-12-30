@@ -181,3 +181,12 @@ Production uses a 25-minute Actions job timeout and a 20-minute internal collect
 - GitHub Actions concurrency prevents overlapping monitor runs on the same ref.
 
 Deduplication is evidence-based, not a claim that two different works or claims are semantically equivalent.
+
+## 8. Cumulative easy-read DOCX
+
+- After every monitor attempt, the workflow runs `python -m scripts.easy_read_docx --data-dir data --output-dir output`, including after an incomplete monitor run. A DOCX-generation failure is returned only after the output commit step.
+- The DOCX is rebuilt from the complete append-only `data/findings.jsonl`, `data/review.jsonl`, and `data/source-status.jsonl` inputs. Rebuilding the binary document does not replace history: old records remain because their JSONL records remain, and new appends appear on the next build. No record cap or silent review truncation is applied.
+- Every main record is listed with all of its stored exact evidence quotes and hashes. Every review record is listed compactly with its type, query, reasons, parent where applicable, and record ID. Complete review quotes, numeric context, access metadata, and hashes remain in `data/review.jsonl` and `output/review.md`; the DOCX is a compact index, not a replacement for those evidence files.
+- Run coverage history comes from append-only collector statuses, not only the last 200 summaries in `state.json`. Every non-ok status is repeated with its detail, including **NOT SCANNED**, **PARTIAL**, **ERROR**, and **DISABLED** coverage gaps. Successful collector outcomes are summarized by count.
+- `output/eu-source-monitor-easy-read.json` records the latest run, record/run/status counts, hyperlink count, byte size, and DOCX SHA-256. Invalid JSONL fails visibly instead of being skipped. Identical inputs and a fixed `--now` produce identical DOCX bytes, which makes accumulation and deduplication testable.
+- The DOCX does not independently verify sources, establish comprehensive coverage, retrieve full text, or bypass paywalls, logins, CAPTCHAs, rate limits, or bot controls.

@@ -35,6 +35,21 @@ Expected frozen first-run totals are **9 new main records and 31 new review reco
 
 Never copy `examples/demo-data/` into live `data/`: that would mix fixed test timestamps and replayed fixtures with real append-only history.
 
+### Cumulative DOCX preflight
+
+After either offline monitor run, execute:
+
+```bash
+python -m scripts.easy_read_docx \
+  --data-dir /tmp/eu-source-monitor-validation/data \
+  --output-dir /tmp/eu-source-monitor-validation/output \
+  --now 2026-12-30T10:00:00Z
+```
+
+Inspect `eu-source-monitor-easy-read.docx` and `eu-source-monitor-easy-read.json` in that output directory. The frozen demo must list all **9 main** and **31 review** records. Rebuilding from unchanged inputs with the same `--now` must produce the same SHA-256 and must not duplicate records. The automated accumulation test then appends a synthetic second run and verifies that the first run's record IDs, the new record IDs, and the new **NOT SCANNED** status all remain visible. Never use that synthetic record in live data.
+
+For a live run, compare the manifest counts with the JSONL line counts, open the DOCX, and confirm that earlier record IDs and earlier non-ok run history are still present. A green monitor does not remove the need to inspect disabled, deferred, partial, and failed statuses.
+
 ## 2. First GitHub Actions run
 
 1. Extract the ZIP. Through **Add file → Upload files**, upload everything except `.github`, including the visible `github-workflows/` folder.
@@ -43,13 +58,13 @@ Never copy `examples/demo-data/` into live `data/`: that would mix fixed test ti
 4. Add `OPENALEX_API_KEY` under **Settings → Secrets and variables → Actions**. This is an OpenAlex credential, not a Mistral or other AI-service credential.
 5. Allow the workflow to commit `data/` and `output/`, subject to your repository's branch-protection rules.
 6. Open **Actions → EU source monitor → Run workflow**.
-7. Read the run log, `output/latest.md`, `output/review.md`, and `output/index.json` on the default branch.
+7. Read the run log, `output/latest.md`, `output/review.md`, `output/index.json`, `output/eu-source-monitor-easy-read.docx`, and `output/eu-source-monitor-easy-read.json` on the default branch.
 
 Schedules are 00:20, 06:20, 12:20, and 18:20 UTC. GitHub can delay scheduled workflows. Manual dispatch is the correct first validation method.
 
 The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. `deferred` means **NOT SCANNED**. Budget exhaustion makes the run incomplete.
 
-The workflow runs compilation, config validation, and all 83 tests before the monitor. It commits full or partial `data/` and `output/` before returning a monitor failure. A red run can therefore still contain useful diagnostic output; do not treat committed partial output as complete. The monitor itself makes no LLM, Vibe, Mistral, or other AI-service calls.
+The workflow runs compilation, config validation, and all 87 tests before the monitor. It then rebuilds the cumulative easy-read DOCX after every monitor attempt. It commits full or partial `data/` and `output/` before returning a monitor, DOCX-generation, or commit failure. A red run can therefore still contain useful diagnostic output; do not treat committed partial output as complete. The monitor itself makes no LLM, Vibe, Mistral, or other AI-service calls.
 
 ## 3. Collector-by-collector checks
 
