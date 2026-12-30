@@ -509,6 +509,9 @@ def _run_unrotated_pipeline(
                 payload = client.fetch_query(query, start_date, end_date)
                 works = payload["works"]
                 counts = {"reported": payload.get("count", len(works)), "fetched": len(works), "main": 0, "new_main": 0, "review": 0, "numeric_review": 0, "new_review": 0, "rejected": 0}
+                slice_audit = payload.get("slices") or []
+                counts["date_slices"] = len(slice_audit)
+                counts["truncated_date_slices"] = sum(bool(item.get("truncated")) for item in slice_audit)
                 for raw_work in works:
                     outcome, record, numeric_reviews = _openalex_candidate(
                         raw_work,
@@ -542,7 +545,7 @@ def _run_unrotated_pipeline(
                 detail = prefix + f". Main candidates={counts['main']}, new main={counts['new_main']}, review={counts['review']} (numeric={counts['numeric_review']}), new review={counts['new_review']}, rejected={counts['rejected']}."
                 if truncated:
                     detail = "TRUNCATED: " + detail
-                status("openalex:" + qid, state, detail, counts=counts)
+                status("openalex:" + qid, state, detail, counts=counts, openalex_slices=slice_audit)
             except Exception as exc:
                 status("openalex:" + qid, "error", redact(str(exc), secrets))
     else:

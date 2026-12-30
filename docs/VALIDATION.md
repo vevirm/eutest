@@ -49,7 +49,7 @@ Schedules are 00:20, 06:20, 12:20, and 18:20 UTC. GitHub can delay scheduled wor
 
 The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. `deferred` means **NOT SCANNED**. Budget exhaustion makes the run incomplete.
 
-The workflow runs compilation, config validation, and all 79 tests before the monitor. It commits full or partial `data/` and `output/` before returning a monitor failure. A red run can therefore still contain useful diagnostic output; do not treat committed partial output as complete. The monitor itself makes no LLM, Vibe, Mistral, or other AI-service calls.
+The workflow runs compilation, config validation, and all 83 tests before the monitor. It commits full or partial `data/` and `output/` before returning a monitor failure. A red run can therefore still contain useful diagnostic output; do not treat committed partial output as complete. The monitor itself makes no LLM, Vibe, Mistral, or other AI-service calls.
 
 ## 3. Collector-by-collector checks
 
@@ -78,7 +78,7 @@ For each OpenAlex-enabled query:
 
 - Confirm authentication succeeds without printing the key.
 - Inspect the request's `search.title_and_abstract`, date filters, `select`, page size, and page count in logs/diagnostics without exposing secrets.
-- Compare OpenAlex's reported candidate `count` with unique works fetched. The delivered 25 × 20 settings fetch at most 500 candidates per attempted query inside a rolling 183-day window. `require_oa=false` includes OA and non-OA metadata, not restricted full text. Truncation and budget-deferred work must be visible.
+- Compare each leaf date slice's reported candidate `count` with unique works fetched in `output/index.json` under `openalex_slices`. The delivered 100 × 20 settings allow 2,000 candidates per leaf slice inside the rolling 183-day window. Multi-day slices above that capacity split recursively into disjoint inclusive dates; a single-day overflow remains truncated. Confirm that leaf slices are contiguous and cover the full requested start/end dates without gaps or overlap, and compare their summed reported counts with total unique works fetched. `require_oa=false` includes OA and non-OA metadata, not restricted full text. Truncation, reported/fetched mismatches, and budget-deferred work must be visible.
 - Treat `meta.timed_out=true`, malformed JSON, invalid work IDs, and response-level metadata errors as incomplete.
 - Inspect titles, reconstructed-abstract snippets and errors, publication types, languages, dates, retraction/pulled flags, OA metadata, metadata-only labels, and exact local phrase decisions.
 - Look specifically for acronym collisions, datasets/software, abstract-only matches, cross-field matches, and non-European context.

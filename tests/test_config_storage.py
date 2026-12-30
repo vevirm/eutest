@@ -2,6 +2,7 @@ import copy
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from eu_monitor.config import load_config, validate_config
 from eu_monitor.http import decode_bytes
@@ -35,8 +36,9 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(settings["lookback_days"], 183)
         self.assertEqual(settings["workflow_timeout_minutes"], 25)
         self.assertEqual(settings["run_budget_minutes"], 20)
-        self.assertEqual(settings["openalex"]["per_page"], 25)
+        self.assertEqual(settings["openalex"]["per_page"], 100)
         self.assertEqual(settings["openalex"]["max_pages"], 20)
+        self.assertEqual(settings["max_openalex_bytes"], 20_000_000)
         self.assertFalse(settings["openalex"]["require_oa"])
 
     def test_banned_bare_phrase_is_rejected(self):
@@ -96,6 +98,17 @@ class StorageTests(unittest.TestCase):
             state = read_json(recovered.state_path)
             self.assertTrue(state["seen"]["findings"]["b"]["recovered"])
             self.assertEqual(len(read_jsonl(recovered.paths["findings"])), 2)
+
+    def test_record_append_does_not_rewrite_state_and_still_recovers(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data_dir = Path(temporary)
+            storage = Storage(data_dir)
+            record = {"record_id": "checkpointless", "ingest": {"run_id": "run-1"}}
+            with patch.object(storage, "save_state", side_effect=AssertionError("unexpected per-record state write")):
+                self.assertTrue(storage.append_record("findings", record))
+            recovered = Storage(data_dir)
+            self.assertFalse(recovered.append_record("findings", record))
+            self.assertEqual(len(recovered.all_records("findings")), 1)
 
     def test_invalid_jsonl_is_not_silently_ignored(self):
         with tempfile.TemporaryDirectory() as temporary:

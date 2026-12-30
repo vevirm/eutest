@@ -2,6 +2,7 @@ import hashlib
 import json
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
@@ -136,6 +137,95 @@ class QueryAndAccessTests(unittest.TestCase):
         with patch("eu_monitor.openalex.fetch_bytes", return_value=response):
             with self.assertRaises(SourceFetchError):
                 client.fetch_work("W123")
+
+
+class DateSliceTests(unittest.TestCase):
+    def setUp(self):
+        self.settings = read_json(ROOT / "config" / "settings.json")
+        self.settings["openalex"]["per_page"] = 2
+        self.settings["openalex"]["max_pages"] = 2
+        self.query = {"id": "slice_test", "openalex": {"search": '"Horizon Europe"'}}
+
+    def fetch(self, works, start_date, end_date):
+        calls = []
+
+        def fake_fetch(url, **kwargs):
+            params = parse_qs(urlsplit(url).query)
+            filters = dict(item.split(":", 1) for item in params["filter"][0].split(","))
+            slice_start = filters["from_publication_date"]
+            slice_end = filters["to_publication_date"]
+            page = int(params["page"][0])
+            per_page = int(params["per_page"][0])
+            selected = sorted(
+                (work for work in works if slice_start <= work["publication_date"] <= slice_end),
+                key=lambda work: (work["publication_date"], work["id"]),
+                reverse=True,
+            )
+            offset = (page - 1) * per_page
+            payload = {
+                "meta": {"count": len(selected), "page": page, "per_page": per_page},
+                "results": selected[offset:offset + per_page],
+            }
+            calls.append({"start": slice_start, "end": slice_end, "page": page, "per_page": per_page})
+            return FetchResult(json.dumps(payload).encode(), url, 200, "application/json")
+
+        client = OpenAlexClient(self.settings, "test-key")
+        with patch("eu_monitor.openalex.fetch_bytes", side_effect=fake_fetch):
+            payload = client.fetch_query(self.query, start_date, end_date)
+        return payload, calls
+
+    def test_large_window_is_split_into_complete_disjoint_date_slices(self):
+        works = [
+            {
+                "id": f"https://openalex.org/W{index}",
+                "publication_date": (date(2026, 1, 1) + timedelta(days=index - 1)).isoformat(),
+            }
+            for index in range(1, 11)
+        ]
+        payload, calls = self.fetch(works, "2026-01-01", "2026-01-10")
+        self.assertEqual(payload["count"], 10)
+        self.assertEqual(payload["fetched"], 10)
+        self.assertFalse(payload["truncated"])
+        self.assertEqual({work["id"] for work in payload["works"]}, {work["id"] for work in works})
+        slices = payload["slices"]
+        self.assertGreater(len(slices), 1)
+        self.assertEqual(sum(item["reported"] for item in slices), 10)
+        self.assertEqual(slices[0]["start"], "2026-01-01")
+        self.assertEqual(slices[-1]["end"], "2026-01-10")
+        for left, right in zip(slices, slices[1:]):
+            self.assertEqual(
+                date.fromisoformat(right["start"]),
+                date.fromisoformat(left["end"]) + timedelta(days=1),
+            )
+        for item in slices:
+            self.assertLessEqual(item["reported"], 4)
+            self.assertEqual(item["fetched"], item["reported"])
+            self.assertLessEqual(item["pages"], 2)
+            self.assertFalse(item["truncated"])
+        self.assertTrue(all(call["page"] <= 2 for call in calls))
+        self.assertTrue(all(call["per_page"] == 2 for call in calls))
+
+    def test_single_day_over_capacity_remains_explicitly_truncated(self):
+        works = [
+            {"id": f"https://openalex.org/W{index}", "publication_date": "2026-01-01"}
+            for index in range(1, 6)
+        ]
+        payload, calls = self.fetch(works, "2026-01-01", "2026-01-01")
+        self.assertEqual(payload["count"], 5)
+        self.assertEqual(payload["fetched"], 4)
+        self.assertTrue(payload["truncated"])
+        self.assertEqual(len(payload["slices"]), 1)
+        self.assertTrue(payload["slices"][0]["truncated"])
+        self.assertEqual(payload["slices"][0]["pages"], 2)
+        self.assertIn("Truncated date slice(s): 2026-01-01..2026-01-01", payload["detail"])
+        self.assertEqual(max(call["page"] for call in calls), 2)
+
+    def test_reversed_date_bounds_are_rejected_before_fetching(self):
+        client = OpenAlexClient(self.settings, "test-key")
+        with patch("eu_monitor.openalex.fetch_bytes") as fetch:
+            with self.assertRaisesRegex(SourceFetchError, "end date is before"):
+                client.fetch_query(self.query, "2026-01-10", "2026-01-01")
+        fetch.assert_not_called()
 
 
 if __name__ == "__main__":

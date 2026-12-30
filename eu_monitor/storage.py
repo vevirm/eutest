@@ -46,6 +46,11 @@ class Storage:
         return read_jsonl(self.paths[kind])
 
     def append_record(self, kind: str, record: dict[str, Any]) -> bool:
+        """Append and deduplicate in memory; rotation checkpoints persist state.
+
+        A hard stop can leave the JSONL ahead of state.json. The next Storage
+        instance reconciles those records before accepting new work.
+        """
         if kind not in {"findings", "review"}:
             raise ValueError(kind)
         rid = record.get("record_id")
@@ -56,7 +61,6 @@ class Storage:
             return False
         append_jsonl(self.paths[kind], record)
         seen[rid] = {"first_run_id": record.get("ingest", {}).get("run_id"), "first_seen_at": isoformat(utc_now())}
-        self.save_state()
         return True
 
     def append_status(self, status: dict[str, Any]) -> None:

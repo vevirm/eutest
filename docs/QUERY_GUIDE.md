@@ -87,6 +87,8 @@ These fixtures are in `tests/fixtures/` and are replayed by `tests/test_pipeline
 
 The project allows at most five `AND`/`OR`/`NOT` operators in one OpenAlex search. This is a **project limit**, not an OpenAlex hard maximum; OpenAlex documents a lower-rate tier for broader Boolean searches. Split broad concepts into separate queries rather than weakening local evidence rules.
 
+OpenAlex candidate discovery requests 100 works per page and at most 20 pages per leaf date slice. A multi-day slice reporting more than 2,000 works is recursively split into disjoint inclusive date ranges; a single day over capacity remains truncated. This changes pagination only, not the local title, abstract, context, evidence, or review rules. Inspect `openalex_slices` in `output/index.json` for every leaf slice's dates, reported/fetched counts, pages, and truncation flag.
+
 ## 5. Numbers need their own evidence
 
 Adding `annual inflation` or `industrial production` to a query does not make every nearby number structured fact. The numeric parser still needs explicit geography and period and rejects ambiguous mappings. A quote can therefore be a valid main finding while all of its numbers remain in review.
@@ -120,7 +122,7 @@ Repeat the last command against the same directories and confirm zero new record
 
 - Exact phrases miss paraphrases, translations, images, tables, and full texts not exposed in feed/metadata fields.
 - English-only configuration misses non-English publications.
-- The rolling 183-day lookback and capped OpenAlex pages can still miss high-volume results; RSS feeds may expose only recent items and cannot backfill the whole window.
+- The rolling 183-day lookback can still miss high-volume results when a single day exceeds the 2,000-work leaf-slice capacity or the 20-minute budget stops collection. These cases remain **TRUNCATED**/**PARTIAL** or **NOT SCANNED**. RSS feeds may expose only recent items and cannot backfill the whole window.
 - Feed coverage depends on what each publisher includes in RSS/Atom.
 - Conservative numeric and context rules intentionally reject some true but ambiguous matches.
 

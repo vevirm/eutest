@@ -50,7 +50,7 @@ def validate_config(config: dict[str, Any]) -> None:
         if type(per_page) is not int or not 1 <= per_page <= 100:
             raise ValueError("openalex.per_page must be an integer from 1 to 100")
         if type(max_pages) is not int or not 1 <= max_pages <= 20:
-            raise ValueError("openalex.max_pages must be an integer from 1 to 20")
+            raise ValueError("openalex.max_pages must be an integer from 1 to 20 per date slice")
     if not any(source.get("enabled", False) for source in config["sources"]):
         raise ValueError("At least one source must be enabled")
     if not any(query.get("enabled", False) for query in config["queries"]):

@@ -58,6 +58,8 @@ def _empty_openalex_counts() -> dict[str, int]:
         "new_review": 0,
         "rejected": 0,
         "processed": 0,
+        "date_slices": 0,
+        "truncated_date_slices": 0,
     }
 
 
@@ -338,6 +340,9 @@ def run_rotating_pipeline(
                 works = payload["works"]
                 counts["reported"] = int(payload.get("count", len(works)))
                 counts["fetched"] = len(works)
+                slice_audit = payload.get("slices") or []
+                counts["date_slices"] = len(slice_audit)
+                counts["truncated_date_slices"] = sum(bool(item.get("truncated")) for item in slice_audit)
                 for raw_work in works:
                     deadline.check()
                     outcome, record, numeric_reviews = _openalex_candidate(
@@ -378,7 +383,7 @@ def run_rotating_pipeline(
                 )
                 if truncated:
                     detail = "TRUNCATED: " + detail
-                task_status(task, state, detail, counts=counts)
+                task_status(task, state, detail, counts=counts, openalex_slices=slice_audit)
             except DeadlineExceeded:
                 budget_exhausted = True
                 stop = True
@@ -392,6 +397,9 @@ def run_rotating_pipeline(
                 task_status(task, "error", redact(str(exc), secrets), counts=counts)
             if stop:
                 break
+        # Checkpoint once per topic, not once per record. Storage reconciles JSONL
+        # after a hard stop, so intermediate appends remain recoverable.
+        storage.save_state()
 
     # Every scheduled task receives an explicit outcome. Deferred never means ok.
     for task in all_tasks:

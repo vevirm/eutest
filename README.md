@@ -83,7 +83,7 @@ The workflow needs permission to push `data/` and `output/`. If your repository 
 
 ## Offline demo and tests
 
-Python 3.12 or newer is recommended. The monitor and tests use only the Python standard library. The current package passes **79 offline tests**. Production rotation is enabled in `config/settings.json`; the frozen demo deliberately disables rotation and its deadline so its reproducible 9-main/31-review example remains unchanged.
+Python 3.12 or newer is recommended. The monitor and tests use only the Python standard library. The current package passes **83 offline tests**. Production rotation is enabled in `config/settings.json`; the frozen demo deliberately disables rotation and its deadline so its reproducible 9-main/31-review example remains unchanged.
 
 ```bash
 python -m compileall -q eu_monitor scripts tests
@@ -144,7 +144,7 @@ Downloads receive SHA-256 sidecars. GROBID XML is labeled machine-readable and i
 ## Important limitations
 
 - Enabled does not mean live-verified. Check each source's `validation` note in `config/sources.json` and the collector banner after the first run.
-- The rolling lookback is 183 days, approximating six calendar months. OpenAlex fetches at most 20 pages of 25 candidates per attempted query per run (up to 500); truncation is flagged and the 20-minute budget can defer work as **NOT SCANNED**. RSS feeds can omit older items without exposing a truncation flag, so the window is not a complete six-month backfill.
+- The rolling lookback is 183 days, approximating six calendar months. OpenAlex requests 100 candidates per page and up to 20 pages per leaf date slice (2,000 per slice). A multi-day slice reporting more than 2,000 candidates is split into disjoint smaller date ranges; a single day over that capacity remains **TRUNCATED**. Every leaf slice's reported/fetched counts are stored in `output/index.json`. The 20-minute budget can still leave work partial or **NOT SCANNED**. RSS feeds can omit older items without exposing a truncation flag, so the window is not a complete six-month backfill.
 - Disabled Eurostat, CORDIS, and Cellar routes leave coverage gaps. Exact English phrases miss paraphrases, other languages, images, and PDFs that are not exposed through the configured metadata.
 - A source-bound quote verifies what the marked source or metadata record said, not whether the underlying claim is true. OpenAlex is an aggregator, and a repository name is not labeled as the publisher.
 - Open-access and license fields are metadata, not legal advice. Check the actual source and license before reuse.

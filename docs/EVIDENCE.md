@@ -163,9 +163,9 @@ The raw number, normalized value, unit, scale, metric type, geography, periods, 
 - `COMPLETE (collectors finished)`: in the non-rotating demo, no enabled collector reported failure or truncation.
 - `COMPLETE (attempted collectors finished)`: in a rotating run, no attempted collector reported failure or truncation. Neither complete label is a comprehensiveness guarantee.
 
-Feed rejections, response-level metadata failures, fetch errors, OpenAlex page truncation, and internal budget exhaustion make the run incomplete. Item-level evidence ambiguity normally creates a review record instead. The workflow commits full or partial `data/` and `output/` before returning a failure.
+Feed rejections, response-level metadata failures, fetch errors, OpenAlex leaf-slice truncation or reported/fetched mismatch, and internal budget exhaustion make the run incomplete. Item-level evidence ambiguity normally creates a review record instead. The workflow commits full or partial `data/` and `output/` before returning a failure.
 
-Production uses a 25-minute Actions job timeout and a 20-minute internal collection budget. Rotation has no fixed source/topic batch cap. ID-based cursors persist in `data/state.json`; a provisional advance is saved before collection, and a partial run resumes at the first unattempted source or topic. Feed and OpenAlex tasks are interleaved, with deadline checks during items, pages, and works. Deferred tasks and partial counts remain visible in `output/latest.md` and `output/index.json`.
+Production uses a 25-minute Actions job timeout and a 20-minute internal collection budget. Rotation has no fixed source/topic batch cap. ID-based cursors persist in `data/state.json`; a provisional advance is saved before collection, and a partial run resumes at the first unattempted source or topic. Feed and OpenAlex tasks are interleaved, with deadline checks during items, date slices, pages, and works. OpenAlex splits multi-day result sets into disjoint inclusive date slices when a leaf would exceed 2,000 works; each slice audit is preserved in `output/index.json`. Deferred tasks, truncated slices, and partial counts remain visible in `output/latest.md` and `output/index.json`.
 
 `main`, `new_main`, `review`, and `new_review` are record counts. Numeric reviews are included in collector review counts and in the run totals.
 
@@ -175,7 +175,7 @@ Production uses a 25-minute Actions job timeout and a 20-minute internal collect
 - A record ID is SHA-256 over a stable JSON deduplication key.
 - Exact repeated records are not appended again.
 - Changed evidence can produce a new record version; older evidence is not silently rewritten.
-- State is written after each new record. On restart, JSONL is reconciled into deduplication state to recover from a stop between the JSONL append and state save.
+- State is checkpointed at rotation boundaries and run finish; production rotation also checkpoints after each topic. It is not rewritten after every record. On restart, JSONL is reconciled into deduplication state to recover from a stop between a JSONL append and the next checkpoint.
 - `data/state.json` keeps the last 200 run summaries and the persistent source/topic rotation cursors with `last_run_id`.
 - Run archive name collisions receive a numeric suffix before the rotation cursor's `last_run_id` is saved.
 - GitHub Actions concurrency prevents overlapping monitor runs on the same ref.

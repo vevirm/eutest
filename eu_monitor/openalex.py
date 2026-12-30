@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode, urlsplit
@@ -228,7 +229,32 @@ class OpenAlexClient:
             raise SourceFetchError("OpenAlex single-work response did not match the requested work id")
         return payload
 
+    def _fetch_query_page(self, query: dict[str, Any], start_date: str, end_date: str, page: int) -> dict[str, Any]:
+        self._check_deadline()
+        url = build_query_url(query, self.settings, start_date, end_date, page)
+        result = fetch_bytes(
+            url,
+            allowed_hosts={"api.openalex.org"},
+            timeout_seconds=self._timeout_seconds(),
+            max_bytes=int(self.settings.get("max_openalex_bytes", 8_000_000)),
+            user_agent=self.settings.get("user_agent", "EuSourceMonitor/0.2"),
+            headers=self._headers(),
+            secrets=self.secrets,
+        )
+        try:
+            payload = json.loads(decode_bytes(result.content, result.content_type))
+        except (json.JSONDecodeError, UnicodeError) as exc:
+            raise SourceFetchError(f"Invalid OpenAlex JSON for query {query['id']}: {exc}") from exc
+        return self._validate_payload(payload, fixture=False)
+
     def fetch_query(self, query: dict[str, Any], start_date: str, end_date: str) -> dict[str, Any]:
+        """Fetch a bounded date window, splitting large result sets by calendar date.
+
+        The page limit applies to each leaf date slice, not to the whole query.
+        Disjoint inclusive slices preserve the requested window without relying on
+        deep page numbers. A single day over the leaf capacity remains explicitly
+        truncated; it is never relabelled as complete.
+        """
         self._check_deadline()
         if self.fixture_dir:
             path = self.fixture_dir / f"{query['id']}.openalex.json"
@@ -239,42 +265,94 @@ class OpenAlexClient:
         openalex_settings = self.settings["openalex"]
         if openalex_settings.get("require_key", True) and not self.api_key:
             raise SourceFetchError("OPENALEX_API_KEY is required by config but is not set")
-        works_by_id: dict[str, dict[str, Any]] = {}
-        count = 0
         max_pages = int(openalex_settings.get("max_pages", 2))
         per_page = int(openalex_settings.get("per_page", 25))
-        for page in range(1, max_pages + 1):
-            self._check_deadline()
-            url = build_query_url(query, self.settings, start_date, end_date, page)
-            result = fetch_bytes(
-                url,
-                allowed_hosts={"api.openalex.org"},
-                timeout_seconds=self._timeout_seconds(),
-                max_bytes=int(self.settings.get("max_openalex_bytes", 8_000_000)),
-                user_agent=self.settings.get("user_agent", "EuSourceMonitor/0.2"),
-                headers=self._headers(),
-                secrets=self.secrets,
-            )
-            try:
-                payload = json.loads(decode_bytes(result.content, result.content_type))
-            except (json.JSONDecodeError, UnicodeError) as exc:
-                raise SourceFetchError(f"Invalid OpenAlex JSON for query {query['id']}: {exc}") from exc
-            validated = self._validate_payload(payload, fixture=False)
-            for work in validated["works"]:
+        if per_page < 1 or max_pages < 1:
+            raise SourceFetchError("OpenAlex per_page and max_pages must be positive")
+        capacity = per_page * max_pages
+        try:
+            start_day = date.fromisoformat(start_date)
+            end_day = date.fromisoformat(end_date)
+        except ValueError as exc:
+            raise SourceFetchError("Invalid OpenAlex date bounds") from exc
+        if end_day < start_day:
+            raise SourceFetchError("OpenAlex end date is before its start date")
+
+        def merge(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
+            works_by_id: dict[str, dict[str, Any]] = {}
+            for work in left["works"] + right["works"]:
                 works_by_id.setdefault(work["id"], work)
-            count = max(count, validated["count"])
             works = list(works_by_id.values())
-            if len(works) >= count or len(validated["works"]) < per_page:
-                break
-        works = list(works_by_id.values())
-        truncated = len(works) < count
+            count = int(left["count"]) + int(right["count"])
+            return {
+                "works": works,
+                "count": count,
+                "truncated": bool(left["truncated"] or right["truncated"] or len(works) < count),
+                "slices": left["slices"] + right["slices"],
+            }
+
+        def collect(slice_start: date, slice_end: date) -> dict[str, Any]:
+            slice_start_text = slice_start.isoformat()
+            slice_end_text = slice_end.isoformat()
+            first = self._fetch_query_page(query, slice_start_text, slice_end_text, 1)
+            reported = int(first["count"])
+            if reported > capacity and slice_start < slice_end:
+                midpoint = slice_start + timedelta(days=(slice_end - slice_start).days // 2)
+                left = collect(slice_start, midpoint)
+                right = collect(midpoint + timedelta(days=1), slice_end)
+                return merge(left, right)
+
+            works_by_id: dict[str, dict[str, Any]] = {}
+            count = reported
+            pages = 0
+            for page in range(1, max_pages + 1):
+                validated = first if page == 1 else self._fetch_query_page(query, slice_start_text, slice_end_text, page)
+                pages = page
+                count = max(count, int(validated["count"]))
+                for work in validated["works"]:
+                    works_by_id.setdefault(work["id"], work)
+                works = list(works_by_id.values())
+                if len(works) >= count or len(validated["works"]) < per_page:
+                    break
+            works = list(works_by_id.values())
+            truncated = len(works) < count
+            slice_audit = {
+                "start": slice_start_text,
+                "end": slice_end_text,
+                "reported": count,
+                "fetched": len(works),
+                "pages": pages,
+                "truncated": truncated,
+            }
+            return {"works": works, "count": count, "truncated": truncated, "slices": [slice_audit]}
+
+        result = collect(start_day, end_day)
+        works = result["works"]
+        count = int(result["count"])
+        slices = result["slices"]
+        truncated = bool(result["truncated"] or len(works) < count)
+        truncated_slices = [item for item in slices if item["truncated"]]
+        slice_note = ""
+        if truncated_slices:
+            slice_note = " Truncated date slice(s): " + "; ".join(
+                f"{item['start']}..{item['end']} reported={item['reported']}, fetched={item['fetched']}"
+                for item in truncated_slices
+            ) + "."
+        elif truncated:
+            slice_note = " Unique-work deduplication left a reported/fetched mismatch; treat the query as partial."
+        detail = (
+            f"OpenAlex reported {count} candidate(s) across {len(slices)} date slice(s); "
+            f"fetched {len(works)} unique work(s) with per_page={per_page} and max_pages={max_pages} per slice."
+            + slice_note
+        )
         return {
             "works": works,
             "count": count,
             "fetched": len(works),
             "timed_out": False,
             "truncated": truncated,
-            "detail": f"OpenAlex reported {count} candidate(s); fetched {len(works)} unique work(s) with max_pages={max_pages}.",
+            "detail": detail,
+            "slices": slices,
         }
 
     def _validate_payload(self, payload: dict[str, Any], *, fixture: bool) -> dict[str, Any]:
