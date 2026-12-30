@@ -138,6 +138,7 @@ Matched phrase(s): industrial production. Quote SHA-256: `2ef36d7d38c92b69cb8753
 - **OpenAlex:** [https://openalex.org/W7250360099](<https://openalex.org/W7250360099>)
 - **DOI:** [https://doi.org/10.5281/zenodo.25092675](<https://doi.org/10.5281/zenodo.25092675>)
 - **Metadata provider:** OpenAlex; **publisher:** not asserted from OpenAlex repository/location metadata; **repository/source:** Zenodo (CERN European Organization for Nuclear Research); **source ID:** `openalex`.
+- **Full-text status:** OpenAlex metadata only; no full text was retrieved or read by the main pipeline.
 - **Published:** 2026-12-09; **retrieved:** 2026-12-30T09:52:17Z.
 - **Queries:** research_era_and_open_science (Research).
 - **Evidence label:** `source_bound`. This is what the marked source or metadata record said, not independent verification of the underlying claim.
@@ -174,9 +175,9 @@ Matched phrase(s): ERA Act. Quote SHA-256: `d8ac9a0ab29e8dd41d74e752a75e2fc61fc4
 
 **Access routes:**
 
-- [Open-access landing page](<https://doi.org/10.5281/zenodo.25092675>); license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded.
-- [Open-access PDF](<https://zenodo.org/records/25092676/files/LIBER_WE_2026_Panel%20Session.pdf>); license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded.
-- [Open-access landing page](<https://doi.org/10.5281/zenodo.25092676>); license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded.
+- [Advertised landing page](<https://doi.org/10.5281/zenodo.25092675>); OpenAlex OA flag: yes; license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded. Access was not verified.
+- [Advertised PDF](<https://zenodo.org/records/25092676/files/LIBER_WE_2026_Panel%20Session.pdf>); OpenAlex OA flag: yes; license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded. Access was not verified.
+- [Advertised landing page](<https://doi.org/10.5281/zenodo.25092676>); OpenAlex OA flag: yes; license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded. Access was not verified.
 - [OpenAlex cached pdf](<https://content.openalex.org/works/W7250360099.pdf>); status: advertised by OpenAlex metadata, not downloaded in this run.
 - [OpenAlex cached GROBID XML](<https://content.openalex.org/works/W7250360099.grobid-xml>); machine-readable metadata/full-text derivative; not downloaded and excluded from verbatim evidence in this run.
 

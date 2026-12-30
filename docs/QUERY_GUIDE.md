@@ -69,7 +69,7 @@ The phrases and reference notes are in [`config/queries.json`](../config/queries
 
 ### Title evidence and access evidence are different
 
-`W7250360099` has exact ERA Act title evidence and open-access location metadata in the offline fixture. The main digest can quote its OpenAlex title while still labeling every landing page, PDF, and cached-content route as metadata only. No full-text claim is made without a recorded download.
+`W7250360099` has exact ERA Act title evidence and open-access location metadata in the offline fixture. The main digest can quote its OpenAlex title and reconstructed abstract snippets while labeling the work metadata-only and every landing page, PDF, and cached-content route as not retrieved. No full-text claim is made without a recorded download.
 
 These fixtures are in `tests/fixtures/` and are replayed by `tests/test_pipeline.py`.
 
@@ -95,7 +95,7 @@ Do not “fix” a quarantined number by inferring its country, baseline, unit, 
 
 ## 6. Promotions are narrow
 
-Use `config/promotions.json` only after human inspection. A promotion can waive abstract-only/cross-field and publication-type reasons for a specific full OpenAlex URL. It cannot waive exact phrase, context, date, retraction, open-access, language, or evidence-integrity rules.
+Use `config/promotions.json` only after human inspection. A promotion can waive abstract-only/cross-field and publication-type reasons for a specific full OpenAlex URL. It cannot waive exact phrase, context, date, retraction, the configured open-access rule, language, or evidence-integrity rules.
 
 Do not use promotions to make a dataset, acronym collision, or unrelated report disappear from review without recording why the specific work is genuinely relevant.
 
@@ -120,7 +120,7 @@ Repeat the last command against the same directories and confirm zero new record
 
 - Exact phrases miss paraphrases, translations, images, tables, and full texts not exposed in feed/metadata fields.
 - English-only configuration misses non-English publications.
-- A two-day lookback and capped OpenAlex pages miss older or high-volume results.
+- The rolling 183-day lookback and capped OpenAlex pages can still miss high-volume results; RSS feeds may expose only recent items and cannot backfill the whole window.
 - Feed coverage depends on what each publisher includes in RSS/Atom.
 - Conservative numeric and context rules intentionally reject some true but ambiguous matches.
 

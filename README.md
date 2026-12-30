@@ -9,10 +9,11 @@ A conservative, source-bound European policy monitor for GitHub Actions. It scan
 ## What is included
 
 - Four scheduled runs per day: **00:20, 06:20, 12:20, and 18:20 UTC**, plus manual dispatch.
-- Seven enabled official-feed candidates and three disabled/unverified source candidates in `config/sources.json`.
+- Nine enabled official-feed candidates and five disabled/unverified source candidates in `config/sources.json`. New endpoints remain subject to live validation.
 - Sixteen exact query rules covering security, budget, research, foresight, research careers, industry, digital policy, energy/climate, and enlargement.
 - OpenAlex title/abstract candidate search followed by local exact matching. API stemming does not decide inclusion.
-- Open-access locations and OpenAlex cached-content links labeled as metadata until an actual download is recorded.
+- OA and non-OA OpenAlex metadata, including reconstructed abstract snippets, with every entry labeled metadata-only; no full text is retrieved by the main pipeline.
+- Advertised locations and OpenAlex cached-content links labeled as metadata until an actual download is recorded.
 - Documented EU Cellar REST, notification, and read-only SPARQL utilities, disabled by default pending live validation.
 - Append-only JSONL evidence, deduplication state, collector status, dated Markdown archives, and a separate quarantine file.
 - Offline tests covering false-positive fixtures, ambiguous numbers, secret redaction, failed collectors, and second-run deduplication.
@@ -20,7 +21,7 @@ A conservative, source-bound European policy monitor for GitHub Actions. It scan
 ## Runtime limit and persistent rotation
 
 - The GitHub Actions **job timeout is 25 minutes**. The internal collection budget is **20 minutes**, reserving about 5 minutes for preflight tests, output, state, and commit. The internal cutoff is designed to finish and commit before GitHub's hard job limit.
-- There is **no fixed 3-source or 4-topic cap**. A fast run can attempt all 7 enabled sources and all 8 topics. Feed and OpenAlex tasks are interleaved within each topic, and each feed is fetched at most once per run.
+- There is **no fixed 3-source or 4-topic cap**. A fast run can attempt all 9 enabled sources and all 8 topics. Feed and OpenAlex tasks are interleaved within each topic, and each feed is fetched at most once per run.
 - ID-based source and topic cursors persist in `data/state.json`. A provisional cursor advance is saved before collection so a hard stop cannot pin the same batch. A partial run resumes at the first unattempted item; after a full scan, the starting order rotates.
 - Deadline checks occur before collectors and during feed items, OpenAlex pages, and OpenAlex works. Network timeouts are capped by the remaining collection budget.
 - `deferred` always means **NOT SCANNED**, never a successful check. Budget exhaustion makes the run `incomplete` while still saving partial evidence, output, and cursors. GitHub's 25-minute limit remains the hard backstop.
@@ -82,7 +83,7 @@ The workflow needs permission to push `data/` and `output/`. If your repository 
 
 ## Offline demo and tests
 
-Python 3.12 or newer is recommended. The monitor and tests use only the Python standard library. The current package passes **76 offline tests**. Production rotation is enabled in `config/settings.json`; the frozen demo deliberately disables rotation and its deadline so its reproducible 9-main/31-review example remains unchanged.
+Python 3.12 or newer is recommended. The monitor and tests use only the Python standard library. The current package passes **79 offline tests**. Production rotation is enabled in `config/settings.json`; the frozen demo deliberately disables rotation and its deadline so its reproducible 9-main/31-review example remains unchanged.
 
 ```bash
 python -m compileall -q eu_monitor scripts tests
@@ -112,7 +113,7 @@ The frozen run has 9 main finding records and 31 review records. Its fixtures co
 ## Evidence rules in one minute
 
 - **Official feeds:** every required phrase group must occur in one normalized sentence. Item URLs must be HTTPS and allowlisted. Missing/unparsed/future dates and incomplete evidence go to review.
-- **OpenAlex:** main inclusion requires every group in the title plus explicit European context. Abstract-only or cross-field matches, datasets, software, data papers, retracted works, and pulled works go to review. Human promotions cannot bypass retraction, date, context, or exact-phrase rules.
+- **OpenAlex:** OA and non-OA metadata are candidates, but main inclusion requires every group in the title plus explicit European context. Abstract-only or cross-field matches, datasets, software, data papers, retracted works, and pulled works go to review. Every entry is labeled metadata-only; the main pipeline retrieves no full text. Human promotions cannot bypass retraction, date, context, the configured OA rule, or exact-phrase rules.
 - **Quotes:** HTML tags are removed, entities decoded once, and whitespace collapsed. Each quote records its field, evidence scope, character span, field hash, quote hash, and substring verification. OpenAlex abstracts are reconstructed from the inverted index and labeled as metadata, not publisher full text.
 - **Numbers:** explicit unit scaling uses `Decimal`. A main numeric fact needs explicit geography and reference/comparison period. Multiple geographies, multiple periods, vague dates, `respectively`, conflicting price bases, and change-direction mapping go to review. No derived indicator is calculated.
 - **Failure:** fetch errors, rejected feed items, invalid metadata, and truncated OpenAlex results make the run visibly incomplete.
@@ -143,7 +144,7 @@ Downloads receive SHA-256 sidecars. GROBID XML is labeled machine-readable and i
 ## Important limitations
 
 - Enabled does not mean live-verified. Check each source's `validation` note in `config/sources.json` and the collector banner after the first run.
-- The default lookback is two days. OpenAlex fetches at most two pages of 25 candidates per query per run; truncation is flagged. RSS feeds can omit older items without exposing a truncation flag.
+- The rolling lookback is 183 days, approximating six calendar months. OpenAlex fetches at most 20 pages of 25 candidates per attempted query per run (up to 500); truncation is flagged and the 20-minute budget can defer work as **NOT SCANNED**. RSS feeds can omit older items without exposing a truncation flag, so the window is not a complete six-month backfill.
 - Disabled Eurostat, CORDIS, and Cellar routes leave coverage gaps. Exact English phrases miss paraphrases, other languages, images, and PDFs that are not exposed through the configured metadata.
 - A source-bound quote verifies what the marked source or metadata record said, not whether the underlying claim is true. OpenAlex is an aggregator, and a repository name is not labeled as the publisher.
 - Open-access and license fields are metadata, not legal advice. Check the actual source and license before reuse.

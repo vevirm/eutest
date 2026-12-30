@@ -62,6 +62,54 @@
       "validation": "Official endpoint candidate; direct feed reading was unreadable in the build environment"
     },
     {
+      "id": "erc_news",
+      "publisher": "European Research Council",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://erc.europa.eu/rss.xml",
+      "enabled": true,
+      "allowed_feed_hosts": ["erc.europa.eu"],
+      "allowed_item_hosts": ["erc.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official ERC RSS endpoint identified; XML reading was unavailable in the build environment, so the first live run is a validation run"
+    },
+    {
+      "id": "eea_press",
+      "publisher": "European Environment Agency",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss/rss.xml",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.eea.europa.eu"],
+      "allowed_item_hosts": ["www.eea.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official EEA RSS index and XML endpoint identified; first live run is a validation run"
+    },
+    {
+      "id": "edps_news",
+      "publisher": "European Data Protection Supervisor",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.edps.europa.eu/feed/news_en",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.edps.europa.eu"],
+      "allowed_item_hosts": ["www.edps.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official EDPS news feed endpoint identified; XML reading was unavailable in the build environment, so the first live run is a validation run"
+    },
+    {
+      "id": "eu_osha_news",
+      "publisher": "European Agency for Safety and Health at Work",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://osha.europa.eu/en/rss-feeds/latest/news.xml",
+      "enabled": true,
+      "allowed_feed_hosts": ["osha.europa.eu"],
+      "allowed_item_hosts": ["osha.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official EU-OSHA RSS index and latest-news XML endpoint identified; first live run is a validation run"
+    },
+    {
       "id": "enisa_news",
       "publisher": "ENISA",
       "trust_tier": "primary_official",
@@ -71,7 +119,7 @@
       "allowed_feed_hosts": ["www.enisa.europa.eu"],
       "allowed_item_hosts": ["www.enisa.europa.eu"],
       "context_rule": "official_eu_publisher_allowlist",
-      "validation": "Official RSS documentation inspected; direct automated reading was blocked"
+      "validation": "Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted"
     },
     {
       "id": "enisa_press_releases",
@@ -83,7 +131,7 @@
       "allowed_feed_hosts": ["www.enisa.europa.eu"],
       "allowed_item_hosts": ["www.enisa.europa.eu"],
       "context_rule": "official_eu_publisher_allowlist",
-      "validation": "Official RSS documentation inspected; direct automated reading was blocked"
+      "validation": "Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted"
     },
     {
       "id": "eurostat_euro_indicators",

@@ -22,8 +22,12 @@ The machine-readable register is [`config/sources.json`](../config/sources.json)
 | `council_press` | Council of the European Union | 5/5 | Enabled | Official RSS endpoint and a full official item page inspected. The live feed itself still requires validation. |
 | `ecb_press` | European Central Bank | 5/5 | Enabled | Official RSS documentation and a full monetary-policy page inspected; direct feed reading was unreadable in the build environment. |
 | `europol_news` | Europol | 5/5 | Enabled | Official endpoint candidate; direct feed reading was unreadable. Confirm that the response is the intended news feed. |
-| `enisa_news` | ENISA | 5/5 | Enabled | Official RSS documentation inspected; direct automated reading was blocked. No bot-control bypass is included. |
-| `enisa_press_releases` | ENISA | 5/5 | Enabled | Official RSS documentation inspected; direct automated reading was blocked. Validate separately from the news feed. |
+| `erc_news` | European Research Council | 5/5 | Enabled, validation pending | Official ERC RSS endpoint identified; the build reader could not parse the XML. Validate the response, dates, and item links in GitHub Actions. |
+| `eea_press` | European Environment Agency | 5/5 | Enabled, validation pending | Official EEA RSS index and XML endpoint identified; the build reader could not parse the XML. Live validation is required. |
+| `edps_news` | European Data Protection Supervisor | 5/5 | Enabled, validation pending | Official EDPS news-feed endpoint identified; the build reader could not parse the XML. Live validation is required. |
+| `eu_osha_news` | European Agency for Safety and Health at Work | 5/5 | Enabled, validation pending | Official EU-OSHA RSS index and latest-news XML endpoint identified; the build reader could not parse the XML. Live validation is required. |
+| `enisa_news` | ENISA | 5/5 | **Disabled** | The documented endpoint returned 404 in GitHub Actions. No access-control bypass is included. |
+| `enisa_press_releases` | ENISA | 5/5 | **Disabled** | The documented endpoint returned 404 in GitHub Actions. Validate separately from the news feed before any future enablement. |
 | `eurostat_euro_indicators` | Eurostat | 5/5 | **Disabled** | Listing and full item pages inspected, but the exact Euro-indicators RSS endpoint is unverified. The configured `html_index` kind is not supported by the enabled-source validator; do not merely flip `enabled`. |
 | `eurostat_statistics_update` | Eurostat | 5/5 | **Disabled** | Catalogue RSS opened, but it covers dataset updates rather than general policy news. It is intentionally off by default. |
 | `cordis` | CORDIS | 5/5 | **Disabled** | CORDIS documents RSS/XML/CSV/JSON/SPARQL services; the exact current feed URL is unverified and `rss_unverified` is not an enabled kind. |
@@ -35,6 +39,10 @@ Exact configured endpoint links (their presence here is not live verification):
 - [Council press RSS](https://www.consilium.europa.eu/en/rss/pressreleases.ashx)
 - [ECB press RSS](https://www.ecb.europa.eu/rss/press.html)
 - [Europol news RSS](https://www.europol.europa.eu/cms/api/rss/news)
+- [ERC RSS](https://erc.europa.eu/rss.xml)
+- [EEA press-release RSS](https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss/rss.xml)
+- [EDPS news feed](https://www.edps.europa.eu/feed/news_en)
+- [EU-OSHA latest-news RSS](https://osha.europa.eu/en/rss-feeds/latest/news.xml)
 - [ENISA news RSS](https://www.enisa.europa.eu/media/news-items/news-wires/RSS) and [ENISA press-release RSS](https://www.enisa.europa.eu/media/press-releases/press-releases/RSS)
 - [Eurostat Euro-indicators](https://ec.europa.eu/eurostat/news/euro-indicators)
 - [Eurostat statistics-update RSS](https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss)
@@ -52,7 +60,7 @@ Official documentation inspected:
 - [Search works, fields, phrases, and stemming](https://docs.openalex.org/api-entities/works/search-works)
 - [API quick reference](https://docs.openalex.org/api-guide-for-llms)
 
-The default project configuration requests 25 candidates per page and at most two pages per query per run. This is a bounded, potentially truncated sample. OpenAlex's five-operator project limit is deliberately stricter than an API hard maximum; broader Boolean searches can fall into a lower-rate tier according to the official documentation.
+The delivered project configuration uses a rolling 183-day date window and requests 25 candidates per page and at most 20 pages per attempted query per run (up to 500). `require_oa` is `false`, so lawful OA and non-OA title/abstract metadata can be collected; this does not retrieve publisher full text. Abstract-only and cross-field matches remain in review. Large result sets can be truncated or deferred by the 20-minute budget, and both outcomes must remain visible. OpenAlex's five-operator project limit is deliberately stricter than an API hard maximum; broader Boolean searches can fall into a lower-rate tier according to the official documentation.
 
 ## EU Cellar and Publications Office
 

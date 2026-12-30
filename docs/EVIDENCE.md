@@ -28,7 +28,7 @@ No LLM-generated summary is used in any evidence record or Markdown digest.
 
 ### OpenAlex
 
-1. The API candidate search uses `search.title_and_abstract`, publication-date bounds, and the configured open-access filter.
+1. The API candidate search uses `search.title_and_abstract` and publication-date bounds. The delivered configuration sets `require_oa` to `false`, so OA and non-OA metadata are candidates; setting it to `true` adds the `is_oa:true` filter. Neither setting grants full-text access.
 2. OpenAlex may stem terms and return abstract-only or otherwise noisy candidates. Inclusion is decided afterward by local exact phrase matching, not by API relevance.
 3. Titles are used as returned. Abstracts are reconstructed from `abstract_inverted_index` and whitespace-collapsed.
 4. Missing positions, conflicts, invalid positions, and malformed indexes produce explicit `metadata_errors` and review reasons. Reconstruction never silently fills a gap.
@@ -91,7 +91,7 @@ By default, an OpenAlex work becomes a main finding only when:
 - Explicit European context occurs in the title or reconstructed abstract. The context list is in `eu_monitor/matching.py`; it includes EU institutions, `EU`, `Europe`, `euro area`, Member States, and named European countries. It is a conservative identifier list, not semantic inference.
 - If the context is not already inside a selected quote, a context quote is added and labeled with its own field and evidence scope.
 - The work has an allowed recorded language, valid ISO publication date, no future date, and a calendar date inside the lookback window.
-- It is not retracted or pulled, satisfies the open-access requirement, and is not a configured review type such as dataset, software, paratext, or data paper.
+- It is not retracted or pulled, satisfies the open-access requirement only when `require_oa` is `true`, and is not a configured review type such as dataset, software, paratext, or data paper. The delivered configuration allows non-OA metadata but still labels it metadata-only.
 - Abstract reconstruction, quote, and source-field checks pass.
 
 Date-only OpenAlex values are compared as calendar dates, not midnight UTC timestamps. `published_at_utc` is therefore `null` for these records; `publication_date` and `publication_date_precision: day` preserve the actual precision.
@@ -115,7 +115,7 @@ A promotion suppresses only:
 - `abstract_only_or_cross_field_match`
 - `publication_type_requires_review:<type>`
 
-It does **not** bypass exact phrases, European context, same-sentence evidence, language, open-access, retraction, pulled-work, date, abstract-integrity, quote, or source-field rules. The record is marked `human_promotion`.
+It does **not** bypass exact phrases, European context, same-sentence evidence, language, the configured open-access rule, retraction, pulled-work, date, abstract-integrity, quote, or source-field rules. The record is marked `human_promotion`.
 
 Review records are append-only. Promoting an item can create a main record on a later run, but it does not erase the earlier review history.
 

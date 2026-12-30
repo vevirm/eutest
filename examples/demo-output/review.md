@@ -63,6 +63,7 @@ Quote SHA-256: `3cc4984418aff03f39894b10443c8203ee98ea7504552268b4a211c0d3f8efa2
 ### [Future research careers : today's choices for tomorrow's science : final report](<https://doi.org/10.2777/2094394>)
 
 - **Type:** `openalex_candidate_review`; **metadata provider:** OpenAlex; **publisher:** not asserted from OpenAlex repository/location metadata; **repository/source:** UTUPub (University of Turku); **source ID:** `openalex`.
+- **Full-text status:** OpenAlex metadata only; no full text was retrieved or read by the main pipeline.
 - **Published:** 2026-12-14; **retrieved:** 2026-12-30T09:52:17Z.
 - **Reasons:** abstract_only_or_cross_field_match.
 - **Query:** `research_era_and_open_science` (Research).
@@ -73,9 +74,9 @@ Quote SHA-256: `3cc4984418aff03f39894b10443c8203ee98ea7504552268b4a211c0d3f8efa2
 
 Quote SHA-256: `c144db8067e3ec0b4e5937a588f1692f7c3027354fe9003af10971c9dfaf1c05`; field SHA-256: `4958893fd9dedb127e5a8c032f476f29acc72f339f8e37a2e6882117c39705fd`.
 
-- [Open-access landing page](<https://doi.org/10.2777/2094394>); license: license not recorded; version: publishedVersion; status: metadata only unless a download is explicitly recorded.
-- [Open-access landing page](<https://data.europa.eu/doi/10.2777/2094394>); license: license not recorded; version: submittedVersion; status: metadata only unless a download is explicitly recorded.
-- [Open-access PDF](<https://www.utupub.fi/bitstreams/39015640-1c2b-45c5-a161-58deb9c56549/download>); license: license not recorded; version: submittedVersion; status: metadata only unless a download is explicitly recorded.
+- [Advertised landing page](<https://doi.org/10.2777/2094394>); OpenAlex OA flag: yes; license: license not recorded; version: publishedVersion; status: metadata only unless a download is explicitly recorded. Access was not verified.
+- [Advertised landing page](<https://data.europa.eu/doi/10.2777/2094394>); OpenAlex OA flag: yes; license: license not recorded; version: submittedVersion; status: metadata only unless a download is explicitly recorded. Access was not verified.
+- [Advertised PDF](<https://www.utupub.fi/bitstreams/39015640-1c2b-45c5-a161-58deb9c56549/download>); OpenAlex OA flag: yes; license: license not recorded; version: submittedVersion; status: metadata only unless a download is explicitly recorded. Access was not verified.
 - [OpenAlex cached GROBID XML](<https://content.openalex.org/works/W7247612655.grobid-xml>); machine-readable metadata/full-text derivative; not downloaded and excluded from verbatim evidence in this run.
 - [OpenAlex cached pdf](<https://content.openalex.org/works/W7247612655.pdf>); status: advertised by OpenAlex metadata, not downloaded in this run.
 
@@ -190,6 +191,7 @@ Quote SHA-256: `520550808642090f023b8cd3ec756690e8fa84d680279db51454d1205a014910
 ### [Future research careers : today's choices for tomorrow's science : final report](<https://doi.org/10.2777/2094394>)
 
 - **Type:** `openalex_candidate_review`; **metadata provider:** OpenAlex; **publisher:** not asserted from OpenAlex repository/location metadata; **repository/source:** UTUPub (University of Turku); **source ID:** `openalex`.
+- **Full-text status:** OpenAlex metadata only; no full text was retrieved or read by the main pipeline.
 - **Published:** 2026-12-14; **retrieved:** 2026-12-30T09:52:17Z.
 - **Reasons:** abstract_only_or_cross_field_match.
 - **Query:** `research_foresight` (Research and foresight).
@@ -221,9 +223,9 @@ Quote SHA-256: `f90bafca83a7c6fd0fd93eaa14deb8a18c59d3c3bd15647ab1f7119b30f2d573
 
 Quote SHA-256: `c144db8067e3ec0b4e5937a588f1692f7c3027354fe9003af10971c9dfaf1c05`; field SHA-256: `4958893fd9dedb127e5a8c032f476f29acc72f339f8e37a2e6882117c39705fd`.
 
-- [Open-access landing page](<https://doi.org/10.2777/2094394>); license: license not recorded; version: publishedVersion; status: metadata only unless a download is explicitly recorded.
-- [Open-access landing page](<https://data.europa.eu/doi/10.2777/2094394>); license: license not recorded; version: submittedVersion; status: metadata only unless a download is explicitly recorded.
-- [Open-access PDF](<https://www.utupub.fi/bitstreams/39015640-1c2b-45c5-a161-58deb9c56549/download>); license: license not recorded; version: submittedVersion; status: metadata only unless a download is explicitly recorded.
+- [Advertised landing page](<https://doi.org/10.2777/2094394>); OpenAlex OA flag: yes; license: license not recorded; version: publishedVersion; status: metadata only unless a download is explicitly recorded. Access was not verified.
+- [Advertised landing page](<https://data.europa.eu/doi/10.2777/2094394>); OpenAlex OA flag: yes; license: license not recorded; version: submittedVersion; status: metadata only unless a download is explicitly recorded. Access was not verified.
+- [Advertised PDF](<https://www.utupub.fi/bitstreams/39015640-1c2b-45c5-a161-58deb9c56549/download>); OpenAlex OA flag: yes; license: license not recorded; version: submittedVersion; status: metadata only unless a download is explicitly recorded. Access was not verified.
 - [OpenAlex cached GROBID XML](<https://content.openalex.org/works/W7247612655.grobid-xml>); machine-readable metadata/full-text derivative; not downloaded and excluded from verbatim evidence in this run.
 - [OpenAlex cached pdf](<https://content.openalex.org/works/W7247612655.pdf>); status: advertised by OpenAlex metadata, not downloaded in this run.
 
@@ -284,6 +286,7 @@ Quote SHA-256: `2c7efdac54a5603f97fe2c80d546d4afa0a3a5ff79377dea68096ed6ac1e574a
 ### [Supporting Data for the EVACES 2025 Fiber-Optic Interferometric Structural Monitoring Feasibility Study](<https://doi.org/10.5281/zenodo.24827134>)
 
 - **Type:** `openalex_candidate_review`; **metadata provider:** OpenAlex; **publisher:** not asserted from OpenAlex repository/location metadata; **repository/source:** Zenodo (CERN European Organization for Nuclear Research); **source ID:** `openalex`.
+- **Full-text status:** OpenAlex metadata only; no full text was retrieved or read by the main pipeline.
 - **Published:** 2026-12-04; **retrieved:** 2026-12-30T09:52:17Z.
 - **Reasons:** abstract_only_or_cross_field_match, publication_type_requires_review:dataset.
 - **Query:** `research_foresight` (Research and foresight).
@@ -301,8 +304,8 @@ Quote SHA-256: `e9a3343454d99d3054d157c929646560a57b249f98c8713e09477cfb12623a6b
 
 Quote SHA-256: `184c9d1cbdf61f585c3daf047d83ec7a180ab553478dc10eda9864f38c722074`; field SHA-256: `c673295b72fbe3fb5b4a498ba71c06f0708c6e8fb306d4ff17b034bf00113aa7`.
 
-- [Open-access landing page](<https://doi.org/10.5281/zenodo.24827134>); license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded.
-- [Open-access landing page](<https://doi.org/10.5281/zenodo.24827135>); license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded.
+- [Advertised landing page](<https://doi.org/10.5281/zenodo.24827134>); OpenAlex OA flag: yes; license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded. Access was not verified.
+- [Advertised landing page](<https://doi.org/10.5281/zenodo.24827135>); OpenAlex OA flag: yes; license: cc-by; version: version not recorded; status: metadata only unless a download is explicitly recorded. Access was not verified.
 
 ### [Annual inflation down to 3.7% in the euro area](<https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap>)
 

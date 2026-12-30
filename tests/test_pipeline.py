@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
+from eu_monitor.digest import render_stockpile
 from eu_monitor.feeds import FeedItem
 from eu_monitor.http import SourceFetchError
 from eu_monitor.pipeline import _feed_candidate, _openalex_candidate, run_pipeline
@@ -97,8 +98,12 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("OpenAlex cached GROBID XML", latest)
             self.assertIn("excluded from verbatim evidence", latest)
             self.assertIn("publisher:** not asserted from OpenAlex repository/location metadata", latest)
+            self.assertIn("OpenAlex metadata only; no full text was retrieved or read", latest)
+            self.assertIn("Advertised landing page", latest)
+            self.assertNotIn("Open-access landing page", latest)
             self.assertIn("field SHA-256", latest)
             review_markdown = (output_dir / "review.md").read_text(encoding="utf-8")
+            self.assertIn("OpenAlex metadata only; no full text was retrieved or read", review_markdown)
             self.assertIn("Parent main record", review_markdown)
             self.assertIn("Type:** `numeric_review`", review_markdown)
 
@@ -185,6 +190,116 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(outcome, "review")
         self.assertIn("source_field_exceeds_50000_characters", record["reasons"])
         self.assertEqual(record["evidence"]["source_fields"]["summary"]["characters"], 50_001)
+
+    def test_non_oa_metadata_is_allowed_but_still_labeled_metadata_only(self):
+        settings = read_json(DEMO_CONFIG / "settings.json")
+        settings["openalex"]["require_oa"] = False
+        query = {
+            "id": "research_horizon",
+            "topic": "Research",
+            "required_groups": [["Horizon Europe"]],
+            "openalex": {"search": '"Horizon Europe"'},
+        }
+        work = {
+            "id": "https://openalex.org/W124",
+            "doi": "https://doi.org/10.1000/example",
+            "title": "Horizon Europe in Finland",
+            "publication_date": "2026-12-30",
+            "type": "article",
+            "language": "en",
+            "open_access": {"is_oa": False},
+            "best_oa_location": None,
+            "locations": [{
+                "landing_page_url": "https://publisher.example/article",
+                "pdf_url": "https://publisher.example/article.pdf",
+                "license": None,
+                "version": None,
+                "is_oa": False,
+                "source": {"display_name": "Publisher", "type": "publisher"},
+            }],
+            "abstract_inverted_index": {"Abstract": [0], "snippet": [1]},
+            "has_content": {},
+            "content_urls": None,
+            "is_retracted": False,
+            "is_pulled": False,
+            "authorships": [],
+        }
+
+        def candidate():
+            return _openalex_candidate(
+                work,
+                query,
+                settings=settings,
+                promotions=set(),
+                start_date="2026-06-30",
+                end_date="2026-12-30",
+                run_id="run",
+                retrieved_at="2026-12-30T09:52:17Z",
+                mode="offline_fixture",
+                now=NOW,
+            )
+
+        outcome, record, _ = candidate()
+        self.assertEqual(outcome, "main")
+        self.assertEqual(record["evidence"]["source_fields"]["abstract"]["evidence_scope"], "openalex_abstract_metadata")
+        markdown = render_stockpile({"run_id": "run", "status": "complete"}, [record])
+        self.assertIn("OpenAlex metadata only; no full text was retrieved or read", markdown)
+        self.assertIn("Advertised landing page", markdown)
+        self.assertIn("OpenAlex OA flag: no", markdown)
+        self.assertNotIn("Open-access landing page", markdown)
+
+        settings["openalex"]["require_oa"] = True
+        restricted_outcome, restricted_record, _ = candidate()
+        self.assertEqual(restricted_outcome, "review")
+        self.assertIn("open_access_requirement_not_met", restricted_record["reasons"])
+
+    def test_non_oa_abstract_only_match_stays_in_review(self):
+        settings = read_json(DEMO_CONFIG / "settings.json")
+        settings["openalex"]["require_oa"] = False
+        query = {
+            "id": "research_horizon_open_science",
+            "topic": "Research",
+            "required_groups": [["Horizon Europe"], ["open science"]],
+            "openalex": {"search": '"Horizon Europe" AND "open science"'},
+        }
+        work = {
+            "id": "https://openalex.org/W125",
+            "doi": None,
+            "title": "Horizon Europe in Finland",
+            "publication_date": "2026-12-30",
+            "type": "article",
+            "language": "en",
+            "open_access": {"is_oa": False},
+            "best_oa_location": None,
+            "locations": [],
+            "abstract_inverted_index": {
+                "Open": [0], "science": [1], "for": [2], "Horizon": [3],
+                "Europe": [4], "in": [5], "Finland.": [6],
+            },
+            "has_content": {},
+            "content_urls": None,
+            "is_retracted": False,
+            "is_pulled": False,
+            "authorships": [],
+        }
+        outcome, record, _ = _openalex_candidate(
+            work,
+            query,
+            settings=settings,
+            promotions=set(),
+            start_date="2026-06-30",
+            end_date="2026-12-30",
+            run_id="run",
+            retrieved_at="2026-12-30T09:52:17Z",
+            mode="offline_fixture",
+            now=NOW,
+        )
+        self.assertEqual(outcome, "review")
+        self.assertIn("abstract_only_or_cross_field_match", record["reasons"])
+        self.assertNotIn("open_access_requirement_not_met", record["reasons"])
+        abstract_quotes = [quote for quote in record["evidence"]["quotes"] if quote["field"] == "abstract"]
+        self.assertTrue(abstract_quotes)
+        self.assertTrue(all(quote["evidence_scope"] == "openalex_abstract_metadata" for quote in abstract_quotes))
 
     def test_openalex_date_only_lookback_uses_calendar_dates(self):
         settings = read_json(DEMO_CONFIG / "settings.json")

@@ -136,15 +136,17 @@ def _render_access(access: list[dict[str, Any]]) -> list[str]:
                 continue
             license_name = location.get("license") or "license not recorded"
             version = location.get("version") or "version not recorded"
-            for field, label in (("landing_page_url", "Open-access landing page"), ("pdf_url", "Open-access PDF")):
+            oa_flag = location.get("is_oa")
+            oa_label = "yes" if oa_flag is True else "no" if oa_flag is False else "not recorded"
+            for field, label in (("landing_page_url", "Advertised landing page"), ("pdf_url", "Advertised PDF")):
                 url = location.get(field)
                 if not url:
                     continue
-                marker = f"{url}|{license_name}|{version}|{label}"
+                marker = f"{url}|{license_name}|{version}|{label}|{oa_label}"
                 if marker in seen:
                     continue
                 seen.add(marker)
-                lines.append(f"- {_link(label, url)}; license: {_md(license_name)}; version: {_md(version)}; status: metadata only unless a download is explicitly recorded.")
+                lines.append(f"- {_link(label, url)}; OpenAlex OA flag: {_md(oa_label)}; license: {_md(license_name)}; version: {_md(version)}; status: metadata only unless a download is explicitly recorded. Access was not verified.")
         content_urls = collection.get("content_urls") or {}
         for kind, url in content_urls.items():
             marker = f"{url}|openalex-cache"
@@ -172,6 +174,7 @@ def _render_group(group: dict[str, Any], *, include_numbers: bool = True) -> lis
     if group.get("metadata_provider"):
         publisher = group.get("publisher") or group.get("publisher_status") or "not recorded"
         lines.append(f"- **Metadata provider:** {_md(group.get('metadata_provider'))}; **publisher:** {_md(publisher)}; **repository/source:** {_md(group.get('repository_or_source'))}; **source ID:** `{_md(group.get('source_id'))}`.")
+        lines.append("- **Full-text status:** OpenAlex metadata only; no full text was retrieved or read by the main pipeline.")
     else:
         lines.append(f"- **Publisher:** {_md(group.get('publisher'))}; **source ID:** `{_md(group.get('source_id'))}`.")
     lines.extend([
@@ -271,6 +274,7 @@ def render_review(summary: dict[str, Any], reviews: list[dict[str, Any]]) -> str
         if source.get("metadata_provider"):
             publisher = source.get("publisher") or source.get("publisher_status") or "not recorded"
             lines.append(f"- **Type:** `{_md(record.get('record_type'))}`; **metadata provider:** {_md(source.get('metadata_provider'))}; **publisher:** {_md(publisher)}; **repository/source:** {_md(source.get('repository_or_source'))}; **source ID:** `{_md(source.get('id'))}`.")
+            lines.append("- **Full-text status:** OpenAlex metadata only; no full text was retrieved or read by the main pipeline.")
         else:
             lines.append(f"- **Type:** `{_md(record.get('record_type'))}`; **publisher:** {_md(source.get('publisher'))}; **source ID:** `{_md(source.get('id'))}`.")
         if record.get("parent_record_id"):

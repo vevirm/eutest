@@ -29,6 +29,15 @@ class ConfigTests(unittest.TestCase):
         production = load_config(ROOT / "config")
         self.assertEqual(len(production["queries"]), 16)
         self.assertEqual(len(self.config["sources"]), 3)
+        self.assertEqual(len(production["sources"]), 14)
+        self.assertEqual(sum(bool(source.get("enabled")) for source in production["sources"]), 9)
+        settings = production["settings"]
+        self.assertEqual(settings["lookback_days"], 183)
+        self.assertEqual(settings["workflow_timeout_minutes"], 25)
+        self.assertEqual(settings["run_budget_minutes"], 20)
+        self.assertEqual(settings["openalex"]["per_page"], 25)
+        self.assertEqual(settings["openalex"]["max_pages"], 20)
+        self.assertFalse(settings["openalex"]["require_oa"])
 
     def test_banned_bare_phrase_is_rejected(self):
         config = copy.deepcopy(self.config)

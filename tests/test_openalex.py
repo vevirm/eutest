@@ -47,17 +47,25 @@ class AbstractTests(unittest.TestCase):
 class QueryAndAccessTests(unittest.TestCase):
     def test_query_url_has_date_bounds_select_and_no_key(self):
         query = {"openalex": {"search": '"Horizon Europe" OR "ERA Act"'}}
-        url = build_query_url(query, SETTINGS, "2026-12-28", "2026-12-30", 2)
+        url = build_query_url(query, SETTINGS, "2026-06-30", "2026-12-30", 2)
         parts = urlsplit(url)
         params = parse_qs(parts.query)
         self.assertEqual(parts.hostname, "api.openalex.org")
         self.assertEqual(params["page"], ["2"])
-        self.assertIn("from_publication_date:2026-12-28", params["filter"][0])
+        self.assertIn("from_publication_date:2026-06-30", params["filter"][0])
         self.assertIn("to_publication_date:2026-12-30", params["filter"][0])
-        self.assertIn("is_oa:true", params["filter"][0])
+        self.assertNotIn("is_oa:true", params["filter"][0])
         self.assertIn("abstract_inverted_index", params["select"][0])
         self.assertNotIn("api_key", params)
         self.assertNotIn("OPENALEX_API_KEY", url)
+
+    def test_oa_filter_is_added_only_when_required(self):
+        query = {"openalex": {"search": '"Horizon Europe"'}}
+        settings = read_json(ROOT / "config" / "settings.json")
+        settings["openalex"]["require_oa"] = True
+        url = build_query_url(query, settings, "2026-06-30", "2026-12-30", 1)
+        params = parse_qs(urlsplit(url).query)
+        self.assertIn("is_oa:true", params["filter"][0])
 
     def test_single_work_url_validates_id(self):
         self.assertIn("/works/W123?", build_work_url("W123", SETTINGS))

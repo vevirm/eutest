@@ -20,6 +20,8 @@ python scripts/openalex_access.py metadata W7250360099 --output /tmp/W7250360099
 
 The output labels reconstructed abstracts as OpenAlex metadata, not publisher full text. Landing pages, publisher PDFs, repository copies, and OpenAlex cached-content URLs remain access metadata until bytes are actually retrieved and hashed.
 
+The delivered main configuration sets `openalex.require_oa` to `false`. This allows lawful OpenAlex title/abstract metadata for both OA and non-OA works; it does not unlock or retrieve restricted full text. Every OpenAlex digest entry is labeled metadata-only, advertised links show the recorded OA flag, and abstract-only or cross-field matches remain in review. A CAPTCHA, login, paywall, or bot challenge is never bypassed; that source or route is simply not scanned.
+
 ### Open-access filters are not access guarantees
 
 `is_oa:true`, `open_access`, `best_oa_location`, `locations`, and license fields are aggregator metadata. They can be stale or incomplete. They do not prove that a file is currently available, that every version is open, or that reuse is legally permitted. Check the actual source and license before reuse.
