@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "queries": [
+    {
+      "id": "security_nis2",
+      "topic": "Security",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["NIS2", "NIS 2 Directive", "Network and Information Security Directive", "Directive (EU) 2022/2555"]],
+      "openalex": {"enabled": true, "search": "\"NIS2\" OR \"NIS 2 Directive\" OR \"Network and Information Security Directive\""},
+      "rationale": "Named cybersecurity directive and explicit legal identifier; no bare security keyword",
+      "references": [{"url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng", "validation": "Official EUR-Lex search result inspected; direct page returned no readable content"}]
+    },
+    {
+      "id": "security_cyber_resilience",
+      "topic": "Security",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["Cyber Resilience Act", "cyber resilience", "Regulation (EU) 2024/2847"]],
+      "openalex": {"enabled": true, "search": "\"Cyber Resilience Act\" OR \"cyber resilience\""},
+      "rationale": "Named product-cybersecurity law and its official short title",
+      "references": [{"url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng", "validation": "Official EUR-Lex search result inspected; direct page returned no readable content"}]
+    },
+    {
+      "id": "security_hybrid_threats",
+      "topic": "Security",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["hybrid threats", "foreign information manipulation and interference", "FIMI"]],
+      "rationale": "Exact terminology used in the inspected Council Moldova release"
+    },
+    {
+      "id": "security_defence",
+      "topic": "Security",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["European Defence Fund", "European Peace Facility", "defence industrial base", "military mobility", "Common Security and Defence Policy", "Common Foreign and Security Policy", "EU-Moldova Security and Defence Partnership", "European Defence Industry Programme"]],
+      "openalex": {"enabled": true, "search": "\"European Defence Fund\" OR \"European Peace Facility\" OR \"military mobility\""},
+      "rationale": "Named funds, policies and partnerships rather than generic defence or security words",
+      "references": [{"url": "https://www.consilium.europa.eu/en/press/press-releases/2026/10/05/the-european-union-and-moldova-reiterate-their-strong-partnership-and-announce-the-disbursement-of-157-million-under-growth-plan-funding-at-the-10th-eu-moldova-association-council/", "validation": "Full official page inspected"}]
+    },
+    {
+      "id": "money_eu_budget",
+      "topic": "Money and budget",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["EU budget", "Multiannual Financial Framework", "MFF", "European Semester", "Stability and Growth Pact", "excessive deficit procedure", "European Competitiveness Fund", "National and Regional Partnership Plans", "Global Europe Instrument"]],
+      "rationale": "Current long-term-budget terminology, including the 2028-2034 proposal vocabulary",
+      "references": [{"url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/eu-budget-2028-2034_en", "validation": "Full official page inspected"}]
+    },
+    {
+      "id": "money_recovery_and_ukraine",
+      "topic": "Money and budget",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["Recovery and Resilience Facility", "NextGenerationEU", "Ukraine Support Loan", "Ukraine Facility", "Moldova Reform and Growth Facility", "Growth Plan funding", "total performance-based EU financing"]],
+      "rationale": "Named recovery, Ukraine and Moldova financing instruments",
+      "references": [{"url": "https://www.consilium.europa.eu/en/press/press-releases/2026/10/05/the-european-union-and-moldova-reiterate-their-strong-partnership-and-announce-the-disbursement-of-157-million-under-growth-plan-funding-at-the-10th-eu-moldova-association-council/", "validation": "Full official page inspected"}]
+    },
+    {
+      "id": "money_ecb_and_eurostat",
+      "topic": "Money and budget",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["key ECB interest rates", "deposit facility", "main refinancing operations", "marginal lending facility", "headline inflation", "inflation excluding energy and food", "annual inflation", "hourly labour costs", "wages & salaries", "non-wage costs", "industrial producer prices"]],
+      "rationale": "Explicit central-bank and statistical indicator names; structured numbers still require explicit period and geography",
+      "references": [
+        {"url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html?date=20261217", "validation": "Full official page inspected"},
+        {"url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-17122026-bp", "validation": "Full official page inspected"},
+        {"url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap", "validation": "Full official page inspected"}
+      ]
+    },
+    {
+      "id": "research_horizon",
+      "topic": "Research",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["Horizon Europe", "Horizon Europe 2028-2034", "Horizon Europe 2028–2034", "European Research Council", "Marie Skłodowska-Curie Actions"]],
+      "openalex": {"enabled": true, "search": "\"Horizon Europe\" OR \"European Research Council\" OR \"Marie Skłodowska-Curie Actions\""},
+      "rationale": "Named research programmes, including explicit current and upcoming framework-period variants",
+      "references": [{"url": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/eu-budget-2028-2034_en", "validation": "Full official page inspected"}]
+    },
+    {
+      "id": "research_era_and_open_science",
+      "topic": "Research",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["European Research Area", "ERA Act", "European Research Area (ERA) Act", "open science", "European Open Science Cloud", "Common European Data Space for R&I", "FAIR principles", "trusted repositories for access and preservation"]],
+      "openalex": {"enabled": true, "search": "\"European Research Area\" OR \"ERA Act\" OR \"European Open Science Cloud\""},
+      "rationale": "Current ERA Act and open-science terminology; bare ERA is deliberately not used",
+      "references": [
+        {"url": "https://research-and-innovation.ec.europa.eu/strategy/support-policy-making/shaping-eu-research-and-innovation-policy/european-research-area-era-act_en", "validation": "Full official page inspected"},
+        {"url": "https://openalex.org/W7250360099", "validation": "OpenAlex API record and reconstructed abstract inspected"}
+      ]
+    },
+    {
+      "id": "research_foresight",
+      "topic": "Research and foresight",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["futures studies", "foresight", "technology foresight", "strategic foresight", "foresight study", "foresight process", "weak signals", "possibility space", "conceivability audit", "time-needs"]],
+      "openalex": {"enabled": true, "search": "\"futures studies\" OR foresight OR \"technology foresight\""},
+      "rationale": "Explicit futures/foresight terminology; abstract-only and dataset matches are quarantined because project acronyms can create false positives",
+      "references": [{"url": "https://openalex.org/W7247612655", "validation": "OpenAlex API record and reconstructed abstract inspected; publisher landing page was not readable"}]
+    },
+    {
+      "id": "research_careers",
+      "topic": "Research",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["research careers", "research workforce", "research and innovation careers", "researchers' careers"]],
+      "openalex": {"enabled": true, "search": "\"research careers\" OR \"research workforce\""},
+      "rationale": "Research-career policy is separate from foresight so that a careers report does not make every foresight query title-complete",
+      "references": [{"url": "https://openalex.org/W7247612655", "validation": "OpenAlex API record and reconstructed abstract inspected; publisher landing page was not readable"}]
+    },
+    {
+      "id": "industry_policy",
+      "topic": "Industry",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["industrial policy", "Single Market", "Net-Zero Industry Act", "Critical Raw Materials Act", "European Chips Act", "Strategic Technologies for Europe Platform", "Single Market and Customs Programme", "European Innovation Act"]],
+      "openalex": {"enabled": true, "search": "\"Net-Zero Industry Act\" OR \"Critical Raw Materials Act\" OR \"European Chips Act\""},
+      "rationale": "Named industrial laws and programmes; broad industry keyword is banned by config validation",
+      "references": [{"url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=COM:2023:652:FIN", "validation": "Official EUR-Lex search result inspected; direct page returned no readable content"}]
+    },
+    {
+      "id": "industry_eurostat",
+      "topic": "Industry",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["industrial production", "industrial producer prices", "retail trade volume", "production in construction"]],
+      "rationale": "Exact Eurostat indicator names used in inspected releases",
+      "references": [{"url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-15122026-ap", "validation": "Full official page inspected"}]
+    },
+    {
+      "id": "digital_laws",
+      "topic": "Digital",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["AI Act", "Digital Services Act", "Digital Markets Act", "Data Act", "Digital Omnibus", "Digital Omnibus on AI", "Cyber Solidarity Act"]],
+      "openalex": {"enabled": true, "search": "\"AI Act\" OR \"Digital Services Act\" OR \"Data Act\" OR \"Digital Omnibus\""},
+      "rationale": "Named digital legislation; bare AI is banned by config validation",
+      "references": [{"url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52025SC0836", "validation": "Official EUR-Lex search result inspected; direct page returned no readable content"}]
+    },
+    {
+      "id": "energy_climate",
+      "topic": "Energy and climate",
+      "enabled": true,
+      "channels": ["feed", "openalex"],
+      "required_groups": [["REPowerEU", "Emissions Trading System", "Carbon Border Adjustment Mechanism", "CBAM", "EU ETS", "Clean Industrial Deal"]],
+      "openalex": {"enabled": true, "search": "REPowerEU OR \"Emissions Trading System\" OR \"Carbon Border Adjustment Mechanism\""},
+      "rationale": "Named energy and carbon-policy instruments rather than bare energy keyword",
+      "references": [{"url": "https://commission.europa.eu/document/download/9db1c5c8-9e82-467b-ab6a-905feeb4b6b0_en?filename=Communication+-+Clean+Industrial+Deal_en.pdf", "validation": "Official Commission search result inspected; PDF content was not downloaded"}]
+    },
+    {
+      "id": "enlargement",
+      "topic": "Enlargement and external action",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["EU enlargement", "accession negotiations", "Enlargement Package", "indicative roadmaps", "common framework for gradual integration", "Ukraine Facility", "Moldova Growth Plan", "Growth Plan for the Western Balkans"]],
+      "rationale": "Current enlargement-package and accession terminology from the inspected 2026 Commission release",
+      "references": [{"url": "https://enlargement.ec.europa.eu/news/2026-enlargement-package-shows-reform-commitment-delivers-progress-towards-eu-membership-2026-11-04_en", "validation": "Full official page inspected"}]
+    }
+  ]
+}

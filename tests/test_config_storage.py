@@ -1,0 +1,123 @@
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+from eu_monitor.config import load_config, validate_config
+from eu_monitor.http import decode_bytes
+from eu_monitor.storage import Storage
+from eu_monitor.util import (
+    append_jsonl,
+    host_allowed,
+    is_https,
+    read_json,
+    read_jsonl,
+    redact,
+    safe_component,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEMO_CONFIG = ROOT / "tests" / "fixtures" / "demo_config"
+
+
+class ConfigTests(unittest.TestCase):
+    def setUp(self):
+        self.config = load_config(DEMO_CONFIG)
+
+    def test_production_and_demo_configs_are_valid(self):
+        production = load_config(ROOT / "config")
+        self.assertEqual(len(production["queries"]), 16)
+        self.assertEqual(len(self.config["sources"]), 3)
+
+    def test_banned_bare_phrase_is_rejected(self):
+        config = copy.deepcopy(self.config)
+        config["queries"][0]["required_groups"] = [["industry"]]
+        with self.assertRaisesRegex(ValueError, "banned bare phrase"):
+            validate_config(config)
+
+    def test_duplicate_and_unsafe_ids_are_rejected(self):
+        duplicate = copy.deepcopy(self.config)
+        duplicate["sources"][1]["id"] = duplicate["sources"][0]["id"]
+        with self.assertRaisesRegex(ValueError, "Duplicate source id"):
+            validate_config(duplicate)
+        unsafe = copy.deepcopy(self.config)
+        unsafe["queries"][0]["id"] = "../escape"
+        with self.assertRaisesRegex(ValueError, "Invalid query id"):
+            validate_config(unsafe)
+
+    def test_openalex_channel_cannot_be_silently_disabled(self):
+        config = copy.deepcopy(self.config)
+        query = next(item for item in config["queries"] if item["id"] == "research_foresight")
+        query["openalex"]["enabled"] = False
+        with self.assertRaisesRegex(ValueError, "openalex.enabled is false"):
+            validate_config(config)
+
+    def test_promotion_requires_full_openalex_url(self):
+        config = copy.deepcopy(self.config)
+        config["promotions"]["openalex_ids"] = ["W123"]
+        with self.assertRaisesRegex(ValueError, "Invalid promoted OpenAlex id"):
+            validate_config(config)
+        config["promotions"]["openalex_ids"] = ["https://openalex.org/W123"]
+        validate_config(config)
+
+    def test_at_least_one_source_and_query_must_be_enabled(self):
+        config = copy.deepcopy(self.config)
+        for source in config["sources"]:
+            source["enabled"] = False
+        with self.assertRaisesRegex(ValueError, "At least one source"):
+            validate_config(config)
+
+
+class StorageTests(unittest.TestCase):
+    def test_deduplication_and_crash_reconciliation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data_dir = Path(temporary)
+            storage = Storage(data_dir)
+            first = {"record_id": "a", "ingest": {"run_id": "run-1"}, "value": 1}
+            self.assertTrue(storage.append_record("findings", first))
+            self.assertFalse(storage.append_record("findings", {"record_id": "a", "value": 2}))
+            self.assertEqual(len(storage.all_records("findings")), 1)
+
+            # Simulate a crash after JSONL append but before state.json was saved.
+            append_jsonl(storage.paths["findings"], {"record_id": "b", "ingest": {"run_id": "run-1"}})
+            recovered = Storage(data_dir)
+            self.assertFalse(recovered.append_record("findings", {"record_id": "b"}))
+            recovered.save_state()
+            state = read_json(recovered.state_path)
+            self.assertTrue(state["seen"]["findings"]["b"]["recovered"])
+            self.assertEqual(len(read_jsonl(recovered.paths["findings"])), 2)
+
+    def test_invalid_jsonl_is_not_silently_ignored(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "bad.jsonl"
+            path.write_text("{not json}\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid JSONL"):
+                read_jsonl(path)
+
+
+class SafetyTests(unittest.TestCase):
+    def test_secret_and_url_encoded_secret_are_redacted(self):
+        secret = "s3cr3t/+"
+        result = redact(f"raw={secret}; encoded=s3cr3t%2F%2B", (secret,))
+        self.assertNotIn(secret, result)
+        self.assertNotIn("s3cr3t%2F%2B", result)
+        self.assertEqual(result.count("[REDACTED]"), 2)
+
+    def test_https_and_exact_host_validation(self):
+        self.assertTrue(is_https("https://example.org/path"))
+        self.assertFalse(is_https("http://example.org/path"))
+        self.assertTrue(host_allowed("https://example.org./path", {"example.org"}))
+        self.assertFalse(host_allowed("https://sub.example.org/path", {"example.org"}))
+        self.assertFalse(host_allowed("https://example.org@evil.example/path", {"example.org"}))
+
+    def test_safe_component_and_strict_decoding(self):
+        self.assertEqual(safe_component("../a b/"), "a-b")
+        with self.assertRaises(UnicodeDecodeError):
+            decode_bytes(b"\xff", "application/json; charset=utf-8")
+        with self.assertRaises(UnicodeError):
+            decode_bytes(b"{}", "application/json; charset=no-such-charset")
+
+
+if __name__ == "__main__":
+    unittest.main()

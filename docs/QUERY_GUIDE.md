@@ -1,0 +1,127 @@
+# Query and phrase guide
+
+The hard part is recall with precision. This repository therefore separates **candidate discovery** from **local inclusion**:
+
+1. An official feed or OpenAlex supplies candidates.
+2. Local exact phrase rules decide whether the candidate has inspectable evidence.
+3. Ambiguity goes to review instead of being resolved by a model.
+
+OpenAlex documentation explains its search fields, phrase behavior, and stemming: [Search works](https://docs.openalex.org/api-entities/works/search-works).
+
+## 1. Required-group semantics
+
+```json
+"required_groups": [
+  ["Moldova"],
+  ["disbursed", "allocated", "total performance-based EU financing"]
+]
+```
+
+This means:
+
+```text
+Moldova AND (disbursed OR allocated OR total performance-based EU financing)
+```
+
+For a main feed finding, all groups must occur in **one normalized sentence**. Alternatives inside a group are exact surface phrases, not semantic expansion. Matching is case-insensitive, respects word boundaries, and allows whitespace variation.
+
+Examples:
+
+- `NIS2` does not match `XNIS2` or `NIS2024`.
+- `Europe` does not stem to `European`.
+- `research careers` and `research workforce` are separate exact alternatives.
+- A title match and an abstract match can make an OpenAlex candidate visible, but normally cannot satisfy the title-complete main rule by themselves.
+
+Bare terms such as `AI`, `security`, `industry`, `money`, `research`, `digital`, `energy`, `politics`, and `Europe` are banned by `eu_monitor/config.py`. Use named acts, programmes, indicators, institutions, or explicit multiword concepts instead.
+
+## 2. Current query register
+
+| Query ID | Topic | Channels | Purpose |
+| --- | --- | --- | --- |
+| `security_nis2` | Security | Feed + OpenAlex | NIS2 names and legal identifier |
+| `security_cyber_resilience` | Security | Feed + OpenAlex | Cyber Resilience Act terminology |
+| `security_hybrid_threats` | Security | Feed | Hybrid threats and FIMI terminology |
+| `security_defence` | Security | Feed + OpenAlex | Named defence funds, policies, and partnerships |
+| `money_eu_budget` | Money and budget | Feed | MFF, EU budget, Semester, and competitiveness vocabulary |
+| `money_recovery_and_ukraine` | Money and budget | Feed | Named recovery, Ukraine, and Moldova financing instruments |
+| `money_ecb_and_eurostat` | Money and budget | Feed | Explicit ECB and Eurostat indicator names |
+| `research_horizon` | Research | Feed + OpenAlex | Named framework programmes and research councils |
+| `research_era_and_open_science` | Research | Feed + OpenAlex | ERA Act and named open-science infrastructure/policies |
+| `research_foresight` | Research and foresight | Feed + OpenAlex | Explicit futures/foresight methods and concepts |
+| `research_careers` | Research | Feed + OpenAlex | Research-career policy as a separate concept |
+| `industry_policy` | Industry | Feed + OpenAlex | Named industrial laws and programmes |
+| `industry_eurostat` | Industry | Feed | Exact Eurostat production and trade indicators |
+| `digital_laws` | Digital | Feed + OpenAlex | Named digital legislation |
+| `energy_climate` | Energy and climate | Feed + OpenAlex | Named energy and carbon-policy instruments |
+| `enlargement` | Enlargement/external action | Feed | Accession and current enlargement-package terminology |
+
+The phrases and reference notes are in [`config/queries.json`](../config/queries.json). The register is a starting point, not a complete map of European policy.
+
+## 3. What the false-positive fixtures teach
+
+### Project acronyms are not concepts
+
+`W7249387974` is a structural-monitoring dataset whose metadata contains the project acronym `FORESIGHT`. A broad OpenAlex search can return it. The local rules send it to review with abstract-only and publication-type reasons; the acronym is not treated as a foresight study.
+
+### A report can belong to one query and not another
+
+`W7247612655`, `Future research careers : today's choices for tomorrow's science : final report`, has foresight language in its abstract. It is useful for research-career and foresight research, but an abstract-only foresight match is not promoted silently to the main digest. `research_careers` is separate from `research_foresight` so the two concepts do not make each other's title rules artificially complete.
+
+### Title evidence and access evidence are different
+
+`W7250360099` has exact ERA Act title evidence and open-access location metadata in the offline fixture. The main digest can quote its OpenAlex title while still labeling every landing page, PDF, and cached-content route as metadata only. No full-text claim is made without a recorded download.
+
+These fixtures are in `tests/fixtures/` and are replayed by `tests/test_pipeline.py`.
+
+## 4. A safe process for adding phrases
+
+1. **Find current primary terminology.** Use an official legal act, Commission/Council/Parliament page, ECB page, or Eurostat indicator release. Record the exact URL and what was actually inspected.
+2. **Prefer named entities and explicit indicators.** Examples include `Net-Zero Industry Act`, `key ECB interest rates`, and `common framework for gradual integration`. Avoid broad topic words.
+3. **Record surface variants.** Add official abbreviations, singular/plural forms, and spelling variants only when they are exact phrases you intend to match. Do not rely on stemming.
+4. **Test candidate recall.** For OpenAlex, inspect results with `select`, `from_publication_date`, and `to_publication_date`. Check title, abstract, type, retraction flags, language, and open-access locations.
+5. **Test precision.** Search for acronym collisions, datasets, software, unrelated uses, abstract-only matches, and non-European context. Add a fixture for each important failure mode.
+6. **Separate concepts.** Do not combine careers, foresight, research infrastructure, and open science merely because they occur in one report.
+7. **Add local rules and references.** Update `required_groups`, the candidate `openalex.search`, `rationale`, and `references[].validation` in `config/queries.json`.
+8. **Run validation and tests twice.** The second identical run must not duplicate records.
+9. **Validate live.** Inspect the first live collector status and review queue before trusting the query.
+
+The project allows at most five `AND`/`OR`/`NOT` operators in one OpenAlex search. This is a **project limit**, not an OpenAlex hard maximum; OpenAlex documents a lower-rate tier for broader Boolean searches. Split broad concepts into separate queries rather than weakening local evidence rules.
+
+## 5. Numbers need their own evidence
+
+Adding `annual inflation` or `industrial production` to a query does not make every nearby number structured fact. The numeric parser still needs explicit geography and period and rejects ambiguous mappings. A quote can therefore be a valid main finding while all of its numbers remain in review.
+
+Do not “fix” a quarantined number by inferring its country, baseline, unit, or period. Read the parent source, improve the exact rule if appropriate, or leave it in review.
+
+## 6. Promotions are narrow
+
+Use `config/promotions.json` only after human inspection. A promotion can waive abstract-only/cross-field and publication-type reasons for a specific full OpenAlex URL. It cannot waive exact phrase, context, date, retraction, open-access, language, or evidence-integrity rules.
+
+Do not use promotions to make a dataset, acronym collision, or unrelated report disappear from review without recording why the specific work is genuinely relevant.
+
+## 7. Validation commands
+
+```bash
+python -m eu_monitor --validate-only
+python -m unittest discover -s tests -v
+
+rm -rf /tmp/eu-monitor-query-check
+python -m eu_monitor \
+  --config-dir tests/fixtures/demo_config \
+  --fixture-dir tests/fixtures \
+  --data-dir /tmp/eu-monitor-query-check/data \
+  --output-dir /tmp/eu-monitor-query-check/output \
+  --now 2026-12-30T09:52:17Z
+```
+
+Repeat the last command against the same directories and confirm zero new records. Then inspect `latest.md`, `review.md`, and the raw JSONL field/quote hashes.
+
+## 8. Known false-negative risks
+
+- Exact phrases miss paraphrases, translations, images, tables, and full texts not exposed in feed/metadata fields.
+- English-only configuration misses non-English publications.
+- A two-day lookback and capped OpenAlex pages miss older or high-volume results.
+- Feed coverage depends on what each publisher includes in RSS/Atom.
+- Conservative numeric and context rules intentionally reject some true but ambiguous matches.
+
+A quiet run is not proof that nothing relevant was published.

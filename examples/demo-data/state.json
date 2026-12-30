@@ -1,0 +1,291 @@
+{
+  "rotation": {
+    "last_run_id": null,
+    "source_cursor": null,
+    "topic_cursor": null
+  },
+  "runs": [
+    {
+      "completed_at": "2026-12-30T09:52:17Z",
+      "lookback": {
+        "days": 120,
+        "end": "2026-12-30",
+        "start": "2026-09-01"
+      },
+      "mode": "offline_fixture",
+      "run_id": "20261230T095217Z",
+      "started_at": "2026-12-30T09:52:17Z",
+      "status": "complete",
+      "statuses": [
+        {
+          "counts": {
+            "items": 3,
+            "main": 3,
+            "new_main": 3,
+            "new_review": 11,
+            "no_match": 15,
+            "numeric_review": 11,
+            "outside_lookback": 0,
+            "review": 11
+          },
+          "detail": "Parsed 3 item(s); main candidates=3, new main=3, review=11 (numeric=11), new review=11, outside lookback=0; rejected items=0.",
+          "id": "eurostat_euro_indicators",
+          "recorded_at": "2026-12-30T09:52:17Z",
+          "rejections": [],
+          "run_id": "20261230T095217Z",
+          "status": "ok"
+        },
+        {
+          "counts": {
+            "items": 1,
+            "main": 1,
+            "new_main": 1,
+            "new_review": 11,
+            "no_match": 5,
+            "numeric_review": 11,
+            "outside_lookback": 0,
+            "review": 11
+          },
+          "detail": "Parsed 1 item(s); main candidates=1, new main=1, review=11 (numeric=11), new review=11, outside lookback=0; rejected items=0.",
+          "id": "ecb_press",
+          "recorded_at": "2026-12-30T09:52:17Z",
+          "rejections": [],
+          "run_id": "20261230T095217Z",
+          "status": "ok"
+        },
+        {
+          "counts": {
+            "items": 1,
+            "main": 4,
+            "new_main": 4,
+            "new_review": 6,
+            "no_match": 2,
+            "numeric_review": 6,
+            "outside_lookback": 0,
+            "review": 6
+          },
+          "detail": "Parsed 1 item(s); main candidates=4, new main=4, review=6 (numeric=6), new review=6, outside lookback=0; rejected items=0.",
+          "id": "council_press",
+          "recorded_at": "2026-12-30T09:52:17Z",
+          "rejections": [],
+          "run_id": "20261230T095217Z",
+          "status": "ok"
+        },
+        {
+          "counts": {
+            "fetched": 2,
+            "main": 1,
+            "new_main": 1,
+            "new_review": 1,
+            "numeric_review": 0,
+            "rejected": 0,
+            "reported": 2,
+            "review": 1
+          },
+          "detail": "offline fixture. Main candidates=1, new main=1, review=1 (numeric=0), new review=1, rejected=0.",
+          "id": "openalex:research_era_and_open_science",
+          "recorded_at": "2026-12-30T09:52:17Z",
+          "run_id": "20261230T095217Z",
+          "status": "ok"
+        },
+        {
+          "counts": {
+            "fetched": 2,
+            "main": 0,
+            "new_main": 0,
+            "new_review": 2,
+            "numeric_review": 0,
+            "rejected": 0,
+            "reported": 2,
+            "review": 2
+          },
+          "detail": "offline fixture. Main candidates=0, new main=0, review=2 (numeric=0), new review=2, rejected=0.",
+          "id": "openalex:research_foresight",
+          "recorded_at": "2026-12-30T09:52:17Z",
+          "run_id": "20261230T095217Z",
+          "status": "ok"
+        },
+        {
+          "detail": "Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper",
+          "id": "cellar",
+          "recorded_at": "2026-12-30T09:52:17Z",
+          "run_id": "20261230T095217Z",
+          "status": "disabled"
+        }
+      ],
+      "totals": {
+        "all_findings": 9,
+        "all_review": 31,
+        "new_findings": 9,
+        "new_review": 31
+      }
+    }
+  ],
+  "seen": {
+    "findings": {
+      "0f9eb66b2b67e4135ff87434a7f40e0378bd11979a361c26fbc5d2fb4f531049": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "1167c2e2fd38c2ec1585f793597eba023846a5d0bf3842791bcdd693827556f0": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "38e94ccf508f0298c0e0be3d3b24aa10f52aedb1247aaa88523b3bc09e37826f": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "50f8d0dadda1fc856761633f68b63579c49e0ca6fae84f470029b1ad4bd74165": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "584e71eb25efb1776141a42624897429c6db80437183607f6bb465d3a7c249e9": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "ba1b88016549e94e6db671e0f5d740458d4ad55344599fc45c2992020feaaf4a": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "c96c690c91b3cef64945ecf4977b0046a1ff2a1cd6396f395491ae6f99d9e6d6": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "d00d58b1c190eeeeef8aafdb944bb69d4a67c8eee3f99bbd95dd7401f8d94804": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "f1c31a2c5296c23dd9e77e0610b8eeb90c1a61e222be3f87341f59335655e0eb": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      }
+    },
+    "review": {
+      "0190a12120d9ead2ec886a82f2e6250fca3f6dea14d0e48f7e8d7431cd635cc9": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "041a8ad2562533a8cc0f98ab2a4f6d08ea0632650a9fee4b06e16c0574a2dfd3": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "170757ff7aee33c1e71a2a130b1003ca8f6f98d52ea135318a594e693b743ba3": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "2a899a2fe0c3cddbef9d662818fda66eda0088bc29cf3cf8b3a26c93179803ff": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "318a4c652070a4fc5df64823e5338f7ed81dd7fae6f3bd3b7b42fe05d7ae4cac": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "31ce1e010af243763ae8eadaaff04b2770d74ffff9bdba819cb1a137da68917a": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "3627c7a50ff4ff35d3a492a31942720a3498aa6caa7eda80cc8f067320d3e10f": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "370b71ded87fa3e64cf5195186b8c47908c3ee23207488cfb9a1aa1f0e9e3fb2": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "3873806fdccd03ea93a8e58a49521fa59a6a51a287d3f8e6b84cc566141793b6": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "3a96a3a12af111695e480921fef88363a7d0f51d22e992b49fa7c231071c8017": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "4d34ad8aa5d736d93f95584158996f03725ca647d27c61b4feba9ae55cb5b0e4": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "53ebf3976b5bc1815afd5bc9f43bbf3ade6d9d8ca3f626ab746b545d0566c68d": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "5d98cd5a2bf6b93a7b3d89755244b91d3e5504673501073f784510f068ea2cc5": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "5ee2e2492189bbdc5d69c683e3b70f86fef581345b34aade98944bec6ef51f86": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "6d46ca1061a78dccaa02fb2dbe50c64f54728d0ff1a359a6ff7635ab1bd8976a": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "782734e24364b972a6acbddcbe5358a97a41f9d260d292688e84b6af4b856a40": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "80bad29eb5f8d4aa0c44176089905ab9c977adef674a172a5752c70688b2f8cf": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "873264d3872957d0f28bd9bf70408d8a6e6996af9c83aa4c7aac0099daef12f0": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "a80b2c772fa8995b9a7db0b75a43298622367c913a78f0e7c03661395c98b1cc": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "ad037b99e688fb222c0d5f911e137b11d07afeab0c413ca6cb3e64e9d81ce9fd": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "b112d68c3b402486e176c2271073f31ad966f7b4b83f4bbea06353d09877bc20": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "bf64bb8d36e50805082e4647e979803557e0b516bb591270bd11acca86e641e6": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "c08c3b465375ba80945b92e4a0d88dafe292ff22a172b6745d9cfc3e770ce1f4": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "c0b92e67802b07b6e073910e60ef8278f7e428ea13f22a61a024b7d41230f2ce": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "c567b4408829f950bd2c7409e6ccaa38ab5d4ff6f8f6cc8f2c4a7e94083130cf": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "c85a301a74e844399d2bbe7b14d5b351f7c1b25c3f4fc737c42c73c83801c3f6": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "cf46e5a54f13fb25bfefd661392ab124716bd7e155293a2e2bbbf6fa8b8818cb": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "e4b329bded2011caa680dc8685e4054f52f4353ddb02a7ccf3df1b4debaa44e1": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "f064c8974efd90dd9f3d65a0c65a8af26e9214b17112c685dff06323eb46bb50": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "f0ae005308d4ddea231762a5e366783a54ba0e5b0fa68f598b1abf3caedd7281": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      },
+      "f5b0a07196f4b0676c61871e2297ca4a1c7b04d49497e0c2988f04ea3c971b5d": {
+        "first_run_id": "20261230T095217Z",
+        "first_seen_at": "2026-12-30T11:25:15Z"
+      }
+    }
+  },
+  "version": 1
+}

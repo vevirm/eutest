@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "queries": [
+    {
+      "id": "industry_eurostat",
+      "topic": "Industry",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["industrial production", "industrial producer prices", "retail trade volume", "production in construction"]],
+      "rationale": "Offline exact-indicator fixture"
+    },
+    {
+      "id": "money_ecb_and_eurostat",
+      "topic": "Money and budget",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["key ECB interest rates", "deposit facility", "main refinancing operations", "marginal lending facility", "headline inflation", "inflation excluding energy and food", "annual inflation", "hourly labour costs", "wages & salaries", "non-wage costs", "industrial producer prices"]],
+      "rationale": "Offline numeric quarantine fixture"
+    },
+    {
+      "id": "money_recovery_and_ukraine",
+      "topic": "Money and budget",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["Recovery and Resilience Facility", "NextGenerationEU", "Ukraine Support Loan", "Ukraine Facility", "Moldova Reform and Growth Facility", "Growth Plan funding", "total performance-based EU financing"]],
+      "rationale": "Offline named-financing fixture"
+    },
+    {
+      "id": "money_moldova_demo",
+      "topic": "Money and budget",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["Moldova"], ["disbursed", "total performance-based EU financing", "allocated"]],
+      "rationale": "Demo-only two-group rule showing same-sentence matching and vague-period quarantine"
+    },
+    {
+      "id": "security_defence",
+      "topic": "Security",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["European Defence Fund", "European Peace Facility", "defence industrial base", "military mobility", "Common Security and Defence Policy", "Common Foreign and Security Policy", "EU-Moldova Security and Defence Partnership", "European Defence Industry Programme"]],
+      "rationale": "Offline named-defence-policy fixture"
+    },
+    {
+      "id": "security_hybrid_threats",
+      "topic": "Security",
+      "enabled": true,
+      "channels": ["feed"],
+      "required_groups": [["hybrid threats", "foreign information manipulation and interference", "FIMI"]],
+      "rationale": "Offline exact-terminology fixture"
+    },
+    {
+      "id": "research_era_and_open_science",
+      "topic": "Research",
+      "enabled": true,
+      "channels": ["openalex"],
+      "required_groups": [["European Research Area", "ERA Act", "European Research Area (ERA) Act", "open science", "European Open Science Cloud", "Common European Data Space for R&I", "FAIR principles", "trusted repositories for access and preservation"]],
+      "openalex": {"enabled": true, "search": "\"European Research Area\" OR \"ERA Act\" OR \"European Open Science Cloud\""},
+      "rationale": "Offline OpenAlex title-match fixture"
+    },
+    {
+      "id": "research_foresight",
+      "topic": "Research and foresight",
+      "enabled": true,
+      "channels": ["openalex"],
+      "required_groups": [["futures studies", "foresight", "technology foresight", "strategic foresight", "foresight study", "foresight process", "weak signals", "possibility space", "conceivability audit", "time-needs"]],
+      "openalex": {"enabled": true, "search": "\"futures studies\" OR foresight OR \"technology foresight\""},
+      "rationale": "Offline abstract-only and dataset false-positive fixture"
+    }
+  ]
+}

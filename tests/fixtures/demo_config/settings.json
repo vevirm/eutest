@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "workflow_timeout_minutes": 25,
+  "run_budget_minutes": 0,
+  "rotation": {
+    "enabled": false
+  },
+  "lookback_days": 120,
+  "numeric_mode": "strict",
+  "languages": ["en"],
+  "http_timeout_seconds": 45,
+  "max_feed_bytes": 4000000,
+  "max_openalex_bytes": 8000000,
+  "user_agent": "EuSourceMonitor/0.2 (source-bound GitHub Actions monitor)",
+  "openalex": {
+    "enabled": true,
+    "require_key": false,
+    "require_oa": true,
+    "per_page": 25,
+    "max_pages": 1,
+    "review_types": ["dataset", "software", "paratext", "data-paper"],
+    "require_license_record": true,
+    "max_download_bytes": 50000000,
+    "select": [
+      "id",
+      "doi",
+      "title",
+      "publication_date",
+      "type",
+      "language",
+      "open_access",
+      "best_oa_location",
+      "locations",
+      "abstract_inverted_index",
+      "has_content",
+      "content_urls",
+      "is_retracted",
+      "is_pulled",
+      "authorships"
+    ]
+  },
+  "cellar": {
+    "enabled": false,
+    "channel": "ingestion",
+    "wemi_classes": ["work"],
+    "max_bytes": 50000000
+  }
+}

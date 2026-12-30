@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Eurostat euro indicators: offline evidence fixture</title>
+    <link>https://ec.europa.eu/eurostat/news/euro-indicators</link>
+    <description>Exact normalized excerpts from fully inspected Eurostat pages. This fixture is not a live feed.</description>
+    <item>
+      <guid isPermaLink="false">eurostat-4-15122026-ap</guid>
+      <title>Industrial production up by 0.2% in the euro area and stable in the EU</title>
+      <link>https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-15122026-ap</link>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<p>In October 2026, compared with September 2026, seasonally adjusted industrial production increased by 0.2% in the euro area and remained stable in the EU, according to first estimates from Eurostat, the statistical office of the European Union. In September 2026, industrial production grew by 0.3% in the euro area and by 0.5% in the EU.</p><p>In October 2026, compared with October 2025, industrial production decreased by 0.2% in the euro area and increased by 0.5% in the EU.</p>]]></description>
+    </item>
+    <item>
+      <guid isPermaLink="false">eurostat-3-17122026-bp</guid>
+      <title>Annual increase in labour costs at 3.5% in euro area</title>
+      <link>https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-17122026-bp</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<p>In the third quarter of 2026 the hourly labour costs rose by 3.5% in the euro area and by 3.6% in the EU, compared with the same quarter of the previous year. These figures are published by Eurostat, the statistical office of the European Union.</p><p>The two main components of labour costs are wages &amp; salaries and non-wage costs.</p>]]></description>
+    </item>
+    <item>
+      <guid isPermaLink="false">eurostat-2-17122026-ap</guid>
+      <title>Annual inflation down to 3.7% in the euro area</title>
+      <link>https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<p>The euro area annual inflation rate was 3.7% in November 2026, down from 4.0% in October. A year earlier, the rate was 2.1%. European Union annual inflation was 3.7% in November 2026, down from 4.0% in October. A year earlier, the rate was 2.4%. These figures are published by Eurostat, the statistical office of the European Union.</p>]]></description>
+    </item>
+  </channel>
+</rss>

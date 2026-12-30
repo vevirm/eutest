@@ -1,0 +1,155 @@
+# Validation guide
+
+The offline tests establish code behavior against fixtures. They do **not** establish that a live feed, OpenAlex query, Cellar route, or downloaded publication works today.
+
+## 1. Local preflight
+
+Use Python 3.12 or newer:
+
+```bash
+python -m compileall -q eu_monitor scripts tests
+python -m eu_monitor --validate-only
+python -m unittest discover -s tests -v
+```
+
+Run the offline demo twice in the same directories:
+
+```bash
+rm -rf /tmp/eu-source-monitor-validation
+python -m eu_monitor \
+  --config-dir tests/fixtures/demo_config \
+  --fixture-dir tests/fixtures \
+  --data-dir /tmp/eu-source-monitor-validation/data \
+  --output-dir /tmp/eu-source-monitor-validation/output \
+  --now 2026-12-30T09:52:17Z
+
+python -m eu_monitor \
+  --config-dir tests/fixtures/demo_config \
+  --fixture-dir tests/fixtures \
+  --data-dir /tmp/eu-source-monitor-validation/data \
+  --output-dir /tmp/eu-source-monitor-validation/output \
+  --now 2026-12-30T09:52:17Z
+```
+
+Expected frozen first-run totals are **9 new main records and 31 new review records**. The second identical run must report zero new records. Inspect the Markdown and raw JSONL rather than relying only on the exit code.
+
+Never copy `examples/demo-data/` into live `data/`: that would mix fixed test timestamps and replayed fixtures with real append-only history.
+
+## 2. First GitHub Actions run
+
+1. Extract the ZIP. Through **Add file → Upload files**, upload everything except `.github`, including the visible `github-workflows/` folder.
+2. Through **Add file → Create new file**, enter `.github/workflows/monitor.yml`, copy the complete visible `github-workflows/monitor.yml` content into the editor, and commit. This creates the hidden folders.
+3. Open `.github/workflows/`, choose **Add file → Upload files**, and upload the visible `github-workflows/test.yml` into that hidden folder as `.github/workflows/test.yml`.
+4. Add `OPENALEX_API_KEY` under **Settings → Secrets and variables → Actions**. This is an OpenAlex credential, not a Mistral or other AI-service credential.
+5. Allow the workflow to commit `data/` and `output/`, subject to your repository's branch-protection rules.
+6. Open **Actions → EU source monitor → Run workflow**.
+7. Read the run log, `output/latest.md`, `output/review.md`, and `output/index.json` on the default branch.
+
+Schedules are 00:20, 06:20, 12:20, and 18:20 UTC. GitHub can delay scheduled workflows. Manual dispatch is the correct first validation method.
+
+The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. `deferred` means **NOT SCANNED**. Budget exhaustion makes the run incomplete.
+
+The workflow runs compilation, config validation, and all 76 tests before the monitor. It commits full or partial `data/` and `output/` before returning a monitor failure. A red run can therefore still contain useful diagnostic output; do not treat committed partial output as complete. The monitor itself makes no LLM, Vibe, Mistral, or other AI-service calls.
+
+## 3. Collector-by-collector checks
+
+For every enabled source, record:
+
+- HTTP success, final HTTPS URL, response media type, byte count, and timeout behavior.
+- Whether the response is the intended RSS/Atom feed, not an HTML challenge or unrelated XML.
+- Feed/item rejections, missing or future dates, disallowed redirect/item hosts, and parsing errors.
+- Number of candidates, main records, review records, and numeric reviews.
+- Whether the item text is title/summary metadata or actual full text. The current feed collector does not fetch full article pages.
+- False positives in review and obvious false negatives found by manually checking recent official pages.
+
+`ok` means the collector task finished without a reported error or truncation. It does not prove comprehensive coverage. `disabled` is a coverage gap. `deferred` means **NOT SCANNED** and must never be counted as a successful check. `error`, `incomplete`, and `truncated` make the run incomplete; budget exhaustion also makes it incomplete even when some tasks finished successfully.
+
+For a rotating run, inspect the **Rotation and time budget** section for attempted and deferred sources, topics, feed queries, and OpenAlex queries, plus the next persistent cursors. A partial task is labeled `incomplete`, and its counts are partial.
+
+Response-level metadata failures and rejected feed items make a run incomplete. Item-level ambiguity normally goes to review instead. Check both the banner and per-collector statuses; a nonzero finding count does not cancel a failure.
+
+### Currently disabled sources
+
+Eurostat Euro-indicators, Eurostat statistics updates, and CORDIS are disabled. Do not enable them just to increase counts. First verify the exact endpoint and change the configuration to a supported `rss` or `atom` kind with narrow host allowlists. Update the validation note with what was actually inspected.
+
+## 4. OpenAlex checks
+
+For each OpenAlex-enabled query:
+
+- Confirm authentication succeeds without printing the key.
+- Inspect the request's `search.title_and_abstract`, date filters, `select`, page size, and page count in logs/diagnostics without exposing secrets.
+- Compare OpenAlex's reported candidate `count` with unique works fetched. At most 50 candidates per query are fetched with the default 25 × 2 settings; truncation must be visible.
+- Treat `meta.timed_out=true`, malformed JSON, invalid work IDs, and response-level metadata errors as incomplete.
+- Inspect titles, reconstructed-abstract errors, publication types, languages, dates, retraction/pulled flags, OA metadata, and exact local phrase decisions.
+- Look specifically for acronym collisions, datasets/software, abstract-only matches, cross-field matches, and non-European context.
+- Check obvious relevant works missing because of exact wording, language, date bounds, OA filtering, or page caps.
+
+OpenAlex API matching is only candidate recall. Local exact matching decides inclusion. A main OpenAlex record still does not imply publisher full text was read.
+
+## 5. Quote, hash, and number audits
+
+Pick several main records and independently open their marked source URLs. Confirm that:
+
+- The quote really occurs in the marked normalized field.
+- The field label and evidence scope are accurate.
+- The source/publisher/repository labels are not exaggerated.
+- Every required phrase group occurs in the required sentence/title scope.
+- European context is explicit for OpenAlex main records.
+- Metadata-only links are not described as downloaded or read.
+
+Recompute quote and field hashes offline using the example in [`EVIDENCE.md`](EVIDENCE.md#stored-audit-material). Also run the test suite, which includes substring and hash verification.
+
+For numbers, follow each numeric review's `parent_record_id` to the parent evidence. Check the raw value, decimal separator, scale, unit, geography, reference/comparison periods, and sentence. Do not resolve multiple geographies, `respectively`, missing periods, or change direction by guessing. No derived indicator should appear unless separately reviewed and implemented; the current monitor calculates none.
+
+## 6. Cellar validation is separate
+
+Use `scripts/cellar_access.py --dry-run` first. Then explicitly opt in to one live resource, notification page, or short read-only SPARQL request as described in [`ACCESS.md`](ACCESS.md).
+
+Record HTTPS/redirect behavior, actual media type, byte/hash sidecars, notification `moreEntries`, rejected items, and SPARQL result semantics. Cellar documentation examples using HTTP are not a reason to downgrade the adapter.
+
+Cellar remains outside the main evidence pipeline until a reviewed mapper exists. Enabling it without one must produce an incomplete run, not apparent Cellar coverage.
+
+## 7. Validation log template
+
+Copy this into a local validation note or a GitHub issue. Do not paste secrets or sensitive response headers.
+
+```markdown
+# Live validation log
+
+- Repository commit:
+- GitHub Actions run URL:
+- Started/finished (UTC):
+- OpenAlex key present (yes/no, not the value):
+- Overall status:
+
+| Collector/query | Endpoint result | Candidates | Main | Review | Truncated/error | Inspected by | Date |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| example | pending | 0 | 0 | 0 | pending | name | YYYY-MM-DD |
+
+## False positives inspected
+- Record ID:
+- Reason and decision:
+
+## False negatives found manually
+- Source URL:
+- Missing phrase/date/page/OA reason:
+
+## Numeric audits
+- Parent record ID:
+- Decision and unresolved ambiguity:
+
+## Access downloads
+- Work/Cellar identifier:
+- URL and final URL:
+- SHA-256 sidecar:
+- Media type and license inspected:
+
+## Changes made
+- Config/code change:
+- Tests added:
+- New validation result:
+```
+
+## 8. Ongoing review
+
+Review a sample after every configuration change and periodically thereafter. Re-check disabled sources, deferred/not-scanned tasks, truncated queries, failed collectors, persisted rotation cursors, new acronym collisions, and changed publisher feeds. Append contrary or failed-run evidence rather than silently deleting it. A quiet or green run is not proof that nothing relevant happened.

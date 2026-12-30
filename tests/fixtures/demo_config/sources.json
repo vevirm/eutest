@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "eurostat_euro_indicators",
+      "publisher": "Eurostat",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://ec.europa.eu/eurostat/news/euro-indicators",
+      "enabled": true,
+      "allowed_feed_hosts": ["ec.europa.eu"],
+      "allowed_item_hosts": ["ec.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Offline fixture of fully inspected pages; this URL is not asserted to be a live RSS endpoint"
+    },
+    {
+      "id": "ecb_press",
+      "publisher": "European Central Bank",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.ecb.europa.eu"],
+      "allowed_item_hosts": ["www.ecb.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Offline fixture of the fully inspected monetary-policy page"
+    },
+    {
+      "id": "council_press",
+      "publisher": "Council of the European Union",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.consilium.europa.eu"],
+      "allowed_item_hosts": ["www.consilium.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Offline fixture of the fully inspected Moldova Association Council page"
+    }
+  ]
+}

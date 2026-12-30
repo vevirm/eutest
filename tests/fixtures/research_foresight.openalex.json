@@ -1,0 +1,1828 @@
+{
+  "meta": {
+    "count": 2,
+    "per_page": 25,
+    "page": 1,
+    "timed_out": false
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W7247612655",
+      "doi": "https://doi.org/10.2777/2094394",
+      "title": "Future research careers : today's choices for tomorrow's science : final report",
+      "publication_date": "2026-12-14",
+      "type": "report",
+      "language": "en",
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://doi.org/10.2777/2094394",
+        "any_repository_has_fulltext": true
+      },
+      "best_oa_location": {
+        "landing_page_url": "https://doi.org/10.2777/2094394",
+        "pdf_url": null,
+        "license": null,
+        "version": "publishedVersion",
+        "is_oa": true,
+        "source": null
+      },
+      "locations": [
+        {
+          "landing_page_url": "https://doi.org/10.2777/2094394",
+          "pdf_url": null,
+          "license": null,
+          "version": "publishedVersion",
+          "is_oa": true,
+          "source": null
+        },
+        {
+          "landing_page_url": "https://data.europa.eu/doi/10.2777/2094394",
+          "pdf_url": "https://www.utupub.fi/bitstreams/39015640-1c2b-45c5-a161-58deb9c56549/download",
+          "license": null,
+          "version": "submittedVersion",
+          "is_oa": true,
+          "source": {
+            "display_name": "UTUPub (University of Turku)",
+            "type": "repository"
+          }
+        }
+      ],
+      "abstract_inverted_index": {
+        "Researchers": [
+          0
+        ],
+        "are": [
+          1,
+          86,
+          106
+        ],
+        "a": [
+          2,
+          14,
+          48,
+          161,
+          181,
+          196,
+          241,
+          247,
+          366
+        ],
+        "key": [
+          3
+        ],
+        "asset": [
+          4
+        ],
+        "of": [
+          5,
+          47,
+          166
+        ],
+        "Europe’s": [
+          6,
+          56,
+          261,
+          330
+        ],
+        "research": [
+          7,
+          38,
+          63,
+          167,
+          182,
+          221,
+          262,
+          275,
+          292,
+          322,
+          331
+        ],
+        "and": [
+          8,
+          12,
+          22,
+          29,
+          36,
+          54,
+          61,
+          84,
+          92,
+          111,
+          137,
+          146,
+          149,
+          155,
+          174,
+          208,
+          228,
+          232,
+          257,
+          269,
+          273,
+          277,
+          287,
+          315,
+          333,
+          385
+        ],
+        "innovation": [
+          9,
+          316
+        ],
+        "(R&I)": [
+          10
+        ],
+        "system": [
+          11,
+          168,
+          332
+        ],
+        "play": [
+          13
+        ],
+        "central": [
+          15
+        ],
+        "role": [
+          16
+        ],
+        "in": [
+          17,
+          65,
+          266,
+          285,
+          319,
+          370
+        ],
+        "strengthening": [
+          18
+        ],
+        "scientific": [
+          19,
+          109,
+          377
+        ],
+        "excellence,": [
+          20
+        ],
+        "competitiveness": [
+          21
+        ],
+        "the": [
+          23,
+          45,
+          99,
+          123,
+          205,
+          219,
+          254,
+          290,
+          297,
+          310
+        ],
+        "Union’s": [
+          24
+        ],
+        "capacity": [
+          25
+        ],
+        "to": [
+          26,
+          58,
+          140,
+          179,
+          191,
+          203,
+          211
+        ],
+        "address": [
+          27
+        ],
+        "societal": [
+          28
+        ],
+        "economic": [
+          30
+        ],
+        "challenges.": [
+          31,
+          357
+        ],
+        "Therefore,": [
+          32
+        ],
+        "ensuring": [
+          33
+        ],
+        "attractive,": [
+          34
+        ],
+        "sustainable": [
+          35,
+          386
+        ],
+        "well-functioning": [
+          37
+        ],
+        "careers": [
+          39,
+          214,
+          335
+        ],
+        "is": [
+          40,
+          90,
+          97,
+          119,
+          202,
+          374
+        ],
+        "an": [
+          41,
+          66
+        ],
+        "important": [
+          42
+        ],
+        "condition": [
+          43
+        ],
+        "for": [
+          44,
+          55,
+          115,
+          300,
+          304,
+          355
+        ],
+        "development": [
+          46
+        ],
+        "strong": [
+          49
+        ],
+        "European": [
+          50,
+          198,
+          220,
+          291,
+          321
+        ],
+        "Research": [
+          51
+        ],
+        "Area": [
+          52
+        ],
+        "(ERA)": [
+          53
+        ],
+        "ability": [
+          57
+        ],
+        "attract,": [
+          59
+        ],
+        "develop": [
+          60
+        ],
+        "retain": [
+          62
+        ],
+        "talent": [
+          64,
+          101
+        ],
+        "increasingly": [
+          67
+        ],
+        "competitive": [
+          68
+        ],
+        "global": [
+          69,
+          312
+        ],
+        "environment.": [
+          70
+        ],
+        "The": [
+          71,
+          244,
+          306,
+          325,
+          358
+        ],
+        "conditions": [
+          72
+        ],
+        "under": [
+          73,
+          225
+        ],
+        "which": [
+          74,
+          320,
+          371
+        ],
+        "researchers": [
+          75,
+          118
+        ],
+        "work": [
+          76
+        ],
+        "are,": [
+          77
+        ],
+        "however,": [
+          78
+        ],
+        "changing": [
+          79
+        ],
+        "rapidly.": [
+          80
+        ],
+        "Artificial": [
+          81
+        ],
+        "intelligence": [
+          82
+        ],
+        "(AI)": [
+          83
+        ],
+        "digitalisation": [
+          85
+        ],
+        "transforming": [
+          87
+        ],
+        "how": [
+          88,
+          218,
+          329
+        ],
+        "knowledge": [
+          89
+        ],
+        "produced": [
+          91
+        ],
+        "validated,": [
+          93
+        ],
+        "while": [
+          94
+        ],
+        "demographic": [
+          95,
+          280
+        ],
+        "change": [
+          96,
+          373
+        ],
+        "affecting": [
+          98
+        ],
+        "future": [
+          100,
+          369
+        ],
+        "pool.": [
+          102
+        ],
+        "Furthermore,": [
+          103
+        ],
+        "geopolitical": [
+          104,
+          282
+        ],
+        "tensions": [
+          105
+        ],
+        "reshaping": [
+          107
+        ],
+        "international": [
+          108
+        ],
+        "cooperation": [
+          110
+        ],
+        "mobility,": [
+          112,
+          141,
+          274
+        ],
+        "whereas": [
+          113
+        ],
+        "competition": [
+          114
+        ],
+        "highly": [
+          116
+        ],
+        "skilled": [
+          117
+        ],
+        "intensifying": [
+          120
+        ],
+        "globally.": [
+          121
+        ],
+        "At": [
+          122
+        ],
+        "same": [
+          124
+        ],
+        "time,": [
+          125
+        ],
+        "longstanding": [
+          126
+        ],
+        "challenges": [
+          127,
+          209
+        ],
+        "remain,": [
+          128
+        ],
+        "including": [
+          129,
+          264
+        ],
+        "precarious": [
+          130
+        ],
+        "career": [
+          131,
+          147,
+          183,
+          267,
+          387
+        ],
+        "structures,": [
+          132
+        ],
+        "uneven": [
+          133
+        ],
+        "opportunities": [
+          134
+        ],
+        "across": [
+          135
+        ],
+        "countries": [
+          136
+        ],
+        "sectors,": [
+          138
+        ],
+        "barriers": [
+          139
+        ],
+        "mismatches": [
+          142
+        ],
+        "between": [
+          143,
+          152
+        ],
+        "doctoral": [
+          144
+        ],
+        "training": [
+          145
+        ],
+        "opportunities,": [
+          148
+        ],
+        "persistent": [
+          150
+        ],
+        "gaps": [
+          151
+        ],
+        "policy": [
+          153,
+          230,
+          340
+        ],
+        "commitments": [
+          154
+        ],
+        "their": [
+          156
+        ],
+        "implementation.": [
+          157
+        ],
+        "These": [
+          158,
+          294
+        ],
+        "developments": [
+          159
+        ],
+        "raise": [
+          160
+        ],
+        "broader": [
+          162
+        ],
+        "question:": [
+          163
+        ],
+        "what": [
+          164,
+          175
+        ],
+        "kind": [
+          165
+        ],
+        "will": [
+          169,
+          176,
+          323
+        ],
+        "Europe": [
+          170,
+          238
+        ],
+        "need": [
+          171
+        ],
+        "by": [
+          172
+        ],
+        "2040,": [
+          173,
+          216,
+          363
+        ],
+        "it": [
+          177
+        ],
+        "mean": [
+          178
+        ],
+        "build": [
+          180
+        ],
+        "within": [
+          184,
+          289
+        ],
+        "it?": [
+          185
+        ],
+        "This": [
+          186
+        ],
+        "foresight": [
+          187,
+          249
+        ],
+        "study": [
+          188,
+          245
+        ],
+        "was": [
+          189
+        ],
+        "commissioned": [
+          190
+        ],
+        "explore": [
+          192
+        ],
+        "this": [
+          193
+        ],
+        "question": [
+          194
+        ],
+        "from": [
+          195
+        ],
+        "long-term": [
+          197,
+          255
+        ],
+        "perspective.": [
+          199
+        ],
+        "Its": [
+          200
+        ],
+        "objective": [
+          201
+        ],
+        "identify": [
+          204,
+          229
+        ],
+        "main": [
+          206
+        ],
+        "trends": [
+          207,
+          256
+        ],
+        "likely": [
+          210
+        ],
+        "shape": [
+          212
+        ],
+        "researchers’": [
+          213,
+          334
+        ],
+        "towards": [
+          215,
+          240
+        ],
+        "examine": [
+          217
+        ],
+        "workforce": [
+          222
+        ],
+        "could": [
+          223,
+          236,
+          336
+        ],
+        "evolve": [
+          224,
+          337
+        ],
+        "different": [
+          226
+        ],
+        "conditions,": [
+          227,
+          271
+        ],
+        "pathways": [
+          231
+        ],
+        "governance": [
+          233
+        ],
+        "approaches": [
+          234,
+          347
+        ],
+        "that": [
+          235
+        ],
+        "help": [
+          237
+        ],
+        "move": [
+          239
+        ],
+        "desirable": [
+          242
+        ],
+        "future.": [
+          243
+        ],
+        "follows": [
+          246
+        ],
+        "sequential": [
+          248
+        ],
+        "process.": [
+          250
+        ],
+        "It": [
+          251
+        ],
+        "first": [
+          252
+        ],
+        "examines": [
+          253
+        ],
+        "weak": [
+          258
+        ],
+        "signals": [
+          259
+        ],
+        "shaping": [
+          260
+        ],
+        "workforce,": [
+          263
+        ],
+        "changes": [
+          265
+        ],
+        "structures": [
+          268
+        ],
+        "working": [
+          270
+        ],
+        "skills": [
+          272
+        ],
+        "assessment": [
+          276
+        ],
+        "funding,": [
+          278
+        ],
+        "AI,": [
+          279
+        ],
+        "developments,": [
+          281
+        ],
+        "change,": [
+          283
+        ],
+        "trust": [
+          284
+        ],
+        "science": [
+          286
+        ],
+        "inequalities": [
+          288
+        ],
+        "system.": [
+          293
+        ],
+        "findings": [
+          295
+        ],
+        "provide": [
+          296
+        ],
+        "evidence": [
+          298
+        ],
+        "base": [
+          299
+        ],
+        "three": [
+          301
+        ],
+        "interconnected": [
+          302
+        ],
+        "scenarios": [
+          303
+        ],
+        "2040.": [
+          305
+        ],
+        "context": [
+          307
+        ],
+        "scenario": [
+          308,
+          327
+        ],
+        "explores": [
+          309,
+          365
+        ],
+        "wider": [
+          311,
+          383
+        ],
+        "science,": [
+          313
+        ],
+        "technology": [
+          314
+        ],
+        "(STI)": [
+          317
+        ],
+        "environment": [
+          318
+        ],
+        "operate.": [
+          324
+        ],
+        "inertial": [
+          326
+        ],
+        "considers": [
+          328
+        ],
+        "if": [
+          338
+        ],
+        "current": [
+          339
+        ],
+        "directions": [
+          341
+        ],
+        "broadly": [
+          342
+        ],
+        "continue,": [
+          343
+        ],
+        "revealing": [
+          344
+        ],
+        "where": [
+          345
+        ],
+        "existing": [
+          346
+        ],
+        "may": [
+          348
+        ],
+        "prove": [
+          349
+        ],
+        "too": [
+          350
+        ],
+        "slow,": [
+          351
+        ],
+        "fragmented": [
+          352
+        ],
+        "or": [
+          353
+        ],
+        "insufficient": [
+          354
+        ],
+        "emerging": [
+          356
+        ],
+        "aspirational": [
+          359
+        ],
+        "scenario,": [
+          360
+        ],
+        "Living": [
+          361
+        ],
+        "Knowledge": [
+          362
+        ],
+        "then": [
+          364
+        ],
+        "more": [
+          367
+        ],
+        "transformative": [
+          368
+        ],
+        "technological": [
+          372
+        ],
+        "combined": [
+          375
+        ],
+        "with": [
+          376
+        ],
+        "freedom,": [
+          378
+        ],
+        "human": [
+          379
+        ],
+        "judgement,": [
+          380
+        ],
+        "public": [
+          381
+        ],
+        "value,": [
+          382
+        ],
+        "participation": [
+          384
+        ],
+        "conditions.": [
+          388
+        ]
+      },
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W7247612655.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W7247612655.grobid-xml"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "authorships": [
+        {
+          "author": {
+            "display_name": "Jonas Antanavičius"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Ani Toroyan"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Rebecca Davies"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Yaroslava Budiakivska"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Veli Virmajoki"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Radu Gheorghiu"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Liviu Andreescu"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Bianca Dragomir"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Ioana Spanache"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Lisa Johanna Nieth"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Fiona Bauer"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Laura Lecluyse"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Lidia Núñez"
+          },
+          "institutions": [],
+          "countries": []
+        },
+        {
+          "author": {
+            "display_name": "Elisabeth Abraham"
+          },
+          "institutions": [],
+          "countries": []
+        }
+      ]
+    },
+    {
+      "id": "https://openalex.org/W7249387974",
+      "doi": "https://doi.org/10.5281/zenodo.24827134",
+      "title": "Supporting Data for the EVACES 2025 Fiber-Optic Interferometric Structural Monitoring Feasibility Study",
+      "publication_date": "2026-12-04",
+      "type": "dataset",
+      "language": "en",
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://doi.org/10.5281/zenodo.24827134",
+        "any_repository_has_fulltext": true
+      },
+      "best_oa_location": {
+        "landing_page_url": "https://doi.org/10.5281/zenodo.24827134",
+        "pdf_url": null,
+        "license": "cc-by",
+        "version": null,
+        "is_oa": true,
+        "source": {
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "type": "repository"
+        }
+      },
+      "locations": [
+        {
+          "landing_page_url": "https://doi.org/10.5281/zenodo.24827134",
+          "pdf_url": null,
+          "license": "cc-by",
+          "version": null,
+          "is_oa": true,
+          "source": {
+            "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+            "type": "repository"
+          }
+        },
+        {
+          "landing_page_url": "https://doi.org/10.5281/zenodo.24827135",
+          "pdf_url": null,
+          "license": "cc-by",
+          "version": null,
+          "is_oa": true,
+          "source": {
+            "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+            "type": "repository"
+          }
+        }
+      ],
+      "abstract_inverted_index": {
+        "This": [
+          0,
+          271
+        ],
+        "is": [
+          1
+        ],
+        "the": [
+          2,
+          8,
+          74,
+          78,
+          84,
+          143,
+          167,
+          177,
+          186,
+          227,
+          235,
+          248,
+          254,
+          260,
+          263,
+          286
+        ],
+        "FORESIGHT": [
+          3
+        ],
+        "project": [
+          4
+        ],
+        "dataset": [
+          5,
+          272
+        ],
+        "that": [
+          6
+        ],
+        "accompanies": [
+          7
+        ],
+        "following": [
+          9
+        ],
+        "conference": [
+          10
+        ],
+        "paper:": [
+          11
+        ],
+        "Ceylan": [
+          12
+        ],
+        "et": [
+          13
+        ],
+        "al.": [
+          14
+        ],
+        "(2025),": [
+          15
+        ],
+        "Preliminary": [
+          16
+        ],
+        "Feasibility": [
+          17
+        ],
+        "Study": [
+          18
+        ],
+        "on": [
+          19,
+          67
+        ],
+        "Using": [
+          20
+        ],
+        "Fiber-Optic": [
+          21
+        ],
+        "Infrastructure": [
+          22
+        ],
+        "with": [
+          23,
+          71,
+          92,
+          116,
+          234
+        ],
+        "an": [
+          24
+        ],
+        "Interferometric": [
+          25
+        ],
+        "Approach": [
+          26
+        ],
+        "for": [
+          27,
+          36,
+          147,
+          201
+        ],
+        "Structural": [
+          28
+        ],
+        "Health": [
+          29
+        ],
+        "Monitoring,": [
+          30
+        ],
+        "published": [
+          31,
+          268
+        ],
+        "in": [
+          32,
+          44,
+          190
+        ],
+        "Experimental": [
+          33
+        ],
+        "Vibration": [
+          34
+        ],
+        "Analysis": [
+          35
+        ],
+        "Civil": [
+          37,
+          45
+        ],
+        "Engineering": [
+          38,
+          46
+        ],
+        "Structures": [
+          39
+        ],
+        "(EVACES": [
+          40
+        ],
+        "2025),": [
+          41
+        ],
+        "Lecture": [
+          42
+        ],
+        "Notes": [
+          43
+        ],
+        "674,": [
+          47
+        ],
+        "pp.": [
+          48
+        ],
+        "619–628.": [
+          49
+        ],
+        "Chapter": [
+          50
+        ],
+        "DOI": [
+          51
+        ],
+        "10.1007/978-3-031-96110-6_60": [
+          52
+        ],
+        "The": [
+          53,
+          109,
+          128,
+          150,
+          220,
+          243,
+          256
+        ],
+        "experimental": [
+          54
+        ],
+        "data": [
+          55
+        ],
+        "cover": [
+          56
+        ],
+        "four": [
+          57
+        ],
+        "36-second": [
+          58
+        ],
+        "windows": [
+          59,
+          175
+        ],
+        "from": [
+          60,
+          95,
+          231
+        ],
+        "two": [
+          61,
+          197,
+          210,
+          249
+        ],
+        "6–8": [
+          62
+        ],
+        "Hz": [
+          63,
+          138,
+          207
+        ],
+        "linear": [
+          64
+        ],
+        "excitation": [
+          65
+        ],
+        "sweeps": [
+          66
+        ],
+        "a": [
+          68,
+          100,
+          140,
+          202,
+          213,
+          277
+        ],
+        "PVC": [
+          69,
+          178
+        ],
+        "conduit,": [
+          70
+        ],
+        "measurements": [
+          72
+        ],
+        "at": [
+          73,
+          77,
+          89
+        ],
+        "tip": [
+          75
+        ],
+        "and": [
+          76,
+          105,
+          139,
+          160,
+          171,
+          193,
+          217,
+          262
+        ],
+        "reference": [
+          79
+        ],
+        "location.": [
+          80
+        ],
+        "Each": [
+          81
+        ],
+        "CSV": [
+          82,
+          258
+        ],
+        "contains": [
+          83
+        ],
+        "first": [
+          85
+        ],
+        "360,000": [
+          86
+        ],
+        "stored": [
+          87,
+          114
+        ],
+        "samples": [
+          88
+        ],
+        "10": [
+          90
+        ],
+        "kHz,": [
+          91
+        ],
+        "elapsed": [
+          93
+        ],
+        "time": [
+          94
+        ],
+        "0": [
+          96
+        ],
+        "to": [
+          97,
+          126,
+          185,
+          253,
+          267
+        ],
+        "35.9999": [
+          98
+        ],
+        "s,": [
+          99
+        ],
+        "coherent": [
+          101
+        ],
+        "laser-interferometry": [
+          102
+        ],
+        "phase-increment": [
+          103
+        ],
+        "channel,": [
+          104
+        ],
+        "three": [
+          106
+        ],
+        "accelerometer": [
+          107
+        ],
+        "channels.": [
+          108
+        ],
+        "signals": [
+          110
+        ],
+        "retain": [
+          111
+        ],
+        "their": [
+          112
+        ],
+        "native": [
+          113
+        ],
+        "scale,": [
+          115
+        ],
+        "no": [
+          117
+        ],
+        "added": [
+          118
+        ],
+        "calibration,": [
+          119
+        ],
+        "axis-sign": [
+          120
+        ],
+        "transformation,": [
+          121
+        ],
+        "phase": [
+          122
+        ],
+        "integration,": [
+          123
+        ],
+        "or": [
+          124
+        ],
+        "conversion": [
+          125
+        ],
+        "strain.": [
+          127,
+          242
+        ],
+        "archive": [
+          129
+        ],
+        "includes": [
+          130,
+          196
+        ],
+        "one-sided": [
+          131
+        ],
+        "Welch": [
+          132
+        ],
+        "power": [
+          133
+        ],
+        "spectral": [
+          134
+        ],
+        "densities": [
+          135
+        ],
+        "over": [
+          136
+        ],
+        "5–10": [
+          137
+        ],
+        "table": [
+          141
+        ],
+        "of": [
+          142,
+          238
+        ],
+        "dominant": [
+          144
+        ],
+        "frequency": [
+          145
+        ],
+        "bin": [
+          146
+        ],
+        "each": [
+          148
+        ],
+        "channel.": [
+          149
+        ],
+        "spectra": [
+          151
+        ],
+        "use": [
+          152
+        ],
+        "12-second": [
+          153
+        ],
+        "periodic": [
+          154
+        ],
+        "Hann": [
+          155
+        ],
+        "windows,": [
+          156
+        ],
+        "per-segment": [
+          157
+        ],
+        "mean": [
+          158
+        ],
+        "removal,": [
+          159
+        ],
+        "50%": [
+          161
+        ],
+        "overlap.": [
+          162
+        ],
+        "A": [
+          163,
+          181
+        ],
+        "Python": [
+          164,
+          214
+        ],
+        "script": [
+          165
+        ],
+        "regenerates": [
+          166
+        ],
+        "spectra,": [
+          168
+        ],
+        "peak": [
+          169
+        ],
+        "table,": [
+          170
+        ],
+        "diagnostic": [
+          172
+        ],
+        "plots.": [
+          173
+        ],
+        "These": [
+          174
+        ],
+        "document": [
+          176
+        ],
+        "conduit": [
+          179
+        ],
+        "campaign.": [
+          180
+        ],
+        "finite-element": [
+          182
+        ],
+        "supplement": [
+          183
+        ],
+        "relates": [
+          184
+        ],
+        "chapter’s": [
+          187
+        ],
+        "numerical": [
+          188
+        ],
+        "verification": [
+          189
+        ],
+        "Figures": [
+          191
+        ],
+        "5": [
+          192
+        ],
+        "6.": [
+          194,
+          270
+        ],
+        "It": [
+          195
+        ],
+        "Abaqus": [
+          198,
+          239
+        ],
+        "output": [
+          199
+        ],
+        "files": [
+          200
+        ],
+        "cantilever": [
+          203
+        ],
+        "beam": [
+          204,
+          228
+        ],
+        "under": [
+          205,
+          289
+        ],
+        "1.5": [
+          206
+        ],
+        "sinusoidal": [
+          208
+        ],
+        "excitation,": [
+          209
+        ],
+        "MATLAB": [
+          211
+        ],
+        "scripts,": [
+          212
+        ],
+        "reproduction": [
+          215
+        ],
+        "script,": [
+          216
+        ],
+        "comparison": [
+          218,
+          257
+        ],
+        "tables.": [
+          219
+        ],
+        "calculation": [
+          221
+        ],
+        "compares": [
+          222
+        ],
+        "axial": [
+          223
+        ],
+        "strain": [
+          224
+        ],
+        "integrated": [
+          225
+        ],
+        "along": [
+          226
+        ],
+        "as": [
+          229
+        ],
+        "inferred": [
+          230
+        ],
+        "simulated": [
+          232
+        ],
+        "acceleration": [
+          233
+        ],
+        "corresponding": [
+          236
+        ],
+        "integral": [
+          237
+        ],
+        "nodal": [
+          240
+        ],
+        "E11": [
+          241
+        ],
+        "archived": [
+          244,
+          264
+        ],
+        "plot’s": [
+          245,
+          265
+        ],
+        "legend": [
+          246
+        ],
+        "reverses": [
+          247
+        ],
+        "source": [
+          250
+        ],
+        "labels": [
+          251
+        ],
+        "relative": [
+          252
+        ],
+        "scripts.": [
+          255
+        ],
+        "follows": [
+          259
+        ],
+        "calculations,": [
+          261
+        ],
+        "correspondence": [
+          266
+        ],
+        "Figure": [
+          269
+        ],
+        "was": [
+          273
+        ],
+        "prepared": [
+          274
+        ],
+        "within": [
+          275
+        ],
+        "FORESIGHT,": [
+          276
+        ],
+        "Horizon": [
+          278
+        ],
+        "Europe": [
+          279
+        ],
+        "Marie": [
+          280
+        ],
+        "Skłodowska-Curie": [
+          281
+        ],
+        "Postdoctoral": [
+          282
+        ],
+        "Fellowship": [
+          283
+        ],
+        "funded": [
+          284
+        ],
+        "by": [
+          285
+        ],
+        "European": [
+          287
+        ],
+        "Commission": [
+          288
+        ],
+        "Grant": [
+          290
+        ],
+        "Agreement": [
+          291
+        ],
+        "101153201.": [
+          292
+        ]
+      },
+      "has_content": {
+        "grobid_xml": false,
+        "pdf": false
+      },
+      "content_urls": null,
+      "is_retracted": false,
+      "is_pulled": false,
+      "authorships": []
+    }
+  ]
+}

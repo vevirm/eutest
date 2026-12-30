@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "commission_presscorner",
+      "publisher": "European Commission",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=EN",
+      "enabled": true,
+      "allowed_feed_hosts": ["ec.europa.eu"],
+      "allowed_item_hosts": ["ec.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official endpoint identified; direct feed reading was unreadable in the build environment, so the first live run is a validation run"
+    },
+    {
+      "id": "parliament_press",
+      "publisher": "European Parliament",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.europarl.europa.eu/rss/doc/press-releases/en.xml",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.europarl.europa.eu"],
+      "allowed_item_hosts": ["www.europarl.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official RSS documentation inspected; automated page reading hit JavaScript verification, so live validation is required"
+    },
+    {
+      "id": "council_press",
+      "publisher": "Council of the European Union",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.consilium.europa.eu"],
+      "allowed_item_hosts": ["www.consilium.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official RSS endpoint and a full item page inspected; the live feed still requires validation"
+    },
+    {
+      "id": "ecb_press",
+      "publisher": "European Central Bank",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.ecb.europa.eu"],
+      "allowed_item_hosts": ["www.ecb.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official RSS documentation and a full monetary-policy page inspected; direct feed reading was unreadable in the build environment"
+    },
+    {
+      "id": "europol_news",
+      "publisher": "Europol",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.europol.europa.eu/cms/api/rss/news",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.europol.europa.eu"],
+      "allowed_item_hosts": ["www.europol.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official endpoint candidate; direct feed reading was unreadable in the build environment"
+    },
+    {
+      "id": "enisa_news",
+      "publisher": "ENISA",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.enisa.europa.eu/media/news-items/news-wires/RSS",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.enisa.europa.eu"],
+      "allowed_item_hosts": ["www.enisa.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official RSS documentation inspected; direct automated reading was blocked"
+    },
+    {
+      "id": "enisa_press_releases",
+      "publisher": "ENISA",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://www.enisa.europa.eu/media/press-releases/press-releases/RSS",
+      "enabled": true,
+      "allowed_feed_hosts": ["www.enisa.europa.eu"],
+      "allowed_item_hosts": ["www.enisa.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Official RSS documentation inspected; direct automated reading was blocked"
+    },
+    {
+      "id": "eurostat_euro_indicators",
+      "publisher": "Eurostat",
+      "trust_tier": "primary_official",
+      "kind": "html_index",
+      "url": "https://ec.europa.eu/eurostat/news/euro-indicators",
+      "enabled": false,
+      "allowed_feed_hosts": ["ec.europa.eu"],
+      "allowed_item_hosts": ["ec.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled"
+    },
+    {
+      "id": "eurostat_statistics_update",
+      "publisher": "Eurostat",
+      "trust_tier": "primary_official",
+      "kind": "rss",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss",
+      "enabled": false,
+      "allowed_feed_hosts": ["ec.europa.eu"],
+      "allowed_item_hosts": ["ec.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "Catalogue RSS opened successfully, but it covers dataset updates rather than general policy news; disabled by default"
+    },
+    {
+      "id": "cordis",
+      "publisher": "CORDIS",
+      "trust_tier": "primary_official",
+      "kind": "rss_unverified",
+      "url": "https://cordis.europa.eu/about/services",
+      "enabled": false,
+      "allowed_feed_hosts": ["cordis.europa.eu"],
+      "allowed_item_hosts": ["cordis.europa.eu"],
+      "context_rule": "official_eu_publisher_allowlist",
+      "validation": "CORDIS documents RSS/XML/CSV/JSON/SPARQL services; exact current feed URL is not verified, so disabled"
+    }
+  ]
+}

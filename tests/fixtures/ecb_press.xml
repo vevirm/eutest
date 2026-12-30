@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>ECB press releases: offline evidence fixture</title>
+    <link>https://www.ecb.europa.eu/rss/press.html</link>
+    <description>Exact normalized excerpts from the fully inspected monetary-policy page. This fixture is not a live feed.</description>
+    <item>
+      <guid isPermaLink="false">ecb-mp261217-97b834c192</guid>
+      <title>Monetary policy decisions</title>
+      <link>https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html?date=20261217</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[<p>The new Eurosystem staff projections see headline inflation averaging 3.1% in 2026 and 2027, 2.3% in 2028 and 2.0% in 2029. For inflation excluding energy and food, staff expect 2.4% in 2026, 2.8% in 2027, 2.4% in 2028 and 2.3% in 2029.</p><p>The Governing Council decided to raise the three key ECB interest rates by 25 basis points. Accordingly, the interest rates on the deposit facility, the main refinancing operations and the marginal lending facility will be increased to 2.75%, 2.90% and 3.15% respectively, with effect from 23 December 2026.</p>]]></description>
+    </item>
+  </channel>
+</rss>
