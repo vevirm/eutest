@@ -6,6 +6,7 @@ from typing import Any, Callable
 
 from .config import load_config
 from .digest import render_latest, render_review, render_stockpile
+from .execution import MonitorConfigurationError, execution_metadata, track_execution_error
 from .feeds import NORMALIZATION_VERSION, FeedItem, parse_feed
 from .http import SourceFetchError, fetch_bytes
 from .matching import context_matches, flatten_matches, group_matches, groups_match_in_text, matched_sentence_quotes
@@ -408,6 +409,7 @@ def _run_unrotated_pipeline(
         run_id = f"{base_run_id}-{suffix}"
         suffix += 1
     statuses: list[dict[str, Any]] = []
+    execution_errors: list[dict[str, str]] = []
     new_findings: list[dict[str, Any]] = []
     new_reviews: list[dict[str, Any]] = []
     secrets = (api_key,) if api_key else ()
@@ -461,7 +463,10 @@ def _run_unrotated_pipeline(
                     headers={"Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"},
                 )
                 content = result.content
-            parsed = parse_feed(content, allowed_item_hosts=set(source["allowed_item_hosts"]))
+            try:
+                parsed = parse_feed(content, allowed_item_hosts=set(source["allowed_item_hosts"]))
+            except ValueError as exc:
+                raise SourceFetchError(f"Invalid feed payload: {exc}") from exc
             counts = {"items": len(parsed.items), "main": 0, "review": 0, "numeric_review": 0, "new_review": 0, "no_match": 0, "outside_lookback": 0, "new_main": 0}
             for item in parsed.items:
                 if item.published and item.published < start:
@@ -494,6 +499,7 @@ def _run_unrotated_pipeline(
             detail = f"Parsed {len(parsed.items)} item(s); main candidates={counts['main']}, new main={counts['new_main']}, review={counts['review']} (numeric={counts['numeric_review']}), new review={counts['new_review']}, outside lookback={counts['outside_lookback']}; rejected items={len(parsed.rejections)}."
             status(sid, state, detail, counts=counts, rejections=parsed.rejections)
         except Exception as exc:
+            track_execution_error(execution_errors, exc, phase="feed", context=sid, secrets=secrets)
             status(sid, "error", redact(str(exc), secrets))
 
     openalex_settings = settings.get("openalex", {})
@@ -547,13 +553,18 @@ def _run_unrotated_pipeline(
                     detail = "TRUNCATED: " + detail
                 status("openalex:" + qid, state, detail, counts=counts, openalex_slices=slice_audit)
             except Exception as exc:
+                track_execution_error(execution_errors, exc, phase="openalex", context=qid, secrets=secrets)
                 status("openalex:" + qid, "error", redact(str(exc), secrets))
     else:
         status("openalex", "disabled", "OpenAlex collector disabled by configuration")
 
     cellar_settings = settings.get("cellar", {})
     if cellar_settings.get("enabled", False):
-        status("cellar", "error", "Cellar is enabled but no reviewed Cellar-to-evidence mapper is configured; use the standalone adapter only after live validation")
+        detail = "Cellar is enabled but no reviewed Cellar-to-evidence mapper is configured; use the standalone adapter only after live validation"
+        track_execution_error(
+            execution_errors, MonitorConfigurationError(detail), phase="cellar", context="configuration", secrets=secrets
+        )
+        status("cellar", "error", detail)
     else:
         status("cellar", "disabled", "Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper")
 
@@ -566,15 +577,18 @@ def _run_unrotated_pipeline(
         "all_findings": len(all_findings),
         "all_review": len(all_reviews),
     }
+    coverage_status = "incomplete" if incomplete else "complete"
     summary = {
         "run_id": run_id,
         "started_at": retrieved_at,
         "completed_at": isoformat(now if fixed_now else utc_now()),
         "mode": mode,
-        "status": "incomplete" if incomplete else "complete",
+        # Legacy status remains unchanged for existing readers.
+        "status": coverage_status,
         "statuses": statuses,
         "totals": totals,
         "lookback": {"start": start_date, "end": end_date, "days": int(settings.get("lookback_days", 2))},
+        **execution_metadata(execution_errors, coverage_status),
     }
     latest = render_latest(summary, new_findings, new_reviews, totals)
     atomic_write_text(output_dir / "latest.md", latest)

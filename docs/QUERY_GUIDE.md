@@ -148,7 +148,7 @@ python -m scripts.easy_read_docx --data-dir /tmp/eu-monitor-query-check/data --o
 python -m scripts.politics_brief --data-dir /tmp/eu-monitor-query-check/data --output-dir /tmp/eu-monitor-query-check/output --now 2026-12-30T10:00:00Z
 ```
 
-Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **120 offline tests**.
+Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **127 offline tests**, including exit-code regressions for incomplete coverage and genuine execution failures.
 
 ## 8. Known false-negative risks
 
@@ -160,4 +160,4 @@ Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politi
 - Official-page scanning reads explicit HTML/XHTML only, up to 8,000,000 bytes per response, and never follows article links. Page/direct-history caps, per-host waiting, evidence limits, and the collection deadline can leave in-scope pages unattempted. Skips, cap omissions, and deferrals are labeled **NOT SCANNED** and make the run incomplete. The history ceiling selects the newest eligible unique direct feed URLs first and reports older omitted URLs with a sample; it is not a comprehensive historical backfill. Linked-only pages are outside scope and recursive discovery is marked `disabled`.
 - Conservative numeric and context rules intentionally reject some true but ambiguous matches.
 
-A quiet or green run is not proof that nothing relevant was published.
+A quiet or green run is not proof that nothing relevant was published. Green means execution and output generation finished; always inspect `coverage_status`, failed pages, skips, deferrals, caps, and evidence limits.

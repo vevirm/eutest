@@ -340,6 +340,7 @@ class DeepScanTests(unittest.TestCase):
                 )
             self.assertEqual(summary["status"], "incomplete")
             self.assertEqual(summary["failed_pages"], 1)
+            self.assertEqual(summary["execution_errors"], [])
             self.assertTrue(any(item["status"] == "error" and "NOT SCANNED" in item["detail"] for item in statuses))
 
     def test_page_limit_saves_cursor_and_resumes_at_next_page(self):

@@ -5,8 +5,9 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .digest import render_latest, render_review, render_stockpile
+from .execution import MonitorConfigurationError, execution_metadata, track_execution_error
 from .feeds import parse_feed
-from .http import fetch_bytes
+from .http import SourceFetchError, fetch_bytes
 from .openalex import OpenAlexClient
 from .pipeline import (
     _feed_candidate,
@@ -155,6 +156,7 @@ def run_rotating_pipeline(
 
     deadline = RunDeadline(settings.get("run_budget_minutes", 20), clock=clock)
     statuses: list[dict[str, Any]] = []
+    execution_errors: list[dict[str, str]] = []
     new_findings: list[dict[str, Any]] = []
     new_reviews: list[dict[str, Any]] = []
     new_feed_item_versions: list[dict[str, Any]] = []
@@ -306,7 +308,7 @@ def run_rotating_pipeline(
                         if fixture_dir:
                             fixture_path = fixture_dir / f"{sid}.xml"
                             if not fixture_path.exists():
-                                raise RuntimeError(f"Missing feed fixture: {fixture_path.name}")
+                                raise SourceFetchError(f"Missing feed fixture: {fixture_path.name}")
                             content = fixture_path.read_bytes()
                         else:
                             result = fetch_bytes(
@@ -319,7 +321,10 @@ def run_rotating_pipeline(
                             )
                             content = result.content
                         deadline.check()
-                        parsed = parse_feed(content, allowed_item_hosts=set(source["allowed_item_hosts"]))
+                        try:
+                            parsed = parse_feed(content, allowed_item_hosts=set(source["allowed_item_hosts"]))
+                        except ValueError as exc:
+                            raise SourceFetchError(f"Invalid feed payload: {exc}") from exc
                         for item in parsed.items:
                             deadline.check()
                             if item.published and item.published < start:
@@ -385,6 +390,9 @@ def run_rotating_pipeline(
                         counts=counts,
                     )
                 except Exception as exc:
+                    track_execution_error(
+                        execution_errors, exc, phase="feed", context=f"{sid}:{topic}", secrets=secrets
+                    )
                     feed_cache[sid] = {"error": redact(str(exc), secrets)}
                     task_status(task, "error", redact(str(exc), secrets), counts=counts)
                 if stop:
@@ -458,6 +466,7 @@ def run_rotating_pipeline(
                     counts=counts,
                 )
             except Exception as exc:
+                track_execution_error(execution_errors, exc, phase="openalex", context=qid, secrets=secrets)
                 task_status(task, "error", redact(str(exc), secrets), counts=counts)
             if stop:
                 break
@@ -509,7 +518,11 @@ def run_rotating_pipeline(
         status("openalex", "disabled", "OpenAlex collector disabled by configuration")
     cellar_settings = settings.get("cellar", {})
     if cellar_settings.get("enabled", False):
-        status("cellar", "error", "Cellar is enabled but no reviewed Cellar-to-evidence mapper is configured; use the standalone adapter only after live validation")
+        detail = "Cellar is enabled but no reviewed Cellar-to-evidence mapper is configured; use the standalone adapter only after live validation"
+        track_execution_error(
+            execution_errors, MonitorConfigurationError(detail), phase="cellar", context="configuration", secrets=secrets
+        )
+        status("cellar", "error", detail)
     else:
         status("cellar", "disabled", "Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper")
 
@@ -550,6 +563,7 @@ def run_rotating_pipeline(
                 emit_status=status,
                 store_review=store_review,
                 secrets=secrets,
+                execution_errors=execution_errors,
             )
             if deep_summary.get("budget_exhausted"):
                 budget_exhausted = True
@@ -600,17 +614,20 @@ def run_rotating_pipeline(
         "deferred_meaning": "NOT SCANNED; no successful check is claimed",
         "deep_scan": deep_summary,
     }
+    coverage_status = "incomplete" if incomplete else "complete"
     summary = {
         "run_id": run_id,
         "started_at": retrieved_at,
         "completed_at": isoformat(now if fixed_now else utc_now()),
         "mode": mode,
-        "status": "incomplete" if incomplete else "complete",
+        # Legacy status remains unchanged for existing readers.
+        "status": coverage_status,
         "statuses": statuses,
         "totals": totals,
         "lookback": {"start": start_date, "end": end_date, "days": int(settings.get("lookback_days", 2))},
         "rotation": rotation_summary,
         "deep_scan": deep_summary,
+        **execution_metadata(execution_errors, coverage_status),
     }
     latest = render_latest(summary, new_findings, new_reviews, totals)
     atomic_write_text(output_dir / "latest.md", latest)

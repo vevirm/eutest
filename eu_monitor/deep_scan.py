@@ -11,6 +11,7 @@ import time
 from collections import deque
 from typing import Any, Callable
 
+from .execution import track_execution_error
 from .feeds import FeedItem, html_to_article_text
 from .http import FetchResult, SourceFetchError, decode_bytes, fetch_bytes
 from .matching import group_matches, groups_present, matched_sentence_quotes
@@ -323,9 +324,12 @@ def run_deep_scan(
     emit_status: Callable[..., None],
     store_review: Callable[[dict[str, Any]], bool],
     secrets: tuple[str, ...] = (),
+    execution_errors: list[dict[str, str]] | None = None,
     sleep: Callable[[float], None] | None = None,
 ) -> dict[str, Any]:
     """Scan in-scope official pages until work or the safe deadline runs out."""
+    if execution_errors is None:
+        execution_errors = []
     settings = config["settings"]
     deep_settings = settings.get("deep_scan", {})
     enabled_queries = [
@@ -408,6 +412,7 @@ def run_deep_scan(
         "budget_exhausted": False,
         "page_limit_exhausted": False,
         "rate_limit_wait_seconds": 0.0,
+        "execution_errors": execution_errors,
         "attempted_sources": [],
         "deferred_sample": [],
         "deferred_url_sample": [],
@@ -497,7 +502,10 @@ def run_deep_scan(
                     content_type=content_type,
                 )
                 continue
-            html = decode_bytes(fetched.content, fetched.content_type)
+            try:
+                html = decode_bytes(fetched.content, fetched.content_type)
+            except UnicodeError as exc:
+                raise SourceFetchError(f"Invalid official-page text encoding: {exc}") from exc
             text, extraction_scope = html_to_article_text(html)
             if len(text) < min_text_characters:
                 raise SourceFetchError(
@@ -602,6 +610,9 @@ def run_deep_scan(
                     origin=task["origin"],
                 )
             else:
+                track_execution_error(
+                    execution_errors, exc, phase="deep_scan", context=task["url"], secrets=secrets
+                )
                 summary["failed_pages"] += 1
                 emit_status(
                     key,

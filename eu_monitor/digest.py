@@ -27,10 +27,21 @@ def _quote_block(quote: str) -> list[str]:
 
 
 def _status_banner(summary: dict[str, Any]) -> str:
-    status = summary.get("status", "unknown")
+    status = summary.get("coverage_status", summary.get("status", "unknown"))
+    execution = summary.get("execution_status")
     rotation = summary.get("rotation") or {}
     rotating = bool(rotation.get("enabled", False))
-    if status == "complete":
+    if execution == "error":
+        lines = [
+            "> **EXECUTION ERROR.** The monitor hit an unexpected internal, storage, or output failure. The Actions job must remain red; any preserved output is partial.",
+            "",
+        ]
+    elif status == "complete":
+        if execution == "complete":
+            return (
+                "> **Execution: COMPLETE. Coverage: COMPLETE for the attempted scope.** Green Actions means the monitor and output builders finished. "
+                "This is still not a guarantee of comprehensive EU coverage.\n"
+            )
         if rotating:
             return (
                 "> **Run status: COMPLETE (attempted collectors finished).** No attempted collector reported a truncation or fetch failure. "
@@ -38,16 +49,29 @@ def _status_banner(summary: dict[str, Any]) -> str:
                 "> **Rotation:** deferred items are **NOT SCANNED**, not successful checks; see the rotation and collector-status sections.\n"
             )
         return "> **Run status: COMPLETE (collectors finished).** No enabled collector reported a truncation or fetch failure. This is not a guarantee of comprehensive coverage.\n"
-    failures = [item for item in summary.get("statuses", []) if item.get("status") in {"error", "incomplete", "truncated"}]
-    if rotating:
+    elif execution == "complete":
+        lines = [
+            "> **Execution: COMPLETE. Coverage: INCOMPLETE.** The monitor finished and wrote its outputs, so Actions can be green. "
+            "This is not comprehensive coverage: failed, skipped, deferred, capped, or evidence-limited work remains **NOT SCANNED** or explicitly limited below.",
+            "",
+        ]
+    elif rotating:
         lines = ["> **INCOMPLETE RUN.** Collection failed, was truncated, or exhausted its internal time budget. Treat this digest as partial, not as evidence that no relevant items existed.", ""]
     else:
         lines = ["> **INCOMPLETE RUN.** One or more enabled collectors failed or was truncated. Treat this digest as partial, not as evidence that no relevant items existed.", ""]
+    failures = [item for item in summary.get("statuses", []) if item.get("status") in {"error", "incomplete", "truncated"}]
     for item in failures:
         lines.append(f"> - {_md(item.get('id'))}: {_md(item.get('status'))}, {_md(item.get('detail'))}")
     deferred = [item for item in summary.get("statuses", []) if item.get("status") == "deferred"]
     if deferred:
         lines.extend(["", f"> **{len(deferred)} deferred status(es): NOT SCANNED.** No successful check is claimed for them."])
+    execution_errors = summary.get("execution_errors") or []
+    if execution_errors:
+        lines.extend(["", f"> **{len(execution_errors)} internal execution error(s): the Actions job must be red.**"])
+        for error in execution_errors:
+            lines.append(
+                f"> - {_md(error.get('phase'))} / {_md(error.get('context'))}: {_md(error.get('error'))}"
+            )
     lines.append("")
     return "\n".join(lines)
 

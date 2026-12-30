@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode, urlsplit
 
+from .execution import MonitorConfigurationError
 from .http import SourceFetchError, decode_bytes, fetch_bytes
 from .util import is_https, read_json, sha256_bytes
 
@@ -210,7 +211,7 @@ class OpenAlexClient:
         self._check_deadline()
         openalex_settings = self.settings["openalex"]
         if openalex_settings.get("require_key", True) and not self.api_key:
-            raise SourceFetchError("OPENALEX_API_KEY is required by config but is not set")
+            raise MonitorConfigurationError("OPENALEX_API_KEY is required by config but is not set")
         url = build_work_url(work_id, self.settings)
         result = fetch_bytes(
             url,
@@ -264,19 +265,19 @@ class OpenAlexClient:
             return self._validate_payload(payload, fixture=True)
         openalex_settings = self.settings["openalex"]
         if openalex_settings.get("require_key", True) and not self.api_key:
-            raise SourceFetchError("OPENALEX_API_KEY is required by config but is not set")
+            raise MonitorConfigurationError("OPENALEX_API_KEY is required by config but is not set")
         max_pages = int(openalex_settings.get("max_pages", 2))
         per_page = int(openalex_settings.get("per_page", 25))
         if per_page < 1 or max_pages < 1:
-            raise SourceFetchError("OpenAlex per_page and max_pages must be positive")
+            raise MonitorConfigurationError("OpenAlex per_page and max_pages must be positive")
         capacity = per_page * max_pages
         try:
             start_day = date.fromisoformat(start_date)
             end_day = date.fromisoformat(end_date)
         except ValueError as exc:
-            raise SourceFetchError("Invalid OpenAlex date bounds") from exc
+            raise MonitorConfigurationError("Invalid OpenAlex date bounds") from exc
         if end_day < start_day:
-            raise SourceFetchError("OpenAlex end date is before its start date")
+            raise MonitorConfigurationError("OpenAlex end date is before its start date")
 
         def merge(left: dict[str, Any], right: dict[str, Any]) -> dict[str, Any]:
             works_by_id: dict[str, dict[str, Any]] = {}

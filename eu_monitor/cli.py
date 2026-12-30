@@ -43,8 +43,18 @@ def main(argv: list[str] | None = None) -> int:
             now=now,
             api_key=api_key,
         )
-        print(f"Run {summary['run_id']}: {summary['status']}; new findings={summary['totals']['new_findings']}; new review={summary['totals']['new_review']}")
-        return 2 if summary["status"] != "complete" else 0
+        execution_status = summary.get("execution_status")
+        coverage_status = summary.get("coverage_status", summary["status"])
+        print(
+            f"Run {summary['run_id']}: execution={execution_status or 'not-recorded'}; "
+            f"coverage={coverage_status}; new findings={summary['totals']['new_findings']}; "
+            f"new review={summary['totals']['new_review']}"
+        )
+        # Older callers did not record execution separately; preserve their
+        # original exit behavior. New runs fail only for execution errors.
+        if execution_status is None:
+            return 2 if summary["status"] != "complete" else 0
+        return 0 if execution_status == "complete" else 2
     except Exception as exc:
         print(redact(str(exc), (api_key,)), file=sys.stderr)
         return 2

@@ -75,17 +75,28 @@ For a live run, compare both manifests' counts with the JSONL line counts, open 
 
 Schedules are 00:20, 06:20, 12:20, and 18:20 UTC. GitHub can delay scheduled workflows. Manual dispatch is the correct first validation method.
 
-The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. After base collection, the official-page phase can attempt up to 2,000 current-feed and direct feed-history pages, round-robined across sources. It does not follow links. Page and history ceilings are work limits, not coverage guarantees. `deferred` and `skipped` content means **NOT SCANNED**. Budget exhaustion, page/history-cap omissions, failed pages, and evidence-limited matches make the run incomplete. The history ceiling selects newest eligible direct feed URLs first; older omissions are **NOT SCANNED**, so this is not a complete historical backfill. The monitor does not sleep or repeat fetches merely to fill 20 minutes; honest early completion is allowed.
+The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. After base collection, the official-page phase can attempt up to 2,000 current-feed and direct feed-history pages, round-robined across sources. It does not follow links. Page and history ceilings are work limits, not coverage guarantees. `deferred` and `skipped` content means **NOT SCANNED**. Budget exhaustion, page/history-cap omissions, failed pages, and evidence-limited matches keep `coverage_status` and legacy `status` incomplete; by themselves they do not force a red job when execution completed. The history ceiling selects newest eligible direct feed URLs first; older omissions are **NOT SCANNED**, so this is not a complete historical backfill. The monitor does not sleep or repeat fetches merely to fill 20 minutes; honest early completion is allowed.
 
-The workflow runs compilation, config validation, and all **120 tests** before the monitor. It then rebuilds the cumulative easy-read DOCX and the separate cumulative politics brief after every monitor attempt. It commits full or partial `data/` and `output/` before returning a monitor, DOCX-generation, brief-generation, or commit failure, but refuses the commit if rotation recovery is incomplete or any data file exceeds 45 MiB. A red run can therefore still contain useful diagnostic output; do not treat committed partial output as complete. The monitor and both reading-aid builders make no LLM, Vibe, Mistral, or other AI-service calls.
+The workflow runs compilation, config validation, and all **127 tests** before the monitor. It then rebuilds the cumulative easy-read DOCX and the separate cumulative politics brief after every monitor attempt. It commits full or partial `data/` and `output/` before returning an execution, DOCX-generation, brief-generation, commit, or push failure, but refuses the commit if rotation recovery is incomplete or any data file exceeds 45 MiB. `execution_status: complete` with `coverage_status: incomplete` returns success from the monitor CLI, so Actions can be green while the report remains explicitly partial. Unexpected internal, configuration, storage, or output errors set `execution_status: error` or raise an unhandled exception and remain red. A committed partial output is not complete coverage. The monitor and both reading-aid builders make no LLM, Vibe, Mistral, or other AI-service calls.
 
 Previous expansion [run #7](https://github.com/vevirm/eutest/actions/runs/52768412008/job/163326647185) attempted all 34 feed queries, 10 OpenAlex queries, 26 topics, and 9 enabled sources. Collection took 206.681 seconds and the overall job took about 3m52s. It added 6 main and 9 review records. That run used the previous version and **did not test official-page scanning**, so it is not validation of this coverage package.
 
 The first live page run, [Actions run 527929333283](https://github.com/vevirm/eutest/actions/runs/527929333283/job/163410612397), attempted all 34 feed queries, 10 OpenAlex queries, 26 topics, and 9 enabled sources. Base collection took 339.354 seconds and the page phase took 217.872 seconds. The page phase attempted 234 pages: 171 read, 60 failed, 3 skipped, and 0 deferred. It added 101 review records and 234 inventory versions, with 122 discoveries and 6 saved/retry backlog tasks. No main findings were added. The run was intentionally incomplete and exited nonzero after saving output; this is not a green coverage guarantee. Its 50.61 MB active review file also triggered GitHub's large-file warning, which the new rotation and commit guards address.
 
-The first live run of the simplified package must measure base and page-phase time separately and inspect all 26 topics. The base configuration has 244 collector tasks before disabled/run statuses: 234 feed tasks and the same 10 OpenAlex tasks. Page work can add up to 2,000 attempts and per-page statuses. Inspect attempted, read, skipped, failed, and deferred pages, plus inventory growth, legacy exclusions, history-cap omissions, evidence-limited matches, and per-host waits. Confirm that `deep_scan_discovery` is `disabled` and that no discovered URL is fetched. The 20-minute collection budget is a maximum, not a target duration. Offline synthetic results are not live collection or GitHub timing.
+The simplified live run [Actions run 52813349405](https://github.com/vevirm/eutest/actions/runs/52813349405), run ID `20261230T182947Z`, passed all 120 tests and attempted all 9 enabled sources, 34 feed queries, 10 OpenAlex queries, and 26 topics. Its page phase attempted 112 current-feed tasks: 56 read, 54 failed, 2 skipped non-HTML, and 0 deferred. It wrote and committed output with zero new main and zero new review records, but the CLI exited 2 because legacy `status` was incomplete. That run diagnosed the exit-code bug; it did not validate the GREEN fix. See the [committed output](https://github.com/vevirm/eutest/tree/24d2886/output).
 
-### Offline results for the simplified direct-page update
+The GREEN update must be run manually against the existing repository history. Confirm that the log distinguishes `execution=complete` from `coverage=incomplete` when access gaps remain, and that Actions is green only when tests, monitoring, DOCX, brief, commit, and push all succeed. Inspect all 26 topics, attempted/read/skipped/failed/deferred pages, inventory growth, legacy exclusions, history-cap omissions, evidence-limited matches, timing, and per-host waits. Confirm `execution_errors` is empty, `deep_scan_discovery` is `disabled`, and no discovered URL is fetched. The base configuration has 244 collector tasks before disabled/run statuses: 234 feed tasks and the same 10 OpenAlex tasks. The 20-minute collection budget is a maximum, not a target duration.
+
+### Offline results for the GREEN exit-code update
+
+- Preflight compiled successfully, validated 14 sources and 34 queries, and passed all **127 tests**.
+- Clean targeted-update application was byte-identical to the working tree and passed all **127 tests**. The targeted ZIP rebuild was deterministic.
+- The frozen demo produced 9 main and 31 review records, then zero new records on the identical second run. DOCX and brief rebuilds were byte-identical and contained every record ID and gap status.
+- Regression tests prove that finished execution with incomplete coverage returns exit code 0, while unexpected collector errors, missing runtime configuration, storage/output exceptions, and legacy error summaries still return exit code 2. Source HTTP 403 errors, deadlines, and decoding failures remain coverage errors rather than being hidden.
+
+These are offline fixture and synthetic results, not live network, production-fsync, or GitHub timing. Live effectiveness of this exact GREEN update is pending.
+
+### Offline results for the previous simplified direct-page update
 
 - Final preflight compiled successfully, validated 14 sources and 34 queries, and passed all **120 tests**.
 - Clean full-ZIP extraction and clean targeted-update application were byte-identical to the working tree. Each clean tree passed all **120 tests**. Both ZIP builds were deterministic.
@@ -120,11 +131,11 @@ For every enabled source, record:
 - Whether round-robin ordering gave each enabled source real page work before the deadline or page ceiling.
 - False positives in review and obvious false negatives found by manually checking recent official pages and same-host links.
 
-`ok` means the collector or page task finished without a reported error, truncation, skip, cap omission, or evidence-limited match. It does not prove comprehensive coverage. `disabled` is a coverage boundary, including disabled recursive discovery. `deferred` and `skipped` mean **NOT SCANNED** and must never be counted as successful checks. `error`, `incomplete`, and `truncated` make the run incomplete; budget exhaustion, direct-history-cap omissions, and evidence-limited matches also make it incomplete even when some tasks finished successfully. A complete simplified run does not claim linked-only coverage.
+`ok` means the collector or page task finished without a reported error, truncation, skip, cap omission, or evidence-limited match. It does not prove comprehensive coverage. `disabled` is a coverage boundary, including disabled recursive discovery. `deferred` and `skipped` mean **NOT SCANNED** and must never be counted as successful checks. `error`, `incomplete`, and `truncated` keep coverage incomplete; budget exhaustion, direct-history-cap omissions, and evidence-limited matches also keep it incomplete even when some tasks finished successfully. These coverage gaps do not alone force Actions red when `execution_status` is complete. A complete simplified coverage result still does not claim linked-only coverage.
 
 For a rotating run, inspect the **Rotation and time budget** and **Official-page deep scan** sections for attempted and deferred sources, topics, feed queries, OpenAlex queries, and pages, plus the next persistent cursors. A partial task is labeled `incomplete`, and its counts are partial. Open several `page_candidate_review` records and verify that each exact excerpt occurs on the marked official page and that the extraction/evidence label is accurate.
 
-Response-level metadata failures and rejected feed items make a run incomplete. Item-level ambiguity normally goes to review instead. Check both the banner and per-collector statuses; a nonzero finding count does not cancel a failure.
+Response-level metadata failures and rejected feed items keep coverage incomplete. Item-level ambiguity normally goes to review instead. Check both the banner and per-collector statuses; a nonzero finding count or green Actions job does not cancel a coverage gap.
 
 ### Currently disabled sources
 
@@ -181,7 +192,7 @@ Use `scripts/cellar_access.py --dry-run` first. Then explicitly opt in to one li
 
 Record HTTPS/redirect behavior, actual media type, byte/hash sidecars, notification `moreEntries`, rejected items, and SPARQL result semantics. Cellar documentation examples using HTTP are not a reason to downgrade the adapter.
 
-Cellar remains outside the main evidence pipeline until a reviewed mapper exists. Enabling it without one must produce an incomplete run, not apparent Cellar coverage.
+Cellar remains outside the main evidence pipeline until a reviewed mapper exists. Enabling it without one records a configuration execution error and must produce a red job, not apparent Cellar coverage.
 
 ## 7. Validation log template
 
@@ -194,7 +205,10 @@ Copy this into a local validation note or a GitHub issue. Do not paste secrets o
 - GitHub Actions run URL:
 - Started/finished (UTC):
 - OpenAlex key present (yes/no, not the value):
-- Overall status:
+- Overall Actions result:
+- Execution status:
+- Coverage status and legacy status:
+- Internal execution errors:
 
 | Collector/query | Endpoint result | Candidates | Main | Review | Truncated/error | Inspected by | Date |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |

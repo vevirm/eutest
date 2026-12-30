@@ -92,8 +92,11 @@ class PipelineTests(unittest.TestCase):
                         self.assertEqual(source_field["sha256"], sha256_text(source_field["text"]))
 
             latest = (output_dir / "latest.md").read_text(encoding="utf-8")
-            self.assertIn("COMPLETE (collectors finished)", latest)
-            self.assertIn("not a guarantee of comprehensive coverage", latest)
+            self.assertIn("Execution: COMPLETE. Coverage: COMPLETE", latest)
+            self.assertIn("not a guarantee of comprehensive EU coverage", latest)
+            self.assertEqual(first["execution_status"], "complete")
+            self.assertEqual(first["coverage_status"], "complete")
+            self.assertEqual(first["execution_errors"], [])
             self.assertIn("exact normalized source substrings only", latest)
             self.assertIn("OpenAlex cached GROBID XML", latest)
             self.assertIn("excluded from verbatim evidence", latest)
@@ -127,11 +130,15 @@ class PipelineTests(unittest.TestCase):
             empty_fixtures.mkdir()
             summary = run_demo(root / "data", root / "output", fixture_dir=empty_fixtures)
             self.assertEqual(summary["status"], "incomplete")
+            self.assertEqual(summary["execution_status"], "complete")
+            self.assertEqual(summary["coverage_status"], "incomplete")
+            self.assertEqual(summary["execution_errors"], [])
             self.assertEqual(summary["totals"]["new_findings"], 0)
             self.assertTrue(any(status["status"] == "error" for status in summary["statuses"]))
             latest = (root / "output" / "latest.md").read_text(encoding="utf-8")
-            self.assertIn("INCOMPLETE RUN", latest)
-            self.assertIn("partial, not as evidence that no relevant items existed", latest)
+            self.assertIn("Execution: COMPLETE. Coverage: INCOMPLETE", latest)
+            self.assertIn("Actions can be green", latest)
+            self.assertIn("NOT SCANNED", latest)
 
     def test_truncated_openalex_fixture_makes_run_incomplete(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -146,7 +153,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(summary["status"], "incomplete")
             status = next(item for item in summary["statuses"] if item["id"] == "openalex:research_foresight")
             self.assertEqual(status["status"], "incomplete")
-            self.assertIn("INCOMPLETE RUN", (root / "output" / "latest.md").read_text(encoding="utf-8"))
+            self.assertIn("Coverage: INCOMPLETE", (root / "output" / "latest.md").read_text(encoding="utf-8"))
 
     def test_live_fetch_errors_are_redacted_and_committed_to_status_output(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -166,6 +173,26 @@ class PipelineTests(unittest.TestCase):
             combined = (root / "output" / "latest.md").read_text(encoding="utf-8") + (root / "data" / "source-status.jsonl").read_text(encoding="utf-8")
             self.assertNotIn(secret, combined)
             self.assertIn("[REDACTED]", combined)
+
+    def test_unexpected_collector_error_is_an_execution_error(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            with patch("eu_monitor.pipeline.fetch_bytes", side_effect=RuntimeError("collector bug")), patch(
+                "eu_monitor.openalex.fetch_bytes", side_effect=SourceFetchError("offline failure")
+            ):
+                summary = run_pipeline(
+                    config_dir=DEMO_CONFIG,
+                    data_dir=root / "data",
+                    output_dir=root / "output",
+                    now=NOW,
+                )
+            self.assertEqual(summary["status"], "incomplete")
+            self.assertEqual(summary["execution_status"], "error")
+            self.assertEqual(summary["coverage_status"], "incomplete")
+            self.assertTrue(any(error["phase"] == "feed" for error in summary["execution_errors"]))
+            latest = (root / "output" / "latest.md").read_text(encoding="utf-8")
+            self.assertIn("EXECUTION ERROR", latest)
+            self.assertIn("Actions job must remain red", latest)
 
     def test_oversized_source_field_is_review_not_main(self):
         long_summary = "x" * 50_001

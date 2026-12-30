@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
 
+from eu_monitor.execution import MonitorConfigurationError
 from eu_monitor.http import FetchResult, SourceFetchError
 from eu_monitor.openalex import (
     OpenAlexClient,
@@ -223,7 +224,7 @@ class DateSliceTests(unittest.TestCase):
     def test_reversed_date_bounds_are_rejected_before_fetching(self):
         client = OpenAlexClient(self.settings, "test-key")
         with patch("eu_monitor.openalex.fetch_bytes") as fetch:
-            with self.assertRaisesRegex(SourceFetchError, "end date is before"):
+            with self.assertRaisesRegex(MonitorConfigurationError, "end date is before"):
                 client.fetch_query(self.query, "2026-01-10", "2026-01-01")
         fetch.assert_not_called()
 
