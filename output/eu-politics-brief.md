@@ -1,6 +1,6 @@
 # EU politics reading brief
 
-Generated: 2026-12-30T19:37:31Z | Latest run: `20261230T193705Z`
+Generated: 2026-12-30T19:39:38Z | Latest run: `20261230T193913Z`
 
 > **Latest reported status: COMPLETE.** This means attempted collectors finished without a reported failure or truncation; it is not a guarantee of comprehensive coverage.
 
@@ -16,8 +16,8 @@ The append-only feed-item inventory keeps unmatched feed items and crawler-era r
 
 ## Latest run at a glance
 
-- **Run ID:** `20261230T193705Z`; **status:** `complete`.
-- **Started:** 2026-12-30T19:37:05Z; **completed:** 2026-12-30T19:37:05Z.
+- **Run ID:** `20261230T193913Z`; **status:** `complete`.
+- **Started:** 2026-12-30T19:39:13Z; **completed:** 2026-12-30T19:39:13Z.
 - **New main records:** 0; **new review records:** 0.
 - **All stored main records:** 860; **all stored review records:** 6840.
 - **Feed-item inventory:** 639 versions and 639 distinct URLs; **new versions this run:** 0.
@@ -27,11 +27,25 @@ The append-only feed-item inventory keeps unmatched feed items and crawler-era r
 
 Every run found in append-only status history is included. Successful collector outcomes are summarized; every non-ok status is repeated with its detail.
 
+### Run `20261230T193913Z`: complete
+
+New main: 0 | New review: 0 | Started: 2026-12-30T19:39:13Z | Completed: 2026-12-30T19:39:13Z
+
+Collector outcomes: disabled=5, ok=156
+
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
+
+- **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
+- **DISABLED, coverage gap:** `eurostat_statistics_update` [disabled]. Catalogue RSS opened successfully, but it covers dataset updates rather than general policy news; disabled by default
+- **DISABLED, coverage gap:** `cordis` [disabled]. CORDIS documents RSS/XML/CSV/JSON/SPARQL services; exact current feed URL is not verified, so disabled
+
 ### Run `20261230T193705Z`: complete
 
 New main: 0 | New review: 0 | Started: 2026-12-30T19:37:05Z | Completed: 2026-12-30T19:37:05Z
 
-Collector outcomes: disabled=5, ok=149
+Collector outcomes: disabled=5, ok=166
 
 New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
 

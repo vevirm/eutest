@@ -717,9 +717,9 @@
     ]
   },
   "rotation": {
-    "last_run_id": "20261230T193705Z",
-    "source_cursor": "council_press",
-    "topic_cursor": "Public health"
+    "last_run_id": "20261230T193913Z",
+    "source_cursor": "ecb_press",
+    "topic_cursor": "Farming food and fisheries"
   },
   "runs": [
     {
