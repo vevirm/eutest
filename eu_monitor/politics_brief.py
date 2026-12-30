@@ -90,7 +90,7 @@ def _reading_lines(record: dict[str, Any]) -> tuple[list[str], dict[str, int]]:
     so that useful source-provided abstract text is not hidden by quarantine.
     """
     lines: list[str] = []
-    counts = {"quotes": 0, "page_quotes": 0, "abstract_fields": 0, "summary_fields": 0, "complete_abstract_fields": 0}
+    counts = {"quotes": 0, "page_quotes": 0, "pdf_quotes": 0, "abstract_fields": 0, "summary_fields": 0, "complete_abstract_fields": 0}
     evidence = record.get("evidence") or {}
     quotes = evidence.get("quotes") or []
     abstract_field = _field_text(record, "abstract")
@@ -113,6 +113,8 @@ def _reading_lines(record: dict[str, Any]) -> tuple[list[str], dict[str, int]]:
             counts["quotes"] += 1
             if scope == "official_page_text":
                 counts["page_quotes"] += 1
+            elif scope == "official_pdf_text":
+                counts["pdf_quotes"] += 1
     else:
         lines.append("- **No exact reading excerpt is stored in this record.** Inspect the complete evidence file before relying on it.")
         lines.append("")
@@ -161,8 +163,13 @@ def _record_lines(record: dict[str, Any]) -> tuple[list[str], dict[str, int]]:
         quote.get("evidence_scope")
         for quote in (record.get("evidence") or {}).get("quotes") or []
     }
-    if record.get("record_type") == "page_candidate_review" or "official_page_text" in quote_scopes:
-        lines.append("- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.")
+    page_evidence = (record.get("evidence") or {}).get("page") or {}
+    pdf_evidence = "official_pdf_text" in quote_scopes or page_evidence.get("evidence_scope") == "official_pdf_text"
+    if record.get("record_type") == "page_candidate_review" or quote_scopes.intersection({"official_page_text", "official_pdf_text"}):
+        if pdf_evidence:
+            lines.append("- **Access/evidence boundary:** Official PDF text was extracted with pypdf and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-PDF copy. Exact excerpts, normalized-text and source-binary hashes, page counts, and parser metadata are stored. No OCR or encryption bypass was used; scanned/image-only and unreadable PDFs remain NOT SCANNED.")
+        else:
+            lines.append("- **Access/evidence boundary:** Official HTML/XHTML page text was retrieved and automatically normalized. This exact-phrase match is held for review, with cross-sentence matches labeled, and is not an independently verified claim or a complete-page copy. Exact excerpts and the normalized-text hash are stored; navigation may remain when no main/article container is detectable.")
     elif (record.get("source") or {}).get("metadata_provider") == "OpenAlex":
         lines.append("- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.")
     elif (record.get("evidence") or {}).get("source_fields"):
@@ -238,9 +245,9 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         "",
         "This is a **cumulative, extractive reading aid** for a general reader. It keeps all stored main findings and review records, including earlier runs and NOT SCANNED gaps. It does not call an LLM and does not invent facts, context, numbers, or relevance.",
         "",
-        "The **In plain language** label explains how to read an entry. The blockquotes are exact normalized source or metadata excerpts, not model-written summaries. OpenAlex abstracts are labeled as abstract metadata, never publisher full text. Official feed summaries are not full article text. Official-page entries are exact extracts from automatically normalized page text, not complete-page copies.",
+        "The **In plain language** label explains how to read an entry. The blockquotes are exact normalized source or metadata excerpts, not model-written summaries. OpenAlex abstracts are labeled as abstract metadata, never publisher full text. Official feed summaries are not full article text. Official HTML/XHTML and PDF entries are exact extracts from automatically normalized text, not complete-page or complete-PDF copies.",
         "",
-        "Review entries remain visible with their reasons. An abstract-only, cross-field, cross-sentence, or official-page body-only match is not silently promoted. Complete normalized feed fields, exact page excerpts, hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files. Complete page text is not copied into JSONL.",
+        "Review entries remain visible with their reasons. An abstract-only, cross-field, cross-sentence, or official-page body-only match is not silently promoted. Complete normalized feed fields, exact HTML/PDF excerpts, normalized-text and source-binary hashes, access metadata, and numeric context remain in the linked JSONL and Markdown evidence files. Complete page/PDF text and binary content are not copied into JSONL. PDF extraction uses pypdf without OCR or encryption bypass.",
         "",
         "The append-only feed-item inventory keeps unmatched feed items and crawler-era records. Only current feed URLs and direct feed-history URLs are reused for rotating page scans; legacy linked-only records are retained but excluded. Inventory inclusion means only that an item was observed, not that it matched a query or was independently verified.",
         "",
@@ -265,8 +272,10 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
     ])
     deep = latest.get("deep_scan") or rotation.get("deep_scan") or {}
     if deep:
+        parsers = ", ".join(str(value) for value in deep.get("pdf_parser_versions") or []) or "none"
         lines.extend([
-            f"- **Official-page deep scan:** {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, NOT SCANNED {_md(deep.get('deferred_pages'), '0')}.",
+            f"- **Official-page deep scan:** {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, deferred (NOT SCANNED) {_md(deep.get('deferred_pages'), '0')}.",
+            f"- **PDF support:** {_md(deep.get('pdf_enabled'), 'not recorded')}; **documents read:** {_md(deep.get('pdf_documents_read'), '0')}; **failed:** {_md(deep.get('pdf_documents_failed'), '0')}; **partial:** {_md(deep.get('pdf_documents_partial'), '0')}; **PDF pages read:** {_md(deep.get('pdf_pages_read'), '0')}; **PDF bytes read:** {_md(deep.get('pdf_bytes_read'), '0')}; **decompressed content-stream bytes:** {_md(deep.get('pdf_content_stream_bytes'), '0')}; **parsers:** {_md(parsers)}.",
             f"- **Deep-scan tasks:** {_md(deep.get('current_feed_tasks'), '0')} current-feed and {_md(deep.get('history_tasks'), '0')} direct feed-history; **history URLs omitted at cap:** {_md(deep.get('history_urls_omitted'), '0')}; **body-only candidates:** {_md(deep.get('body_only_candidates'), '0')}; **new review records:** {_md(deep.get('new_review_records'), '0')}.",
             f"- **Page scope:** {_md(deep.get('page_scope'), 'not recorded')}. **Legacy discovered URLs excluded:** {_md(deep.get('legacy_discovered_urls_excluded'), '0')}; **legacy backlog entries excluded:** {_md(deep.get('legacy_backlog_entries_excluded'), '0')}; **per-host wait:** {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds. No links are followed.",
             "",
@@ -297,7 +306,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         deep = summary.get("deep_scan") or (summary.get("rotation") or {}).get("deep_scan") or {}
         if deep:
             lines.extend([
-                f"Official-page scan: {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, deferred {_md(deep.get('deferred_pages'), '0')}; history-cap omissions {_md(deep.get('history_urls_omitted'), '0')}; scope {_md(deep.get('page_scope'), 'not recorded')}; legacy discovered URLs excluded {_md(deep.get('legacy_discovered_urls_excluded'), '0')}; rate-limit wait {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds.",
+                f"Official-page scan: {_md(deep.get('status'))}; attempted {_md(deep.get('attempted_pages'), '0')}, read {_md(deep.get('successful_pages'), '0')}, skipped {_md(deep.get('skipped_pages'), '0')}, failed {_md(deep.get('failed_pages'), '0')}, deferred {_md(deep.get('deferred_pages'), '0')}; history-cap omissions {_md(deep.get('history_urls_omitted'), '0')}; scope {_md(deep.get('page_scope'), 'not recorded')}; legacy discovered URLs excluded {_md(deep.get('legacy_discovered_urls_excluded'), '0')}; rate-limit wait {_md(deep.get('rate_limit_wait_seconds'), '0')} seconds; PDF support {_md(deep.get('pdf_enabled'), 'not recorded')}; PDF documents read/failed/partial {_md(deep.get('pdf_documents_read'), '0')}/{_md(deep.get('pdf_documents_failed'), '0')}/{_md(deep.get('pdf_documents_partial'), '0')}; PDF pages read {_md(deep.get('pdf_pages_read'), '0')}.",
                 "",
             ])
         gaps = [item for item in run_statuses if _is_gap(item)]
@@ -308,7 +317,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         if gaps:
             lines.append("")
 
-    aggregate = {"quotes": 0, "page_quotes": 0, "abstract_fields": 0, "summary_fields": 0, "complete_abstract_fields": 0}
+    aggregate = {"quotes": 0, "page_quotes": 0, "pdf_quotes": 0, "abstract_fields": 0, "summary_fields": 0, "complete_abstract_fields": 0}
     for heading, records_by_run, records, empty_message in (
         ("Main findings: every stored record", findings_by_run, findings, "No main finding records are stored."),
         ("Review queue: every stored record", reviews_by_run, reviews, "No review records are stored."),
@@ -335,7 +344,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         "",
         "- [Latest run digest](latest.md) · [full main stockpile](stockpile.md) · [full review view](review.md) · [cumulative easy-read DOCX](eu-source-monitor-easy-read.docx).",
         "- [Active main JSONL](../data/findings.jsonl) · [active review JSONL](../data/review.jsonl) · [feed-item inventory](../data/feed-items.jsonl) · [collector status history](../data/source-status.jsonl) · [earlier compressed history](../data/history/).",
-        "- No paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used. Inaccessible material remains NOT SCANNED or review material, not guessed content.",
+        "- No paywall, login, CAPTCHA, rate-limit, bot-control, or PDF-encryption bypass is used. PDF OCR is not configured. Inaccessible or unreadable material remains NOT SCANNED or review material, not guessed content.",
         "",
     ])
     latest_deep = latest.get("deep_scan") or (latest.get("rotation") or {}).get("deep_scan") or {}
@@ -360,11 +369,29 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
             "feed_item_versions": len(feed_items),
             "feed_item_unique_urls": len(feed_item_urls),
             "page_review_records": sum(record.get("record_type") == "page_candidate_review" for record in reviews),
+            "pdf_review_records": sum(
+                record.get("record_type") == "page_candidate_review"
+                and (
+                    (record.get("evidence", {}).get("page", {}).get("evidence_scope") == "official_pdf_text")
+                    or any(
+                        quote.get("evidence_scope") == "official_pdf_text"
+                        for quote in record.get("evidence", {}).get("quotes", [])
+                    )
+                )
+                for record in reviews
+            ),
             "page_scan_status_records": sum(item.get("phase") == "deep_scan" and str(item.get("id", "")).startswith("page:") for item in statuses),
+            "pdf_scan_status_records": sum(
+                item.get("phase") == "deep_scan"
+                and item.get("status") == "ok"
+                and str(item.get("content_type", "")).split(";", 1)[0].strip().lower() == "application/pdf"
+                for item in statuses
+            ),
             "skipped_page_status_records": sum(item.get("phase") == "deep_scan" and item.get("status") == "skipped" for item in statuses),
             "discovered_page_status_records": sum(item.get("phase") == "deep_scan" and item.get("origin") == "discovered_official_link" for item in statuses),
             "exact_reading_quotes": aggregate["quotes"],
             "official_page_reading_quotes": aggregate["page_quotes"],
+            "official_pdf_reading_quotes": aggregate["pdf_quotes"],
             "records_with_abstract_metadata": aggregate["abstract_fields"],
             "records_with_feed_summary_metadata": aggregate["summary_fields"],
             "complete_abstract_fields_rendered": aggregate["complete_abstract_fields"],
@@ -373,7 +400,9 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
             key: latest_deep.get(key)
             for key in (
                 "status", "page_scope", "recursive_discovery", "tasks_total", "attempted_pages", "successful_pages",
-                "skipped_pages", "failed_pages", "deferred_pages", "history_urls_omitted",
+                "skipped_pages", "failed_pages", "deferred_pages", "pdf_enabled", "pdf_documents_read",
+                "pdf_documents_failed", "pdf_documents_partial", "pdf_pages_read", "pdf_bytes_read",
+                "pdf_content_stream_bytes", "pdf_parser_versions", "history_urls_omitted",
                 "legacy_discovered_urls_excluded", "legacy_backlog_entries_excluded",
                 "rate_limit_wait_seconds", "elapsed_seconds", "budget_exhausted",
             )

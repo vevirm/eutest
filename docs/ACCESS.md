@@ -2,7 +2,7 @@
 
 The monitor distinguishes **discovery metadata**, **advertised access routes**, and **recorded downloads**. A URL in metadata is not evidence that a publication was read.
 
-No component bypasses a paywall, CAPTCHA, login, rate limit, IP block, JavaScript challenge, or other access control. If an automated route is blocked, use a normal browser, an institutional subscription, an author/repository copy, or the publisher's support channel. Do not add proxying or control evasion to this repository.
+No component bypasses a paywall, CAPTCHA, login, rate limit, IP block, JavaScript challenge, PDF encryption, or other access control. PDF OCR is not configured. If an automated route is blocked, use a normal browser, an institutional subscription, an author/repository copy, or the publisher's support channel. Do not add proxying, control evasion, password bypass, or OCR to this repository.
 
 ## 1. OpenAlex metadata
 
@@ -41,7 +41,7 @@ The download command is intentionally narrow:
 - It refuses to overwrite an existing file.
 - The script writes a JSON result containing the SHA-256, byte count, source URL, content type, and license metadata.
 
-It does **not** automatically download an arbitrary publisher or repository `pdf_url`, parse the PDF, or insert its text into the digest. A successful download proves that bytes were retrieved and hashed, not that their claims were independently verified or that reuse is authorized.
+It does **not** automatically download an arbitrary publisher or repository `pdf_url`, parse the PDF, or insert its text into the digest. The separate main-pipeline PDF scanner reads only explicit `application/pdf` responses supplied directly by configured current feeds or direct feed history; it does not consume OpenAlex advertised PDF routes or discover PDFs from HTML links. A successful standalone download proves that bytes were retrieved and hashed, not that their claims were independently verified or that reuse is authorized.
 
 GROBID XML may be advertised as machine-readable cached content, but it is excluded from verbatim evidence. A separate reviewed parser and provenance design would be needed before using it.
 
@@ -55,7 +55,7 @@ Use these routes manually or through their documented public interfaces:
 4. **Author or institution:** request a lawful copy when metadata is incomplete or automated access is unavailable.
 5. **DOI resolution:** a DOI can identify and locate a work, but it does not guarantee open access. DOI and Zenodo downloads are not implemented or live-verified in this repository.
 
-The main pipeline quotes configured feed fields, OpenAlex metadata, and exact excerpts from bounded official-page scans. Page requests are limited to allowlisted HTTPS HTML/XHTML URLs supplied by current feeds or direct feed history. Responses are capped at 8,000,000 bytes. The scanner does not extract or follow article links, execute JavaScript, extract PDF text, crawl off host, or bypass a challenge. Page matches remain in review, and complete page text is not copied into JSONL. It is not a general web crawler or full-text publication reader.
+The main pipeline quotes configured feed fields, OpenAlex metadata, and exact excerpts from bounded official-document scans. Document requests are limited to allowlisted HTTPS URLs supplied directly by current feeds or direct feed history. Explicit HTML/XHTML responses are capped at 8,000,000 bytes. Explicit `application/pdf` responses are parsed with pinned `pypdf==7.4.2`, with separate source-byte, page, decompressed-content-stream, normalized-text, and deadline limits. The scanner does not extract or follow article links, execute JavaScript, crawl off host, perform OCR, or bypass a challenge or PDF encryption. A PDF linked only from an HTML article is therefore outside scope. Document matches remain in review; complete page/PDF text and binaries are not copied into JSONL. This is not a general web crawler or comprehensive full-text publication reader.
 
 ## 4. Cellar REST resources
 
@@ -115,7 +115,7 @@ Raw responses and query hashes are saved. JSON syntax validation is not independ
 
 `config/settings.json` sets `cellar.enabled` to `false`. The standalone scripts require `--enable-live` even after local experimentation.
 
-Setting `cellar.enabled=true` does **not** silently add Cellar findings to the digest. Because no reviewed Cellar-to-evidence mapper is configured, the main pipeline reports an error and an incomplete run. This fail-closed behavior is intentional. A future integration must define exact field provenance, dates, deduplication, phrase matching, quote verification, pagination, and failure handling before enablement.
+Setting `cellar.enabled=true` does **not** silently add Cellar findings to the digest. Because no reviewed Cellar-to-evidence mapper is configured, the main pipeline records a configuration execution error, preserves partial output, and returns a red result. This fail-closed behavior is intentional. A future integration must define exact field provenance, dates, deduplication, phrase matching, quote verification, pagination, and failure handling before enablement.
 
 ## 8. Download retention and secrets
 

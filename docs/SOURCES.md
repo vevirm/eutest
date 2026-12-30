@@ -13,14 +13,14 @@ A high provenance rating does not compensate for an unverified endpoint, an exac
 
 ## Configured feed candidates
 
-The machine-readable register is [`config/sources.json`](../config/sources.json). Only `rss` and `atom` sources can currently be enabled as feed collectors in the main pipeline. Their allowlisted official item URLs also supply the separate bounded HTML/XHTML page phase. Feed endpoint validation and official-page validation are separate checks; a working feed does not prove that its item pages were read.
+The machine-readable register is [`config/sources.json`](../config/sources.json). Only `rss` and `atom` sources can currently be enabled as feed collectors in the main pipeline. Their allowlisted official item URLs also supply the separate bounded HTML/XHTML and direct-feed PDF document phase. Feed endpoint validation and official-document validation are separate checks; a working feed does not prove that its item pages or PDFs were read. PDFs linked only from HTML articles are not discovered.
 
 | ID | Publisher | Provenance | Default | Development inspection and remaining validation |
 | --- | --- | --- | --- | --- |
 | `commission_presscorner` | European Commission | 5/5 | Enabled | Official PressCorner API RSS endpoint identified; direct feed reading was unreadable in the build environment. Validate response, XML, dates, and item links live. |
 | `parliament_press` | European Parliament | 5/5 | Enabled | Official RSS documentation inspected; automated reading hit JavaScript verification. Do not bypass it; validate from GitHub Actions or leave disabled. |
 | `council_press` | Council of the European Union | 5/5 | Enabled | Official RSS endpoint and a full official item page inspected. The live feed itself still requires validation. |
-| `ecb_press` | European Central Bank | 5/5 | Enabled | Official RSS documentation and a full monetary-policy page inspected; direct feed reading was unreadable in the build environment. |
+| `ecb_press` | European Central Bank | 5/5 | Enabled | Official RSS documentation and a full monetary-policy page inspected; direct feed reading was unreadable in the build environment. The GREEN baseline skipped two direct-feed ECB PDFs. This PDF update supports explicit `application/pdf` responses, but real-parser and live ECB extraction remain Actions-pending. |
 | `europol_news` | Europol | 5/5 | Enabled | Official endpoint candidate; direct feed reading was unreadable. Confirm that the response is the intended news feed. |
 | `erc_news` | European Research Council | 5/5 | Enabled, validation pending | Official ERC RSS endpoint identified; the build reader could not parse the XML. Validate the response, dates, and item links in GitHub Actions. |
 | `eea_press` | European Environment Agency | 5/5 | Enabled, validation pending | Official EEA RSS index and XML endpoint identified; the build reader could not parse the XML. Live validation is required. |
@@ -31,6 +31,11 @@ The machine-readable register is [`config/sources.json`](../config/sources.json)
 | `eurostat_euro_indicators` | Eurostat | 5/5 | **Disabled** | Listing and full item pages inspected, but the exact Euro-indicators RSS endpoint is unverified. The configured `html_index` kind is not supported by the enabled-source validator; do not merely flip `enabled`. |
 | `eurostat_statistics_update` | Eurostat | 5/5 | **Disabled** | Catalogue RSS opened, but it covers dataset updates rather than general policy news. It is intentionally off by default. |
 | `cordis` | CORDIS | 5/5 | **Disabled** | CORDIS documents RSS/XML/CSV/JSON/SPARQL services; the exact current feed URL is unverified and `rss_unverified` is not an enabled kind. |
+
+Direct-feed PDF validation targets from the GREEN baseline (their presence here is not live verification of this update):
+
+- [ECB speech, 21 December 2026](https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf)
+- [ECB speech, 4 December 2026](https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf)
 
 Exact configured endpoint links (their presence here is not live verification):
 
@@ -73,7 +78,7 @@ Official documentation inspected:
 - [Cellar knowledge graph and SPARQL](https://op.europa.eu/en/web/cellar/cellar-data/metadata/knowledge-graph)
 - [Cellar metadata notices](https://op.europa.eu/en/web/cellar/cellar-data/metadata/metadata-notices)
 
-The standalone adapter constructs documented REST resource, notification Atom, and read-only SPARQL requests. It preserves raw bytes and SHA-256 sidecars. It is not yet a reviewed Cellar-to-evidence mapper. Enabling `settings.cellar.enabled` without that mapper intentionally makes the main run incomplete.
+The standalone adapter constructs documented REST resource, notification Atom, and read-only SPARQL requests. It preserves raw bytes and SHA-256 sidecars. It is not yet a reviewed Cellar-to-evidence mapper. Enabling `settings.cellar.enabled` without that mapper intentionally records a configuration execution error and keeps the main run red after preserving partial output.
 
 Documentation examples may show HTTP URLs. This adapter deliberately constructs **HTTPS only** and never downgrades a request. Live HTTPS behavior, redirects, media types, notification pagination, and SPARQL results still require validation.
 

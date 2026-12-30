@@ -4,9 +4,11 @@ The offline tests establish code behavior against fixtures. They do **not** esta
 
 ## 1. Local preflight
 
-Use Python 3.12 or newer:
+Use Python 3.12 or newer. Install the pinned PDF parser before running the complete suite:
 
 ```bash
+python -m pip install --disable-pip-version-check -r requirements.txt
+python -c "from importlib.metadata import version; assert version('pypdf') == '7.4.2'"
 python -m compileall -q eu_monitor scripts tests
 python -m eu_monitor --validate-only
 python -m unittest discover -s tests -v
@@ -71,13 +73,14 @@ For a live run, compare both manifests' counts with the JSONL line counts, open 
 4. Add `OPENALEX_API_KEY` under **Settings → Secrets and variables → Actions**. This is an OpenAlex credential, not a Mistral or other AI-service credential.
 5. Allow the workflow to commit `data/` and `output/`, subject to your repository's branch-protection rules.
 6. Open **Actions → EU source monitor → Run workflow**.
-7. Read the run log, `output/latest.md`, `output/review.md`, `output/index.json`, `output/eu-source-monitor-easy-read.docx`, `output/eu-source-monitor-easy-read.json`, `output/eu-politics-brief.md`, and `output/eu-politics-brief.json` on the default branch.
+7. Read the run log, `output/latest.md`, `output/review.md`, `output/index.json`, `output/eu-source-monitor-easy-read.docx`, `output/eu-source-monitor-easy-read.json`, `output/eu-politics-brief.md`, and `output/eu-politics-brief.json` on the default branch. Confirm that the pinned parser installed and all 147 tests ran without the three local dependency skips.
+8. Open the two direct-feed ECB PDF URLs listed in [`SOURCES.md`](SOURCES.md) and find their per-URL statuses. Inspect `pdf_documents_read`, `pdf_documents_failed`, `pdf_documents_partial`, `pdf_pages_read`, `pdf_bytes_read`, `pdf_content_stream_bytes`, and `pdf_parser_versions`. A readable PDF must show `Official PDF scanned`, `official_pdf_text`, `pypdf_page_text`, page counts, and normalized-text/source-binary hashes. A blocked, encrypted, malformed, oversized, thin, or image-only PDF must remain an explicit **NOT SCANNED** gap, not a silent skip or successful read.
 
 Schedules are 00:20, 06:20, 12:20, and 18:20 UTC. GitHub can delay scheduled workflows. Manual dispatch is the correct first validation method.
 
-The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. After base collection, the official-page phase can attempt up to 2,000 current-feed and direct feed-history pages, round-robined across sources. It does not follow links. Page and history ceilings are work limits, not coverage guarantees. `deferred` and `skipped` content means **NOT SCANNED**. Budget exhaustion, page/history-cap omissions, failed pages, and evidence-limited matches keep `coverage_status` and legacy `status` incomplete; by themselves they do not force a red job when execution completed. The history ceiling selects newest eligible direct feed URLs first; older omissions are **NOT SCANNED**, so this is not a complete historical backfill. The monitor does not sleep or repeat fetches merely to fill 20 minutes; honest early completion is allowed.
+The Actions job has a **25-minute hard timeout**. Collection has a **20-minute internal budget**, leaving about 5 minutes for preflight, output, state, and commit. There is no fixed source/topic batch cap: fast runs attempt everything in rotating order, while slow runs save partial output and resume from persistent ID cursors. After base collection, the official-document phase can attempt up to 2,000 current-feed and direct feed-history URLs, round-robined across sources. It reads explicit HTML/XHTML and `application/pdf` responses but does not follow links, so linked-only documents remain outside scope. HTML responses are capped at 8,000,000 bytes. PDFs use pinned `pypdf==7.4.2` and separate limits of 50,000,000 source bytes, 500 pages, 100,000,000 decompressed content-stream bytes, and 500,000 normalized-text characters. These are defensive work ceilings, not coverage guarantees or a guarantee against every parser resource-exhaustion case. `deferred` and `skipped` content means **NOT SCANNED**. Encrypted, malformed, oversized, thin, unreadable, and scanned/image-only PDFs are explicit failed gaps; no OCR or encryption bypass is attempted. Budget exhaustion, page/history-cap omissions, failed or skipped documents, and evidence-limited matches keep `coverage_status` and legacy `status` incomplete; by themselves they do not force a red job when execution completed. Missing or wrong-version pypdf is a configuration execution error and remains red. The history ceiling selects newest eligible direct feed URLs first; older omissions are **NOT SCANNED**, so this is not a complete historical backfill. The monitor does not sleep or repeat fetches merely to fill 20 minutes; honest early completion is allowed.
 
-The workflow runs compilation, config validation, and all **127 tests** before the monitor. It then rebuilds the cumulative easy-read DOCX and the separate cumulative politics brief after every monitor attempt. It commits full or partial `data/` and `output/` before returning an execution, DOCX-generation, brief-generation, commit, or push failure, but refuses the commit if rotation recovery is incomplete or any data file exceeds 45 MiB. `execution_status: complete` with `coverage_status: incomplete` returns success from the monitor CLI, so Actions can be green while the report remains explicitly partial. Unexpected internal, configuration, storage, or output errors set `execution_status: error` or raise an unhandled exception and remain red. A committed partial output is not complete coverage. The monitor and both reading-aid builders make no LLM, Vibe, Mistral, or other AI-service calls.
+The workflow installs and verifies `pypdf==7.4.2`, then runs compilation, config validation, and all **147 tests** before the monitor. It then rebuilds the cumulative easy-read DOCX and the separate cumulative politics brief after every monitor attempt. It commits full or partial `data/` and `output/` before returning an execution, DOCX-generation, brief-generation, commit, or push failure, but refuses the commit if rotation recovery is incomplete or any data file exceeds 45 MiB. `execution_status: complete` with `coverage_status: incomplete` returns success from the monitor CLI, so Actions can be green while the report remains explicitly partial. Unexpected internal, configuration, storage, or output errors set `execution_status: error` or raise an unhandled exception and remain red. A committed partial output is not complete coverage. The monitor and both reading-aid builders make no LLM, Vibe, Mistral, or other AI-service calls.
 
 Previous expansion [run #7](https://github.com/vevirm/eutest/actions/runs/52768412008/job/163326647185) attempted all 34 feed queries, 10 OpenAlex queries, 26 topics, and 9 enabled sources. Collection took 206.681 seconds and the overall job took about 3m52s. It added 6 main and 9 review records. That run used the previous version and **did not test official-page scanning**, so it is not validation of this coverage package.
 
@@ -85,7 +88,9 @@ The first live page run, [Actions run 527929333283](https://github.com/vevirm/eu
 
 The simplified live run [Actions run 52813349405](https://github.com/vevirm/eutest/actions/runs/52813349405), run ID `20261230T182947Z`, passed all 120 tests and attempted all 9 enabled sources, 34 feed queries, 10 OpenAlex queries, and 26 topics. Its page phase attempted 112 current-feed tasks: 56 read, 54 failed, 2 skipped non-HTML, and 0 deferred. It wrote and committed output with zero new main and zero new review records, but the CLI exited 2 because legacy `status` was incomplete. That run diagnosed the exit-code bug; it did not validate the GREEN fix. See the [committed output](https://github.com/vevirm/eutest/tree/24d2886/output).
 
-The GREEN update must be run manually against the existing repository history. Confirm that the log distinguishes `execution=complete` from `coverage=incomplete` when access gaps remain, and that Actions is green only when tests, monitoring, DOCX, brief, commit, and push all succeed. Inspect all 26 topics, attempted/read/skipped/failed/deferred pages, inventory growth, legacy exclusions, history-cap omissions, evidence-limited matches, timing, and per-host waits. Confirm `execution_errors` is empty, `deep_scan_discovery` is `disabled`, and no discovered URL is fetched. The base configuration has 244 collector tasks before disabled/run statuses: 234 feed tasks and the same 10 OpenAlex tasks. The 20-minute collection budget is a maximum, not a target duration.
+The GREEN baseline completed successfully in [Actions run #11](https://github.com/vevirm/eutest/actions/runs/52817465391/job/163494452176), in about 3m17s. Its [commit-specific report](https://raw.githubusercontent.com/vevirm/eutest/515799a/output/latest.md) recorded `execution_status: complete`, `coverage_status: incomplete`, 56 of 112 current-feed pages read, 54 failed, two direct-feed ECB PDFs skipped, zero deferred pages, and no new findings or review records. That run validated the execution/coverage exit-code fix, not PDF extraction.
+
+The separate PDF update must be run manually against the existing repository history. Confirm that the pinned parser installs, all 147 tests run without the three local dependency skips, and the log still distinguishes `execution=complete` from `coverage=incomplete` when access gaps remain. Inspect all 26 topics, attempted/read/skipped/failed/deferred documents, both ECB PDF URLs, PDF counters and parser versions, inventory growth, legacy exclusions, history-cap omissions, evidence-limited matches, timing, and per-host waits. Confirm `execution_errors` is empty unless a real configuration/internal failure occurs, `deep_scan_discovery` is `disabled`, and no discovered URL is fetched. The base configuration has 244 collector tasks before disabled/run statuses: 234 feed tasks and the same 10 OpenAlex tasks. The 20-minute collection budget is a maximum, not a target duration.
 
 ### Offline results for the GREEN exit-code update
 
@@ -94,7 +99,17 @@ The GREEN update must be run manually against the existing repository history. C
 - The frozen demo produced 9 main and 31 review records, then zero new records on the identical second run. DOCX and brief rebuilds were byte-identical and contained every record ID and gap status.
 - Regression tests prove that finished execution with incomplete coverage returns exit code 0, while unexpected collector errors, missing runtime configuration, storage/output exceptions, and legacy error summaries still return exit code 2. Source HTTP 403 errors, deadlines, and decoding failures remain coverage errors rather than being hidden.
 
-These are offline fixture and synthetic results, not live network, production-fsync, or GitHub timing. Live effectiveness of this exact GREEN update is pending.
+These were offline fixture and synthetic results before the GREEN live run. The exact GREEN update subsequently passed live Actions run #11, linked above. That live result does not validate this separate PDF update.
+
+### Offline results for the PDF update
+
+- Preflight compiled successfully, validated 14 sources and 34 queries, and ran **147 tests: 144 passed and three real-pypdf tests skipped** because the pinned dependency is unavailable in the build environment.
+- Clean full-ZIP extraction and clean targeted application onto the GREEN baseline were byte-identical to the working tree. Each clean tree ran the same 147 tests with 144 passes and three dependency skips. Both ZIP builds were deterministic. The targeted update contains 23 files, including both hidden workflow copies and no live data or generated output except `output/README.md`.
+- The frozen demo produced 9 main and 31 review records, then zero new records on the identical second run. All 40 record IDs and both gap-status IDs remained in the DOCX and brief, and repeated DOCX/brief builds were byte-identical.
+- The real CLI regression still returned exit code 0 for finished execution with incomplete coverage while preserving `execution_status: complete`, `coverage_status: incomplete`, and visible **NOT SCANNED** output.
+- The `pypdf==7.4.2` release and constructor options were checked against [PyPI metadata](https://pypi.org/pypi/pypdf/7.4.2/json) and the [pinned parser source](https://raw.githubusercontent.com/py-pdf/pypdf/7.4.2/pypdf/_reader.py). This is not a substitute for running the parser. Real generated-PDF integration and live ECB extraction remain Actions-pending.
+
+These are offline fixture, synthetic, and package-integrity results, not live network, real-parser, production-fsync, or GitHub timing results. The companion validation JSON records the exact final hashes and checks.
 
 ### Offline results for the previous simplified direct-page update
 
@@ -123,17 +138,18 @@ These checks establish queue, deadline, accumulation, and rendering behavior aga
 For every enabled source, record:
 
 - HTTP success, final HTTPS URL, response media type, byte count, and timeout behavior.
-- Whether the response is the intended RSS/Atom feed, not an HTML challenge or unrelated XML.
+- Whether the feed response is the intended RSS/Atom feed, not an HTML challenge or unrelated XML.
 - Feed/item rejections, missing or future dates, disallowed redirect/item hosts, and parsing errors.
 - Number of candidates, main records, review records, and numeric reviews.
-- Whether the item text is title/summary metadata or an exact excerpt from a separately fetched official HTML/XHTML page. Feed summaries and page excerpts are not represented as complete article text.
-- For the page phase: current/direct-history task counts, attempted/read/skipped/failed/deferred pages, body-only candidates, new review records, inventory versions, legacy exclusions, history-cap omissions, evidence-limited matches, and per-host waits.
-- Whether round-robin ordering gave each enabled source real page work before the deadline or page ceiling.
-- False positives in review and obvious false negatives found by manually checking recent official pages and same-host links.
+- Whether the item text is title/summary metadata, OpenAlex metadata, an exact official HTML/XHTML excerpt, or an exact direct-feed PDF excerpt. None of these labels means independent verification or automatic main-digest eligibility for document evidence.
+- For the document phase: current/direct-history task counts, attempted/read/skipped/failed/deferred documents, body-only candidates, new review records, inventory versions, legacy exclusions, history-cap omissions, evidence-limited matches, and per-host waits.
+- For PDFs: `pdf_documents_read`, `pdf_documents_failed`, `pdf_documents_partial`, `pdf_pages_read`, `pdf_bytes_read`, `pdf_content_stream_bytes`, and `pdf_parser_versions`, plus each PDF URL's page count and normalized-text/source-binary hashes. `read` means extraction and the configured query scan finished; `partial` means the deadline interrupted processing. PDF-specific failure counters begin once the response is identified as `application/pdf`; earlier network/HTTP failures remain in general failed-document counts.
+- Whether round-robin ordering gave each enabled source real document work before the deadline or document ceiling.
+- False positives in review and obvious false negatives found by manually checking recent official feed-supplied documents. Linked-only pages and PDFs are outside scope and were not checked by the monitor.
 
-`ok` means the collector or page task finished without a reported error, truncation, skip, cap omission, or evidence-limited match. It does not prove comprehensive coverage. `disabled` is a coverage boundary, including disabled recursive discovery. `deferred` and `skipped` mean **NOT SCANNED** and must never be counted as successful checks. `error`, `incomplete`, and `truncated` keep coverage incomplete; budget exhaustion, direct-history-cap omissions, and evidence-limited matches also keep it incomplete even when some tasks finished successfully. These coverage gaps do not alone force Actions red when `execution_status` is complete. A complete simplified coverage result still does not claim linked-only coverage.
+`ok` means the collector or document task finished without a reported error, truncation, skip, cap omission, or evidence-limited match. It does not prove comprehensive coverage. `disabled` is a coverage boundary, including disabled recursive discovery. `deferred` and `skipped` mean **NOT SCANNED** and must never be counted as successful checks. `error`, `incomplete`, and `truncated` keep coverage incomplete; budget exhaustion, direct-history-cap omissions, and evidence-limited matches also keep it incomplete even when some tasks finished successfully. These coverage gaps do not alone force Actions red when `execution_status` is complete. Missing or wrong-version pypdf and unexpected internal errors remain red. A complete simplified coverage result still does not claim linked-only coverage.
 
-For a rotating run, inspect the **Rotation and time budget** and **Official-page deep scan** sections for attempted and deferred sources, topics, feed queries, OpenAlex queries, and pages, plus the next persistent cursors. A partial task is labeled `incomplete`, and its counts are partial. Open several `page_candidate_review` records and verify that each exact excerpt occurs on the marked official page and that the extraction/evidence label is accurate.
+For a rotating run, inspect the **Rotation and time budget** and **Official-page deep scan** sections for attempted and deferred sources, topics, feed queries, OpenAlex queries, and documents, plus the next persistent cursors and PDF counters. A partial task is labeled `incomplete`, and its counts are partial. Open several `page_candidate_review` records and verify that each exact excerpt occurs on the marked official HTML page or PDF. Check the extraction/evidence label, normalized-text hash, review reason, and, for PDFs, parser version, page count, and source-binary hash.
 
 Response-level metadata failures and rejected feed items keep coverage incomplete. Item-level ambiguity normally goes to review instead. Check both the banner and per-collector statuses; a nonzero finding count or green Actions job does not cancel a coverage gap.
 
@@ -150,12 +166,12 @@ On the first live coverage run:
 - Confirm that every new topic is attempted or explicitly marked **NOT SCANNED**. Run #7 did not complete a comprehensive precision or missed-item audit.
 - Measure actual base-collection and page-phase seconds and inspect rotation/deferred tasks against the 20-minute maximum.
 - Sample main records from every new subject area and open their marked official URLs.
-- Sample official-page review records from each source that produced them. Verify the exact excerpt, normalized-page hash, extraction scope, and review reason.
+- Sample official HTML/XHTML and PDF review records from each source that produced them. Verify the exact excerpt, normalized-text hash, extraction scope, and review reason. For PDFs also verify parser version, page count, and source-binary hash.
 - Confirm that unmatched current feed items enter `data/feed-items.jsonl`, legacy crawler-era records remain unchanged but excluded, and a repeated identical offline run adds no duplicate records or inventory versions.
-- Inspect the review queue for acronym collisions, generic phrase matches, non-European context, abstract-only/cross-field matches, cross-sentence page matches, and body-only page matches.
-- Inspect skipped pages, direct-history-cap omissions, evidence-limited matches, legacy exclusions, and deferred samples. Do not describe them as covered.
-- Manually check recent official feed items for obvious relevant items missed by the exact phrases. Linked-only pages are outside the simplified scope, so do not claim they were checked by the monitor.
-- Treat `tests/fixtures/politics_precision.json` and all page fixtures as synthetic regression material only, never as live evidence.
+- Inspect the review queue for acronym collisions, generic phrase matches, non-European context, abstract-only/cross-field matches, cross-sentence document matches, and body-only document matches.
+- Inspect skipped or failed documents, PDF partials, direct-history-cap omissions, evidence-limited matches, legacy exclusions, and deferred samples. Do not describe them as covered.
+- Manually check recent official feed items for obvious relevant items missed by the exact phrases. Linked-only HTML pages and PDFs are outside the simplified scope, so do not claim they were checked by the monitor.
+- Treat `tests/fixtures/politics_precision.json`, generated PDF fixtures, and all page fixtures as synthetic regression material only, never as live evidence.
 
 ## 4. OpenAlex checks
 
@@ -182,7 +198,7 @@ Pick several main records and independently open their marked source URLs. Confi
 - European context is explicit for OpenAlex main records.
 - Metadata-only links are not described as downloaded or read.
 
-Recompute quote and field hashes offline using the example in [`EVIDENCE.md`](EVIDENCE.md#stored-audit-material). Also run the test suite, which includes substring and hash verification.
+Recompute quote and field hashes offline using the example in [`EVIDENCE.md`](EVIDENCE.md#stored-audit-material). Also run the test suite, which includes substring and hash verification. For a PDF review record, use a lawful normal-browser or institutional copy, compare its source-binary SHA-256 with the record, and verify the exact excerpt against text extracted with the same pinned parser. Do not bypass encryption or other access controls to perform this audit.
 
 For numbers, follow each numeric review's `parent_record_id` to the parent evidence. Check the raw value, decimal separator, scale, unit, geography, reference/comparison periods, and sentence. Do not resolve multiple geographies, `respectively`, missing periods, or change direction by guessing. No derived indicator should appear unless separately reviewed and implemented; the current monitor calculates none.
 
@@ -209,6 +225,10 @@ Copy this into a local validation note or a GitHub issue. Do not paste secrets o
 - Execution status:
 - Coverage status and legacy status:
 - Internal execution errors:
+- PDF documents read/failed/partial:
+- PDF pages/bytes/content-stream bytes read:
+- PDF parser versions:
+- ECB PDF per-URL statuses inspected:
 
 | Collector/query | Endpoint result | Candidates | Main | Review | Truncated/error | Inspected by | Date |
 | --- | --- | ---: | ---: | ---: | --- | --- | --- |

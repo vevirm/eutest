@@ -33,7 +33,7 @@ def _status_banner(summary: dict[str, Any]) -> str:
     rotating = bool(rotation.get("enabled", False))
     if execution == "error":
         lines = [
-            "> **EXECUTION ERROR.** The monitor hit an unexpected internal, storage, or output failure. The Actions job must remain red; any preserved output is partial.",
+            "> **EXECUTION ERROR.** The monitor hit a configuration, internal, storage, or output failure. The Actions job must remain red; any preserved output is partial.",
             "",
         ]
     elif status == "complete":
@@ -104,14 +104,16 @@ def _rotation_lines(summary: dict[str, Any]) -> list[str]:
         def deep_value(key: str, default: str = "0") -> str:
             return _md(_text(deep.get(key), default))
 
+        parsers = ", ".join(str(value) for value in deep.get("pdf_parser_versions") or []) or "none"
         lines.extend([
             "### Official-page deep scan",
             "",
-            f"- **Status:** {deep_value('status')}; **tasks:** {deep_value('tasks_total')}; **attempted:** {deep_value('attempted_pages')}; **read:** {deep_value('successful_pages')}; **skipped:** {deep_value('skipped_pages')}; **failed:** {deep_value('failed_pages')}; **NOT SCANNED:** {deep_value('deferred_pages')}.",
+            f"- **Status:** {deep_value('status')}; **tasks:** {deep_value('tasks_total')}; **attempted:** {deep_value('attempted_pages')}; **read:** {deep_value('successful_pages')}; **skipped:** {deep_value('skipped_pages')}; **failed:** {deep_value('failed_pages')}; **deferred (NOT SCANNED):** {deep_value('deferred_pages')}.",
+            f"- **PDF support:** {deep_value('pdf_enabled', 'not recorded')}; **documents read:** {deep_value('pdf_documents_read')}; **failed:** {deep_value('pdf_documents_failed')}; **partial:** {deep_value('pdf_documents_partial')}; **PDF pages read:** {deep_value('pdf_pages_read')}; **PDF bytes read:** {deep_value('pdf_bytes_read')}; **decompressed content-stream bytes:** {deep_value('pdf_content_stream_bytes')}; **parsers:** {_md(parsers)}.",
             f"- **Current-feed tasks:** {deep_value('current_feed_tasks')}; **direct feed-history tasks:** {deep_value('history_tasks')}; **history URLs omitted at cap:** {deep_value('history_urls_omitted')}; **body-only candidates:** {deep_value('body_only_candidates')}; **new review records:** {deep_value('new_review_records')}.",
             f"- **Scope:** {deep_value('page_scope', 'not recorded')}. **Legacy discovered URLs excluded:** {deep_value('legacy_discovered_urls_excluded')}; **legacy backlog entries excluded:** {deep_value('legacy_backlog_entries_excluded')}; **per-host wait seconds:** {deep_value('rate_limit_wait_seconds')}.",
             f"- **Phase seconds:** {deep_value('elapsed_seconds', 'not recorded')}; **next page cursor:** `{_md(deep.get('next_cursor'))}`.",
-            "- No links are followed. Official-page body-only and cross-sentence matches remain in review with exact excerpts and normalized-text hashes. Complete page text is not copied into JSONL. Deferred, skipped, and history-capped in-scope work is NOT SCANNED. Crawler-era records remain in append-only history but are excluded from page tasks.",
+            "- No links are followed. Official HTML/XHTML and PDF body-only or cross-sentence matches remain in review with exact excerpts, normalized-text hashes, and source-binary hashes. Complete page/PDF text and binary content are not copied into JSONL. PDF extraction uses pypdf without OCR or encryption bypass; unreadable and scanned/image-only PDFs remain NOT SCANNED. Deferred, skipped, and history-capped in-scope work is NOT SCANNED. Crawler-era records remain in append-only history but are excluded from page tasks.",
             "",
         ])
     return lines
@@ -257,7 +259,7 @@ def render_latest(summary: dict[str, Any], new_findings: list[dict[str, Any]], n
         f"- **New feed-item inventory versions:** {totals.get('new_feed_item_versions', 0)}; **all inventory versions:** {totals.get('all_feed_item_versions', 0)}; **distinct source/item IDs:** {totals.get('all_feed_item_unique_source_items', 0)}.",
         "",
         _status_banner(summary),
-        "The main digest contains exact normalized source substrings only. It does not contain model-written summaries. Ambiguous matches and numbers are in [review.md](review.md); the full append-only reading view is [stockpile.md](stockpile.md). Complete normalized feed fields and their hashes are preserved in [data/findings.jsonl](../data/findings.jsonl) and earlier compressed chunks under `data/history/findings/`. Official-page scans store exact excerpts and hashes, not complete page text. Unmatched feed items and legacy crawler-era records are preserved in [data/feed-items.jsonl](../data/feed-items.jsonl); only direct feed-history URLs are reused as page tasks.",
+        "The main digest contains exact normalized source substrings only. It does not contain model-written summaries. Ambiguous matches and numbers are in [review.md](review.md); the full append-only reading view is [stockpile.md](stockpile.md). Complete normalized feed fields and their hashes are preserved in [data/findings.jsonl](../data/findings.jsonl) and earlier compressed chunks under `data/history/findings/`. Official HTML/XHTML and PDF scans store exact excerpts, normalized-text hashes, and source-binary hashes, not complete page/PDF text or binary content. Unmatched feed items and legacy crawler-era records are preserved in [data/feed-items.jsonl](../data/feed-items.jsonl); only direct feed-history URLs are reused as page tasks.",
         "",
         "## Collector status",
         "",
@@ -319,7 +321,15 @@ def render_review(summary: dict[str, Any], reviews: list[dict[str, Any]]) -> str
         else:
             lines.append(f"- **Type:** `{_md(record.get('record_type'))}`; **publisher:** {_md(source.get('publisher'))}; **source ID:** `{_md(source.get('id'))}`.")
         if record.get("record_type") == "page_candidate_review":
-            lines.append("- **Official-page evidence boundary:** Automatically normalized HTML/XHTML text; exact-phrase body-only or cross-sentence match held for review. No numeric facts were promoted. Exact excerpts and hashes are stored, not the complete page.")
+            quote_scopes = {
+                quote.get("evidence_scope")
+                for quote in record.get("evidence", {}).get("quotes", [])
+            }
+            page_evidence = record.get("evidence", {}).get("page", {})
+            if "official_pdf_text" in quote_scopes or page_evidence.get("evidence_scope") == "official_pdf_text":
+                lines.append("- **Official-PDF evidence boundary:** Text extracted with pypdf and automatically normalized; exact-phrase body-only or cross-sentence match held for review. No OCR, encryption bypass, or numeric-fact promotion was used. Exact excerpts, normalized-text and source-binary hashes, page counts, and parser metadata are stored, not the complete PDF.")
+            else:
+                lines.append("- **Official-page evidence boundary:** Automatically normalized HTML/XHTML text; exact-phrase body-only or cross-sentence match held for review. No numeric facts were promoted. Exact excerpts and hashes are stored, not the complete page.")
         if record.get("parent_record_id"):
             lines.append(f"- **Parent main record:** `{_md(record.get('parent_record_id'))}`; its complete normalized source fields are in `data/findings.jsonl` and earlier chunks under `data/history/findings/`.")
         lines.append(f"- **Published:** {_md(item.get('publication_date'))}; **retrieved:** {_md(item.get('retrieved_at'))}.")

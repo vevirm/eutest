@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install pinned PDF parser
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements.txt
+          python -c "from importlib.metadata import version; assert version('pypdf') == '7.4.2'"
+
       - name: Validate, test, and run monitor
         id: monitor
         continue-on-error: true

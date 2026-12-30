@@ -38,6 +38,7 @@ def fetch_bytes(
     timeout_seconds: int,
     max_bytes: int,
     user_agent: str,
+    pdf_max_bytes: int | None = None,
     headers: Mapping[str, str] | None = None,
     secrets: tuple[str, ...] = (),
 ) -> FetchResult:
@@ -55,14 +56,21 @@ def fetch_bytes(
             final_url = response.geturl()
             if not is_https(final_url) or not host_allowed(final_url, allowed_hosts):
                 raise SourceFetchError("Final response URL failed HTTPS/host validation")
-            content = response.read(max_bytes + 1)
-            if len(content) > max_bytes:
-                raise SourceFetchError(f"Response exceeded {max_bytes} bytes")
+            response_content_type = response.headers.get("Content-Type", "")
+            media_type = response_content_type.split(";", 1)[0].strip().lower()
+            selected_max_bytes = max_bytes
+            if media_type == "application/pdf" and pdf_max_bytes is not None:
+                selected_max_bytes = pdf_max_bytes
+            content = response.read(selected_max_bytes + 1)
+            if len(content) > selected_max_bytes:
+                raise SourceFetchError(
+                    f"Response exceeded {selected_max_bytes} bytes for {media_type or 'missing Content-Type'}"
+                )
             return FetchResult(
                 content=content,
                 final_url=final_url,
                 status=getattr(response, "status", 200),
-                content_type=response.headers.get("Content-Type", ""),
+                content_type=response_content_type,
             )
     except SourceFetchError:
         raise

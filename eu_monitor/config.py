@@ -63,6 +63,9 @@ def validate_config(config: dict[str, Any]) -> None:
         integer_limits = {
             "max_pages_per_run": (1, 2000),
             "max_page_bytes": (1024, 20_000_000),
+            "max_pdf_bytes": (1024, 100_000_000),
+            "max_pdf_pages": (1, 2000),
+            "max_pdf_content_stream_bytes": (1024, 200_000_000),
             "min_text_characters": (80, 10_000),
             "max_text_characters": (1000, 2_000_000),
             "history_max_urls": (0, 100_000),
@@ -71,6 +74,9 @@ def validate_config(config: dict[str, Any]) -> None:
         defaults = {
             "max_pages_per_run": 2000,
             "max_page_bytes": 3_000_000,
+            "max_pdf_bytes": 50_000_000,
+            "max_pdf_pages": 500,
+            "max_pdf_content_stream_bytes": 100_000_000,
             "min_text_characters": 200,
             "max_text_characters": 500_000,
             "history_max_urls": 20000,
@@ -86,6 +92,8 @@ def validate_config(config: dict[str, Any]) -> None:
             raise ValueError("deep_scan.min_text_characters must be smaller than max_text_characters")
         if type(deep_scan.get("include_history", True)) is not bool:
             raise ValueError("deep_scan.include_history must be a boolean")
+        if type(deep_scan.get("pdf_enabled", False)) is not bool:
+            raise ValueError("deep_scan.pdf_enabled must be a boolean")
         host_interval = deep_scan.get("min_seconds_between_host_fetches", 1.0)
         if isinstance(host_interval, bool) or not isinstance(host_interval, (int, float)) or not 0 <= host_interval <= 60:
             raise ValueError("deep_scan.min_seconds_between_host_fetches must be a number from 0 to 60")

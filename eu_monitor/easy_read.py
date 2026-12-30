@@ -412,8 +412,24 @@ def _add_review_record(builder: _DocxBuilder, record: dict[str, Any]) -> None:
     )
     builder.paragraph(text="Reasons: " + _text(", ".join(record.get("reasons", [])), "not recorded"), bold=True, size=18, color="9C0006", after=45, keep_next=True)
     if record.get("record_type") == "page_candidate_review":
+        quote_scopes = {
+            quote.get("evidence_scope")
+            for quote in record.get("evidence", {}).get("quotes", [])
+        }
+        page_evidence = record.get("evidence", {}).get("page", {})
+        if "official_pdf_text" in quote_scopes or page_evidence.get("evidence_scope") == "official_pdf_text":
+            boundary = (
+                "Official-PDF exact-phrase match held for review. Text was extracted with pypdf "
+                f"{page_evidence.get('pdf_parser_version', 'version not recorded')} and automatically normalized; "
+                f"PDF pages: {page_evidence.get('pdf_page_count', 'not recorded')}. Cross-sentence matches are labeled. "
+                "No OCR, encryption bypass, or numeric-fact promotion was used. The complete PDF was not copied into JSONL. "
+                "Exact excerpts, normalized-text and source-binary hashes, and parser metadata are in data/review.jsonl, "
+                "earlier chunks under data/history/review/, and output/review.md."
+            )
+        else:
+            boundary = "Official-page exact-phrase match held for review. Text was automatically normalized; cross-sentence matches are labeled. No numeric facts were promoted and the complete page was not copied into JSONL. Exact excerpts and hashes are in data/review.jsonl, earlier chunks under data/history/review/, and output/review.md."
         builder.paragraph(
-            text="Official-page exact-phrase match held for review. Text was automatically normalized; cross-sentence matches are labeled. No numeric facts were promoted and the complete page was not copied into JSONL. Exact excerpts and hashes are in data/review.jsonl, earlier chunks under data/history/review/, and output/review.md.",
+            text=boundary,
             size=17,
             italic=True,
             after=45,
@@ -502,7 +518,7 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
     builder.bullet("Review records are not silent rejections. Every stored review record is listed with its reasons; complete review quotes remain in data/review.jsonl, data/history/review/, and output/review.md.")
     builder.bullet("NOT SCANNED, PARTIAL, ERROR, and DISABLED entries remain in the run history. They are not successful checks.")
     builder.bullet("OpenAlex entries are metadata-only. No publisher full text was retrieved through OpenAlex, and no paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used.")
-    builder.bullet("Official-page review entries contain exact excerpts from automatically normalized HTML/XHTML page text. They are not complete-page copies, independent verification, or automatic main findings.")
+    builder.bullet("Official HTML/XHTML and PDF review entries contain exact excerpts from automatically normalized text. PDF text is extracted with pypdf, without OCR or encryption bypass. These entries are not complete-page/PDF copies, independent verification, or automatic main findings; unreadable and scanned/image-only PDFs remain NOT SCANNED.")
     builder.bullet("The feed-item inventory preserves unmatched feed items and crawler-era records. Only current feed URLs and direct feed-history URLs are page-scan candidates; legacy discovered records are retained but excluded. Inventory inclusion is not a relevance finding.")
     builder.bullet("Recursive link discovery is disabled. A complete run means the simplified, explicitly listed scope finished, not that all linked pages or the whole EU web presence were covered.")
     builder.bullet("This is a compact cumulative index, not a replacement for the complete JSONL and Markdown evidence. Use Word's Navigation Pane to jump between headings.")
@@ -516,6 +532,7 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
         for record in feed_items
         if (record.get("item") or {}).get("url")
     }
+    parsers = ", ".join(str(value) for value in deep.get("pdf_parser_versions") or []) or "none"
     summary_rows = [
         ["Run ID", latest_run_id],
         ["Started", _text(latest.get("started_at"))],
@@ -532,6 +549,10 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
         ["Official-page deep scan", _text(deep.get("status"), "not recorded")],
         ["Page attempts / read",  f"{_text(deep.get('attempted_pages'), '0')} / {_text(deep.get('successful_pages'), '0')}"],
         ["Page skipped / failed / deferred", f"{_text(deep.get('skipped_pages'), '0')} / {_text(deep.get('failed_pages'), '0')} / {_text(deep.get('deferred_pages'), '0')}"],
+        ["PDF support", _text(deep.get("pdf_enabled"), "not recorded")],
+        ["PDF documents read / failed / partial", f"{_text(deep.get('pdf_documents_read'), '0')} / {_text(deep.get('pdf_documents_failed'), '0')} / {_text(deep.get('pdf_documents_partial'), '0')}"],
+        ["PDF pages / bytes read", f"{_text(deep.get('pdf_pages_read'), '0')} / {_text(deep.get('pdf_bytes_read'), '0')}"],
+        ["PDF content-stream bytes / parsers", f"{_text(deep.get('pdf_content_stream_bytes'), '0')} / {parsers}"],
         ["History URLs omitted at cap", _text(deep.get("history_urls_omitted"), "0")],
         ["Page scope", _text(deep.get("page_scope"), "not recorded")],
         ["Legacy discovered URLs / backlog excluded", f"{_text(deep.get('legacy_discovered_urls_excluded'), '0')} / {_text(deep.get('legacy_backlog_entries_excluded'), '0')}"],
@@ -577,7 +598,10 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
                     f"history-cap omissions {_text(deep.get('history_urls_omitted'), '0')}; "
                     f"scope {_text(deep.get('page_scope'), 'not recorded')}; "
                     f"legacy discovered URLs excluded {_text(deep.get('legacy_discovered_urls_excluded'), '0')}; "
-                    f"rate-limit wait {_text(deep.get('rate_limit_wait_seconds'), '0')} seconds."
+                    f"rate-limit wait {_text(deep.get('rate_limit_wait_seconds'), '0')} seconds; "
+                    f"PDF support {_text(deep.get('pdf_enabled'), 'not recorded')}; "
+                    f"PDF documents read/failed/partial {_text(deep.get('pdf_documents_read'), '0')}/{_text(deep.get('pdf_documents_failed'), '0')}/{_text(deep.get('pdf_documents_partial'), '0')}; "
+                    f"PDF pages read {_text(deep.get('pdf_pages_read'), '0')}."
                 ),
                 size=17,
                 color="595959",
@@ -645,7 +669,24 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
             "feed_item_versions": len(feed_items),
             "feed_item_unique_urls": len(feed_item_urls),
             "page_review_records": sum(record.get("record_type") == "page_candidate_review" for record in reviews),
+            "pdf_review_records": sum(
+                record.get("record_type") == "page_candidate_review"
+                and (
+                    (record.get("evidence", {}).get("page", {}).get("evidence_scope") == "official_pdf_text")
+                    or any(
+                        quote.get("evidence_scope") == "official_pdf_text"
+                        for quote in record.get("evidence", {}).get("quotes", [])
+                    )
+                )
+                for record in reviews
+            ),
             "page_scan_status_records": sum(item.get("phase") == "deep_scan" and str(item.get("id", "")).startswith("page:") for item in statuses),
+            "pdf_scan_status_records": sum(
+                item.get("phase") == "deep_scan"
+                and item.get("status") == "ok"
+                and str(item.get("content_type", "")).split(";", 1)[0].strip().lower() == "application/pdf"
+                for item in statuses
+            ),
             "skipped_page_status_records": sum(item.get("phase") == "deep_scan" and item.get("status") == "skipped" for item in statuses),
             "discovered_page_status_records": sum(item.get("phase") == "deep_scan" and item.get("origin") == "discovered_official_link" for item in statuses),
             "hyperlinks": len(builder.links),
@@ -654,7 +695,9 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
             key: latest_deep.get(key)
             for key in (
                 "status", "page_scope", "recursive_discovery", "tasks_total", "attempted_pages", "successful_pages",
-                "skipped_pages", "failed_pages", "deferred_pages", "history_urls_omitted",
+                "skipped_pages", "failed_pages", "deferred_pages", "pdf_enabled", "pdf_documents_read",
+                "pdf_documents_failed", "pdf_documents_partial", "pdf_pages_read", "pdf_bytes_read",
+                "pdf_content_stream_bytes", "pdf_parser_versions", "history_urls_omitted",
                 "legacy_discovered_urls_excluded", "legacy_backlog_entries_excluded",
                 "rate_limit_wait_seconds", "elapsed_seconds", "budget_exhausted",
             )

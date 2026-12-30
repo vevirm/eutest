@@ -15,6 +15,7 @@ from .execution import track_execution_error
 from .feeds import FeedItem, html_to_article_text
 from .http import FetchResult, SourceFetchError, decode_bytes, fetch_bytes
 from .matching import group_matches, groups_present, matched_sentence_quotes
+from .pdf import PdfExtraction, extract_pdf_text
 from .pipeline import _feed_item_record, _finalize_record, _query_record, _source_record
 from .rotation import DeadlineExceeded, RunDeadline, cursor_after_attempts, provisional_cursor, rotate_items
 from .storage import Storage
@@ -23,6 +24,7 @@ from .util import (
     is_https,
     parse_datetime,
     redact,
+    sha256_bytes,
     sha256_text,
     url_host,
 )
@@ -207,18 +209,34 @@ def build_page_tasks(
 def _fixture_page(fixture_dir: Any, url: str) -> FetchResult:
     from pathlib import Path
 
-    path = Path(fixture_dir) / "pages" / f"{sha256_text(url)}.html"
-    if not path.exists():
-        raise SourceFetchError(f"Missing offline page fixture: {path.name}")
-    return FetchResult(
-        content=path.read_bytes(),
-        final_url=url,
-        status=200,
-        content_type="text/html; charset=utf-8",
-    )
+    pages = Path(fixture_dir) / "pages"
+    html_path = pages / f"{sha256_text(url)}.html"
+    pdf_path = pages / f"{sha256_text(url)}.pdf"
+    if html_path.exists():
+        return FetchResult(
+            content=html_path.read_bytes(),
+            final_url=url,
+            status=200,
+            content_type="text/html; charset=utf-8",
+        )
+    if pdf_path.exists():
+        return FetchResult(
+            content=pdf_path.read_bytes(),
+            final_url=url,
+            status=200,
+            content_type="application/pdf",
+        )
+    raise SourceFetchError(f"Missing offline page fixture: {html_path.name} or {pdf_path.name}")
 
 
-def _page_quotes(text: str, query: dict[str, Any], maximum: int) -> tuple[list[dict[str, Any]], bool, bool]:
+def _page_quotes(
+    text: str,
+    query: dict[str, Any],
+    maximum: int,
+    *,
+    normalization: str = PAGE_NORMALIZATION_VERSION,
+    evidence_scope: str = "official_page_text",
+) -> tuple[list[dict[str, Any]], bool, bool]:
     # Avoid sentence-by-sentence regex work when any required group is absent.
     # This is only a prefilter; the existing exact sentence matcher still decides.
     if not groups_present({"page_text": text}, query["required_groups"]):
@@ -228,8 +246,8 @@ def _page_quotes(text: str, query: dict[str, Any], maximum: int) -> tuple[list[d
     )
     field_hash = sha256_text(text)
     for quote in quotes:
-        quote["normalization"] = PAGE_NORMALIZATION_VERSION
-        quote["evidence_scope"] = "official_page_text"
+        quote["normalization"] = normalization
+        quote["evidence_scope"] = evidence_scope
         quote["field_sha256"] = field_hash
         quote["source_substring_verified"] = quote.get("quote", "") in text
     return quotes, all_in_one, truncated
@@ -247,14 +265,20 @@ def _candidate_record(
     run_id: str,
     retrieved_at: str,
     mode: str,
+    pdf: PdfExtraction | None = None,
 ) -> dict[str, Any]:
+    normalization = pdf.normalization if pdf else PAGE_NORMALIZATION_VERSION
+    evidence_scope = pdf.evidence_scope if pdf else "official_page_text"
     source_config = task["source"]
     item = task["item"]
     page_fields = {"page_text": text}
     _, per_group = group_matches(page_fields, query["required_groups"])
     source = _source_record(source_config, fixture=mode == "offline_fixture")
     source["retrieval_url"] = fetched.final_url
-    source["ingest_channel"] = "offline_official_page_fixture" if mode == "offline_fixture" else "live_https_official_page"
+    if mode == "offline_fixture":
+        source["ingest_channel"] = "offline_official_pdf_fixture" if pdf else "offline_official_page_fixture"
+    else:
+        source["ingest_channel"] = "live_https_official_pdf" if pdf else "live_https_official_page"
     item_record = _feed_item_record(item, retrieved_at)
     item_record.update({
         "page_final_url": fetched.final_url,
@@ -262,16 +286,28 @@ def _candidate_record(
         "page_content_type": fetched.content_type,
         "page_text_sha256": sha256_text(text),
         "page_text_characters": len(text),
+        "page_binary_sha256": sha256_bytes(fetched.content),
+        "page_binary_bytes": len(fetched.content),
     })
+    if pdf:
+        item_record.update({
+            "pdf_page_count": pdf.page_count,
+            "pdf_extracted_pages": pdf.extracted_pages,
+            "pdf_content_stream_bytes": pdf.content_stream_bytes,
+            "pdf_parser_version": pdf.parser_version,
+        })
     text_hash = sha256_text(text)
     source_fields = {
         "page_text": {
             "sha256": text_hash,
             "characters": len(text),
-            "normalization": PAGE_NORMALIZATION_VERSION,
-            "evidence_scope": "official_page_text",
+            "normalization": normalization,
+            "evidence_scope": evidence_scope,
             "complete_text_stored": False,
-            "storage_boundary": "Exact excerpts and the normalized-text hash are stored; the complete page is not copied into JSONL.",
+            "storage_boundary": (
+                "Exact excerpts, the normalized-text hash, and the source-binary hash are stored; "
+                "the complete HTML page or PDF is not copied into JSONL."
+            ),
         }
     }
     record = {
@@ -291,7 +327,11 @@ def _candidate_record(
                 "http_status": fetched.status,
                 "content_type": fetched.content_type,
                 "extraction_scope": extraction_scope,
+                "evidence_scope": evidence_scope,
+                "normalization": normalization,
                 "text_sha256": text_hash,
+                "binary_sha256": sha256_bytes(fetched.content),
+                "binary_bytes": len(fetched.content),
                 "numeric_facts_promoted": False,
             },
         },
@@ -304,8 +344,17 @@ def _candidate_record(
             text_hash,
             sorted(reasons),
             [quote["quote_sha256"] for quote in quotes],
-        ],
+        ] + ([evidence_scope] if pdf else []),
     }
+    if pdf:
+        record["evidence"]["page"].update({
+            "pdf_page_count": pdf.page_count,
+            "pdf_extracted_pages": pdf.extracted_pages,
+            "pdf_content_stream_bytes": pdf.content_stream_bytes,
+            "pdf_parser_version": pdf.parser_version,
+            "ocr_used": False,
+            "encryption_bypass_used": False,
+        })
     return _finalize_record(record)
 
 
@@ -376,6 +425,10 @@ def run_deep_scan(
 
     max_pages = int(deep_settings.get("max_pages_per_run", 2000))
     max_page_bytes = int(deep_settings.get("max_page_bytes", 3_000_000))
+    pdf_enabled = bool(deep_settings.get("pdf_enabled", False))
+    max_pdf_bytes = int(deep_settings.get("max_pdf_bytes", 50_000_000))
+    max_pdf_pages = int(deep_settings.get("max_pdf_pages", 500))
+    max_pdf_content_stream_bytes = int(deep_settings.get("max_pdf_content_stream_bytes", 100_000_000))
     min_text_characters = int(deep_settings.get("min_text_characters", 200))
     max_text_characters = int(deep_settings.get("max_text_characters", 500_000))
     max_quotes = int(deep_settings.get("max_quotes_per_query", 3))
@@ -405,6 +458,14 @@ def run_deep_scan(
         "failed_pages": 0,
         "skipped_pages": 0,
         "deferred_pages": 0,
+        "pdf_enabled": pdf_enabled,
+        "pdf_documents_read": 0,
+        "pdf_documents_failed": 0,
+        "pdf_documents_partial": 0,
+        "pdf_pages_read": 0,
+        "pdf_bytes_read": 0,
+        "pdf_content_stream_bytes": 0,
+        "pdf_parser_versions": [],
         "body_only_candidates": 0,
         "new_review_records": 0,
         "already_feed_eligible_matches": 0,
@@ -472,6 +533,10 @@ def run_deep_scan(
         new_records = 0
         already_eligible = 0
         evidence_limited = 0
+        content_type = ""
+        pdf: PdfExtraction | None = None
+        normalization = PAGE_NORMALIZATION_VERSION
+        evidence_scope = "official_page_text"
         try:
             deadline.check()
             if fixture_dir:
@@ -482,19 +547,37 @@ def run_deep_scan(
                     allowed_hosts=set(source.get("allowed_item_hosts", [])),
                     timeout_seconds=deadline.timeout_seconds(http_timeout),
                     max_bytes=max_page_bytes,
+                    pdf_max_bytes=max_pdf_bytes if pdf_enabled else None,
                     user_agent=user_agent,
-                    headers={"Accept": "text/html, application/xhtml+xml"},
+                    headers={
+                        "Accept": (
+                            "text/html, application/xhtml+xml, application/pdf"
+                            if pdf_enabled else "text/html, application/xhtml+xml"
+                        )
+                    },
                     secrets=secrets,
                 )
             deadline.check()
             content_type = fetched.content_type.split(";", 1)[0].strip().lower()
-            if content_type not in {"text/html", "application/xhtml+xml"}:
+            is_html = content_type in {"text/html", "application/xhtml+xml"}
+            is_pdf = content_type == "application/pdf" and pdf_enabled
+            selected_max_bytes = max_pdf_bytes if is_pdf else max_page_bytes
+            if len(fetched.content) > selected_max_bytes:
+                raise SourceFetchError(
+                    f"Response exceeded {selected_max_bytes} bytes for {content_type or 'missing Content-Type'}"
+                )
+            if not is_html and not is_pdf:
                 summary["skipped_pages"] += 1
                 returned_type = content_type or "missing Content-Type"
+                if content_type == "application/pdf" and not pdf_enabled:
+                    reason = "PDF support is disabled"
+                else:
+                    accepted = "HTML/XHTML and PDF" if pdf_enabled else "HTML/XHTML"
+                    reason = f"the page scanner reads explicit {accepted} responses only"
                 emit_status(
                     key,
                     "skipped",
-                    redact(f"NOT SCANNED: official item returned {returned_type}; the page scanner reads explicit HTML/XHTML responses only", secrets),
+                    redact(f"NOT SCANNED: official item returned {returned_type}; {reason}", secrets),
                     phase="deep_scan",
                     source_id=sid,
                     url=task["url"],
@@ -502,23 +585,44 @@ def run_deep_scan(
                     content_type=content_type,
                 )
                 continue
-            try:
-                html = decode_bytes(fetched.content, fetched.content_type)
-            except UnicodeError as exc:
-                raise SourceFetchError(f"Invalid official-page text encoding: {exc}") from exc
-            text, extraction_scope = html_to_article_text(html)
+            if is_pdf:
+                pdf = extract_pdf_text(
+                    fetched.content,
+                    max_pages=max_pdf_pages,
+                    max_content_stream_bytes=max_pdf_content_stream_bytes,
+                    max_text_characters=max_text_characters,
+                    check_deadline=deadline.check,
+                )
+                text = pdf.text
+                extraction_scope = pdf.extraction_scope
+                normalization = pdf.normalization
+                evidence_scope = pdf.evidence_scope
+                source_label = "Official PDF"
+            else:
+                try:
+                    html = decode_bytes(fetched.content, fetched.content_type)
+                except UnicodeError as exc:
+                    raise SourceFetchError(f"Invalid official-page text encoding: {exc}") from exc
+                text, extraction_scope = html_to_article_text(html)
+                source_label = "Official HTML/XHTML page"
             if len(text) < min_text_characters:
                 raise SourceFetchError(
-                    f"Official page yielded only {len(text)} readable characters; minimum is {min_text_characters}"
+                    f"{source_label} yielded only {len(text)} readable characters; minimum is {min_text_characters}"
                 )
             if len(text) > max_text_characters:
                 raise SourceFetchError(
-                    f"Official page yielded {len(text)} readable characters; limit is {max_text_characters}"
+                    f"{source_label} yielded {len(text)} readable characters; limit is {max_text_characters}"
                 )
 
             for query in enabled_queries:
                 deadline.check()
-                quotes, page_all_in_one, truncated = _page_quotes(text, query, max_quotes)
+                quotes, page_all_in_one, truncated = _page_quotes(
+                    text,
+                    query,
+                    max_quotes,
+                    normalization=normalization,
+                    evidence_scope=evidence_scope,
+                )
                 if not quotes:
                     continue
                 _, feed_all_in_one, _ = matched_sentence_quotes(
@@ -527,7 +631,7 @@ def run_deep_scan(
                 if feed_all_in_one:
                     already_eligible += 1
                     continue
-                reasons = ["official_page_body_only_match"]
+                reasons = ["official_pdf_body_only_match" if pdf else "official_page_body_only_match"]
                 if not page_all_in_one:
                     reasons.append("required_phrases_do_not_share_one_sentence")
                 if item.published is None:
@@ -556,24 +660,56 @@ def run_deep_scan(
                     run_id=run_id,
                     retrieved_at=retrieved_at,
                     mode=mode,
+                    pdf=pdf,
                 )
                 if store_review(record):
                     new_records += 1
 
             summary["successful_pages"] += 1
+            if pdf:
+                summary["pdf_documents_read"] += 1
+                summary["pdf_pages_read"] += pdf.page_count
+                summary["pdf_bytes_read"] += len(fetched.content)
+                summary["pdf_content_stream_bytes"] += pdf.content_stream_bytes
+                if pdf.parser_version not in summary["pdf_parser_versions"]:
+                    summary["pdf_parser_versions"].append(pdf.parser_version)
             summary["body_only_candidates"] += page_candidates
             summary["new_review_records"] += new_records
             summary["already_feed_eligible_matches"] += already_eligible
             summary["evidence_limited_matches"] += evidence_limited
-            detail = (
-                f"Official page scanned: {len(text)} normalized characters; SHA-256 {sha256_text(text)}; "
-                f"extraction={extraction_scope}; body-only candidates={page_candidates}; "
-                f"new review records={new_records}; already feed-eligible matches={already_eligible}; "
-                f"evidence-limited matches={evidence_limited}. "
-                "No links were followed. Complete page text was not copied into JSONL."
-            )
+            if pdf:
+                detail = (
+                    f"Official PDF scanned: {len(text)} normalized characters from {pdf.page_count} pages; "
+                    f"text SHA-256 {sha256_text(text)}; binary SHA-256 {sha256_bytes(fetched.content)}; "
+                    f"binary bytes={len(fetched.content)}; decompressed content-stream bytes={pdf.content_stream_bytes}; "
+                    f"parser=pypdf {pdf.parser_version}; extraction={extraction_scope}; "
+                    f"body-only candidates={page_candidates}; new review records={new_records}; "
+                    f"already feed-eligible matches={already_eligible}; evidence-limited matches={evidence_limited}. "
+                    "No links were followed, no OCR or encryption bypass was used, and the complete PDF was not copied into JSONL."
+                )
+            else:
+                detail = (
+                    f"Official page scanned: {len(text)} normalized characters; SHA-256 {sha256_text(text)}; "
+                    f"extraction={extraction_scope}; body-only candidates={page_candidates}; "
+                    f"new review records={new_records}; already feed-eligible matches={already_eligible}; "
+                    f"evidence-limited matches={evidence_limited}. "
+                    "No links were followed. Complete page text was not copied into JSONL."
+                )
             if evidence_limited:
                 detail += " Evidence-limited matches were NOT STORED as review records."
+            status_metadata = {
+                "content_type": content_type,
+                "page_binary_sha256": sha256_bytes(fetched.content),
+                "page_binary_bytes": len(fetched.content),
+            }
+            if pdf:
+                status_metadata.update({
+                    "pdf_page_count": pdf.page_count,
+                    "pdf_extracted_pages": pdf.extracted_pages,
+                    "pdf_content_stream_bytes": pdf.content_stream_bytes,
+                    "pdf_parser_version": pdf.parser_version,
+                    "evidence_scope": evidence_scope,
+                })
             emit_status(
                 key,
                 "incomplete" if evidence_limited else "ok",
@@ -590,6 +726,7 @@ def run_deep_scan(
                     "already_feed_eligible_matches": already_eligible,
                     "evidence_limited_matches": evidence_limited,
                 },
+                **status_metadata,
             )
         except Exception as exc:
             # Preserve accounting for any review records appended before a failure.
@@ -600,6 +737,8 @@ def run_deep_scan(
             if isinstance(exc, DeadlineExceeded):
                 summary["budget_exhausted"] = True
                 stop = True
+                if content_type == "application/pdf" and pdf_enabled:
+                    summary["pdf_documents_partial"] += 1
                 emit_status(
                     key,
                     "incomplete",
@@ -608,20 +747,25 @@ def run_deep_scan(
                     source_id=sid,
                     url=task["url"],
                     origin=task["origin"],
+                    content_type=content_type,
                 )
             else:
                 track_execution_error(
                     execution_errors, exc, phase="deep_scan", context=task["url"], secrets=secrets
                 )
                 summary["failed_pages"] += 1
+                if content_type == "application/pdf" and pdf_enabled:
+                    summary["pdf_documents_failed"] += 1
+                error_label = "OFFICIAL PDF NOT SCANNED" if content_type == "application/pdf" and pdf_enabled else "OFFICIAL PAGE NOT SCANNED"
                 emit_status(
                     key,
                     "error",
-                    redact(f"OFFICIAL PAGE NOT SCANNED: {exc}", secrets),
+                    redact(f"{error_label}: {exc}", secrets),
                     phase="deep_scan",
                     source_id=sid,
                     url=task["url"],
                     origin=task["origin"],
+                    content_type=content_type,
                 )
         finally:
             # Bound crash loss without rewriting state after every page.
@@ -654,16 +798,24 @@ def run_deep_scan(
     ):
         summary["status"] = "incomplete"
 
+    summary["pdf_parser_versions"] = sorted(summary["pdf_parser_versions"])
+    parser_versions = ", ".join(summary["pdf_parser_versions"]) or "none"
     detail = (
         f"Official-page phase ({PAGE_SCOPE}): attempted={summary['attempted_pages']}, read={summary['successful_pages']}, "
-        f"failed={summary['failed_pages']}, skipped non-HTML={summary['skipped_pages']}, "
+        f"failed={summary['failed_pages']}, skipped unsupported/disabled={summary['skipped_pages']}, "
         f"deferred={summary['deferred_pages']}, body-only candidates={summary['body_only_candidates']}, "
         f"new review={summary['new_review_records']}, current tasks={summary['current_feed_tasks']}, "
         f"history tasks={summary['history_tasks']}, history URLs omitted at cap={summary['history_urls_omitted']}, "
         f"legacy discovered URLs excluded={summary['legacy_discovered_urls_excluded']}, "
         f"legacy backlog entries excluded={legacy_backlog_count}, "
         f"rate-limit wait seconds={summary['rate_limit_wait_seconds']}. "
-        "No links were followed. Body-only and cross-sentence matches remain in review. Complete page text was not copied into JSONL."
+        f"PDF support={'enabled' if pdf_enabled else 'disabled'}; PDF documents read={summary['pdf_documents_read']}, "
+        f"failed={summary['pdf_documents_failed']}, partial={summary['pdf_documents_partial']}, "
+        f"PDF pages read={summary['pdf_pages_read']}, PDF bytes read={summary['pdf_bytes_read']}, "
+        f"decompressed content-stream bytes={summary['pdf_content_stream_bytes']}, parsers={parser_versions}. "
+        "No links were followed. Body-only and cross-sentence matches remain in review. "
+        "Complete HTML page or PDF text/binary content was not copied into JSONL. "
+        "Encrypted, malformed, oversized, and scanned/image-only PDFs remain explicit coverage gaps; OCR and encryption bypass are not used."
     )
     coverage_notes: list[str] = []
     if summary["budget_exhausted"]:
@@ -684,6 +836,7 @@ def run_deep_scan(
         redact(detail, secrets),
         phase="deep_scan",
         counts={key: value for key, value in summary.items() if isinstance(value, (int, float, str, bool))},
+        pdf_parser_versions=summary["pdf_parser_versions"],
         deferred_sample=summary["deferred_sample"],
         deferred_url_sample=summary["deferred_url_sample"],
         history_url_omission_sample=summary["history_url_omission_sample"],

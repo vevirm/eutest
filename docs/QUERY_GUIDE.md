@@ -3,7 +3,7 @@
 The hard part is recall with precision. This repository therefore separates **candidate discovery** from **local inclusion**:
 
 1. An official feed or OpenAlex supplies candidates.
-2. The official-page phase reads bounded current-feed and direct feed-history HTML/XHTML pages and can supply body-only candidates. It does not follow links.
+2. The official-document phase reads bounded current-feed and direct feed-history HTML/XHTML pages and explicit `application/pdf` responses. It can supply body-only candidates. It does not follow links, so a PDF linked only from an HTML article is outside scope.
 3. Local exact phrase rules decide whether the candidate has inspectable evidence.
 4. Ambiguity goes to review instead of being resolved by a model.
 
@@ -74,7 +74,7 @@ Bare terms such as `AI`, `security`, `industry`, `money`, `research`, `digital`,
 | `media_culture` | Media and culture | Feed | Named media-law, culture-programme, and disinformation terminology |
 | `civil_protection_preparedness` | Civil protection and preparedness | Feed | Named civil-protection and crisis-preparedness mechanisms; no generic disaster keyword |
 
-The register now contains **34 queries across 26 distinct topics**. The original 16 query objects and all 10 OpenAlex-enabled queries are unchanged; the 18 additions are feed-only. All 34 feed-enabled queries also run against scanned official-page text, but page-only and cross-sentence matches remain in review. The phrases and reference notes are in [`config/queries.json`](../config/queries.json). The register is a starting point, not a complete map of European politics and policy.
+The register now contains **34 queries across 26 distinct topics**. The original 16 query objects and all 10 OpenAlex-enabled queries are unchanged; the 18 additions are feed-only. All 34 feed-enabled queries also run against scanned official HTML/XHTML and direct-feed PDF text, but document-only and cross-sentence matches remain in review. The phrases and reference notes are in [`config/queries.json`](../config/queries.json). The register is a starting point, not a complete map of European politics and policy.
 
 ### Expansion reference-audit status
 
@@ -108,7 +108,7 @@ These fixtures are in `tests/fixtures/` and are replayed by `tests/test_pipeline
 6. **Separate concepts.** Do not combine careers, foresight, research infrastructure, and open science merely because they occur in one report.
 7. **Add local rules and references.** Update `required_groups`, the candidate `openalex.search`, `rationale`, and `references[].validation` in `config/queries.json`.
 8. **Run validation and tests twice.** The second identical run must not duplicate records.
-9. **Validate live.** Inspect the first live collector and official-page statuses, direct-history omissions, the disabled recursive-discovery boundary, and the review queue before trusting the query.
+9. **Validate live.** Inspect the first live collector and official-document statuses, direct-history omissions, PDF read/failed/partial counters and parser versions, the disabled recursive-discovery boundary, and the review queue before trusting the query. Open sampled PDF URLs and verify that stored excerpts actually occur in the extracted document text.
 
 The project allows at most five `AND`/`OR`/`NOT` operators in one OpenAlex search. This is a **project limit**, not an OpenAlex hard maximum; OpenAlex documents a lower-rate tier for broader Boolean searches. Split broad concepts into separate queries rather than weakening local evidence rules.
 
@@ -148,16 +148,16 @@ python -m scripts.easy_read_docx --data-dir /tmp/eu-monitor-query-check/data --o
 python -m scripts.politics_brief --data-dir /tmp/eu-monitor-query-check/data --output-dir /tmp/eu-monitor-query-check/output --now 2026-12-30T10:00:00Z
 ```
 
-Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **127 offline tests**, including exit-code regressions for incomplete coverage and genuine execution failures.
+Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **147 tests**, including PDF parser/evidence regressions and exit-code regressions for incomplete coverage and genuine execution failures. Install `requirements.txt` to run the three real-pypdf tests; without the pinned dependency, the offline build environment passes 144 and skips those three explicitly.
 
 ## 8. Known false-negative risks
 
-- Exact phrases miss paraphrases, translations, images, tables, and full texts not exposed in feed/metadata fields.
+- Exact phrases miss paraphrases, translations, images, tables, scanned/image-only PDFs, and full texts not exposed in feed/metadata fields or direct-feed document URLs.
 - English-only configuration misses non-English publications.
 - The rolling 183-day lookback can still miss high-volume results when a single day exceeds the 2,000-work leaf-slice capacity or the 20-minute budget stops collection. These cases remain **TRUNCATED**/**PARTIAL** or **NOT SCANNED**. RSS feeds may expose only recent items and cannot backfill the whole window.
 - Feed coverage depends on what each publisher includes in RSS/Atom.
 - Earlier versions did not inventory every unmatched feed item. The simplified monitor can use current feeds and previously stored direct feed evidence, but cannot reconstruct official items that earlier runs never saved. Legacy crawler-era records remain preserved but excluded from page tasks.
-- Official-page scanning reads explicit HTML/XHTML only, up to 8,000,000 bytes per response, and never follows article links. Page/direct-history caps, per-host waiting, evidence limits, and the collection deadline can leave in-scope pages unattempted. Skips, cap omissions, and deferrals are labeled **NOT SCANNED** and make the run incomplete. The history ceiling selects the newest eligible unique direct feed URLs first and reports older omitted URLs with a sample; it is not a comprehensive historical backfill. Linked-only pages are outside scope and recursive discovery is marked `disabled`.
+- Official-document scanning reads explicit HTML/XHTML up to 8,000,000 bytes per response and direct-feed `application/pdf` responses up to 50,000,000 source bytes, 500 pages, 100,000,000 decompressed content-stream bytes, and 500,000 normalized-text characters. It never follows article links. Document/direct-history caps, per-host waiting, evidence limits, parser failures, and the collection deadline can leave in-scope documents unread or unattempted. Skips, failures, cap omissions, and deferrals are labeled **NOT SCANNED** and make the run incomplete. Encrypted and scanned/image-only PDFs are not OCRed or decrypted. The history ceiling selects the newest eligible unique direct feed URLs first and reports older omitted URLs with a sample; it is not a comprehensive historical backfill. Linked-only HTML pages and PDFs are outside scope and recursive discovery is marked `disabled`.
 - Conservative numeric and context rules intentionally reject some true but ambiguous matches.
 
 A quiet or green run is not proof that nothing relevant was published. Green means execution and output generation finished; always inspect `coverage_status`, failed pages, skips, deferrals, caps, and evidence limits.
