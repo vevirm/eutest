@@ -125,6 +125,8 @@ class RotationTests(unittest.TestCase):
         for cron in ('20 0 * * *', '20 6 * * *', '20 12 * * *', '20 18 * * *'):
             self.assertIn(f'cron: "{cron}"', text)
         self.assertEqual(text.count("- cron:"), 4)
+        self.assertIn("JSONL rotation recovery is incomplete", text)
+        self.assertIn("find data -type f -size +45M", text)
 
 
 class RotatingPipelineTests(unittest.TestCase):

@@ -148,7 +148,7 @@ python -m scripts.easy_read_docx --data-dir /tmp/eu-monitor-query-check/data --o
 python -m scripts.politics_brief --data-dir /tmp/eu-monitor-query-check/data --output-dir /tmp/eu-monitor-query-check/output --now 2026-12-30T10:00:00Z
 ```
 
-Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **119 offline tests**.
+Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politics-brief.md`, both manifests, and the raw JSONL field/quote hashes. The current suite contains **124 offline tests**.
 
 ## 8. Known false-negative risks
 
@@ -157,7 +157,7 @@ Inspect `latest.md`, `review.md`, `eu-source-monitor-easy-read.docx`, `eu-politi
 - The rolling 183-day lookback can still miss high-volume results when a single day exceeds the 2,000-work leaf-slice capacity or the 20-minute budget stops collection. These cases remain **TRUNCATED**/**PARTIAL** or **NOT SCANNED**. RSS feeds may expose only recent items and cannot backfill the whole window.
 - Feed coverage depends on what each publisher includes in RSS/Atom.
 - Earlier versions did not inventory every unmatched feed item. The first coverage run can therefore use current feeds and previously stored evidence, but cannot reconstruct official items that earlier runs never saved. The append-only inventory and discovery backlog build broader page history over subsequent runs.
-- Official-page scanning reads explicit HTML/XHTML only. Page/history/discovery caps, per-host waiting, evidence limits, and the collection deadline can leave pages or links unattempted. Skips, cap omissions, and deferrals are labeled **NOT SCANNED** and make the run incomplete. The history ceiling selects the newest eligible unique URLs first and reports older omitted URLs with a sample; it is not a comprehensive historical backfill.
+- Official-page scanning reads explicit HTML/XHTML only, up to 8,000,000 bytes per response. Recursive same-host discovery is limited to depth 2, 25 links per page, 5,000 per run, and 5,000 saved backlog tasks. Page/history/discovery caps, per-host waiting, evidence limits, and the collection deadline can leave pages or links unattempted. Skips, cap omissions, and deferrals are labeled **NOT SCANNED** and make the run incomplete. The history ceiling selects the newest eligible unique URLs first and reports older omitted URLs with a sample; it is not a comprehensive historical backfill.
 - Conservative numeric and context rules intentionally reject some true but ambiguous matches.
 
 A quiet or green run is not proof that nothing relevant was published.

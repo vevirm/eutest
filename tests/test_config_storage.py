@@ -1,16 +1,21 @@
 import copy
+import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 from eu_monitor.config import load_config, validate_config
+from eu_monitor.easy_read import DOCX_NAME, build_easy_read_docx
 from eu_monitor.http import decode_bytes
+from eu_monitor.politics_brief import BRIEF_NAME, build_politics_brief
 from eu_monitor.storage import Storage
 from eu_monitor.util import (
     append_jsonl,
     host_allowed,
     is_https,
+    parse_datetime,
     read_json,
     read_jsonl,
     redact,
@@ -78,6 +83,20 @@ class ConfigTests(unittest.TestCase):
             source["enabled"] = False
         with self.assertRaisesRegex(ValueError, "At least one source"):
             validate_config(config)
+
+    def test_recursive_discovery_and_storage_limits_are_validated(self):
+        production = load_config(ROOT / "config")
+        self.assertEqual(production["settings"]["storage_max_jsonl_bytes"], 40_000_000)
+        self.assertEqual(production["settings"]["deep_scan"]["max_discovery_depth"], 2)
+        self.assertTrue(production["settings"]["deep_scan"]["discover_from_history"])
+        production["settings"]["deep_scan"]["discover_article_links"] = False
+        with self.assertRaisesRegex(ValueError, "Recursive or history discovery"):
+            validate_config(production)
+
+        invalid_storage = load_config(ROOT / "config")
+        invalid_storage["settings"]["storage_max_jsonl_bytes"] = 50_000_000
+        with self.assertRaisesRegex(ValueError, "storage_max_jsonl_bytes"):
+            validate_config(invalid_storage)
 
 
 class StorageTests(unittest.TestCase):
@@ -149,6 +168,90 @@ class StorageTests(unittest.TestCase):
             path.write_text("{not json}\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Invalid JSONL"):
                 read_jsonl(path)
+
+    def test_compressed_rotation_preserves_order_and_deduplication(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data_dir = Path(temporary)
+            storage = Storage(data_dir, max_jsonl_bytes=256)
+            expected = []
+            for index in range(30):
+                record = {
+                    "record_id": f"record-{index:02d}",
+                    "ingest": {"run_id": "rotation-run"},
+                    "value": "x" * 40,
+                }
+                expected.append(record["record_id"])
+                self.assertTrue(storage.append_record("review", record))
+            chunks = sorted((data_dir / "history" / "review").glob("*.jsonl.gz"))
+            self.assertGreaterEqual(len(chunks), 2)
+            self.assertLessEqual(storage.paths["review"].stat().st_size, 256)
+            self.assertEqual([r["record_id"] for r in storage.all_records("review")], expected)
+
+            recovered = Storage(data_dir, max_jsonl_bytes=256)
+            self.assertFalse(recovered.append_record("review", {"record_id": "record-00"}))
+            for index in range(30, 40):
+                record = {
+                    "record_id": f"record-{index:02d}",
+                    "ingest": {"run_id": "rotation-run-2"},
+                    "value": "y" * 40,
+                }
+                expected.append(record["record_id"])
+                self.assertTrue(recovered.append_record("review", record))
+            self.assertEqual([r["record_id"] for r in recovered.all_records("review")], expected)
+            self.assertEqual(list((data_dir / "history" / "review").glob(".rotating-*.jsonl")), [])
+
+    def test_interrupted_rotation_recovers_without_loss_or_duplicates(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            data_dir = Path(temporary)
+            storage = Storage(data_dir, max_jsonl_bytes=10_000)
+            for index in range(2):
+                storage.append_record("review", {"record_id": f"r{index}", "ingest": {"run_id": "run"}})
+            chunk_dir = data_dir / "history" / "review"
+            chunk_dir.mkdir(parents=True)
+            staging = chunk_dir / ".rotating-00000001.jsonl"
+            os.replace(storage.paths["review"], staging)
+
+            recovered = Storage(data_dir, max_jsonl_bytes=10_000)
+            self.assertEqual([r["record_id"] for r in recovered.all_records("review")], ["r0", "r1"])
+            self.assertTrue((chunk_dir / "00000001.jsonl.gz").exists())
+            self.assertFalse(staging.exists())
+            recovered.append_record("review", {"record_id": "r2", "ingest": {"run_id": "run"}})
+
+            second_staging = chunk_dir / ".rotating-00000002.jsonl"
+            os.replace(recovered.paths["review"], second_staging)
+            recovered._compress_staging("review", 2, second_staging)
+            self.assertTrue(second_staging.exists())
+            self.assertTrue((chunk_dir / "00000002.jsonl.gz").exists())
+
+            again = Storage(data_dir, max_jsonl_bytes=10_000)
+            self.assertEqual([r["record_id"] for r in again.all_records("review")], ["r0", "r1", "r2"])
+            self.assertFalse(second_staging.exists())
+            self.assertFalse(again.append_record("review", {"record_id": "r0"}))
+
+    def test_rotated_demo_history_rebuilds_complete_docx_and_brief(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            data_dir = root / "data"
+            output_dir = root / "output"
+            shutil.copytree(ROOT / "examples" / "demo-data", data_dir)
+            output_dir.mkdir()
+            shutil.copy(ROOT / "examples" / "demo-output" / "index.json", output_dir / "index.json")
+            storage = Storage(data_dir, max_jsonl_bytes=1024)
+            self.assertTrue(list((data_dir / "history" / "findings").glob("*.jsonl.gz")))
+            self.assertTrue(list((data_dir / "history" / "review").glob("*.jsonl.gz")))
+            records = storage.all_records("findings") + storage.all_records("review")
+            self.assertEqual(len(records), 40)
+
+            now = parse_datetime("2026-12-30T10:00:00Z")
+            brief = build_politics_brief(data_dir=data_dir, output_dir=output_dir, now=now)
+            docx = build_easy_read_docx(data_dir=data_dir, output_dir=output_dir, now=now)
+            self.assertEqual(brief["counts"]["record_entries"], 40)
+            self.assertEqual(docx["counts"]["main_records"], 9)
+            self.assertEqual(docx["counts"]["review_records"], 31)
+            text = (output_dir / BRIEF_NAME).read_text(encoding="utf-8")
+            for record in records:
+                self.assertIn(record["record_id"], text)
+            self.assertTrue((output_dir / DOCX_NAME).exists())
 
 
 class SafetyTests(unittest.TestCase):

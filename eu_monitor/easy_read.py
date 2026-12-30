@@ -13,7 +13,8 @@ from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from .util import is_https, isoformat, normalize_space, read_json, read_jsonl, utc_now, write_json
+from .storage import Storage
+from .util import is_https, isoformat, normalize_space, read_json, utc_now, write_json
 
 DOCX_NAME = "eu-source-monitor-easy-read.docx"
 MANIFEST_NAME = "eu-source-monitor-easy-read.json"
@@ -412,7 +413,7 @@ def _add_review_record(builder: _DocxBuilder, record: dict[str, Any]) -> None:
     builder.paragraph(text="Reasons: " + _text(", ".join(record.get("reasons", [])), "not recorded"), bold=True, size=18, color="9C0006", after=45, keep_next=True)
     if record.get("record_type") == "page_candidate_review":
         builder.paragraph(
-            text="Official-page exact-phrase match held for review. Text was automatically normalized; cross-sentence matches are labeled. No numeric facts were promoted and the complete page was not copied into JSONL. Exact excerpts and hashes are in data/review.jsonl and output/review.md.",
+            text="Official-page exact-phrase match held for review. Text was automatically normalized; cross-sentence matches are labeled. No numeric facts were promoted and the complete page was not copied into JSONL. Exact excerpts and hashes are in data/review.jsonl, earlier chunks under data/history/review/, and output/review.md.",
             size=17,
             italic=True,
             after=45,
@@ -429,7 +430,7 @@ def _add_review_record(builder: _DocxBuilder, record: dict[str, Any]) -> None:
             keep_next=True,
         )
     builder.paragraph(
-        text=f"Run: {_run_id(record)} | Record ID: {_text(record.get('record_id'))} | Complete exact evidence: data/review.jsonl and output/review.md",
+        text=f"Run: {_run_id(record)} | Record ID: {_text(record.get('record_id'))} | Complete exact evidence: data/review.jsonl, data/history/review/, and output/review.md",
         size=15,
         color="595959",
         after=100,
@@ -446,10 +447,11 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
     """
     now = now or utc_now()
     output_dir.mkdir(parents=True, exist_ok=True)
-    findings = read_jsonl(data_dir / "findings.jsonl")
-    reviews = read_jsonl(data_dir / "review.jsonl")
-    feed_items = read_jsonl(data_dir / "feed-items.jsonl")
-    statuses = read_jsonl(data_dir / "source-status.jsonl")
+    storage = Storage(data_dir)
+    findings = storage.all_records("findings")
+    reviews = storage.all_records("review")
+    feed_items = storage.all_feed_items()
+    statuses = storage.all_statuses()
     state = _read_optional_json(data_dir / "state.json")
     current = _read_optional_json(output_dir / "index.json")
 
@@ -497,7 +499,7 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
 
     builder.heading("How to read this document", 1)
     builder.bullet("Main findings are source-bound records with exact normalized evidence quotes and hashes.")
-    builder.bullet("Review records are not silent rejections. Every stored review record is listed with its reasons; complete review quotes remain in data/review.jsonl and output/review.md.")
+    builder.bullet("Review records are not silent rejections. Every stored review record is listed with its reasons; complete review quotes remain in data/review.jsonl, data/history/review/, and output/review.md.")
     builder.bullet("NOT SCANNED, PARTIAL, ERROR, and DISABLED entries remain in the run history. They are not successful checks.")
     builder.bullet("OpenAlex entries are metadata-only. No publisher full text was retrieved through OpenAlex, and no paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used.")
     builder.bullet("Official-page review entries contain exact excerpts from automatically normalized HTML/XHTML page text. They are not complete-page copies, independent verification, or automatic main findings.")
@@ -606,7 +608,7 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
 
     builder.page_break()
     builder.heading(f"Review queue: all {len(reviews)} stored records", 1)
-    builder.paragraph(text="Every review record is listed in compact form with its reasons. Complete exact quotes, numeric context, access metadata, and hashes are preserved in data/review.jsonl and output/review.md; they are not silently discarded.", size=19, after=120)
+    builder.paragraph(text="Every review record is listed in compact form with its reasons. Complete exact quotes, numeric context, access metadata, and hashes are preserved in data/review.jsonl, data/history/review/, and output/review.md; they are not silently discarded.", size=19, after=120)
     if not reviews:
         builder.paragraph(text="No review records are stored.", italic=True)
     for run_id in ordered_run_ids:
@@ -657,7 +659,7 @@ def build_easy_read_docx(*, data_dir: Path, output_dir: Path, now: datetime | No
         },
         "run_ids_newest_first": ordered_run_ids,
         "accumulation": "Rebuilt from complete append-only JSONL inputs; no record cap; identical inputs and fixed now produce identical DOCX bytes.",
-        "complete_evidence_files": ["data/findings.jsonl", "data/review.jsonl", "data/feed-items.jsonl", "data/source-status.jsonl", "output/stockpile.md", "output/review.md"],
+        "complete_evidence_files": ["data/findings.jsonl", "data/review.jsonl", "data/feed-items.jsonl", "data/source-status.jsonl", "data/history/", "output/stockpile.md", "output/review.md"],
     }
     write_json(output_dir / MANIFEST_NAME, manifest)
     return manifest

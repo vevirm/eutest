@@ -28,6 +28,9 @@ def validate_config(config: dict[str, Any]) -> None:
         raise ValueError("Only numeric_mode=strict is supported")
     if not isinstance(settings.get("lookback_days"), int) or settings["lookback_days"] < 1:
         raise ValueError("lookback_days must be a positive integer")
+    storage_max = settings.get("storage_max_jsonl_bytes", 40_000_000)
+    if type(storage_max) is not int or not 1024 <= storage_max <= 45_000_000:
+        raise ValueError("storage_max_jsonl_bytes must be an integer from 1024 to 45000000")
     rotation = settings.get("rotation", {"enabled": False})
     if not isinstance(rotation, dict) or type(rotation.get("enabled", False)) is not bool:
         raise ValueError("rotation.enabled must be a boolean")
@@ -67,6 +70,7 @@ def validate_config(config: dict[str, Any]) -> None:
             "max_discovered_links_per_page": (0, 100),
             "max_discovered_tasks_per_run": (0, 5000),
             "max_stored_backlog_tasks": (1, 10_000),
+            "max_discovery_depth": (1, 3),
         }
         defaults = {
             "max_pages_per_run": 2000,
@@ -78,6 +82,7 @@ def validate_config(config: dict[str, Any]) -> None:
             "max_discovered_links_per_page": 25,
             "max_discovered_tasks_per_run": 600,
             "max_stored_backlog_tasks": 2000,
+            "max_discovery_depth": 1,
         }
         for key, (minimum, maximum) in integer_limits.items():
             value = deep_scan.get(key, defaults[key])
@@ -90,8 +95,15 @@ def validate_config(config: dict[str, Any]) -> None:
         for key in ("include_history", "discover_article_links"):
             if type(deep_scan.get(key, True)) is not bool:
                 raise ValueError(f"deep_scan.{key} must be a boolean")
+        if type(deep_scan.get("discover_from_history", False)) is not bool:
+            raise ValueError("deep_scan.discover_from_history must be a boolean")
         if deep_scan.get("discover_article_links", True) and not deep_scan.get("include_history", True):
             raise ValueError("deep_scan.discover_article_links requires include_history so no-match discoveries are not repeatedly rediscovered")
+        if (
+            deep_scan.get("max_discovery_depth", 1) > 1
+            or deep_scan.get("discover_from_history", False)
+        ) and not deep_scan.get("discover_article_links", True):
+            raise ValueError("Recursive or history discovery requires deep_scan.discover_article_links")
         host_interval = deep_scan.get("min_seconds_between_host_fetches", 1.0)
         if isinstance(host_interval, bool) or not isinstance(host_interval, (int, float)) or not 0 <= host_interval <= 60:
             raise ValueError("deep_scan.min_seconds_between_host_fetches must be a number from 0 to 60")

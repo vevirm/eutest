@@ -253,6 +253,49 @@ class DeepScanTests(unittest.TestCase):
                 self.assertIn("publication_date_missing_or_unparsed", record["reasons"])
                 self.assertEqual(record["numbers"], [])
 
+    def test_bounded_second_level_discovery_preserves_depth_and_stops_at_cap(self):
+        fourth = "https://www.consilium.europa.eu/en/press/fourth-official-page/"
+        fifth = "https://www.consilium.europa.eu/en/press/fifth-official-page/"
+        second_html = b"""<html><body><main><p>Routine second-level update with enough readable article text for this fixture.</p>
+<p><a href="/en/press/fourth-official-page/">Fourth update</a></p></main></body></html>"""
+        fourth_html = b"""<html><body><main><p>Routine fourth-level update with enough readable article text for this fixture.</p>
+<p><a href="/en/press/fifth-official-page/">Must not be followed at depth two</a></p></main></body></html>"""
+        with tempfile.TemporaryDirectory() as temporary:
+            summary, statuses, storage = self.direct_run(
+                Path(temporary),
+                config(
+                    include_history=True,
+                    discover_article_links=True,
+                    max_discovery_depth=2,
+                ),
+                feed_cache(item()),
+                html_by_url={
+                    URL: LINK_PAGE_HTML,
+                    SECOND_URL: second_html,
+                    THIRD_URL: NO_MATCH_HTML,
+                    fourth: fourth_html,
+                    fifth: NO_MATCH_HTML,
+                },
+            )
+            self.assertEqual(summary["attempted_pages"], 4)
+            self.assertEqual(summary["successful_pages"], 4)
+            self.assertEqual(summary["discovered_tasks"], 3)
+            self.assertEqual(summary["tasks_total"], 4)
+            self.assertEqual(summary["max_discovery_depth"], 2)
+            self.assertEqual(summary["discovery_depth_links_not_followed"], 1)
+            self.assertEqual(summary["status"], "incomplete")
+            depth_status = next(
+                status for status in statuses
+                if status.get("url") == fourth and str(status.get("id", "")).startswith("page:")
+            )
+            self.assertEqual(depth_status["status"], "incomplete")
+            self.assertIn("NOT SCANNED", depth_status["detail"])
+            self.assertEqual(statuses[-1]["status"], "incomplete")
+            inventory = storage.all_feed_items()
+            self.assertEqual(len(inventory), 3)
+            self.assertEqual(sorted(record["metadata"]["depth"] for record in inventory), [1, 1, 2])
+            self.assertNotIn(fifth, {record["item"]["url"] for record in inventory})
+
     def test_discovery_cap_omissions_are_incomplete_and_visible(self):
         with tempfile.TemporaryDirectory() as temporary:
             summary, statuses, _ = self.direct_run(

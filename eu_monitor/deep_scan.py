@@ -90,7 +90,10 @@ def _new_discovered_task(
     parent_url: str,
     url: str,
     link_text: str,
+    depth: int = 1,
 ) -> dict[str, Any]:
+    if type(depth) is not int or depth < 1:
+        raise ValueError("Discovered-page depth must be a positive integer")
     title = normalize_space(link_text) or url
     item = FeedItem(
         item_id="discovered-" + sha256_text(url)[:24],
@@ -100,7 +103,7 @@ def _new_discovered_task(
         published_raw=None,
         published=None,
         fields={"title": title, "summary": ""},
-        metadata={"discovered_from": parent_url, "link_text": title, "depth": 1},
+        metadata={"discovered_from": parent_url, "link_text": title, "depth": depth},
     )
     return {
         "key": _page_key(source["id"], url),
@@ -108,7 +111,7 @@ def _new_discovered_task(
         "item": item,
         "url": url,
         "origin": DISCOVERED_ORIGIN,
-        "depth": 1,
+        "depth": depth,
         "discovered_from": parent_url,
         "link_text": title,
     }
@@ -154,6 +157,7 @@ def _discovered_state(task: dict[str, Any]) -> dict[str, Any]:
         "title": task["item"].title,
         "link_text": str(task.get("link_text") or task["item"].title),
         "discovered_from": str(task.get("discovered_from") or ""),
+        "depth": int(task.get("depth", 1)),
     }
 
 
@@ -182,11 +186,16 @@ def _load_discovered_backlog(
             invalid += 1
             continue
         parent_url = str(entry.get("discovered_from") or url)
+        depth = entry.get("depth", 1)
+        if type(depth) is not int or not 1 <= depth <= 100:
+            invalid += 1
+            continue
         task = _new_discovered_task(
             source=source,
             parent_url=parent_url,
             url=url,
             link_text=str(entry.get("title") or entry.get("link_text") or url),
+            depth=depth,
         )
         task["link_text"] = str(entry.get("link_text") or task["link_text"])
         tasks.append(task)
@@ -216,7 +225,14 @@ def _feed_item_from_record(record: dict[str, Any]) -> FeedItem | None:
         published_raw=str(published_raw) if published_raw else None,
         published=parse_datetime(str(published_raw)) if published_raw else None,
         fields={"title": title, "summary": summary},
-        metadata=dict(record.get("metadata") or {}),
+        metadata={
+            **dict(record.get("metadata") or {}),
+            **({
+                "depth": item.get("discovery", {}).get("depth", 1),
+                "discovered_from": item.get("discovery", {}).get("from_url", ""),
+                "link_text": item.get("discovery", {}).get("link_text", title),
+            } if item.get("discovery") else {}),
+        },
     )
 
 
@@ -308,13 +324,15 @@ def build_page_tasks(
         audit["history_urls_omitted"] = len(omitted)
         audit["history_url_omission_sample"] = [item.url for _, (_, item) in omitted[:20]]
     for key, (source, item) in history_entries[:history_limit]:
+        raw_depth = item.metadata.get("depth", 0)
+        depth = raw_depth if type(raw_depth) is int and raw_depth >= 0 else 0
         tasks[key] = {
             "key": key,
             "source": source,
             "item": item,
             "url": item.url,
             "origin": "append_only_history",
-            "depth": 0,
+            "depth": depth,
         }
     for task in tasks.values():
         task.setdefault("depth", 0)
@@ -387,7 +405,7 @@ def _candidate_record(
         item_record["discovery"] = {
             "from_url": str(task.get("discovered_from") or ""),
             "link_text": str(task.get("link_text") or item.title),
-            "depth": 1,
+            "depth": int(task.get("depth", 1)),
             "publication_date_source": "not asserted from the linking page",
         }
     text_hash = sha256_text(text)
@@ -502,6 +520,8 @@ def run_deep_scan(
     max_links_per_page = int(deep_settings.get("max_discovered_links_per_page", 25))
     max_discovered_tasks = int(deep_settings.get("max_discovered_tasks_per_run", 600))
     max_stored_backlog = int(deep_settings.get("max_stored_backlog_tasks", 2000))
+    max_discovery_depth = int(deep_settings.get("max_discovery_depth", 1))
+    discover_from_history = bool(deep_settings.get("discover_from_history", False))
     host_interval = float(deep_settings.get("min_seconds_between_host_fetches", 1.0))
     if fixture_dir:
         host_interval = 0.0
@@ -520,11 +540,14 @@ def run_deep_scan(
         "history_url_omission_sample": list(task_audit.get("history_url_omission_sample") or []),
         "discovered_link_tasks": sum(task["origin"] == DISCOVERED_ORIGIN for task in ordered),
         "stored_backlog_tasks": len(backlog_tasks),
+        "max_discovery_depth": max_discovery_depth,
+        "discover_from_history": discover_from_history,
         "discovered_tasks": 0,
         "new_discovered_inventory_items": 0,
         "discovered_backlog_tasks": 0,
         "retry_backlog_tasks": 0,
         "discovery_links_not_followed": 0,
+        "discovery_depth_links_not_followed": 0,
         "discovered_non_html_links": 0,
         "invalid_backlog_entries": invalid_backlog_entries,
         "attempted_pages": 0,
@@ -621,6 +644,7 @@ def run_deep_scan(
         page_candidates = 0
         page_discovered = 0
         page_discovery_omitted = 0
+        page_depth_omitted = 0
         new_records = 0
         already_eligible = 0
         evidence_limited = 0
@@ -665,7 +689,14 @@ def run_deep_scan(
                     f"Official page yielded {len(text)} readable characters; limit is {max_text_characters}"
                 )
 
-            if discover_links and task.get("depth", 0) == 0 and task["origin"] == "current_feed":
+            origin = task["origin"]
+            origin_enabled = (
+                origin == "current_feed"
+                or origin == DISCOVERED_ORIGIN
+                or (origin == "append_only_history" and discover_from_history)
+            )
+            if discover_links and origin_enabled:
+                depth_capped = task.get("depth", 0) >= max_discovery_depth
                 accepted_links = 0
                 allowed_hosts = set(source.get("allowed_item_hosts", []))
                 for link in article_links:
@@ -678,6 +709,12 @@ def run_deep_scan(
                         continue
                     discovered_key = _page_key(sid, url)
                     if discovered_key in known_keys:
+                        continue
+                    if depth_capped:
+                        summary["discovery_links_not_followed"] += 1
+                        summary["discovery_depth_links_not_followed"] += 1
+                        page_discovery_omitted += 1
+                        page_depth_omitted += 1
                         continue
                     if (
                         accepted_links >= max_links_per_page
@@ -692,6 +729,7 @@ def run_deep_scan(
                         parent_url=task["url"],
                         url=url,
                         link_text=str(link.get("text") or ""),
+                        depth=int(task.get("depth", 0)) + 1,
                     )
                     inventory = _discovered_inventory_record(
                         discovered, run_id=run_id, retrieved_at=retrieved_at, mode=mode
@@ -784,6 +822,7 @@ def run_deep_scan(
                     "evidence_limited_matches": evidence_limited,
                     "discovered_links_queued": page_discovered,
                     "discovery_links_not_followed": page_discovery_omitted,
+                    "discovery_depth_links_not_followed": page_depth_omitted,
                 },
             )
         except Exception as exc:
@@ -870,6 +909,7 @@ def run_deep_scan(
         f"saved backlog={summary['discovered_backlog_tasks']}, "
         f"retry backlog={summary['retry_backlog_tasks']}, "
         f"eligible links not followed at configured caps={summary['discovery_links_not_followed']}, "
+        f"links beyond depth cap={summary['discovery_depth_links_not_followed']}, "
         f"obvious non-HTML links skipped={summary['discovered_non_html_links']}, "
         f"rate-limit wait seconds={summary['rate_limit_wait_seconds']}. "
         "Body-only and cross-sentence matches remain in review. Complete page text was not copied into JSONL."
@@ -883,6 +923,8 @@ def run_deep_scan(
         coverage_notes.append("Older history URLs omitted at the configured history cap are NOT SCANNED.")
     if summary["discovery_links_not_followed"]:
         coverage_notes.append("Eligible discovered links omitted at configured caps are NOT SCANNED.")
+    if summary["discovery_depth_links_not_followed"]:
+        coverage_notes.append("Eligible links beyond the maximum discovery depth are NOT SCANNED.")
     if summary["evidence_limited_matches"]:
         coverage_notes.append("Evidence-limited matches were NOT STORED as review records.")
     if summary["invalid_backlog_entries"]:

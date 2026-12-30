@@ -34,7 +34,7 @@ No LLM-generated factual summary is used in any evidence record, Markdown digest
 3. Script, style, navigation, and footer content are excluded where detectable; main/article scope is preferred. The extraction scope, normalized character count, and normalized-text SHA-256 are recorded.
 4. A cached exact-phrase prefilter avoids sentence scanning when a required group is absent. The original exact matcher still decides every quote and phrase boundary.
 5. Body-only and cross-sentence matches remain review records. Exact excerpts and hashes are stored, but complete page text is not copied into JSONL. No page record is automatically promoted and no numeric fact is promoted from page text.
-6. Current-feed pages can yield same-host article links inside the detected text scope. Discovered items enter the append-only inventory even when nothing matches, and failed or unattempted discoveries remain in a retry backlog. Off-host links and obvious non-HTML links are not followed.
+6. Current, historical, and discovered pages can yield same-host article links inside the detected text scope, up to configured depth 2. Discovered items enter the append-only inventory even when nothing matches, and failed or unattempted discoveries remain in a retry backlog. Off-host links and obvious non-HTML links are not followed. Responses are capped at 8,000,000 bytes; per-page, per-run, backlog, and depth ceilings remain explicit coverage limits.
 
 ### OpenAlex
 
@@ -64,9 +64,11 @@ You can recompute hashes without network access:
 
 ```python
 import hashlib
-import json
+from pathlib import Path
 
-record = json.loads(open("data/findings.jsonl", encoding="utf-8").readline())
+from eu_monitor.storage import Storage
+
+record = Storage(Path("data")).all_records("findings")[0]
 quote = record["evidence"]["quotes"][0]
 field = record["evidence"]["source_fields"][quote["field"]]
 
@@ -79,6 +81,8 @@ assert quote["field_sha256"] == field["sha256"]
 A main record may not contain a source field longer than 50,000 characters. Larger fields go to review with `source_field_exceeds_50000_characters`; their bounded-by-input-limit text is still preserved for inspection. Main quotes are limited to five selected sentences and 2,000 characters each.
 
 Numeric review records link to their parent main record with `parent_record_id`. The parent holds the complete normalized source fields, avoiding duplicate copies of large text.
+
+Active JSONL files rotate at 40,000,000 bytes into deterministic gzip chunks under `data/history/`. Rotation verifies the uncompressed SHA-256 and byte count before replacing the active file. Readers use `Storage.all_records(kind)` to return every chunk oldest first and then the active file. Do not infer data loss from an empty or smaller active file. Interrupted staging files must be verified and recovered before the workflow will commit.
 
 ## 3. Official-feed inclusion
 
@@ -182,7 +186,7 @@ The raw number, normalized value, unit, scale, metric type, geography, periods, 
 
 Feed rejections, response-level metadata failures, fetch errors, skipped pages, OpenAlex leaf-slice truncation or reported/fetched mismatch, page/history/discovery caps that leave work unattempted, and internal budget exhaustion make the run incomplete. Item-level evidence ambiguity normally creates a review record instead. The workflow commits full or partial `data/` and `output/` before returning a failure.
 
-Production uses a 25-minute Actions job timeout and a 20-minute internal collection budget. Rotation has no fixed source/topic batch cap. ID-based source, topic, and page cursors persist in `data/state.json`; a provisional advance is saved before collection, and a partial run resumes at the first unattempted item. Feed and OpenAlex tasks are interleaved. After those collectors, official-page tasks are round-robined across sources so one large history cannot starve other feeds. The page phase can attempt up to 2,000 pages, draw on up to 20,000 recent unique history URLs plus current feed and persisted discovery tasks, discover at most 25 links per current-feed page and 600 per run, and retain at most 2,000 discovery backlog tasks. The history ceiling selects newest eligible unique URLs first; older omitted URLs are reported **NOT SCANNED**, with a count and sample. These are ceilings, not coverage guarantees or a complete historical backfill.
+Production uses a 25-minute Actions job timeout and a 20-minute internal collection budget. Rotation has no fixed source/topic batch cap. ID-based source, topic, and page cursors persist in `data/state.json`; a provisional advance is saved before collection, and a partial run resumes at the first unattempted item. Feed and OpenAlex tasks are interleaved. After those collectors, official-page tasks are round-robined across sources so one large history cannot starve other feeds. The page phase can attempt up to 2,000 pages, draw on up to 20,000 recent unique history URLs plus current feed and persisted discovery tasks, discover at most 25 links per page and 5,000 per run to depth 2, retain at most 5,000 discovery backlog tasks, and read responses up to 8,000,000 bytes. The history ceiling selects newest eligible unique URLs first; older omitted URLs are reported **NOT SCANNED**, with a count and sample. These are ceilings, not coverage guarantees or a complete historical backfill.
 
 Deadline checks occur during feed items, OpenAlex date slices/pages/works, page fetches, link discovery, and query matching. Network timeouts are capped by the remaining budget. Discovery state is checkpointed every 25 page attempts and at phase end. The monitor does not sleep or repeat work merely to fill 20 minutes; honest early completion is allowed. OpenAlex splits multi-day result sets into disjoint inclusive date slices when a leaf would exceed 2,000 works; each slice audit is preserved in `output/index.json`. Deferred tasks, skipped pages, truncated slices, history-cap omissions, discovery backlog, and partial counts remain visible in `output/latest.md` and `output/index.json`.
 

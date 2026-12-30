@@ -126,7 +126,7 @@ def run_rotating_pipeline(
     now = now or utc_now()
     retrieved_at = isoformat(now)
     mode = "offline_fixture" if fixture_dir else "live"
-    storage = Storage(data_dir)
+    storage = Storage(data_dir, max_jsonl_bytes=settings.get("storage_max_jsonl_bytes", 40_000_000))
     output_dir.mkdir(parents=True, exist_ok=True)
     archive_dir = output_dir / "archive"
     archive_dir.mkdir(parents=True, exist_ok=True)

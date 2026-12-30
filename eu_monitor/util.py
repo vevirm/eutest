@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -73,7 +74,8 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
     records = []
-    with path.open("r", encoding="utf-8") as handle:
+    opener = gzip.open if path.suffix == ".gz" else Path.open
+    with opener(path, "rt", encoding="utf-8") as handle:
         for line_number, line in enumerate(handle, 1):
             if not line.strip():
                 continue
@@ -81,6 +83,20 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
                 records.append(json.loads(line))
             except json.JSONDecodeError as exc:
                 raise ValueError(f"Invalid JSONL at {path}:{line_number}: {exc}") from exc
+    return records
+
+
+def read_jsonl_history(path: Path) -> list[dict[str, Any]]:
+    """Read compressed rotated chunks followed by the active JSONL file."""
+    chunk_dir = path.parent / "history" / path.stem
+    staging = sorted(chunk_dir.glob(".rotating-*.jsonl")) if chunk_dir.exists() else []
+    if staging:
+        raise ValueError(f"Incomplete JSONL rotation needs recovery: {staging[0]}")
+    chunks = sorted(chunk_dir.glob("[0-9]" * 8 + ".jsonl.gz")) if chunk_dir.exists() else []
+    records = []
+    for chunk in chunks:
+        records.extend(read_jsonl(chunk))
+    records.extend(read_jsonl(path))
     return records
 
 

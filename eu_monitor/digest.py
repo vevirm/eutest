@@ -233,7 +233,7 @@ def render_latest(summary: dict[str, Any], new_findings: list[dict[str, Any]], n
         f"- **New feed-item inventory versions:** {totals.get('new_feed_item_versions', 0)}; **all inventory versions:** {totals.get('all_feed_item_versions', 0)}; **distinct source/item IDs:** {totals.get('all_feed_item_unique_source_items', 0)}.",
         "",
         _status_banner(summary),
-        "The main digest contains exact normalized source substrings only. It does not contain model-written summaries. Ambiguous matches and numbers are in [review.md](review.md); the full append-only reading view is [stockpile.md](stockpile.md). Complete normalized feed fields and their hashes are preserved in [data/findings.jsonl](../data/findings.jsonl). Official-page scans store exact excerpts and hashes, not complete page text. Unmatched and discovered items are preserved in [data/feed-items.jsonl](../data/feed-items.jsonl).",
+        "The main digest contains exact normalized source substrings only. It does not contain model-written summaries. Ambiguous matches and numbers are in [review.md](review.md); the full append-only reading view is [stockpile.md](stockpile.md). Complete normalized feed fields and their hashes are preserved in [data/findings.jsonl](../data/findings.jsonl) and earlier compressed chunks under `data/history/findings/`. Official-page scans store exact excerpts and hashes, not complete page text. Unmatched and discovered items are preserved in [data/feed-items.jsonl](../data/feed-items.jsonl).",
         "",
         "## Collector status",
         "",
@@ -297,7 +297,7 @@ def render_review(summary: dict[str, Any], reviews: list[dict[str, Any]]) -> str
         if record.get("record_type") == "page_candidate_review":
             lines.append("- **Official-page evidence boundary:** Automatically normalized HTML/XHTML text; exact-phrase body-only or cross-sentence match held for review. No numeric facts were promoted. Exact excerpts and hashes are stored, not the complete page.")
         if record.get("parent_record_id"):
-            lines.append(f"- **Parent main record:** `{_md(record.get('parent_record_id'))}`; its complete normalized source fields are in `data/findings.jsonl`.")
+            lines.append(f"- **Parent main record:** `{_md(record.get('parent_record_id'))}`; its complete normalized source fields are in `data/findings.jsonl` and earlier chunks under `data/history/findings/`.")
         lines.append(f"- **Published:** {_md(item.get('publication_date'))}; **retrieved:** {_md(item.get('retrieved_at'))}.")
         lines.append(f"- **Reasons:** {_md(', '.join(record.get('reasons', [])))}.")
         query = record.get("query")

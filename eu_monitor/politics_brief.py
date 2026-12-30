@@ -5,7 +5,8 @@ from pathlib import Path
 from typing import Any
 
 from .easy_read import _derive_run_summary, _gap_label, _is_gap, _read_optional_json, _run_sort_key
-from .util import atomic_write_text, is_https, isoformat, normalize_space, read_jsonl, sha256_bytes, sha256_text, utc_now, write_json
+from .storage import Storage
+from .util import atomic_write_text, is_https, isoformat, normalize_space, sha256_bytes, sha256_text, utc_now, write_json
 
 BRIEF_NAME = "eu-politics-brief.md"
 BRIEF_MANIFEST_NAME = "eu-politics-brief.json"
@@ -169,7 +170,7 @@ def _record_lines(record: dict[str, Any]) -> tuple[list[str], dict[str, int]]:
     lines.append("")
     reading, counts = _reading_lines(record)
     lines.extend(reading)
-    lines.append(f"- **Audit links:** [complete main evidence](../data/findings.jsonl) · [complete review evidence](../data/review.jsonl) · [full review view](review.md) · [full main stockpile](stockpile.md).")
+    lines.append(f"- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).")
     lines.append("")
     return lines, counts
 
@@ -190,10 +191,11 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
     """
     now = now or utc_now()
     output_dir.mkdir(parents=True, exist_ok=True)
-    findings = read_jsonl(data_dir / "findings.jsonl")
-    reviews = read_jsonl(data_dir / "review.jsonl")
-    feed_items = read_jsonl(data_dir / "feed-items.jsonl")
-    statuses = read_jsonl(data_dir / "source-status.jsonl")
+    storage = Storage(data_dir)
+    findings = storage.all_records("findings")
+    reviews = storage.all_records("review")
+    feed_items = storage.all_feed_items()
+    statuses = storage.all_statuses()
     state = _read_optional_json(data_dir / "state.json")
     current = _read_optional_json(output_dir / "index.json")
     summaries = {
@@ -332,7 +334,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         "## Evidence and access boundaries",
         "",
         "- [Latest run digest](latest.md) · [full main stockpile](stockpile.md) · [full review view](review.md) · [cumulative easy-read DOCX](eu-source-monitor-easy-read.docx).",
-        "- [Complete main JSONL](../data/findings.jsonl) · [complete review JSONL](../data/review.jsonl) · [feed-item inventory](../data/feed-items.jsonl) · [collector status history](../data/source-status.jsonl).",
+        "- [Active main JSONL](../data/findings.jsonl) · [active review JSONL](../data/review.jsonl) · [feed-item inventory](../data/feed-items.jsonl) · [collector status history](../data/source-status.jsonl) · [earlier compressed history](../data/history/).",
         "- No paywall, login, CAPTCHA, rate-limit, or bot-control bypass is used. Inaccessible material remains NOT SCANNED or review material, not guessed content.",
         "",
     ])
@@ -380,7 +382,7 @@ def build_politics_brief(*, data_dir: Path, output_dir: Path, now=None, document
         "run_ids_newest_first": ordered_run_ids,
         "accumulation": "Rebuilt from complete append-only JSONL inputs; every main/review record and every non-ok status is retained; identical inputs and fixed now produce identical bytes.",
         "summary_method": "Extractive source wording only. Plain-language labels are navigational and add no facts; no LLM or generated factual summary is used.",
-        "complete_evidence_files": ["data/findings.jsonl", "data/review.jsonl", "data/feed-items.jsonl", "data/source-status.jsonl", "output/stockpile.md", "output/review.md"],
+        "complete_evidence_files": ["data/findings.jsonl", "data/review.jsonl", "data/feed-items.jsonl", "data/source-status.jsonl", "data/history/", "output/stockpile.md", "output/review.md"],
     }
     write_json(output_dir / BRIEF_MANIFEST_NAME, manifest)
     return manifest
