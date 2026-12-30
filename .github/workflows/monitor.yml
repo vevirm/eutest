@@ -39,6 +39,12 @@ jobs:
           python -m unittest discover -s tests -v
           python -m eu_monitor
 
+      - name: Build cumulative easy-read DOCX
+        id: easy_read
+        if: always() && steps.monitor.outcome != ''
+        continue-on-error: true
+        run: python -m scripts.easy_read_docx --data-dir data --output-dir output
+
       - name: Commit full or partial output
         if: always() && steps.monitor.outcome != ''
         id: commit
@@ -53,11 +59,15 @@ jobs:
           git commit -m "EU source monitor $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      - name: Return monitor or commit failure after output is committed
+      - name: Return monitor, DOCX, or commit failure after output is committed
         if: always()
         run: |
           if [ "${{ steps.monitor.outcome }}" != "success" ]; then
             echo "Monitor did not complete successfully; any partial output was committed first"
+            exit 1
+          fi
+          if [ "${{ steps.easy_read.outcome }}" != "success" ]; then
+            echo "Cumulative DOCX generation failed; any partial output was committed first"
             exit 1
           fi
           if [ "${{ steps.commit.outcome }}" != "success" ]; then
