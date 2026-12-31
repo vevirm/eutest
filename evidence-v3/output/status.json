@@ -1,0 +1,597 @@
+{
+  "run_id": "20261231T125856Z",
+  "finished_at": "2026-12-31T13:00:29+00:00",
+  "new_records": 478,
+  "counts": {
+    "records_seen": 478,
+    "with_passages": 111,
+    "title_only_or_unmatched": 367
+  },
+  "scan_version": "3.0-strict-source-register",
+  "budget_minutes": 20.0,
+  "collection_elapsed_seconds": 93.1,
+  "collection_stop_reason": "eligible_body_work_attempted",
+  "network_requests": 277,
+  "remaining_feed_queue": 35,
+  "remaining_cellar_queue": 32,
+  "coverage": "partial",
+  "statuses": [
+    {
+      "source": "commission_presscorner",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 10,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "92318ceaeb4fea2877d93058980328191acec956c4ab52c62150c3390b3bbc3a"
+    },
+    {
+      "source": "parliament_press",
+      "status": "ok",
+      "received": 20,
+      "unique_in_window": 5,
+      "undated": 0,
+      "excluded": 15,
+      "source_sha256": "01e04119c2f8f0edcc26c3a7cd8897c7b146a70f519bda1f06855f36b71089b3"
+    },
+    {
+      "source": "council_press",
+      "status": "ok",
+      "received": 20,
+      "unique_in_window": 15,
+      "undated": 0,
+      "excluded": 5,
+      "source_sha256": "0410296ec9dbc188ddca8c4369ce051da25e5815ce158e9cf46e6be53bc6ea33"
+    },
+    {
+      "source": "ecb_press",
+      "status": "ok",
+      "received": 15,
+      "unique_in_window": 8,
+      "undated": 0,
+      "excluded": 7,
+      "source_sha256": "3fcf8e0bd0cfd4e9129e2311ea86aae0f87077169becf9edc627052587e3e595"
+    },
+    {
+      "source": "europol_news",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 10,
+      "undated": 10,
+      "excluded": 0,
+      "source_sha256": "53aef084922b00ea45d5d5b5427840f32341f291f9f0ca0c8b07491778b07b0f"
+    },
+    {
+      "source": "erc_news",
+      "status": "no_in_window",
+      "received": 10,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 10,
+      "source_sha256": "504a9f449c621028ae0b41944b5b035a8ba1240cfb477c37a2eae46eda62b84f"
+    },
+    {
+      "source": "eea_press",
+      "status": "ok",
+      "received": 25,
+      "unique_in_window": 2,
+      "undated": 0,
+      "excluded": 23,
+      "source_sha256": "e40040146a05bb67f9ef8d1a1b897796d19358fc57acc2e64a4617aced44a7f5"
+    },
+    {
+      "source": "edps_news",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 4,
+      "undated": 0,
+      "excluded": 6,
+      "source_sha256": "adc57fe279e1ae4eb4e546a59ed2585b902230997a4eb5a7bd025c5e8e4368f7"
+    },
+    {
+      "source": "eu_osha_news",
+      "status": "no_in_window",
+      "received": 10,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 10,
+      "source_sha256": "47646c4ed840c2fb6c89c7ffd121679108ec39811cb7d7bca18fbd15513c2444"
+    },
+    {
+      "source": "eurostat_updates",
+      "status": "no_in_window",
+      "received": 0,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "4075e87484d7a2805b6724b1b3978a5877dfbacb2f096c88cadfdea55fcb181a"
+    },
+    {
+      "source": "dg_energy",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 5,
+      "undated": 0,
+      "excluded": 25,
+      "source_sha256": "b646320f208ac695678e713ab3aaec45caed50c56a5ac6427a65f58f7f7de919"
+    },
+    {
+      "source": "dg_grow",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 1,
+      "undated": 0,
+      "excluded": 29,
+      "source_sha256": "b0c3b3855748bad44a83c40d01a2a13f3d82c982f5073d0403e0ece7b62a83d2"
+    },
+    {
+      "source": "dg_environment",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 5,
+      "undated": 0,
+      "excluded": 25,
+      "source_sha256": "13aa1928c70efe0fa3d9a2d047c2a44bc3f9edab11bd0ef904a717f7c743002f"
+    },
+    {
+      "source": "dg_finance",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 1,
+      "undated": 0,
+      "excluded": 29,
+      "source_sha256": "ea6f49c78910b6901f08d9efa4f32e51ac584d54ac4aaf1691be8feb0bd6de79"
+    },
+    {
+      "source": "jrc_newsroom",
+      "status": "no_in_window",
+      "received": 100,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 100,
+      "source_sha256": "eb1fa8cf2382b9491d5a6ea7a5d079abf8200d57e1f3c4e7fb5a6fea7832fd96"
+    },
+    {
+      "source": "dg_research",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 4,
+      "undated": 0,
+      "excluded": 26,
+      "source_sha256": "9158fbb4f294324fd358e0c4471926161d6cd8b1ddf66809c47d421833d6f788"
+    },
+    {
+      "source": "dg_transport",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 2,
+      "undated": 0,
+      "excluded": 28,
+      "source_sha256": "87633136d1b677ce4b9f959732d06195681719c7afe05897603dd76ae5349e8b"
+    },
+    {
+      "source": "dg_trade",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 6,
+      "undated": 0,
+      "excluded": 24,
+      "source_sha256": "0b5c5d71e67cede30fe9b924b9f5cc7f50148fcc3279cf3a4f885b9eca34cdd5"
+    },
+    {
+      "source": "eba_news",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 10,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "2a83736052e2da9ff504b3c35db23e5c6a329d31979fce63b166acc23fb25543"
+    },
+    {
+      "source": "eib_press",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 10,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "39e9c155d17cf70ec437ef6c04f3de671170aab3921624db86c78a45fe93bdbe"
+    },
+    {
+      "source": "eib_publications",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 2,
+      "undated": 0,
+      "excluded": 8,
+      "source_sha256": "36e207bd3df2bf42a0ce2bf132cf3c2cbf21d68789a1f03bea13526a74162677"
+    },
+    {
+      "source": "cellar:official_journal",
+      "status": "ok",
+      "rows": 147,
+      "valid": 147,
+      "rejected": 0,
+      "pagination_capped": false
+    },
+    {
+      "source": "cellar:preparatory",
+      "status": "ok",
+      "rows": 5,
+      "valid": 5,
+      "rejected": 0,
+      "pagination_capped": false
+    },
+    {
+      "source": "openalex:policy_journal_scan",
+      "status": "ok",
+      "received": 38,
+      "valid": 29,
+      "rejected": 9,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false
+    },
+    {
+      "source": "openalex:security_industry",
+      "status": "ok",
+      "received": 10,
+      "valid": 9,
+      "rejected": 1,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false
+    },
+    {
+      "source": "openalex:money_research",
+      "status": "ok",
+      "received": 30,
+      "valid": 10,
+      "rejected": 20,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false
+    },
+    {
+      "source": "official_article_bodies",
+      "status": "partial",
+      "attempted": 100,
+      "read": 65,
+      "failed": 35,
+      "deferred": 0,
+      "failures": [
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-albania-provisionally-close-negotiations-on-trans-european-networks/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/european-peace-facility-council-adopts-20-million-package-to-support-the-army-of-the-republic-of-north-macedonia/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/guatemala-council-upholds-restrictive-measures-for-another-year/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/22/yemen-eu-27-statement-on-the-humanitarian-situation/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-russia-s-destabilising-activities/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-the-situation-in-the-democratic-republic-of-the-congo/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49336/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49337/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20261216IPR49430/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2923",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2924",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20261221-1",
+          "reason": "ValueError: empty, short or verification page"
+        },
+        {
+          "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20261223-3",
+          "reason": "ValueError: empty, short or verification page"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/simplification-council-greenlights-law-to-cut-red-tape-for-small-packaging-producers/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/council-approves-eu-uk-fishing-deal-for-2027/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.edps.europa.eu/press-publications/press-news/news/2026/edps-releases-guidance-derogations-transfer-personal-data-outside-eu",
+          "reason": "ValueError: empty, short or verification page"
+        },
+        {
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20261204IPR49240/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49324/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/english-channel-migrant-smugglers-on-shore-12-arrests-across-france-germany-netherlands-uk",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/europol-leads-major-referral-action-day-against-online-hate-speech-across-europe",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/global-efforts-intensify-project-medusa-steps-action-against-drug-facilitated-sexual-abuse",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/how-europe-tracks-down-its-wanted-fugitives",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/major-europol-coordinated-operation-dismantles-hazardous-waste-trafficking-network-across-europe",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/one-security-in-focus-europol-announces-its-2026-photo-competition-winner",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation",
+          "reason": "ValueError: no article/main content"
+        }
+      ],
+      "pending": 35,
+      "eligible_at_start": 100
+    },
+    {
+      "source": "cellar:full_text",
+      "status": "partial",
+      "attempted": 152,
+      "read": 120,
+      "failed": 32,
+      "deferred": 0,
+      "failures": [
+        {
+          "id": "cellar:305d977d-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/305d977d-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:39e99794-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/39e99794-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:4cf35c1c-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/4cf35c1c-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:4dace81e-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/4dace81e-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:59a7ec61-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/59a7ec61-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:835b6e13-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/835b6e13-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:8576699c-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/8576699c-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:868827be-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/868827be-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:880048d0-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/880048d0-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:b85de8ea-fb55-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/b85de8ea-fb55-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:02df676c-fe75-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/02df676c-fe75-11f1-b38b-01aa75ed71a1",
+          "reason": "issuing agent not supplied; held back"
+        },
+        {
+          "id": "cellar:1137a754-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/1137a754-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "issuing agent not supplied; held back"
+        },
+        {
+          "id": "cellar:1fca9f35-fe74-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/1fca9f35-fe74-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:27104e16-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/27104e16-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:2fd4df7c-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/2fd4df7c-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:30af60fe-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/30af60fe-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:343fdac0-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/343fdac0-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:35465192-fe77-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/35465192-fe77-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:3a64fe50-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/3a64fe50-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:3c622de1-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/3c622de1-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:3f0719f6-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/3f0719f6-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:90b34339-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/90b34339-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:98324001-fe73-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/98324001-fe73-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:b508fa82-fe71-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/b508fa82-fe71-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:b84e6184-fe71-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/b84e6184-fe71-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:b8b675be-fe75-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/b8b675be-fe75-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:d675b113-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/d675b113-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:dff0e84b-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/dff0e84b-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:e14072bd-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/e14072bd-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:e60e7591-fe72-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/e60e7591-fe72-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:f13b97bb-fe71-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/f13b97bb-fe71-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:f301ffdc-fe71-11f1-b38b-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/f301ffdc-fe71-11f1-b38b-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        }
+      ],
+      "pending": 32,
+      "eligible_at_start": 152
+    }
+  ],
+  "verified_register": {
+    "candidate_records": 111,
+    "withheld_records": 7,
+    "withheld_ValueError": 7,
+    "verified_records": 104,
+    "new_verified_statements": 207,
+    "already_known_statements": 4,
+    "cumulative_statements": 207,
+    "cumulative_bibliographies": 94,
+    "new_source_ids": 94,
+    "withheld_reasons": {
+      "explicit feed header date differs from feed publication date": 2,
+      "PDF first page does not match the feed title": 1,
+      "article title cannot be matched to the feed": 2,
+      "body redirect does not establish exact item identity": 1,
+      "Cellar issuing-agent metadata missing or mismatch": 1
+    }
+  }
+}
