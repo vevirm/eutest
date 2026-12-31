@@ -1,0 +1,244 @@
+{
+  "run_id": "20261231T115836Z",
+  "finished_at": "2026-12-31T11:59:57+00:00",
+  "new_records": 656,
+  "counts": {
+    "records_seen": 656,
+    "with_passages": 111,
+    "title_only_or_unmatched": 545
+  },
+  "scan_version": "2.0-time-budget",
+  "budget_minutes": 1.5,
+  "collection_elapsed_seconds": 81.0,
+  "collection_stop_reason": "time_budget",
+  "network_requests": 58,
+  "remaining_feed_queue": 142,
+  "remaining_cellar_queue": 385,
+  "coverage": "partial",
+  "statuses": [
+    {
+      "source": "commission_presscorner",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 10,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "92318ceaeb4fea2877d93058980328191acec956c4ab52c62150c3390b3bbc3a"
+    },
+    {
+      "source": "parliament_press",
+      "status": "ok",
+      "received": 20,
+      "unique_in_window": 20,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "51f822ba05451739df34190c468cf8dbc7c72fa1585255f4438fd21839159525"
+    },
+    {
+      "source": "council_press",
+      "status": "ok",
+      "received": 20,
+      "unique_in_window": 20,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "0410296ec9dbc188ddca8c4369ce051da25e5815ce158e9cf46e6be53bc6ea33"
+    },
+    {
+      "source": "ecb_press",
+      "status": "ok",
+      "received": 15,
+      "unique_in_window": 15,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "3fcf8e0bd0cfd4e9129e2311ea86aae0f87077169becf9edc627052587e3e595"
+    },
+    {
+      "source": "europol_news",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 10,
+      "undated": 10,
+      "excluded": 0,
+      "source_sha256": "53aef084922b00ea45d5d5b5427840f32341f291f9f0ca0c8b07491778b07b0f"
+    },
+    {
+      "source": "erc_news",
+      "status": "no_in_window",
+      "received": 10,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 10,
+      "source_sha256": "504a9f449c621028ae0b41944b5b035a8ba1240cfb477c37a2eae46eda62b84f"
+    },
+    {
+      "source": "eea_press",
+      "status": "ok",
+      "received": 25,
+      "unique_in_window": 7,
+      "undated": 0,
+      "excluded": 18,
+      "source_sha256": "260099ef0f786745105197d5e18e967adfb3d97c5e31f91492e556082480e9b2"
+    },
+    {
+      "source": "edps_news",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 7,
+      "undated": 0,
+      "excluded": 3,
+      "source_sha256": "adc57fe279e1ae4eb4e546a59ed2585b902230997a4eb5a7bd025c5e8e4368f7"
+    },
+    {
+      "source": "eu_osha_news",
+      "status": "no_in_window",
+      "received": 10,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 10,
+      "source_sha256": "47646c4ed840c2fb6c89c7ffd121679108ec39811cb7d7bca18fbd15513c2444"
+    },
+    {
+      "source": "eurostat_updates",
+      "status": "no_in_window",
+      "received": 0,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "4075e87484d7a2805b6724b1b3978a5877dfbacb2f096c88cadfdea55fcb181a"
+    },
+    {
+      "source": "dg_energy",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 22,
+      "undated": 0,
+      "excluded": 8,
+      "source_sha256": "b646320f208ac695678e713ab3aaec45caed50c56a5ac6427a65f58f7f7de919"
+    },
+    {
+      "source": "dg_grow",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 7,
+      "undated": 0,
+      "excluded": 23,
+      "source_sha256": "b0c3b3855748bad44a83c40d01a2a13f3d82c982f5073d0403e0ece7b62a83d2"
+    },
+    {
+      "source": "dg_environment",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 30,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "13aa1928c70efe0fa3d9a2d047c2a44bc3f9edab11bd0ef904a717f7c743002f"
+    },
+    {
+      "source": "dg_finance",
+      "status": "ok",
+      "received": 30,
+      "unique_in_window": 2,
+      "undated": 0,
+      "excluded": 28,
+      "source_sha256": "ea6f49c78910b6901f08d9efa4f32e51ac584d54ac4aaf1691be8feb0bd6de79"
+    },
+    {
+      "source": "jrc_newsroom",
+      "status": "ok",
+      "received": 100,
+      "unique_in_window": 4,
+      "undated": 0,
+      "excluded": 96,
+      "source_sha256": "eb1fa8cf2382b9491d5a6ea7a5d079abf8200d57e1f3c4e7fb5a6fea7832fd96"
+    },
+    {
+      "source": "cellar:official_journal",
+      "status": "partial",
+      "rows": 500,
+      "valid": 500,
+      "rejected": 0,
+      "stop_reason": "time_budget"
+    },
+    {
+      "source": "cellar:preparatory",
+      "status": "partial",
+      "rows": 0,
+      "valid": 0,
+      "rejected": 0,
+      "stop_reason": "time_budget"
+    },
+    {
+      "source": "openalex:policy_journal_scan",
+      "status": "partial",
+      "received": 50,
+      "valid": 37,
+      "rejected": 13,
+      "pages": 1,
+      "public_probe": true,
+      "pagination_capped": true
+    },
+    {
+      "source": "openalex:security_industry",
+      "status": "ok",
+      "received": 36,
+      "valid": 32,
+      "rejected": 4,
+      "pages": 1,
+      "public_probe": true,
+      "pagination_capped": false
+    },
+    {
+      "source": "openalex:money_research",
+      "status": "partial",
+      "received": 50,
+      "valid": 16,
+      "rejected": 34,
+      "pages": 1,
+      "public_probe": true,
+      "pagination_capped": true
+    },
+    {
+      "source": "official_article_bodies",
+      "status": "partial",
+      "attempted": 16,
+      "read": 11,
+      "failed": 5,
+      "deferred": 137,
+      "failures": [
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/eu-priorities-for-2027-competitiveness-resilience-and-affordability/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/european-council-conclusions-16-december-2026/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-albania-provisionally-close-negotiations-on-trans-european-networks/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/",
+          "reason": "FetchError: HTTP 403"
+        }
+      ],
+      "pending": 142,
+      "eligible_at_start": 153
+    },
+    {
+      "source": "cellar:full_text",
+      "status": "partial",
+      "attempted": 15,
+      "read": 15,
+      "failed": 0,
+      "deferred": 385,
+      "failures": [],
+      "pending": 385,
+      "eligible_at_start": 400
+    }
+  ]
+}

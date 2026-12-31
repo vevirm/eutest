@@ -11,6 +11,7 @@ import json
 import os
 import re
 import time
+import threading
 from collections import Counter
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -28,7 +29,7 @@ ITEM_RE = re.compile(r"https?://publications\.europa\.eu/resource/cellar/[0-9a-f
 BLOCK = re.compile(r"access denied|verify (?:that )?you are human|enable javascript|request blocked|attention required|checking your browser|captcha|temporary unavailability of services", re.I)
 EU_CONTEXT = re.compile(r"(?<!\w)(?:European Union|European|Europe|EU|euro area|eurozone|Horizon Europe|ECB|European Commission)(?!\w)",re.I)
 SELECT = "id,doi,title,publication_date,type,language,primary_location,abstract_inverted_index,is_retracted,open_access,best_oa_location"
-UA = "EU-Evidence-Preserving-Monitor/1.0 (public document retrieval)"
+UA = "EU-Evidence-Preserving-Monitor/2.0 (public document retrieval)"
 MAX_BYTES = 20_000_000
 
 
@@ -89,24 +90,84 @@ class FetchError(Exception):
     pass
 
 
+class BudgetExpired(Exception):
+    """No more network/body work should start in this phase."""
+
+
+class ScanBudget:
+    def __init__(self, seconds, *, clock=time.monotonic):
+        self.clock=clock
+        self.started=clock()
+        self.total=float(seconds)
+        # Keep a small reserve to persist the queue and build the output.
+        self.reserve=min(60.0, self.total*0.1)
+        self.deadline=self.started+self.total-self.reserve
+        self.phase_deadline=self.deadline
+
+    def remaining(self):
+        return max(0.0,min(self.deadline,self.phase_deadline)-self.clock())
+
+    def elapsed(self):
+        return max(0.0,self.clock()-self.started)
+
+    def check(self, minimum=0):
+        if self.remaining()<=minimum:
+            raise BudgetExpired("scan time budget reached")
+
+    def phase(self, seconds=None):
+        self.phase_deadline=self.deadline if seconds is None else min(self.deadline,self.clock()+seconds)
+
+
 class Client:
-    def __init__(self, snapshots):
+    def __init__(self, snapshots, budget=None):
         self.snapshots = snapshots
         snapshots.mkdir(parents=True, exist_ok=True)
+        self.budget = budget
+        self.lock=threading.Lock()
+        self.next_request={}
+        self.cooldown={}
+        self.requests=0
+
+    def wait_for_host(self, host):
+        # Pace requests per host across workers and respect rate-limit backoffs.
+        # This is not a delay to pad the runtime.
+        with self.lock:
+            now=time.monotonic()
+            if now<self.cooldown.get(host,0):
+                raise FetchError("host rate limited; deferred")
+            due=max(now,self.next_request.get(host,0))
+            self.next_request[host]=due+0.35
+        delay=max(0,due-time.monotonic())
+        if self.budget:self.budget.check(delay+0.1)
+        if delay:time.sleep(delay)
+        with self.lock:
+            if time.monotonic()<self.cooldown.get(host,0):
+                raise FetchError("host rate limited; deferred")
 
     def get(self, url, hosts, accept="*/*", max_bytes=MAX_BYTES, snapshot=True, secret=None):
         if not safe_url(url, hosts):
             raise FetchError("URL outside source allowlist")
         opener = build_opener(SafeRedirect(hosts))
+        host=urlsplit(url).hostname
         for attempt in range(2):
+            if self.budget:self.budget.check(0.1)
+            self.wait_for_host(host)
+            timeout=20 if self.budget is None else max(0.1,min(20,self.budget.remaining()))
             try:
-                with opener.open(Request(url, headers={"User-Agent": UA, "Accept": accept}), timeout=20) as r:
+                with self.lock:self.requests+=1
+                with opener.open(Request(url, headers={"User-Agent": UA, "Accept": accept}), timeout=timeout) as r:
                     final = r.geturl()
                     if not safe_url(final, hosts):
                         raise FetchError("final URL outside source allowlist")
-                    raw = r.read(max_bytes + 1)
-                    if len(raw) > max_bytes:
-                        raise FetchError("response exceeds byte cap")
+                    chunks=[];size=0
+                    while True:
+                        if self.budget:self.budget.check()
+                        chunk=r.read(min(65536,max_bytes+1-size))
+                        if not chunk:break
+                        size+=len(chunk)
+                        if size>max_bytes:raise FetchError("response exceeds byte cap")
+                        chunks.append(chunk)
+                    raw=b"".join(chunks)
                     ctype = r.headers.get("Content-Type", "")
                     if not raw:
                         raise FetchError("empty response")
@@ -115,15 +176,29 @@ class Client:
                     digest = sha(raw)
                     if snapshot:
                         path = self.snapshots / (digest + ".gz")
-                        if not path.exists():
-                            path.write_bytes(gzip.compress(raw, mtime=0))
+                        # Serialize writes for the same digest, including duplicate feeds.
+                        with self.lock:
+                            if not path.exists():
+                                tmp=path.with_suffix(".tmp")
+                                tmp.write_bytes(gzip.compress(raw, mtime=0))
+                                tmp.replace(path)
                     return raw, ctype, digest, final
             except HTTPError as e:
-                if e.code in (429, 502, 503, 504) and attempt == 0:
+                if e.code==429:
+                    try:
+                        delay=max(60,float(e.headers.get("Retry-After","120")))
+                    except (ValueError,TypeError):
+                        try:delay=max(60,parsedate_to_datetime(e.headers["Retry-After"]).timestamp()-time.time())
+                        except Exception:delay=120
+                    with self.lock:self.cooldown[host]=time.monotonic()+delay
+                    raise FetchError("HTTP 429; host deferred") from None
+                if e.code in (502,503,504) and attempt==0:
+                    if self.budget:self.budget.check(2.1)
                     time.sleep(2)
                     continue
                 raise FetchError(f"HTTP {e.code}") from None
             except (URLError, TimeoutError, ValueError, OSError) as e:
+                if self.budget:self.budget.check(0.1)
                 if attempt:
                     raise FetchError(type(e).__name__) from None
         raise FetchError("request failed")
@@ -363,7 +438,9 @@ class Monitor:
         self.today = self.now.date()
         self.start = (self.today-dt.timedelta(days=args.days)).isoformat()
         self.end = (self.today+dt.timedelta(days=1)).isoformat()
-        self.client = Client(workspace / "snapshots")
+        self.budget = ScanBudget(getattr(args,"budget_minutes",20)*60)
+        self.client = Client(workspace / "snapshots", self.budget)
+        self.stop_reason = "interrupted"
         self.config = load_config("topics.json")
         self.topics = compile_topics(self.config)
         self.vocab_hash = sha(json.dumps(self.config,sort_keys=True))
@@ -372,6 +449,7 @@ class Monitor:
         self.state.setdefault("feed_attempts",{})
         self.state.setdefault("feed_pending",{})
         self.state.setdefault("doc_checked",{})
+        self.state.setdefault("research_cursors",{})
         self.status = []
         self.new = []
         self.current = {}
@@ -429,11 +507,13 @@ class Monitor:
             self.state["seen"][version]=self.run_id
             self.new.append(record)
 
-    def feeds(self):
+    def discover_feeds(self):
         def collect(source):
             try:
                 raw, _, h, final = self.client.get(source["url"],{urlsplit(source["url"]).hostname})
                 return source,feed_items(raw),h,final,None
+            except BudgetExpired:
+                return source,[],None,None,"time budget: deferred"
             except Exception as e:
                 return source,[],None,None,type(e).__name__+": "+str(e)[:150]
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
@@ -442,7 +522,7 @@ class Monitor:
         for src,items,h,final,error in batches:
             sid=src["id"]
             if error:
-                self.report(sid,"error",error=error)
+                self.report(sid,"partial" if error.startswith("time budget") else "error",error=error)
                 continue
             valid=0; ignored=0; undated=0; unique=set()
             for item in items:
@@ -464,7 +544,8 @@ class Monitor:
                     version=sha(json.dumps([meta,item["summary"],self.vocab_hash],sort_keys=True))
                     self.state["feed_pending"][url]={"meta":meta,"hosts":src["allowed_item_hosts"],"version":version}
             self.report(sid,"ok" if valid else "no_in_window",received=len(items),unique_in_window=valid,undated=undated,excluded=ignored,source_sha256=h)
-        # One fetch per direct feed URL. Never follow unrelated navigation links.
+    def feed_queue(self):
+        """Persist pending URLs and defer unchanged, recently-read versions."""
         tasks=[]
         for url, entry in list(self.state["feed_pending"].items()):
             meta,hosts,version=entry["meta"],entry["hosts"],entry["version"]
@@ -473,42 +554,54 @@ class Monitor:
                 continue
             tasks.append((url,meta,hosts,version))
         tasks.sort(key=lambda t:(self.state["feed_attempts"].get(t[0],""),not bool(matched_topics(t[1]["title"],self.topics)),t[0]))
-        selected=tasks[:self.args.max_feed_pages]
+        return tasks
+
+    def read_feed_batch(self,batch):
         def page(task):
             url,meta,hosts,version=task
             try:
-                # Public publisher-produced alternate format; not a challenge bypass.
+                self.budget.check()
                 alt=commission_pdf(url)
                 if alt:
                     try:
                         raw,ctype,h,final=self.client.get(alt,set(hosts),"application/pdf")
                         if raw.startswith(b"%PDF-"):
                             return task,document_fields(raw,ctype),h,final,None
-                    except Exception:
-                        pass
+                    except BudgetExpired:raise
+                    except Exception:pass
                 raw,ctype,h,final=self.client.get(url,set(hosts))
                 return task,document_fields(raw,ctype),h,final,None
+            except BudgetExpired:
+                return task,[],None,None,"__budget__"
             except Exception as e:
                 return task,[],None,None,type(e).__name__+": "+str(e)[:100]
-        fails=[]
+        result={"attempted":0,"read":0,"failed":0,"deferred":0,"failures":[]}
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            for task,fields,h,final,err in pool.map(page,selected):
+            for task,fields,h,final,err in pool.map(page,batch):
                 url,meta,_,version=task
+                if err=="__budget__":
+                    result["deferred"]+=1
+                    continue
+                result["attempted"]+=1
                 self.state["feed_attempts"][url]=self.run_id
                 if err:
-                    fails.append({"url":url,"reason":err})
+                    result["failed"]+=1
+                    result["failures"].append({"url":url,"reason":err})
                     continue
                 self.record(meta,fields,h,final)
                 self.state["docs"]["feed:"+url]=version
                 self.state["doc_checked"]["feed:"+url]=self.today.isoformat()
                 self.state["feed_pending"].pop(url,None)
-        self.report("official_article_bodies","partial" if fails or len(tasks)>len(selected) else "ok",
-                    attempted=len(selected),read=len(selected)-len(fails),failed=len(fails),deferred=len(tasks)-len(selected),
-                    failures=fails)
+                result["read"]+=1
+        return result
 
-    def cellar(self):
-        for mode in ("official_journal","preparatory"):
-            start=self.start if mode=="official_journal" else (self.today-dt.timedelta(days=max(self.args.days,30))).isoformat()
+    def discover_cellar(self):
+        modes=("official_journal","preparatory")
+        parent_deadline=self.budget.phase_deadline
+        for index,mode in enumerate(modes):
+            self.budget.phase_deadline=parent_deadline
+            self.budget.phase(self.budget.remaining()/(len(modes)-index))
+            start=self.start if mode=="official_journal" else (self.today-dt.timedelta(days=max(self.args.days,60))).isoformat()
             seen_pages=set(); received=0; valid=0; bad=0; partial=False
             try:
                 for p in range(self.args.cellar_pages):
@@ -535,58 +628,112 @@ class Monitor:
                     if len(rows)<100:break
                 else:partial=True
                 self.report("cellar:"+mode,"partial" if partial or bad else "ok",rows=received,valid=valid,rejected=bad,pagination_capped=partial)
+            except BudgetExpired:
+                self.report("cellar:"+mode,"partial",rows=received,valid=valid,rejected=bad,stop_reason="time_budget")
             except Exception as e:
                 self.report("cellar:"+mode,"error",rows=received,error=type(e).__name__+": "+str(e)[:150])
+        self.budget.phase_deadline=parent_deadline
+
+    def cellar_queue(self):
         pending=list(self.state["pending"].values())
         # Fresh relevant titles first, then oldest deferred items. Never discard an unmatched title.
         pending.sort(key=lambda t:(t.get("last_failed_run",""),not bool(matched_topics(t["meta"]["title"],self.topics)),-(dt.date.fromisoformat(t["meta"]["date"]).toordinal()),t["meta"]["id"]))
-        # Avoid starvation: reserve a quarter of capacity for unmatched titles and rotate retries.
-        n=self.args.max_cellar_docs
-        chosen=pending[:n]
-        if n>=4:
-            unseen=[p for p in pending if not matched_topics(p["meta"]["title"],self.topics)]
-            chosen=pending[:n-n//4]
-            chosen.extend(p for p in unseen if p not in chosen and len(chosen)<n)
-            chosen.extend(p for p in pending if p not in chosen and len(chosen)<n)
-        failed=[]; read=0
-        for offset in range(0,len(chosen),12):
-            batch=chosen[offset:offset+12]
-            try:
-                rows,_,_=sparql(self.client,resolution_query([p["meta"]["work_uri"] for p in batch]))
-            except Exception as e:
-                failed.extend({"id":p["meta"]["id"],"reason":"resolution failed: "+type(e).__name__} for p in batch)
-                continue
-            formats={}
-            for r in rows:
-                work=binding(r,"work"); item=binding(r,"item"); fmt=binding(r,"format")
-                if ITEM_RE.fullmatch(item) and item.startswith(work+".") and fmt in ("xhtml","html","pdf","pdfa1a","pdfa1b","pdfa2a","pdfa2b"):
-                    formats.setdefault(work,[]).append((0 if fmt in ("xhtml","html") else 1,item))
-            def read_doc(p):
-                meta=p["meta"]; reason="no supported English manifestation returned"
-                for _,item in sorted(set(formats.get(meta["work_uri"],[]))):
-                    direct=item.replace("http://","https://",1)
-                    try:
-                        raw,ctype,h,final=self.client.get(direct,{"publications.europa.eu"})
-                        fields=document_fields(raw,ctype,cellar=True)
-                        return p,fields,h,final,None
-                    except Exception as e:
-                        reason=type(e).__name__+": "+str(e)[:120]
-                return p,[],None,None,reason
-            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-                for p,fields,h,final,err in pool.map(read_doc,batch):
-                    meta=p["meta"]
-                    if err:
-                        failed.append({"id":meta["id"],"url":meta["url"],"reason":err})
-                        # Keep in backlog, but retry failed items after never-attempted work.
-                        self.state["pending"][meta["id"]]["last_failed_run"]=self.run_id
-                        continue
-                    self.record(meta,fields,h,final)
-                    self.state["docs"][meta["id"]]=p["version"]
-                    self.state["doc_checked"][meta["id"]]=self.today.isoformat()
-                    self.state["pending"].pop(meta["id"],None)
-                    read+=1
-        self.report("cellar:full_text","partial" if self.state["pending"] else "ok",
-                    attempted=len(chosen),read=read,failed=len(failed),pending=len(self.state["pending"]),failures=failed)
+        # Interleave unknown/weak title matches so bodies, not title keywords, determine yield.
+        matched=[p for p in pending if matched_topics(p["meta"]["title"],self.topics)]
+        unmatched=[p for p in pending if not matched_topics(p["meta"]["title"],self.topics)]
+        from collections import deque
+        m,u=deque(matched),deque(unmatched)
+        ordered=[]
+        while m or u:
+            for _ in range(3):
+                if m:ordered.append(m.popleft())
+            if u:ordered.append(u.popleft())
+        return ordered
+
+    def read_cellar_batch(self,batch):
+        result={"attempted":0,"read":0,"failed":0,"deferred":0,"failures":[]}
+        try:
+            rows,_,_=sparql(self.client,resolution_query([p["meta"]["work_uri"] for p in batch]))
+        except BudgetExpired:
+            result["deferred"]=len(batch)
+            return result
+        except Exception as e:
+            result["attempted"]=result["failed"]=len(batch)
+            result["failures"]=[{"id":p["meta"]["id"],"reason":"resolution failed: "+type(e).__name__} for p in batch]
+            for p in batch:
+                self.state["pending"][p["meta"]["id"]]["last_failed_run"]=self.run_id
+            return result
+        formats={}
+        for r in rows:
+            work=binding(r,"work"); item=binding(r,"item"); fmt=binding(r,"format")
+            if ITEM_RE.fullmatch(item) and item.startswith(work+".") and fmt in ("xhtml","html","pdf","pdfa1a","pdfa1b","pdfa2a","pdfa2b"):
+                formats.setdefault(work,[]).append((0 if fmt in ("xhtml","html") else 1,item))
+        def read_doc(p):
+            meta=p["meta"]; reason="no supported English manifestation returned"
+            for _,item in sorted(set(formats.get(meta["work_uri"],[]))):
+                direct=item.replace("http://","https://",1)
+                try:
+                    self.budget.check()
+                    raw,ctype,h,final=self.client.get(direct,{"publications.europa.eu"})
+                    fields=document_fields(raw,ctype,cellar=True)
+                    return p,fields,h,final,None
+                except BudgetExpired:return p,[],None,None,"__budget__"
+                except Exception as e:reason=type(e).__name__+": "+str(e)[:120]
+            return p,[],None,None,reason
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+            for p,fields,h,final,err in pool.map(read_doc,batch):
+                meta=p["meta"]
+                if err=="__budget__":
+                    result["deferred"]+=1
+                    continue
+                result["attempted"]+=1
+                if err:
+                    result["failed"]+=1
+                    result["failures"].append({"id":meta["id"],"url":meta["url"],"reason":err})
+                    self.state["pending"][meta["id"]]["last_failed_run"]=self.run_id
+                    continue
+                self.record(meta,fields,h,final)
+                self.state["docs"][meta["id"]]=p["version"]
+                self.state["doc_checked"][meta["id"]]=self.today.isoformat()
+                self.state["pending"].pop(meta["id"],None)
+                result["read"]+=1
+        return result
+
+    def scan_bodies(self):
+        """Alternate source families until eligible work is exhausted, capped or time expires."""
+        feeds=self.feed_queue()
+        cellar=self.cellar_queue()
+        f_limit=min(len(feeds),self.args.max_feed_pages)
+        c_limit=min(len(cellar),self.args.max_cellar_docs)
+        f=0;c=0
+        totals={k:{"attempted":0,"read":0,"failed":0,"deferred":0,"failures":[]} for k in ("official_article_bodies","cellar:full_text")}
+        def update(key,result):
+            for name in ("attempted","read","failed","deferred"):
+                totals[key][name]+=result[name]
+            totals[key]["failures"].extend(result["failures"])
+        while (f<f_limit or c<c_limit) and self.budget.remaining()>1:
+            if f<f_limit:
+                batch=feeds[f:min(f+8,f_limit)]
+                update("official_article_bodies",self.read_feed_batch(batch))
+                f+=len(batch)
+            if c<c_limit and self.budget.remaining()>1:
+                batch=cellar[c:min(c+12,c_limit)]
+                update("cellar:full_text",self.read_cellar_batch(batch))
+                c+=len(batch)
+            print("body progress",json.dumps({"elapsed_seconds":round(self.budget.elapsed()),"remaining_seconds":round(self.budget.remaining()),"feed_attempted":totals["official_article_bodies"]["attempted"],"cellar_attempted":totals["cellar:full_text"]["attempted"],"feed_pending":len(self.state["feed_pending"]),"cellar_pending":len(self.state["pending"])}),flush=True)
+            self.save_state()
+        for key,all_tasks,pending in (("official_article_bodies",feeds,self.state["feed_pending"]),("cellar:full_text",cellar,self.state["pending"])):
+            result=totals[key]
+            result["deferred"]=len(all_tasks)-result["attempted"]
+            result["pending"]=len(pending)
+            result["eligible_at_start"]=len(all_tasks)
+            self.report(key,"partial" if result["failed"] or result["deferred"] else "ok",**result)
+        if self.budget.remaining()<=1 or any(x["deferred"] for x in totals.values()) and (f<f_limit or c<c_limit):
+            self.stop_reason="time_budget"
+        elif f_limit<len(feeds) or c_limit<len(cellar):
+            self.stop_reason="safety_cap"
+        else:
+            self.stop_reason="eligible_body_work_attempted"
 
     def openalex(self):
         key=os.getenv("OPENALEX_API_KEY","").strip()
@@ -595,12 +742,19 @@ class Monitor:
             self.report("openalex","missing_secret",detail="Set GitHub Actions secret OPENALEX_API_KEY")
             return
         venues={v["id"]:v for v in load_config("journals.json")}
-        for name,cfg in load_config("research_queries.json").items():
+        queries=list(load_config("research_queries.json").items())
+        parent_deadline=self.budget.phase_deadline
+        for index,(name,cfg) in enumerate(queries):
+            self.budget.phase_deadline=parent_deadline
+            self.budget.phase(self.budget.remaining()/(len(queries)-index))
             ids=cfg["journal_ids"] or list(venues)
             start=(self.today-dt.timedelta(days=90)).isoformat()
             cursor="*"; total=0; valid=0; rejected=0; complete=False; pages=0
+            cursor_key=sha(json.dumps([name,cfg,start,self.today.isoformat()],sort_keys=True))
+            saved=self.state["research_cursors"].get(name,{})
+            resume=saved.get("cursor") if saved.get("key")==cursor_key else None
             try:
-                for _ in range(1 if public_probe else self.args.openalex_pages):
+                for page_number in range(1 if public_probe else self.args.openalex_pages):
                     params={"filter":f"from_publication_date:{start},to_publication_date:{self.today.isoformat()},is_retracted:false,type:article|review,language:en,primary_location.source.id:"+ "|".join(ids),
                             "per_page":50,"cursor":cursor,"select":SELECT,"sort":"publication_date:desc"}
                     if cfg["search"]:params["search"]=cfg["search"]
@@ -634,18 +788,37 @@ class Monitor:
                     next_cursor=(response.get("meta") or {}).get("next_cursor")
                     if not rows or not next_cursor or next_cursor==cursor:
                         complete=not rows or not next_cursor;break
-                    cursor=next_cursor
+                    # Refresh newest page every run, then resume prior unfinished deep paging.
+                    if page_number==0 and resume and resume not in ("*",next_cursor) and not public_probe:
+                        cursor=resume
+                    else:
+                        cursor=next_cursor
+                    if not public_probe:
+                        self.state["research_cursors"][name]={"key":cursor_key,"cursor":cursor}
+                if complete and not public_probe:
+                    self.state["research_cursors"].pop(name,None)
                 self.report("openalex:"+name,"ok" if complete else "partial",received=total,valid=valid,rejected=rejected,pages=pages,
                             public_probe=public_probe,pagination_capped=not complete)
+            except BudgetExpired:
+                self.report("openalex:"+name,"partial",received=total,valid=valid,rejected=rejected,pages=pages,stop_reason="time_budget")
             except Exception as e:
-                # Do not log request URL, raw error, or API key.
+                # Invalid/expired cursors start fresh next run. Do not log the key or cursor.
+                self.state["research_cursors"].pop(name,None)
                 self.report("openalex:"+name,"error",error=type(e).__name__,received=total,valid=valid,pages=pages)
+        self.budget.phase_deadline=parent_deadline
 
-    def finish(self):
+    def save_state(self):
         state_tmp=self.state_file.with_suffix(".tmp")
         state_tmp.write_text(json.dumps(self.state,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
         state_tmp.replace(self.state_file)
+
+    def finish(self):
+        self.save_state()
         result={"run_id":self.run_id,"finished_at":timestamp(),"new_records":len(self.new),"counts":dict(self.counts),
+                "scan_version":"2.0-time-budget","budget_minutes":self.args.budget_minutes,
+                "collection_elapsed_seconds":round(self.budget.elapsed(),1),
+                "collection_stop_reason":self.stop_reason,"network_requests":self.client.requests,
+                "remaining_feed_queue":len(self.state["feed_pending"]),"remaining_cellar_queue":len(self.state["pending"]),
                 "coverage":"partial" if any(s["status"] in ("partial","error","missing_secret") for s in self.status) else "ok",
                 "statuses":self.status}
         (self.output/"status.json").write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
@@ -703,9 +876,14 @@ class Monitor:
 
     def run(self):
         try:
-            self.feeds()
-            self.cellar()
-            self.openalex()
+            # Give discovery and research independent opportunities before body processing.
+            # Unused time is available to later phases; don't idle to hit a time target.
+            for phase,fraction in ((self.discover_feeds,0.12),(self.discover_cellar,0.23),(self.openalex,0.23)):
+                self.budget.phase(self.budget.total*fraction)
+                phase()
+                self.save_state()
+            self.budget.phase()
+            self.scan_bodies()
         finally:
             self.finish()
 
@@ -713,14 +891,15 @@ class Monitor:
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace",type=Path,default=ROOT)
-    parser.add_argument("--days",type=int,default=14)
-    parser.add_argument("--max-feed-pages",type=int,default=45)
-    parser.add_argument("--max-cellar-docs",type=int,default=40)
-    parser.add_argument("--cellar-pages",type=int,default=6)
-    parser.add_argument("--openalex-pages",type=int,default=4)
+    parser.add_argument("--days",type=int,default=30)
+    parser.add_argument("--budget-minutes",type=float,default=20,help="Productive scan budget, including discovery; early exit if eligible work is exhausted")
+    parser.add_argument("--max-feed-pages",type=int,default=1000)
+    parser.add_argument("--max-cellar-docs",type=int,default=1000)
+    parser.add_argument("--cellar-pages",type=int,default=20)
+    parser.add_argument("--openalex-pages",type=int,default=20)
     parser.add_argument("--public-openalex-probe",action="store_true",help="One free page per query; test only, never a full scan")
     args=parser.parse_args()
-    if not 1<=args.days<=60 or not 1<=args.cellar_pages<=20 or not 1<=args.openalex_pages<=20 or not 0<=args.max_cellar_docs<=150 or not 0<=args.max_feed_pages<=150:
+    if not 1<=args.days<=60 or not 1<=args.cellar_pages<=20 or not 1<=args.openalex_pages<=20 or not 0<=args.max_cellar_docs<=2000 or not 0<=args.max_feed_pages<=2000 or not 0.2<=args.budget_minutes<=25:
         parser.error("invalid scan bounds")
     Monitor(args.workspace,args).run()
 

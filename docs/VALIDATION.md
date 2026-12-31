@@ -44,3 +44,17 @@ The sample includes several exact evidence records and their actual compressed s
 Run 20261231T114112Z used the persisted state from the second run plus the five verified official feeds, expanded journal allowlist and explicit Europe-context check for research. The run saw 442 source-field versions, but only 120 were newly recorded. 22 new evidence-bearing versions from 19 distinct document IDs yielded 102 newly obtained exact passages. Six of six selected Cellar bodies and seven of eight selected feed body/PDF retrievals worked. DG Energy, GROW and FISMA produced real evidence in this test; the JRC newsroom parsed but no item fell within the current date window. This does **not** establish that the 19 documents were published during the one-minute interval.
 
 The independent verifier checked both successive runs together: 525 stored records and all 328 exact passages, zero missing source snapshots and zero failures. See examples/live-smoke/incremental-status.json and incremental-reading.md. Full overnight cadence still requires the user's GitHub repository and secret.
+
+## v2 productive time-budget validation
+
+A short live 1.5-minute budget smoke test on 31 December 2026 reached its collection deadline at 81.0 seconds (9-second finalization reserve). It completed and saved partial results rather than restarting or marking unresolved sources complete.
+
+- 58 network requests; 656 recorded source-field versions (including metadata inventory).
+- 26 full bodies read: 11 of 16 feed articles and all 15 Cellar document bodies attempted.
+- 111 evidence-bearing records, 103 distinct evidence-bearing document IDs, 245 exact extracted passages.
+- Independent verification: 656 records and 245 passages, zero missing snapshots and zero verification failures.
+- 142 feed items and 385 Cellar works remained queued (including failures for retry). Stop reason: time_budget.
+- Test used a public one-page OpenAlex probe, not the user's secret. This was a bounded backfill, not a daily new-publications count. Subsequent refinement reserves a share of the discovery phase for each metadata mode and research query.
+- Actual status: examples/live-smoke/budget-v2-status.json.
+
+New deterministic tests use a synthetic clock and large work queues to verify that the scheduler exceeds the former 45/40 document caps, alternates source families, checkpoints progress, stops for time, and exits immediately when no eligible body work exists. They do not prove a 20-minute GitHub-hosted live run. Production uses a 20-minute budget and 30-minute outer job limit; a genuinely exhausted queue can finish earlier. Confirm the GitHub step actually runs python monitor.py --budget-minutes 20, not the older python -m eu_monitor command.
