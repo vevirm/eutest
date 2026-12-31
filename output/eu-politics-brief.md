@@ -1,6 +1,6 @@
 # EU politics reading brief
 
-Generated: 2026-12-31T11:49:00Z | Latest run: `20261231T114612Z`
+Generated: 2026-12-31T12:10:03Z | Latest run: `20261231T120627Z`
 
 > **Latest reported status: INCOMPLETE OR UNKNOWN.** Treat this brief as partial. Deferred, disabled, failed, and truncated work is not a successful scan.
 
@@ -16,21 +16,94 @@ The append-only feed-item inventory keeps unmatched feed items and crawler-era r
 
 ## Latest run at a glance
 
-- **Run ID:** `20261231T114612Z`; **status:** `incomplete`.
-- **Started:** 2026-12-31T11:46:12Z; **completed:** 2026-12-31T11:48:56Z.
-- **New main records:** 13; **new review records:** 69.
+- **Run ID:** `20261231T120627Z`; **status:** `incomplete`.
+- **Started:** 2026-12-31T12:06:27Z; **completed:** 2026-12-31T12:10:00Z.
+- **New main records:** 0; **new review records:** 0.
 - **All stored main records:** 874; **all stored review records:** 6913.
 - **Feed-item inventory:** 641 versions and 639 distinct URLs; **new versions this run:** 0.
-- **Collection seconds:** 163.288; **budget exhausted:** False.
+- **Collection seconds:** 211.785; **budget exhausted:** False.
 
 - **Official-page deep scan:** incomplete; attempted 112, read 58, skipped 0, failed 54, deferred (NOT SCANNED) 0.
 - **PDF support:** True; **documents read:** 2; **failed:** 0; **partial:** 0; **PDF pages read:** 30; **PDF bytes read:** 2049546; **decompressed content-stream bytes:** 454818; **parsers:** 7.4.2.
 - **Deep-scan tasks:** 112 current-feed and 0 direct feed-history; **history URLs omitted at cap:** 0; **body-only candidates:** 23; **new review records:** 0.
-- **Page scope:** current feed URLs and direct feed-history URLs only; recursive link discovery disabled. **Legacy discovered URLs excluded:** 527; **legacy backlog entries excluded:** 79; **per-host wait:** 0.123 seconds. No links are followed.
+- **Page scope:** current feed URLs and direct feed-history URLs only; recursive link discovery disabled. **Legacy discovered URLs excluded:** 527; **legacy backlog entries excluded:** 79; **per-host wait:** 0.0 seconds. No links are followed.
 
 ## Run and coverage history
 
 Every run found in append-only status history is included. Successful collector outcomes are summarized; every non-ok status is repeated with its detail.
+
+### Run `20261231T120627Z`: incomplete
+
+New main: 0 | New review: 0 | Started: 2026-12-31T12:06:27Z | Completed: 2026-12-31T12:10:00Z
+
+Collector outcomes: disabled=7, error=54, incomplete=1, ok=302
+
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
+
+Official-page scan: incomplete; attempted 112, read 58, skipped 0, failed 54, deferred 0; history-cap omissions 0; scope current feed URLs and direct feed-history URLs only; recursive link discovery disabled; legacy discovered URLs excluded 527; rate-limit wait 0.0 seconds; PDF support True; PDF documents read/failed/partial 2/0/0; PDF pages read 30.
+
+- **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
+- **DISABLED, coverage gap:** `eurostat_statistics_update` [disabled]. Catalogue RSS opened successfully, but it covers dataset updates rather than general policy news; disabled by default
+- **DISABLED, coverage gap:** `cordis` [disabled]. CORDIS documents RSS/XML/CSV/JSON/SPARQL services; exact current feed URL is not verified, so disabled
+- **DISABLED, coverage gap:** `cellar` [disabled]. Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper
+- **DISABLED, coverage gap:** `deep_scan_discovery` [disabled]. Recursive link discovery is DISABLED. Page scope is current feed URLs and direct feed-history URLs only. Linked-only pages are outside this scope; 79 legacy backlog entries are retained but excluded.
+- **NOT SCANNED:** `page:commission_presscorner:271ec1fabc6a70dc9019772f` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:541bc6168522af2ec2345917` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49336/
+- **NOT SCANNED:** `page:council_press:7f39189ae4d717c9c1e3b835` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/
+- **NOT SCANNED:** `page:commission_presscorner:05bb2454bde8ff1ce9a2058c` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:fbc2094a833487b796c207a7` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49337/
+- **NOT SCANNED:** `page:council_press:0f5531f6c047fa072cee70ba` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-russia-s-destabilising-activities/
+- **NOT SCANNED:** `page:commission_presscorner:71c06b73467554dd239b307d` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:32da2250b877524788ec075e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261216IPR49430/
+- **NOT SCANNED:** `page:council_press:192a9387880e0310eb738010` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/
+- **NOT SCANNED:** `page:europol_news:4e5020e6a4edfcecd5e7a607` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 145 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:63145e989836d3f0c5f022aa` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:319a26d39f23972c13a8b885` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261204IPR49240/
+- **NOT SCANNED:** `page:council_press:15cf0259a0a0baae6f5d68a1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-the-situation-in-the-democratic-republic-of-the-congo/
+- **NOT SCANNED:** `page:commission_presscorner:c79297a33965b0beeac124f8` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:658215ff0bf2af826092eb4e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49324/
+- **NOT SCANNED:** `page:council_press:c4d7853e6c20b76b4d95f789` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/22/yemen-eu-27-statement-on-the-humanitarian-situation/
+- **NOT SCANNED:** `page:edps_news:be5a4c0d419cef5e9e2b786f` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 159 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:1f305797f9952022b3544368` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:e8494950627d462aa3a811e4` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261216IPR49438/
+- **NOT SCANNED:** `page:council_press:2dc31d14f1b2f6444118dade` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/
+- **NOT SCANNED:** `page:commission_presscorner:6e30cea87648ede9ba9d0b52` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:ada0d2845b19e435513cf176` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261214IPR49385/
+- **NOT SCANNED:** `page:council_press:70686768d99d1540a1889f31` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/council-approves-eu-uk-fishing-deal-for-2027/
+- **NOT SCANNED:** `page:commission_presscorner:b7fb8a809bc99f36cd17c1aa` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:d1107839369502f5732db136` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49335/
+- **NOT SCANNED:** `page:council_press:a672d5684510c8dfa52e5241` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-albania-provisionally-close-negotiations-on-trans-european-networks/
+- **NOT SCANNED:** `page:commission_presscorner:ad100861fbff2dd1d33d1906` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:61566ec8ca19706f2e1f38b9` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49329/
+- **NOT SCANNED:** `page:council_press:cd22f378c0e2bb867a84fd3e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/guatemala-council-upholds-restrictive-measures-for-another-year/
+- **NOT SCANNED:** `page:edps_news:87e4784fc759d839e8a62280` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 170 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:03544da3099dcbeaafe3f470` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:4965a77c1810f917132f3f4d` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49323/
+- **NOT SCANNED:** `page:council_press:7c312e97c4bb5f41f0531814` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/european-peace-facility-council-adopts-20-million-package-to-support-the-army-of-the-republic-of-north-macedonia/
+- **NOT SCANNED:** `page:europol_news:f34e4105e625848762661740` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 199 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:5339d2f2b6c14edeb5f0e635` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49333/
+- **NOT SCANNED:** `page:council_press:d546fe11fdc2d870b2567443` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/
+- **NOT SCANNED:** `page:parliament_press:87d535dd006210e7b213a3df` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49334/
+- **NOT SCANNED:** `page:council_press:4afe1e003db88912240cdce1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/
+- **NOT SCANNED:** `page:parliament_press:a9860a305b20718c6010c643` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49327/
+- **NOT SCANNED:** `page:council_press:54a1a20f7579c738b7cbb7be` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/simplification-council-greenlights-law-to-cut-red-tape-for-small-packaging-producers/
+- **NOT SCANNED:** `page:parliament_press:6d717552e8e39da02e943d66` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49328/
+- **NOT SCANNED:** `page:council_press:fabaf9ca3fb6b15c40153df2` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/
+- **NOT SCANNED:** `page:parliament_press:24ecd84647a1fba0aef11db8` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49332/
+- **NOT SCANNED:** `page:council_press:96117d092a8bd9a8c6141ce0` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/
+- **NOT SCANNED:** `page:parliament_press:fee38779d1f20e9ea0c002aa` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49330/
+- **NOT SCANNED:** `page:council_press:b6a463196f8525e5d43623f0` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/european-council-conclusions-16-december-2026/
+- **NOT SCANNED:** `page:parliament_press:5d06941f19d3f6ecdca545e4` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49331/
+- **NOT SCANNED:** `page:council_press:2324b5c94c0f5314c0cbd94f` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/pablo-hernandez-de-cos-appointed-president-of-the-european-central-bank/
+- **NOT SCANNED:** `page:parliament_press:ff93fa6e9422ebd8040ea5ca` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49322/
+- **NOT SCANNED:** `page:council_press:e8bdf5cb13befe77939d8963` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/eu-priorities-for-2027-competitiveness-resilience-and-affordability/
+- **NOT SCANNED:** `page:parliament_press:81e76556806ddfe4427d1874` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261123IPR49036/
+- **NOT SCANNED:** `page:council_press:3cf50bdbc0c6fd99d7653ba1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/joint-press-release-following-the-eu-india-leaders-meeting/
+- **NOT SCANNED:** `page:parliament_press:c94b8601ab8c22e55f61a674` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261214IPR49384/
+- **NOT SCANNED:** `page:council_press:91c55453625df6582003cd11` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/press-remarks-by-president-antonio-costa-ahead-of-the-eu-india-leaders-meeting/
+- **NOT SCANNED:** `deep_scan` [incomplete]. Official-page phase (current feed URLs and direct feed-history URLs only; recursive link discovery disabled): attempted=112, read=58, failed=54, skipped unsupported/disabled=0, deferred=0, body-only candidates=23, new review=0, current tasks=112, history tasks=0, history URLs omitted at cap=0, legacy discovered URLs excluded=527, legacy backlog entries excluded=79, rate-limit wait seconds=0.0. PDF support=enabled; PDF documents read=2, failed=0, partial=0, PDF pages read=30, PDF bytes read=2049546, decompressed content-stream bytes=454818, parsers=7.4.2. No links were followed. Body-only and cross-sentence matches remain in review. Complete HTML page or PDF text/binary content was not copied into JSONL. Encrypted, malformed, oversized, and scanned/image-only PDFs remain explicit coverage gaps; OCR and encryption bypass are not used. Coverage gap: Failed, skipped, or deferred in-scope pages are NOT SCANNED.
 
 ### Run `20261231T114612Z`: incomplete
 
