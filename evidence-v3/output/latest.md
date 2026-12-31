@@ -1,176 +1,168 @@
 # New verified source statements
 
-207 exact source statements from 94 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
+675 exact source statements from 294 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts](../data/facts.jsonl) and [bibliographies](../data/sources.jsonl).
 
-## 1. List of members of the primary dealer network
-
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** Directorate-General for Budget; European Commission.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/78b45991-04ba-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-31.
-**Date:** 2026-12-31 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/78b45991-04ba-11f2-ac06-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “The published list reflects the membership of the primary dealer network on the day of publication, but is without prejudice to further changes in the list, in accordance with the provisions of Decision 2023/1602, prior to the next publication date.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/78b45991-04ba-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `c5fdd220ade8a142` · SHA-256 `dd1f2876a009e056`.
-
-## 2. EIB sign €250 million loan with the Portuguese Republic to support the reconstruction and climate adaptation of infrastructures affected by Storm Kristin
-
-**Source type:** official feed item.
-**Issuing feed:** European Investment Bank · **Byline:** not supplied.
-**Date:** 2026-12-30 (pubDate). [Source](https://www.eib.org/en/press/all/2026-538-eib-sign-eur250-million-loan-with-the-portuguese-republic-to-support-the-reconstruction-and-climate-adaptation-of-infrastructures-affected-by-storm-kristin)
-
-**What the source states (exact normalized excerpts):**
-
-- “In 2025, the EIB Group signed €100 billion in new financing and advisory services for over 870 high-impact projects under eight core priorities that support EU policy objectives : climate action and the environment, digitalisation and technological innovation, security and defence, territorial cohesion, agriculture and the bioeconomy, social infrastructure, strong global partnerships and the savings and investments union.”
-  - official article body · [retrieved source](https://www.eib.org/en/press/all/2026-538-eib-sign-eur250-million-loan-with-the-portuguese-republic-to-support-the-reconstruction-and-climate-adaptation-of-infrastructures-affected-by-storm-kristin) · statement ID `9808cde0ca12ea1f` · SHA-256 `fa52c74c702d14fd`.
-- 2 additional statements retained in the cumulative ledger.
-
-## 3. Energy policy complexity, renewables and geopolitical risk: Dose-response evidence from EU imports of secondary materials
+## 1. Colonial and anti-colonial discourses of peace in Russia’s war against Ukraine
 
 **Source type:** research article.
-**Authors (OpenAlex):** Md. Monirul Islam; Oleg Mariev; Dmitri Blueschke.
-**Journal:** Energy Policy; ISSN 0301-4215; volume 222, issue not supplied, pages 115779–115779.
-**DOI:** https://doi.org/10.1016/j.enpol.2026.115779 · **OpenAlex:** https://openalex.org/W7255192376.
-**Date:** 2026-12-30 (OpenAlex publication date, day precision). [Source](https://doi.org/10.1016/j.enpol.2026.115779)
+**Authors (OpenAlex):** Bohdana Kurylo; Kseniya Oksamytna; Yulia Ioffe.
+**Journal:** International Affairs; ISSN 0020-5850; volume not supplied, issue not supplied, pages iiag180–not supplied.
+**DOI:** https://doi.org/10.1093/ia/iiag180 · **OpenAlex:** https://openalex.org/W7169738222.
+**Date:** 2026-12-24 (OpenAlex publication date, day precision). [Source](https://doi.org/10.1093/ia/iiag180)
 
 **What the source states (exact normalized excerpts):**
 
-- “The most robust result is a complementarity between energy policy complexity and renewable energy.”
-  - OpenAlex reconstructed author abstract · [retrieved source](https://api.openalex.org/works?filter=from_publication_date%3A2026-12-10%2Cto_publication_date%3A2026-12-31%2Cis_retracted%3Afalse%2Ctype%3Aarticle%7Creview%2Clanguage%3Aen%2Cprimary_location.source.id%3AS175056054%7CS9731383%7CS4210168539%7CS69338747%7CS165087003%7CS199447588%7CS136211407&per_page=50&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_date%2Ctype%2Clanguage%2Cprimary_location%2Cabstract_inverted_index%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cauthorships%2Cbiblio%2Cpublication_date_precision&sort=publication_date%3Adesc&search=%22European+Union%22+OR+%22Horizon+Europe%22+OR+%22European+Research+Area%22+OR+%22European+Central+Bank%22+OR+%22European+industrial+policy%22+OR+%22European+Green+Deal%22+OR+%22euro+area%22+OR+%22EU+industrial+policy%22+OR+%22EU+climate+policy%22+OR+%22European+research+funding%22) · statement ID `c3c542b49de002c2` · SHA-256 `2495f5f1bb017783`.
+- “We argue that these peace discourses are structured around three competing logics: Russia’s colonial entitlement, mediators’ colonial enablement and Ukraine’s anti-colonial resistance.”
+  - OpenAlex reconstructed author abstract · [retrieved source](https://api.openalex.org/works?filter=from_publication_date%3A2026-12-10%2Cto_publication_date%3A2026-12-31%2Cis_retracted%3Afalse%2Ctype%3Aarticle%7Creview%2Clanguage%3Aen%2Cprimary_location.source.id%3AS132665167%7CS136211407%7CS165087003%7CS175056054%7CS184553475%7CS191005381%7CS199447588%7CS27717133%7CS4210168539%7CS69338747%7CS79519963%7CS9731383&per_page=50&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_date%2Ctype%2Clanguage%2Cprimary_location%2Cabstract_inverted_index%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cauthorships%2Cbiblio%2Cpublication_date_precision&sort=publication_date%3Adesc) · statement ID `aa5efbc302fa7276` · SHA-256 `24cb299822bd391c`.
 
-## 4. Regulation (EU) 2026/2773 of the European Parliament and of the Council of 16 December 2026 on the European Chemicals Agency and amending Regulations (EC) No 1907/2006, (EU) No 528/2012, (EU) No 649/2012 and (EU) 2019/1021 (Text with EEA relevance)
+## 2. Investment Protection Agreement between the European Union and the Republic of Indonesia
 
 **Source type:** Official Journal entry.
-**Issuing agents (Cellar):** Council of the European Union; European Parliament.
-**CELEX:** 32026R2773 · **Cellar work:** http://publications.europa.eu/resource/cellar/b248fe94-0328-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Document types (Cellar):** R.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/b248fe94-0328-11f2-ac06-01aa75ed71a1)
+**Issuing agents (Cellar):** European Union; Indonesia.
+**CELEX:** 22026A02588 · **Cellar work:** http://publications.europa.eu/resource/cellar/305d977d-fe73-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-11-21.
+**Document types (Cellar):** A.
+**Date:** 2026-12-23 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/305d977d-fe73-11f1-b38b-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “In accordance with the principle of proportionality, as set out in that Article, this Regulation does not go beyond what is necessary in order to achieve those objectives, HAVE ADOPTED THIS REGULATION: CHAPTER I GENERAL PROVISIONS Article 1 Subject matter The European Chemicals Agency (the ‘Agency’), established by Regulation (EC) No 1907/2006, shall continue to operate in accordance with this Regulation.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/b248fe94-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `12d56aa6f9d34522` · SHA-256 `9d886bc578a6fda7`.
+- “Notwithstanding paragraph 1, a Party shall not be obliged to extend to investors of the other Party or to their covered investments the benefits of any treatment accorded to investors and investments of any third country pursuant to any international investment treaty or other trade agreement in force or signed prior to the date of entry into force of this Agreement.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/305d977d-fe73-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `154bc1a71b03d3ce` · SHA-256 `5e21e321142e2532`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 5. Regulation (EU) 2026/2835 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 and (EU) 2024/573 as regards the extension of certain mitigating measures available for small and medium-sized enterprises to small mid-cap enterprises and further simplification measures (Text with EEA relevance)
+## 3. EUSPA/OP/06/26 Provision of technical and business support for space downstream market development
 
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** Council of the European Union; European Parliament.
-**CELEX:** 32026R2835 · **Cellar work:** http://publications.europa.eu/resource/cellar/1e3b13e8-0328-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Document types (Cellar):** R.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/1e3b13e8-0328-11f2-ac06-01aa75ed71a1)
+**Source type:** official feed item.
+**Issuing feed:** European Union Agency for the Space Programme · **Byline:** EUSPA.
+**Date:** 2026-12-23 (pubDate). [Source](https://www.euspa.europa.eu/opportunities/procurement-grants/procurements/euspaop0626-provision-technical-and-business-support)
 
 **What the source states (exact normalized excerpts):**
 
-- “The Member States, the supervisory authorities, the Board and the Commission shall encourage, in particular at Union level, the establishment of data protection certification mechanisms and of data protection seals and marks, for the purpose of demonstrating compliance with this Regulation of processing operations by controllers and processors.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/1e3b13e8-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `8dea5978e944b068` · SHA-256 `8e0c0522ab92c571`.
+- “The tender will be structured in 5 lots: Lot 1: Monitoring of the EU competitiveness in space, user technologies, and user relationship Lot 2: Studies in all market segments and support to Research and Innovation Lot 3: Proof of Concept and user support Lot 4: CASSINI Business Accelerator and Manufacturing Accelerator Lot 5: CASSINI space commercialisation support, business and investment networks.”
+  - official article body · [retrieved source](https://www.euspa.europa.eu/opportunities/procurement-grants/procurements/euspaop0626-provision-technical-and-business-support) · statement ID `9b27dcf686280edb` · SHA-256 `eaafa041c6cd032f`.
+
+## 4. Study on CAP governance and the new delivery model for CAP 2023-2027 : final report
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; http://publications.europa.eu/resource/cellar/183a8e44-383d-11e6-a825-01aa75ed71a1; http://publications.europa.eu/resource/cellar/31633ed0-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/3260d8b1-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/33629142-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/34566723-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/35553984-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/364f50f5-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/41b10bb5-bed1-11f1-988f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/42ae7e86-bed1-11f1-988f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/92e146ab-00af-11f1-825d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/94353dec-00af-11f1-825d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/98242b5f-00af-11f1-825d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/c7ee51f0-f9ff-4492-9529-74ddf2728ad8.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/37755a66-fe81-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-23.
+**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/37755a66-fe81-11f1-b38b-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Context and background In 2017, the European Commission (EC) presented a vision for the future of the Common Agricultural Policy (CAP), emphasising increased results-orientation, modernisation, and simplification (1).”
+  - PDF page 11 · [retrieved source](https://publications.europa.eu/resource/cellar/37755a66-fe81-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `73acbc7051a1c663` · SHA-256 `10a2e22c1c8053df`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 6. Joint Declaration of the European Parliament, the Council of the European Union and the European Commission on the EU legislative priorities for 2027
+## 5. Algorithmic management, collaborative robots and wearables: adoption and implications for workplace injuries
 
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Commission; Council of the European Union; European Parliament.
-**CELEX:** 32026C06694 · **Cellar work:** http://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Document types (Cellar):** C.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1)
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Employment, Social Affairs and Inclusion; http://publications.europa.eu/resource/cellar/1dc58f40-e308-11e8-b690-01aa75ed71a1; http://publications.europa.eu/resource/cellar/3480884f-313d-11f0-8a44-01aa75ed71a1; http://publications.europa.eu/resource/cellar/cf63c573-f510-11f1-a9c0-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d0d1fb74-f510-11f1-a9c0-01aa75ed71a1.
+**Document date(s):** 2026-12-09.
+**Date:** 2026-12-09 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d0d1fb74-f510-11f1-a9c0-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Official Journal of the European Union EN C series C/2026/6694 29.12.2026 Joint Declaration of the European Parliament, the Council of the European Union and the European Commission on the EU legislative priorities for 2027 (C/2026/6694) At the start of the second half of the mandate, our shared focus must be on delivering on political priorities, implementing what we have agreed and enforcing the adopted legislation.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `0115126106a333dc` · SHA-256 `56eb2889917a351e`.
+- “The EU Strategic Framework on Occupational Safety and Health provides a comprehensive roadmap for addressing emerging OSH risks, including those associated with the growing diffu- sion of automation and digital technologies, including robotics and artificial intelligence (AI) (Eu- ropean Commission, 2021).”
+  - PDF page 7 · [retrieved source](https://publications.europa.eu/resource/cellar/d0d1fb74-f510-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `922c2a0e8be5d4d5` · SHA-256 `571bf2186361791d`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 7. Regulation (EU) 2026/2818 of the European Parliament and of the Council of 16 December 2026 amending Regulation (EU) 2018/848 as regards certain production, labelling and certification rules and certain rules on trade with third countries (Text with EEA relevance)
+## 6. Strategic project : ETEOCLES
 
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** Council of the European Union; European Parliament.
-**CELEX:** 32026R2818 · **Cellar work:** http://publications.europa.eu/resource/cellar/f01352d8-0328-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Document types (Cellar):** R.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/f01352d8-0328-11f2-ac06-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Any non-organic animals which use organic land shall have been raised in the holding that is subject to conditionality requirements under the Common Agricultural Policy or to an equivalent regime under that policy that is applicable after 31 December 2027.’; (v) in point 1.4.2.2.1, point (b) is deleted; (vi) point 1.5.2.5 is replaced by the following: ‘1.5.2.5.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f01352d8-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `3c009bb44fdb3b66` · SHA-256 `fa0f25201c260cb6`.
-
-## 8. Communication from the Commission – Guidelines on State aid for rescuing and restructuring non-financial undertakings in difficulty
-
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/78cee672-04ba-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Date:** 2026-12-31 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/78cee672-04ba-11f2-ac06-01aa75ed71a1)
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Internal Market, Industry, Entrepreneurship and SMEs.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/01c95f71-fdb8-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-21.
+**Date:** 2026-12-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/01c95f71-fdb8-11f1-b38b-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “In line with the reform programme set out in the Commission Communication of 8 May 2012 on EU State aid modernisation ( 5 ) , the Commission adopted new guidelines in 2014 ( 6 ) , and extended three times their validity, ultimately until 31 December 2026 ( 7 ) .”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/78cee672-04ba-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `798e13816f46825c` · SHA-256 `ab567b9899cdd3ea`.
+- “By retaining valuable copper scrap within Europe, deployi ng advanced recycling and low - carbon processing technologies, and returning high - purity recycled copper to European industrial value chains, the project will help reduce dependence on primary resources, strengthen security of supply and support the transit ion towards a more circular and lower - carbon European industry.”
+  - PDF page 1 · [retrieved source](https://publications.europa.eu/resource/cellar/01c95f71-fdb8-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `e362b13c3760773a` · SHA-256 `8fbce50ef43fa1c3`.
+- 1 additional statements retained in the cumulative ledger.
+
+## 7. Strategic project LUERN
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Internal Market, Industry, Entrepreneurship and SMEs.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/eb5d6d7f-ff49-11f1-ac06-01aa75ed71a1.
+**Document date(s):** 2026-12-23.
+**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/eb5d6d7f-ff49-11f1-ac06-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Benefit for the EU The project provides cross - border benefits through a pan - European manufacturing footprint through the integration of Airbus and Safran supply chains (major manufacturing operations in France, Germany, Spain and other countries ).”
+  - PDF page 1 · [retrieved source](https://publications.europa.eu/resource/cellar/eb5d6d7f-ff49-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `d31261bffed1ed38` · SHA-256 `fd5fb548ffc9dbd6`.
+
+## 8. Single programming document 2027-2029
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** European Union Agency for Railways.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d9e3442d-fee2-11f1-ac06-01aa75ed71a1.
+**Document date(s):** 2026-12-23.
+**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d9e3442d-fee2-11f1-ac06-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “SINGLE PROGRAMMING DOCUMENT 2027-2029 Multi-annual programming 2027-2029 Programme name Scope and level of ambition 2027-2029 Research and future rail y Continue to steer the Agency’s contribution to research and innovation activities, in cooperation with Europe’s Rail Joint Undertaking (EU-Rail) and its System Pillar, to help ensure that proposed solutions are sufficiently mature and have clear and feasible deployment plans before they are incorporated into technical specifications in TSIs.”
+  - PDF page 22 · [retrieved source](https://publications.europa.eu/resource/cellar/d9e3442d-fee2-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `813b77524cfa491c` · SHA-256 `6e56253230e61b4a`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 9. Communication from the Commission concerning the withdrawal of Communication 2009/C 188/02 and of Communication 2009/C 188/01
+## 9. Commission reports on partner countries' compliance with visa-free travel requirements
 
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/7890cc00-04ba-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Date:** 2026-12-31 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/7890cc00-04ba-11f2-ac06-01aa75ed71a1)
+**Source type:** official feed item.
+**Issuing feed:** European Commission DG Migration and Home Affairs · **Byline:** not supplied.
+**Date:** 2026-12-23 (pubDate). [Source](https://home-affairs.ec.europa.eu/news/commission-reports-partner-countries-compliance-visa-free-travel-requirements-2026-12-23_en)
 
 **What the source states (exact normalized excerpts):**
 
-- “Where aid measures have been notified, the Commission has observed that the Employment Aid Communication is outdated and no longer in line with contemporary economic and social reality and, in recent State aid decisions, it has therefore decided to assess the aid measures directly under Article 107(3)(c) TFEU ( 7 ) .”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/7890cc00-04ba-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `6ff819dbf2b93796` · SHA-256 `b65979854262bbaf`.
+- “Lack of compliance on other key benchmarks by Georgia Following the activation of the visa suspension mechanism for Georgian holders of diplomatic, service and official passports on 6 March 2026 for an initial period of 12 months, the Commission engaged in an 'enhanced dialogue' with Georgia to enquire how Georgia will remedy the circumstances that led to the suspension, in accordance with the Visa Regulation.”
+  - official article body · [retrieved source](https://home-affairs.ec.europa.eu/news/commission-reports-partner-countries-compliance-visa-free-travel-requirements-2026-12-23_en) · statement ID `8fb260aaf49d136e` · SHA-256 `08412af2b6da07ad`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 10. Commission Regulation (EU) 2026/2814 of 16 December 2026 declaring certain categories of aid compatible with the internal market in application of Articles 107 and 108 of the Treaty on the Functioning of the European Union, amending Regulations (EU) 2022/2472, (EU) 2022/2473, and (EU) 2026/562
+## 10. JTP groundwork : supporting Europe in just transition : lessons learned from technical assistance implemented in 2026
 
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/71da5a1a-04ba-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Date:** 2026-12-31 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/71da5a1a-04ba-11f2-ac06-01aa75ed71a1)
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Regional and Urban Policy.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/801dd4a7-ff49-11f1-ac06-01aa75ed71a1.
+**Document date(s):** 2026-12-23.
+**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/801dd4a7-ff49-11f1-ac06-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “By way of derogation from paragraph 9, aid may also be granted outside of a competitive bidding process when the aid is granted for undertakings that have been awarded a public service contract to provide public passenger transport services by land, rail or water in accordance with Regulation (EC) No 1370/2007 or to provide rail freight transport in accordance with the Guidelines on State aid for land and multimodal transport.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/71da5a1a-04ba-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `55bc9e612fd25f74` · SHA-256 `428d07cc1b26aaaf`.
+- “12 Aligning labour market trajectories, educational needs, and skills profiles: the SAŠA Skills and Education Forum Just transition in the territory The transition away from coal in the SAŠA region will require not only new industries and technologies, but also a fundamental transformation of the education and skills ecosystem.”
+  - PDF page 12 · [retrieved source](https://publications.europa.eu/resource/cellar/801dd4a7-ff49-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `e5d8f97ff04bd5e3` · SHA-256 `60d7b2b61489ee05`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 11. STATE AID – Belgium – State aid SA.121924 (2026/N) – Restructuring aid to Lineas Group – Invitation to submit comments pursuant to Article 108(2) of the Treaty on the Functioning of the European Union.
+## 11. Study on CAP governance and new delivery model CAP 2023-2027 : executive summary
 
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
-**CELEX:** 52026AS121924 · **Cellar work:** http://publications.europa.eu/resource/cellar/6cf0d24c-03f1-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-30.
-**Document types (Cellar):** AS.
-**Date:** 2026-12-30 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/6cf0d24c-03f1-11f2-ac06-01aa75ed71a1)
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; http://publications.europa.eu/resource/cellar/41b10bb5-bed1-11f1-988f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/42ae7e86-bed1-11f1-988f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/c7ee51f0-f9ff-4492-9529-74ddf2728ad8.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/2c155d9f-fe81-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-23.
+**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/2c155d9f-fe81-11f1-b38b-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Doubts must thus also be raised in this regard. (196) In light of the above, at this stage, the Commission is not in a position to confirm that the measures to limit distortions of competition proposed by Belgium appropriately mitigate the negative effects of the restructuring aid.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/6cf0d24c-03f1-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `41d4d97bd8d5a9e2` · SHA-256 `82b1a94b9f13d68f`.
-- 2 additional statements retained in the cumulative ledger.
+- “Future policy design should prioritise building these foundations rather than expanding indicator sets without corresponding analytical capacity. • Administrative simplification cannot be achieved through rule changes alone but requires parallel investment in digital infrastructure, process redesign, and institutional adaptation.”
+  - PDF page 15 · [retrieved source](https://publications.europa.eu/resource/cellar/2c155d9f-fe81-11f1-b38b-01aa75ed71a1.0002.01/DOC_1) · statement ID `cca337e8c82aa7a7` · SHA-256 `759e9426130feb89`.
 
-## 12. Directive (EU) 2026/2867 of the European Parliament and of the Council of 16 December 2026 amending Directives 2000/14/EC, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU and 2014/90/EU as regards digitalisation and common specifications (Text with EEA relevance)
+## 12. A study of convergence in EMCO’s job quality framework main indicators
 
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** Council of the European Union; European Parliament.
-**CELEX:** 32026L2867 · **Cellar work:** http://publications.europa.eu/resource/cellar/f02f1839-0328-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Document types (Cellar):** L.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/f02f1839-0328-11f2-ac06-01aa75ed71a1)
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Eurofound; http://publications.europa.eu/resource/cellar/89645f0c-7273-11e5-9317-01aa75ed71a1; http://publications.europa.eu/resource/cellar/a18aa170-3dfc-11e8-b5fe-01aa75ed71a1; http://publications.europa.eu/resource/cellar/dc72f84e-1d51-11ea-95ab-01aa75ed71a1; http://publications.europa.eu/resource/cellar/ee3a702c-fec7-11f1-ac06-01aa75ed71a1; http://publications.europa.eu/resource/cellar/f68d53fe-fec7-11f1-ac06-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1.
+**Document date(s):** 2026-12-23.
+**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Where a notified body finds that the essential safety requirements set out in Annex I or corresponding harmonised standards, common specifications or other technical specifications have not been met by a manufacturer, it shall require that manufacturer to take appropriate corrective measures and shall not issue a certificate of conformity.’ ; (11) Annexes II, III and IV are amended in accordance with Annex IV to this Directive.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f02f1839-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `0d1e131979e2d0a2` · SHA-256 `c00960a61a0ced92`.
+- “The first systematic application of the Eurofound upward convergence methodology to job quality and working conditions used EWCS data for 2005–2015 and found upward convergence in most job quality dimensions (though with uneven progress across Member States), downward convergence in prospects linked to job security and career advancement, and mixed results for gender gaps (Eurofound, 2019).”
+  - PDF page 13 · [retrieved source](https://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `9d107a1f15a603fc` · SHA-256 `b4daace7d969b226`.
 - 2 additional statements retained in the cumulative ledger.
 
-82 additional sources in the cumulative ledger.
+282 additional sources in the cumulative ledger.
