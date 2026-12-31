@@ -1,6 +1,6 @@
 # EU politics reading brief
 
-Generated: 2026-12-31T06:30:26Z | Latest run: `20261231T062621Z`
+Generated: 2026-12-31T11:49:00Z | Latest run: `20261231T114612Z`
 
 > **Latest reported status: INCOMPLETE OR UNKNOWN.** Treat this brief as partial. Deferred, disabled, failed, and truncated work is not a successful scan.
 
@@ -16,21 +16,94 @@ The append-only feed-item inventory keeps unmatched feed items and crawler-era r
 
 ## Latest run at a glance
 
-- **Run ID:** `20261231T062621Z`; **status:** `incomplete`.
-- **Started:** 2026-12-31T06:26:21Z; **completed:** 2026-12-31T06:30:23Z.
-- **New main records:** 1; **new review records:** 3.
-- **All stored main records:** 861; **all stored review records:** 6844.
+- **Run ID:** `20261231T114612Z`; **status:** `incomplete`.
+- **Started:** 2026-12-31T11:46:12Z; **completed:** 2026-12-31T11:48:56Z.
+- **New main records:** 13; **new review records:** 69.
+- **All stored main records:** 874; **all stored review records:** 6913.
 - **Feed-item inventory:** 641 versions and 639 distinct URLs; **new versions this run:** 0.
-- **Collection seconds:** 240.959; **budget exhausted:** False.
+- **Collection seconds:** 163.288; **budget exhausted:** False.
 
 - **Official-page deep scan:** incomplete; attempted 112, read 58, skipped 0, failed 54, deferred (NOT SCANNED) 0.
 - **PDF support:** True; **documents read:** 2; **failed:** 0; **partial:** 0; **PDF pages read:** 30; **PDF bytes read:** 2049546; **decompressed content-stream bytes:** 454818; **parsers:** 7.4.2.
 - **Deep-scan tasks:** 112 current-feed and 0 direct feed-history; **history URLs omitted at cap:** 0; **body-only candidates:** 23; **new review records:** 0.
-- **Page scope:** current feed URLs and direct feed-history URLs only; recursive link discovery disabled. **Legacy discovered URLs excluded:** 527; **legacy backlog entries excluded:** 79; **per-host wait:** 0.0 seconds. No links are followed.
+- **Page scope:** current feed URLs and direct feed-history URLs only; recursive link discovery disabled. **Legacy discovered URLs excluded:** 527; **legacy backlog entries excluded:** 79; **per-host wait:** 0.123 seconds. No links are followed.
 
 ## Run and coverage history
 
 Every run found in append-only status history is included. Successful collector outcomes are summarized; every non-ok status is repeated with its detail.
+
+### Run `20261231T114612Z`: incomplete
+
+New main: 13 | New review: 69 | Started: 2026-12-31T11:46:12Z | Completed: 2026-12-31T11:48:56Z
+
+Collector outcomes: disabled=7, error=54, incomplete=1, ok=302
+
+New feed-item inventory versions: 0 | Inventory versions first ingested in this run: 0
+
+Official-page scan: incomplete; attempted 112, read 58, skipped 0, failed 54, deferred 0; history-cap omissions 0; scope current feed URLs and direct feed-history URLs only; recursive link discovery disabled; legacy discovered URLs excluded 527; rate-limit wait 0.123 seconds; PDF support True; PDF documents read/failed/partial 2/0/0; PDF pages read 30.
+
+- **DISABLED, coverage gap:** `enisa_news` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `enisa_press_releases` [disabled]. Disabled after the documented endpoints returned 404 in GitHub Actions; no access-control bypass is attempted
+- **DISABLED, coverage gap:** `eurostat_euro_indicators` [disabled]. Listing and full item pages inspected; exact Euro-indicators RSS endpoint remains unverified, so this live source is disabled
+- **DISABLED, coverage gap:** `eurostat_statistics_update` [disabled]. Catalogue RSS opened successfully, but it covers dataset updates rather than general policy news; disabled by default
+- **DISABLED, coverage gap:** `cordis` [disabled]. CORDIS documents RSS/XML/CSV/JSON/SPARQL services; exact current feed URL is not verified, so disabled
+- **DISABLED, coverage gap:** `cellar` [disabled]. Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper
+- **DISABLED, coverage gap:** `deep_scan_discovery` [disabled]. Recursive link discovery is DISABLED. Page scope is current feed URLs and direct feed-history URLs only. Linked-only pages are outside this scope; 79 legacy backlog entries are retained but excluded.
+- **NOT SCANNED:** `page:commission_presscorner:271ec1fabc6a70dc9019772f` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:541bc6168522af2ec2345917` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49336/
+- **NOT SCANNED:** `page:council_press:7f39189ae4d717c9c1e3b835` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/
+- **NOT SCANNED:** `page:commission_presscorner:05bb2454bde8ff1ce9a2058c` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:fbc2094a833487b796c207a7` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49337/
+- **NOT SCANNED:** `page:council_press:0f5531f6c047fa072cee70ba` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-russia-s-destabilising-activities/
+- **NOT SCANNED:** `page:europol_news:4e5020e6a4edfcecd5e7a607` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 145 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:71c06b73467554dd239b307d` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:32da2250b877524788ec075e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261216IPR49430/
+- **NOT SCANNED:** `page:council_press:192a9387880e0310eb738010` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/
+- **NOT SCANNED:** `page:commission_presscorner:63145e989836d3f0c5f022aa` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:319a26d39f23972c13a8b885` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261204IPR49240/
+- **NOT SCANNED:** `page:council_press:15cf0259a0a0baae6f5d68a1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-the-situation-in-the-democratic-republic-of-the-congo/
+- **NOT SCANNED:** `page:commission_presscorner:c79297a33965b0beeac124f8` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:658215ff0bf2af826092eb4e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49324/
+- **NOT SCANNED:** `page:council_press:c4d7853e6c20b76b4d95f789` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/22/yemen-eu-27-statement-on-the-humanitarian-situation/
+- **NOT SCANNED:** `page:edps_news:be5a4c0d419cef5e9e2b786f` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 159 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:1f305797f9952022b3544368` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:e8494950627d462aa3a811e4` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261216IPR49438/
+- **NOT SCANNED:** `page:council_press:2dc31d14f1b2f6444118dade` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/21/statement-by-president-costa-on-the-adoption-by-the-us-congress-of-the-match-act/
+- **NOT SCANNED:** `page:commission_presscorner:6e30cea87648ede9ba9d0b52` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:ada0d2845b19e435513cf176` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261214IPR49385/
+- **NOT SCANNED:** `page:council_press:70686768d99d1540a1889f31` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/council-approves-eu-uk-fishing-deal-for-2027/
+- **NOT SCANNED:** `page:commission_presscorner:b7fb8a809bc99f36cd17c1aa` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:d1107839369502f5732db136` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49335/
+- **NOT SCANNED:** `page:council_press:a672d5684510c8dfa52e5241` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-albania-provisionally-close-negotiations-on-trans-european-networks/
+- **NOT SCANNED:** `page:commission_presscorner:ad100861fbff2dd1d33d1906` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:61566ec8ca19706f2e1f38b9` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49329/
+- **NOT SCANNED:** `page:council_press:cd22f378c0e2bb867a84fd3e` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/guatemala-council-upholds-restrictive-measures-for-another-year/
+- **NOT SCANNED:** `page:europol_news:f34e4105e625848762661740` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 199 readable characters; minimum is 200
+- **NOT SCANNED:** `page:edps_news:87e4784fc759d839e8a62280` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 170 readable characters; minimum is 200
+- **NOT SCANNED:** `page:commission_presscorner:03544da3099dcbeaafe3f470` [error]. OFFICIAL PAGE NOT SCANNED: Official HTML/XHTML page yielded only 34 readable characters; minimum is 200
+- **NOT SCANNED:** `page:parliament_press:4965a77c1810f917132f3f4d` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49323/
+- **NOT SCANNED:** `page:council_press:7c312e97c4bb5f41f0531814` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/european-peace-facility-council-adopts-20-million-package-to-support-the-army-of-the-republic-of-north-macedonia/
+- **NOT SCANNED:** `page:parliament_press:5339d2f2b6c14edeb5f0e635` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49333/
+- **NOT SCANNED:** `page:council_press:d546fe11fdc2d870b2567443` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/
+- **NOT SCANNED:** `page:parliament_press:87d535dd006210e7b213a3df` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49334/
+- **NOT SCANNED:** `page:council_press:4afe1e003db88912240cdce1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/
+- **NOT SCANNED:** `page:parliament_press:a9860a305b20718c6010c643` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49327/
+- **NOT SCANNED:** `page:council_press:54a1a20f7579c738b7cbb7be` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/simplification-council-greenlights-law-to-cut-red-tape-for-small-packaging-producers/
+- **NOT SCANNED:** `page:parliament_press:6d717552e8e39da02e943d66` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49328/
+- **NOT SCANNED:** `page:council_press:fabaf9ca3fb6b15c40153df2` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/
+- **NOT SCANNED:** `page:parliament_press:24ecd84647a1fba0aef11db8` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49332/
+- **NOT SCANNED:** `page:council_press:96117d092a8bd9a8c6141ce0` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/remarks-by-president-antonio-costa-at-the-press-conference-following-the-european-council-meeting-of-16-december-2026/
+- **NOT SCANNED:** `page:parliament_press:fee38779d1f20e9ea0c002aa` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49330/
+- **NOT SCANNED:** `page:council_press:b6a463196f8525e5d43623f0` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/european-council-conclusions-16-december-2026/
+- **NOT SCANNED:** `page:parliament_press:5d06941f19d3f6ecdca545e4` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49331/
+- **NOT SCANNED:** `page:council_press:2324b5c94c0f5314c0cbd94f` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/pablo-hernandez-de-cos-appointed-president-of-the-european-central-bank/
+- **NOT SCANNED:** `page:parliament_press:ff93fa6e9422ebd8040ea5ca` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261210IPR49322/
+- **NOT SCANNED:** `page:council_press:e8bdf5cb13befe77939d8963` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/eu-priorities-for-2027-competitiveness-resilience-and-affordability/
+- **NOT SCANNED:** `page:parliament_press:81e76556806ddfe4427d1874` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261123IPR49036/
+- **NOT SCANNED:** `page:council_press:3cf50bdbc0c6fd99d7653ba1` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/joint-press-release-following-the-eu-india-leaders-meeting/
+- **NOT SCANNED:** `page:parliament_press:c94b8601ab8c22e55f61a674` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.europarl.europa.eu/news/en/press-room/20261214IPR49384/
+- **NOT SCANNED:** `page:council_press:91c55453625df6582003cd11` [error]. OFFICIAL PAGE NOT SCANNED: HTTP 403 for https://www.consilium.europa.eu/en/press/press-releases/2026/12/16/press-remarks-by-president-antonio-costa-ahead-of-the-eu-india-leaders-meeting/
+- **NOT SCANNED:** `deep_scan` [incomplete]. Official-page phase (current feed URLs and direct feed-history URLs only; recursive link discovery disabled): attempted=112, read=58, failed=54, skipped unsupported/disabled=0, deferred=0, body-only candidates=23, new review=0, current tasks=112, history tasks=0, history URLs omitted at cap=0, legacy discovered URLs excluded=527, legacy backlog entries excluded=79, rate-limit wait seconds=0.123. PDF support=enabled; PDF documents read=2, failed=0, partial=0, PDF pages read=30, PDF bytes read=2049546, decompressed content-stream bytes=454818, parsers=7.4.2. No links were followed. Body-only and cross-sentence matches remain in review. Complete HTML page or PDF text/binary content was not copied into JSONL. Encrypted, malformed, oversized, and scanned/image-only PDFs remain explicit coverage gaps; OCR and encryption bypass are not used. Coverage gap: Failed, skipped, or deferred in-scope pages are NOT SCANNED.
 
 ### Run `20261231T062621Z`: incomplete
 
@@ -995,9 +1068,319 @@ New feed-item inventory versions: 0 | Inventory versions first ingested in this 
 - **NOT SCANNED:** `feed:enisa_press_releases:enlargement-and-external-action` [deferred]. NOT SCANNED: feed fetch failed earlier in this run: HTTP 404 for https://www.enisa.europa.eu/media/press-releases/press-releases/RSS
 - **DISABLED, coverage gap:** `cellar` [disabled]. Documented REST/SPARQL/notification adapter included; disabled pending live endpoint validation and a reviewed Cellar-to-evidence mapper
 
-## Main findings: every stored record (861)
+## Main findings: every stored record (874)
 
 Entries are grouped by first ingest run. All stored exact quotes are shown; no record cap or silent review truncation is applied. Complete source fields remain in the linked evidence files.
+
+### Run `20261231T114612Z`: 13 record(s)
+
+### [AI-Based Property Valuation Under the EU AI Act: High-Risk Classification of Automated Valuation Models and Compliance Consequences for German Practice](<https://doi.org/10.5539/res.v18n2p1>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Review of European Studies; **published:** 2026-12-29; **run:** `20261231T114612Z`.
+- **Record ID:** `31acc1f097d2ebeeae2e253cfbd933d0f2f20a15ba82fe97e7401b49fee52400`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Review of European Studies and is dated 2026-12-29. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act, Digital Omnibus, Digital Omnibus on AI.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `93fc70cdfb6cc389dc06761fa80390a5abddc78c77261dc8cda006b3a2133533`.
+
+> AI-Based Property Valuation Under the EU AI Act: High-Risk Classification of Automated Valuation Models and Compliance Consequences for German Practice
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `32f4068a370e3a228db90b3a76c20a03fdca831e765d4581b83ef33bdc63bf4d`.
+
+> This paper examines which compliance requirements follow from Regulation (EU) 2024/1689 (the AI Act) for the use of automated valuation models (AVMs) in German property valuation practice and how they relate to existing German valuation, professional and supervisory law.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `c3441edb39fc30cd9a852d110a09654d6944d5d818f822f64c91ce4a44877028`.
+
+> It combines a doctrinal analysis of the high-risk classification with an addressee-specific comparison of AI Act obligations and national requirements.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `9f6a443bae9877360ad63de97243a9f5922b0068e5865db6dd177b1426c0534c`.
+
+> The analysis reflects the legal position as of 30 September 2026 (cut-off date), including the Digital Omnibus on AI (Regulation (EU) 2026/1744) and the German implementing act (KI-MIG); the Commission guidelines on Article 6 then existed only as a consultation draft, so individual results may shift once they are adopted.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Non-Delegable Responsibility: Article 7.5 of the TBT Agreement and the Positive Measures for the EU AI Act's Notified Bodies](<https://doi.org/10.5281/zenodo.25722672>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-28; **run:** `20261231T114612Z`.
+- **Record ID:** `2827fe2c62d584d429a7c3e9c666bad94d0edbadda9a5a6615da5638d731a9f8`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-28. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `c628b4ecf002a02b426e95ada5dbd850055594386a537bbfe826c518e09b92da`.
+
+> Non-Delegable Responsibility: Article 7.5 of the TBT Agreement and the Positive Measures for the EU AI Act's Notified Bodies
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Political Participation under the Digital Services Act: Evidence from the Romanian Presidential Elections, 2024–2025](<https://doi.org/10.2478/nispa-2026-0020>)
+
+- **Topic/query:** Digital / digital_laws; **source:** NISPAcee Journal of Public Administration and Policy; **published:** 2026-12-01; **run:** `20261231T114612Z`.
+- **Record ID:** `de264c68e129ddc1d19203b7f252ac19426a07a380a303aa6af7e3ed984411e2`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from NISPAcee Journal of Public Administration and Policy and is dated 2026-12-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Digital Services Act.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `af9b5cf990377bdeb3951175955d4e70cf0bf275df3dd77a059c8cfcbcda805f`.
+
+> Political Participation under the Digital Services Act: Evidence from the Romanian Presidential Elections, 2024–2025
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `44d8ce52212369b308ac288098df7161874aac5c9dfbb79ecd0aec1561508ffc`.
+
+> This article offers the first empirical examination of implementing the European Union’s (EU) Digital Services Act (DSA) in a contentious electoral context in a member state.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [The Nexus Was Never Missing: Addressee Construction and the Obligation-Specific Limits of Prescriptive Jurisdiction in the Digital Services Act Enforcement Against X](<https://doi.org/10.5281/zenodo.25815853>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-31; **run:** `20261231T114612Z`.
+- **Record ID:** `78ee4141742c4d0d33725a2cc2c2b107a67720fc94cb58eb2cda4bb9cb9bcfdf`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-31. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Digital Services Act, European Union.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `94c784009cfb21c3c9acb1982ac0bf75def3f39d43bc1885600d415a6912e4b5`.
+
+> The Nexus Was Never Missing: Addressee Construction and the Obligation-Specific Limits of Prescriptive Jurisdiction in the Digital Services Act Enforcement Against X
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `f719b6444e6178e1a97868393dc5e4889455d7634c0555541aa78c899be263f5`.
+
+> This deposit accompanies the article 'The Nexus Was Never Missing: Addressee Construction and the Obligation-Specific Limits of Prescriptive Jurisdiction in the Digital Services Act Enforcement Against X' by Ehab Ashraf Habila (Tanta University, ORCID 0009-0001-1763-5534).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `8f26c94df4e91af192d122e49224f657ab51576a277b488845f266027db44923`.
+
+> It reads the Commission's 5 December 2025 non-compliance decision against X as the test of whether the European Union may prescribe conduct for a platform with no territorial presence in its market, and argues that the record supports neither that reading nor the opposite conclusion.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Digital adoption and verified carbon emissions of industrial installations in the European Union Emissions Trading System](<https://doi.org/10.62486/979-8-955007-23-6.ch03>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** OpenAlex; **published:** 2026-11-01; **run:** `20261231T114612Z`.
+- **Record ID:** `877a0a2cf73720064be9a43eab3e54140c8c68c3f5b091953b220d224a9f8cb1`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from OpenAlex and is dated 2026-11-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Emissions Trading System.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `aae662be002c3c1c8fd10c8b6777dce5e1e6ff8234c21a7e9701da79ed466a1f`.
+
+> Digital adoption and verified carbon emissions of industrial installations in the European Union Emissions Trading System
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Dynamics of the Environmental Kuznets Curve Hypothesis and Patent Innovation: Strategic Formulations for the Carbon Border Adjustment Mechanism and Environmental, Social, and Governance Compliance in the Green Economy](<https://doi.org/10.14456/jmsnpru.2026.42>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** Journal of Management Science Nakhon Pathom Rajabhat University; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `906b3a561a3e61d8ca1d407a986052402f10dc9195c037ee73d8f5ad24a2cc2a`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from Journal of Management Science Nakhon Pathom Rajabhat University and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `aba7b283af6bbfab2d607343a70f2b98bc3d1cb58709daa34d107f346aee0693`.
+
+> Dynamics of the Environmental Kuznets Curve Hypothesis and Patent Innovation: Strategic Formulations for the Carbon Border Adjustment Mechanism and Environmental, Social, and Governance Compliance in the Green Economy
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `6bb074dc4c4c40d52ba45697ca9584afccc0ba75f2e14e14744458f58006f67b`.
+
+> This study aims to (1) examine the dynamic relationship between economic growth and carbon dioxide (CO2) emissions and test the Environmental Kuznets Curve (EKC) hypothesis across 10 selected countries; (2) estimate the income turning points for EKC-consistent economies; (3) assess the dynamic impacts of patent innovation, energy consumption, trade openness, and foreign direct investment (FDI) on CO2 emissions; and (4) derive macro-level public policy implications for Thailand to respond strategically to the European Union's Carbon Border Adjustment Mechanism (CBAM) and Environmental, Social, and Governance (ESG) standards.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `e732f444a74fccbf90035b66ce6fdf1b0e03cdad2f1f32a3095bdbc49f3eca6b`.
+
+> Consequently, this paper recommends establishing a Green Patent Market, integrating a national digital carbon footprint database, advancing carbon pricing mechanisms, and launching a green innovation fund to strengthen Thailand's industrial resilience under CBAM and ESG compliance.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Feature Quality Adaptive Attention Transformer for Multi-Horizon European Union Emissions Trading System Carbon Price Forecasting](<https://doi.org/10.3791/74412>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** Journal of Visualized Experiments; **published:** 2026-11-27; **run:** `20261231T114612Z`.
+- **Record ID:** `1ea2a2058f29a6ebcb1f845219e5383eb4819e21bfa746db78176e4fc66a4894`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from Journal of Visualized Experiments and is dated 2026-11-27. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU ETS, Emissions Trading System.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `04d4f0b825ee748c9bdbb5c9331f1af2c48571286224242d3b4cb4c627f8b91d`.
+
+> Feature Quality Adaptive Attention Transformer for Multi-Horizon European Union Emissions Trading System Carbon Price Forecasting
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `1e4d32f30fa50461268314e7515c767d4f2b9d55fb101e3149d1c847921ba9e3`.
+
+> Forecasting the carbon price of the European Union Emissions Trading System (EU ETS) supports energy planning, risk assessment, and climate-policy evaluation.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [From Crimea to REPowerEU: the strategic role of Azerbaijani gas in European Union energy security, 2014–2026](<https://doi.org/10.1080/23745118.2026.2785737>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** European Politics and Society; **published:** 2026-12-29; **run:** `20261231T114612Z`.
+- **Record ID:** `65989609bb1892eadb5337426f4bdd1120a1d097f6f7dd8b358eb50a66a4afd7`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from European Politics and Society and is dated 2026-12-29. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** REPowerEU.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `3249db2649b71a7af2c112482f102cb2a5992523148338f4fc069fdbc0f7f375`.
+
+> From Crimea to REPowerEU: the strategic role of Azerbaijani gas in European Union energy security, 2014–2026
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `4a89391cdbcbd9433b9be0687e2ee2c1e10a77b85c242e10214cba3dc93afe9b`.
+
+> This article examines the contribution of Azerbaijani gas to EU energy security from the 2014 Crimean crisis to the implementation of REPowerEU through 2026.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [On the Effectiveness of the EU ETS](<https://bw.bse.eu/wp-content/uploads/1581_Compressed.pdf>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** RePEc: Research Papers in Economics; **published:** 2026-07-01; **run:** `20261231T114612Z`.
+- **Record ID:** `536114473638ac9b700f76c128aefe7a885f570879af1deedb4c7b7dade002e6`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from RePEc: Research Papers in Economics and is dated 2026-07-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU ETS, Emissions Trading System.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `3026db75f8902f7e518dd0272bc747d1da961f6d296d24e99b2a704a8b6ef1e7`.
+
+> On the Effectiveness of the EU ETS
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `85d8ad40a03f2072af8fa83e0b34dcdd99a2ec87c1f7db78563bf58546061ae6`.
+
+> We evaluate the effectiveness of the European Union Emissions Trading System (EU ETS).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `c31aaf0462b2fd81bd60a71dae69ce8be0d8bca1c80b3b9c8d2c07e28b432d6b`.
+
+> Using a staggered difference-in-differences design exploiting variation in adoption timing across countries and phases from 1990–2022, our estimates suggest that the EU ETS is associated with substantial reductions in emissions overall—especially among early participants—although effectiveness varied across cohorts and regions.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `cbcf94775b75936b2072ab6a95bab1f73ead82aabefebc43476742c781c549e7`.
+
+> Overall, the EU ETS has become more effective as its design matured but remains insufficient to meet EU's emissions 2030 targets.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Potential employment demand changes of the carbon border adjustment mechanism by gender and skill level](<https://doi.org/10.1016/j.gloenvcha.2026.103285>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** Global Environmental Change; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `3d14c5e1ca252cd55b26ca3bdfdb0a8b4ec12018b5341b70982ac570afa21392`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from Global Environmental Change and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism, EU ETS, Emissions Trading System.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `3c017e4f34fc509cc6ed3ca7790be36cb2fc2e906ca22dcc7b7c5a84c045be5f`.
+
+> Potential employment demand changes of the carbon border adjustment mechanism by gender and skill level
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `29c09f99cfa51f2e73be7256e60712eb23afbda8ee61ee4b67caf9c02798b7fa`.
+
+> The European Union's Carbon Border Adjustment Mechanism (CBAM) has raised considerable international concern regarding its potential disproportionate impacts on non-EU countries.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `be7d647881b6fa36c732ec37b97a54379bdb916f32d0fc48730283825095140a`.
+
+> In this research, we use a multi-regional input-output (MRIO) approach to evaluate short-term employment demand changes across 164 countries resulting from the implementation of the CBAM.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `529ac2cce2a1357ae7a2082b00adb329487a62e061742068f5684dcc8a59b22c`.
+
+> EU member states primarily gain employment demand in medium- and high-skilled jobs in energy sectors, with larger increases under the extended CBAM that covers all sectors within the EU Emissions Trading System (EU ETS).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `ee03d8907703239dfc6fe05106550992dffc11f0af298b7870b8ac7d08ded582`.
+
+> These findings suggest that the CBAM may reshape global employment demand in ways that reinforce existing international and labor-market inequalities, highlighting the need to incorporate equity considerations into the design of border carbon policies.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [The Devil is in the Subheadings: Estimating product- and country-specific carbon costs imposed on imports under the EU CBAM and their implications for trade (Japanese)](<https://www.rieti.go.jp/jp/publications/dp/26j034.pdf>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** RePEc: Research Papers in Economics; **published:** 2026-09-01; **run:** `20261231T114612Z`.
+- **Record ID:** `80a2327f231c3733db7e55ceecf5a0c8a436692f87ea79d0da3636ff033d811a`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from RePEc: Research Papers in Economics and is dated 2026-09-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `6a12a0b83a4b27b3ac0a4b9c9072cf90b28288fc364331dc7534a0826949582f`.
+
+> The Devil is in the Subheadings: Estimating product- and country-specific carbon costs imposed on imports under the EU CBAM and their implications for trade (Japanese)
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `8399b53ce847da4e02f82b2ffb35a24d83830cdfcc8bc7078284d88db2616b4e`.
+
+> This paper estimates the carbon costs of the EU Carbon Border Adjustment Mechanism (CBAM) for representative country–product combinations, using the European Commission's country- and product-specific default emissions intensity values.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `83c7647167c979cd710570d8f4832124493a66805b423fcb32610ae35ac23628`.
+
+> Whereas previous studies analyzed CBAM at the level of 5–30 aggregated sectors, the default values are specified for many goods at the eight-digit subheading level of the EU's Combined Nomenclature (CN), enabling highly granular cost estimates.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `88c7f9c56c9e38b1017ea7816f2ce0ada931768719675925abc4ff4377c1405f`.
+
+> The analysis shows that CBAM's impact varies greatly by country–product combination: some combinations are likely to alter trade flows, while for many products the impact is negligible.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Uneven Burdens: Heterogeneity in Compliance Costs under the EU ETS](<https://repec.deps.unisi.it/quaderni/950.pdf>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** RePEc: Research Papers in Economics; **published:** 2026-11-01; **run:** `20261231T114612Z`.
+- **Record ID:** `5eea3b5f1452bead4dc6f69d249eb0281f1e31e2327a4db0275c4d2cd5f252f4`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from RePEc: Research Papers in Economics and is dated 2026-11-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU ETS, Emissions Trading System.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `4b8306cb00a092e887af5629663427cfee189e9f6a2310aa605280d909c20c22`.
+
+> Uneven Burdens: Heterogeneity in Compliance Costs under the EU ETS
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `9faeee53a20385095ddee0f8f9af22145dffb8f584f0a6b7e76552fbe43b00cb`.
+
+> This paper proposes a simple empirical framework to measure installationlevel compliance costs under the EU Emissions Trading System (EU ETS).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `9bcd22c015e75075618a59698b3d967fcf0cfebc9d6f2d6751e1674e3b51737e`.
+
+> Applying the method to Phase III of the EU ETS (2013–2020), we document that, on average, compliance costs amount to about €1.4 per ton of output, or equivalently about €5.4 per ton of CO2.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EINFACH.KPMG – Foresight Author Series (2014–2015)](<https://doi.org/10.5281/zenodo.25789561>)
+
+- **Topic/query:** Research and foresight / research_foresight; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `d2cc9e360f1b6ec0b5602db9e6e45306c1df66af7b9fc80ab054090928de7857`; **status:** `source_bound`; **type:** `openalex_finding`.
+- **In plain language:** This entry is filed under Research and foresight with query `research_foresight`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** foresight.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `104144a0d99fd3decfeecef9fd7ee843caadbf614ac080d57e0811da80187226`.
+
+> EINFACH.KPMG – Foresight Author Series (2014–2015)
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `a1b4761998c5a3a79d2abebb6c624753ffaf07aa405be4b8951714b55fcb0978`.
+
+> Historical context and scope This curated archival collection brings together six audiovisual foresight contributions authored or presented by Heiko von der Gracht for EINFACH.KPMG, the digital editorial magazine of KPMG in Germany, between April 2014 and July 2015.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `03b45aac89d41e56d7bb63737c717727bc74c09d72a4bad1362f033bdd496ad0`.
+
+> The series documents corporate foresight perspectives on decentralised energy systems, the future of work, cybersecurity, the Internet of Things, technology-enabled learning, artificial intelligence, algorithmic governance and corporate responsibility.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `b87509be0812f3d4111bd0fd22f8aa3219b53ea6244bc93baa3b69676a0071ad`.
+
+> By bringing these contributions together, the collection provides a historical reference point for examining corporate foresight communication in the mid-2010s and for retrospectively comparing earlier futures perspectives with subsequent technological and societal developments.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
 
 ### Run `20261231T062621Z`: 1 record(s)
 
@@ -19801,9 +20184,1309 @@ Entries are grouped by first ingest run. All stored exact quotes are shown; no r
 
 - **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
 
-## Review queue: every stored record (6844)
+## Review queue: every stored record (6913)
 
 Entries are grouped by first ingest run. All stored exact quotes are shown; no record cap or silent review truncation is applied. Complete source fields remain in the linked evidence files.
+
+### Run `20261231T114612Z`: 69 record(s)
+
+### [ASTROTURFING AS A DESTRUCTIVE PHENOMENON: THREATS TO POPULAR SOVEREIGNTY AND INTERNATIONAL LEGAL COUNTERMEASURES](<https://doi.org/10.30890/2567-5273.2026-48-03-109>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Modern engineering and innovative technologies; **published:** 2026-12-31; **run:** `20261231T114612Z`.
+- **Record ID:** `170a89587445293e35d85b4f393e21b35d0fec13874856d6b138c0ab68a3f8ad`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Modern engineering and innovative technologies and is dated 2026-12-31. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Digital Services Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `44940a1e0133c528958cd3ad536981114597a62ce3d7e1df6760da78b300dc57`.
+
+> The analysis compares Ukrainian rules on electronic petitions, public consultation and electoral campaigning, drawing on domestic case law, European Court of Human Rights judgments, Venice Commission standards and EU legislation, including the Digital Services Act and the Regulation on political advertising transparency.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Agentic AI for HR Operations: A Governed Multi-Agent Framework for Monitoring, Triaging, and Resolving Enterprise HCM Integration Tickets](<https://doi.org/10.63363/aijfr.2026.v07i06.9559>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Advanced International Journal for Research; **published:** 2026-12-18; **run:** `20261231T114612Z`.
+- **Record ID:** `94e6909ee315557ec39a1165602d6b15749e1bac28c55470e3f888573a983783`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Advanced International Journal for Research and is dated 2026-12-18. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `ab4c01dccf3ac5d0d3805a98e0459a27dc97819f8a6747885b710f53877bdd02`.
+
+> We contribute (1) a failure taxonomy for HCM integrations, (2) a risk-tiered action catalog that separates read-only, reversible, and high-impact operations, (3) an architecture that grounds LLM reasoning in deterministic signals, (4) a reproducible evaluation protocol with fault injection, baselines, ablations, and safety-specific metrics, and (5) an analysis of the regulatory context, including the EU AI Act.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Algorithms at the Front Line of Welfare: A Critical Narrative Review of Artificial Intelligence and Algorithmic Decision-Making in Social Work and Social Services](<https://doi.org/10.38173/rst.2026.2.10>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-29; **run:** `20261231T114612Z`.
+- **Record ID:** `e0a0350e120ca06b9668f3a8a011bfb0f2177775d2adb7f5d6dad4830f177c50`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-29. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act, Denmark.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `5890c2b61fe70fe92833e26e8c81c4b6c00dd48d5d6f7a3f5c80afacd5023ee6`.
+
+> The framework is applied illustratively to the Dutch SyRI case and discussed against the AI Act as amended in 2026 and against Romania's new National Integrated Social Assistance System.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `df815d0efdd6832a90bcb7d20440f93b6687fa221b43c59e01bc79d9833083b9`.
+
+> Qualitative studies from a small number of countries (Sweden, Denmark and the United States) show practitioners negotiating algorithmic outputs, while quantitative evaluations of effects remain rare.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Artificial intelligence in the early stages of drug discovery: opportunities, limitations, and regulatory challenges](<https://doi.org/10.3897/pharmacia.73.e215023>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Pharmacia; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `d775ccae99d2ef0d5b6523d42c68ab147ae7a46f7cd98d8cd22b95daccc861aa`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Pharmacia and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `573fac3cf896542d57157427fd4794900ce9c054bb238c8aa89632ac90dfaf3c`.
+
+> Conclusion: Current regulatory frameworks, such as the EU AI Act, represent a crucial first step but require further work to ensure transparency, safety, and responsible integration of AI models into modern drug development.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Beyond Compliance: Auditability, Evidence, and Reconstructability in Agentic AI Systems](<https://doi.org/10.1109/ciees71228.2026.11847115>)
+
+- **Topic/query:** Digital / digital_laws; **source:** International Conference on Communications, Information, Electronic and Energy Systems (CIEES); **published:** 2026-11-01; **run:** `20261231T114612Z`.
+- **Record ID:** `d50384a53cf017e7406c151ba9807e2f1f0b910ac5f971812c5b9721e2f646b4`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from International Conference on Communications, Information, Electronic and Energy Systems (CIEES) and is dated 2026-11-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `a3cd5f4d834e2080f0715b1b8d2de8b064438e33931179a17f319f9e6a8d28af`.
+
+> The paper further examines the alignment of the proposed approach with emerging regulatory and standardization requirements, including the EU AI Act, NIST AI RMF, ISO/IEC 42001, and DORA.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [CONCEPTUAL APPROACH TO THE DESIGN AND EVALUATION OF ARTIFICIAL INTELLIGENCE-BASED INFORMATION SYSTEMS IN E-COMMERCE](<https://doi.org/10.25264/2311-5149-2026-43(71)-535-541>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Scientific Notes of Ostroh Academy National University Series Economics; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `8b7bf828e5a319cccbde897042e333a52ecf248583d5f8e3f7cefe54f69a25c6`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Scientific Notes of Ostroh Academy National University Series Economics and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `eb1af3ef9f63ea0b2c60c78b6cc7790addad274bee37c8c1b10e775036a0b35f`.
+
+> The method normalizes, weights, and aggregates performance indicators, while treating mandatory compliance with GDPR, the EU AI Act, and Ukrainian data protection and e-commerce legislation as independent non-compensatory conditions.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Commercial Licensing Compliance and Weight Provenance in Open-Source AI Music Models: A Reproducible Audit Benchmark (2026)](<https://doi.org/10.17632/pd9d4sm82m>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Mendeley Data; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `4ccee5bc1c24be8e58b851465cd95a19441462eb907945d817189a0d04695d8e`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Mendeley Data and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match, publication_type_requires_review:dataset.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `fa0990c45fd32cc1732e79f8ed6bac3f2500d97cd9de10022842c710b5d0e10e`.
+
+> Includes the 8-page v1.0.0 academic whitepaper PDF, complete 27-file reproducible archive ZIP, structured license provenance matrix CSV, machine-readable audit_report.json, and zero-dependency Python verifier. [Companion Archives & DOIs] - Zenodo Primary Record (SR-2026-02): https://doi.org/10.5281/zenodo.25704186 - GitHub Repository (v1.0.0): https://github.com/cherryyan1987/sunopull-ai-music-license-audit - Hugging Face Dataset: https://huggingface.co/datasets/cherryyan/sunopull-ai-music-license-audit - Kaggle Dataset: https://www.kaggle.com/datasets/sunopullresearch/sunopull-ai-music-license-audit-benchmark-2026 - Companion Benchmark (SR-2026-01 Provenance & Spectral): https://doi.org/10.5281/zenodo.25472052 - Companion Legal Working Paper (USCO & EU AI Act): https://doi.org/10.5281/zenodo.25550308 - Author ORCID: https://orcid.org/0009-0009-9104-2751
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Computable Compliance as Institutional Technology - A Demand-side Entry Point for Peripheral Tech Ecosystems — The Case of Burgas](<https://uni-sofia.bg/index.php/eng/content/download/360018/2306858/file/BEP-2026-03.pdf>)
+
+- **Topic/query:** Digital / digital_laws; **source:** RePEc: Research Papers in Economics; **published:** 2026-07-01; **run:** `20261231T114612Z`.
+- **Record ID:** `cb06f9b1ffe9542c876dc608cfaa57ec0f861ffed42facd1f6ed18211beb3626`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from RePEc: Research Papers in Economics and is dated 2026-07-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act, Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `c7a8b189bd89bc85d5cf66bc5a36c5031b3c708825cbd83280ef0818987c6621`.
+
+> The EU regulatory stack (DORA, NIS2, the AI Act, the CRA) and Bulgaria's euro adoption convert compliance capability into a tradable product: a demand-side entry point for peripheral ecosystems.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `c9e90f68fcd9f34a3fc31790f4820f3b5c8b0f3617ddc11fef24fa4d13917215`.
+
+> Peripheral technology ecosystems in Eastern Europe are institutionally thin: lacking the social embeddedness that makes metropolitan firms contractible at a distance, they remain locked out of high-value markets even where cost and skill fundamentals are favorable.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Corpus Data on Legislative Stance in the EU AI Act and the AI Laws of California, Colorado and Texas](<https://doi.org/10.5281/zenodo.25776487>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `d6b303d2bff2eda098524bf3653058651744911aa9d2002a13f99d7848840a93`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** publication_type_requires_review:dataset.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `fb86039107f6784d8fc665e0fb3f43b57a37d27cb80f99357961ae59648f0429`.
+
+> Corpus Data on Legislative Stance in the EU AI Act and the AI Laws of California, Colorado and Texas
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `debf2a638f373bcd76fedce9dc0cb830cae727f29b87e4f584da6f2f974bb3d2`.
+
+> This dataset contains the data underlying the tables and figures presented in a comparative study of legislative stance in the EU AI Act and selected US state-level AI legislation.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Cryptographic Co-Creation Provenance and Spectral Artifact Benchmarks for Hybrid Human-AI Music (2026)](<https://doi.org/10.17632/2nrky3884k>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Mendeley Data; **published:** 2026-12-23; **run:** `20261231T114612Z`.
+- **Record ID:** `bbb2f65a11f01bd26a3cbd07d0772990d5da54a3ce1eb913cee74414f1c8e71b`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Mendeley Data and is dated 2026-12-23. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match, publication_type_requires_review:dataset.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `9012e5176b20d3209e234b7ef6198b2af304dfd6499772c12199e6366d26ec08`.
+
+> Includes two companion preprints (Technical Whitepaper + USCO & EU AI Act Legal-Technical Working Paper), Python benchmark script (benchmark.py), raw measurements (benchmark_results.json), and offline RFC 3161 + Bitcoin OpenTimestamps verification instructions.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [EU APPROACHES TO ETHICAL AI AND SMART CITIES: IMPLEMENTATION IN UKRAINE'S RECOVERY POLICY](<https://doi.org/10.17721/2616-9193.2026/23-3/14>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Bulletin of Taras Shevchenko National University of Kyiv. Public Administration; **published:** 2026-11-25; **run:** `20261231T114612Z`.
+- **Record ID:** `57c387f2c7afb94e0f3cff9f360578bdfcef12ec3378c851d44ded22a10439a0`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Bulletin of Taras Shevchenko National University of Kyiv. Public Administration and is dated 2026-11-25. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `5f825209ef401781d76e5e9385eb04e81c355358f517e50a8a0a0cc09aabea3a`.
+
+> In the context of Ukraine's post-war reconstruction and ongoing EU integration, aligning domestic policy with the European regulatory framework – most notably the EU AI Act – has become a critical priority.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `9e94e6ce1c47aa8752c1d067b24e147cfc95754237ed232a3dc948c0dccae80c`.
+
+> The necessity of harmonizing Ukrainian legislation with the AI Act, implementing the "ethics by design" principle in digital services, and building the institutional capacity of public authorities is substantiated.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Ethical, Legal, and Social Implications of AI on Older Workers](<https://doi.org/10.4018/979-8-2600-3130-8.ch003>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Advances in computational intelligence and robotics book series; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `396ad4956f38acaa1ae1fc020cb3bf60d4c6c88de73f952e50b6fe5a95e2b900`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Advances in computational intelligence and robotics book series and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `cf23e8c8f2e96cc2435526590fe233e75908bb80dd3167a516a3af6b03ae2744`.
+
+> The chapter reviews emerging legal and regulatory responses, including the EU AI Act, alongside ethical governance frameworks and human resource practices designed to support reskilling and intergenerational knowledge transfer.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Evaluation of post hoc explanations: fusing fidelity, explainability and robustness](<https://doi.org/10.48550/arxiv.2612.46405>)
+
+- **Topic/query:** Digital / digital_laws; **source:** arXiv; **published:** 2026-12-29; **run:** `20261231T114612Z`.
+- **Record ID:** `43a48a87cce91d02c93d455f00c8f83f526bd86ec0ca6ceb0d295b1905ba3ee4`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from arXiv and is dated 2026-12-29. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `6383b3db3441ed411b1f45e89329c546a3a3938d4542f3562640221bb5ddd37a`.
+
+> We apply the approach to credit scoring, a high-risk use under the EU AI Act.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [FROM TOOL OPERATION TO DEPLOYER ACCOUNTABILITY: AN AUDIT MODULE FOR INITIAL TEACHER EDUCATION, WITH ITS INSTRUMENT, RUBRIC AND PREDICTED ERROR TAXONOMY](<https://doi.org/10.31652/2412-1142-2026-82-2>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Modern Information Technologies and Innovation Methodologies of Education in Professional Training Methodology Theory Experience Problems; **published:** 2026-12-23; **run:** `20261231T114612Z`.
+- **Record ID:** `03d1be22770d04e450dec5275a9a658ba992b8a30b2479421bfc15ac4e4a7e20`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Modern Information Technologies and Innovation Methodologies of Education in Professional Training Methodology Theory Experience Problems and is dated 2026-12-23. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `86417dcdebaf9c91d50b51b9995f1dc872b155c2d81b0480fe8d30fddcc33af5`.
+
+> Since February 2025, however, a European school that adopts an AI-based application is a deployer under the EU AI Act, and the teacher's choice of tool is where the school's obligations become concrete: whether the application infers emotions, which is prohibited in education; whether it falls among the high-risk systems used for assessment or access; and whether it processes special-category data belonging to children.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [From Pilot to Production: Moving Enterprise Generative AI from Experiments into Safe, Audited Systems](<https://doi.org/10.48175/ijetir-8304>)
+
+- **Topic/query:** Digital / digital_laws; **source:** International Journal of Emerging Technologies and Innovative Research; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `cc1b1703af7e7fee73c7a3869dd803585e7e2f9fa4421a7573bcfccbfdb1f4ba`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from International Journal of Emerging Technologies and Innovative Research and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `0eb3667b046386b8cb9f6f6485f012ccba1e4457cf5a7132c11a748dd0559548`.
+
+> The pipeline is aligned with the NIST AI Risk Management Framework and its Generative AI Profile, ISO/IEC 42001, the EU AI Act and established model risk management practice.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [GAMA Verifiable Agent Assurance v2.5 — limited independent SCITT check recorded + full evidence bundle](<https://doi.org/10.5281/zenodo.25792299>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `09e701f34ac0ccbec4a93c1074a99f192dffd9cad574507e8ff3dbae3e5461ad`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match, publication_type_requires_review:dataset.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `23e990bee7bdfc7da98978510746701d5cf99f5d00771bf15f3a6e9e44714101`.
+
+> Not a HUDERIA/EU AI Act/SCITT certification. v2.5 records limited independent offline check by Konrad (b7n0de) on ietf-wg-scitt/examples#15: 33/33 statement signatures/receipts, sig_structure entries and two negative vectors confirmed; STH not checked, full reproduce not run.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [HARNESS D2.3 Tools for Data Governance](<https://doi.org/10.5281/zenodo.25533877>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-23; **run:** `20261231T114612Z`.
+- **Record ID:** `4d76b10ef17da0f26b458246f8d9c1f5e7816fbebdd2165c17703504d1c51b0f`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-23. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act, Data Act, EU.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `0c81422a0b3ead55f41b92d11195fa3fa6468fa9bdb0ba2a968b126990f1fef6`.
+
+> Its research question is how a person's data can be managed when an AI service uses it within a data space, in a way that lets her control it, keeps an auditable record of every decision about it, and aligns with the GDPR, the Data Governance Act, the Data Act and the AI Act.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `06b7b140ca3c2a282ac3bc7f4517651b85cac5d774c5ab027178f571be4eeef4`.
+
+> EU law gives people rights over such data, but none of these laws gives them a tool to see how their data is used or to exercise these rights in practice.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [How new policy issues create opportunities for social partner participation: A сomparative study of artificial intelligence and algorithmic management in Slovakia and Italy](<https://celsi.sk/media/research_reports/CELSI_RR_72_0VTD3l2.pdf>)
+
+- **Topic/query:** Digital / digital_laws; **source:** RePEc: Research Papers in Economics; **published:** 2026-07-20; **run:** `20261231T114612Z`.
+- **Record ID:** `e1a14cf37e402355f0cc18113199d2133db5d984fcf2f8ceb668f63389032fbb`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from RePEc: Research Papers in Economics and is dated 2026-07-20. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `5ca7ac3e6b799efcf2e044af068e5c00b8734c564805b76b642417e3a15bab2c`.
+
+> The thesis focuses on Slovakia and Italy, two EU Member States subject to the same regulatory framework through the AI Act, but belonging to different industrial relations regimes.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `23a220d20e64305de596c8beac2dcae4e28b1fd1f70400a9562e12c9509af904`.
+
+> The findings show that the AI Act created regulatory space for social partner participation, as it sets minimum standards that can be further developed by Member States and through collective agreements.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Human oversight of AI-assisted diagnosis: A cross-sectional survey of health professionals and other stakeholders in Portugal](<https://doi.org/10.1016/j.imu.2026.101856>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Informatics in Medicine Unlocked; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `2ae5d21e41ab2edb46eb528aa9015a2fe3194e90e2afdb8fd8329e8945b88cc3`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Informatics in Medicine Unlocked and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act, Portugal.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `4b434e77c4d93097beb09d10c83e2914bfd675dc83aaefdfab75ef0dd4fbedb2`.
+
+> The item captured the scope rather than the modality of supervision, and the estimates describe a baseline before the EU AI Act's obligations applied, not population values.
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `9003026fb3c2471f06f2f47e63918a457bb5b5a6359b26dff9d1ce7f860e0758`.
+
+> Human oversight of AI-assisted diagnosis: A cross-sectional survey of health professionals and other stakeholders in Portugal
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Inteligencia Artificial en la administración pública: de la vulnerabilidad técnica a la responsabilidad ética](<https://doi.org/10.36151/rcap.8.12>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Revista Canaria de Administración Pública; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `501d2513dffb0f34e3eabb0d7a06686c0771136603f75e430a4cd68a0a68ad1b`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Revista Canaria de Administración Pública and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `058607ae40df8aff5fd2fffbe1115a3883e0dc0dc4cebd80645d182d1f8dfb3e`.
+
+> Adopting an interdisciplinary methodology that integrates machine learning security and advanced cryptography with Administrative Law and the European regulatory framework (GDPR, ENS, and EU AI Act 2024/1689), this study systematically examines attack vectors across training and inference phases (data poisoning and adversarial attacks) and evaluates Privacy- Enhancing Technologies (PETs) both ex-ante (homomorphic encryption, secure multiparty computation, and on-premise) and ex-post (differential privacy and synthetic data).
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [La Administración Pública española ante la vigente normativa de Inteligencia Artificial: impacto jurídico, organizativo y de gobernanza](<https://doi.org/10.36151/rcap.8.13>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Revista Canaria de Administración Pública; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `14bebac30cc8c61759486e2ef56267b5fb995dc9f5a7eff71fa5a9221399ab29`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Revista Canaria de Administración Pública and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act, EU.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `2bd5d7ec7cdf346930728c462d5929eb294134ca32d2e6f73be80d76314e618a`.
+
+> As its main findings, it identifies the obligations and risks that the new framework imposes on public entities; as its contribution, it offers a systematic table on the application of the AI Act to the public sector and a compliance roadmap with associated evidence.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `e3243d9b492e487fd59342f39c4761623b10fffba923dcb28eebcea5261ec727`.
+
+> Regulation (EU) 2024/1689 establishes a horizontal risk-based framework that requires public entities to identify, classify, document, supervise and audit the AI systems they develop, acquire, reuse or deploy, especially where they may affect fundamental rights, public benefits, essential services or individualised administrative decisions.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Mental Health Disturbance in Generation Z Due to Excessive Usage of Social Media: A Comprehensive Neurobiological, Clinical, Pharmacological, and Regulatory Review](<https://doi.org/10.5281/zenodo.25781658>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `7b53ba5b3daa65178460895e2ac5ff5144ee36fecded35b3c48c0367aaae1cbe`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Digital Services Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `049383a37fc838d79cbcbb1520a295949569c9d22925ac2084cc288079c47cc2`.
+
+> Pharmaceutical and biomedical interventions—first-line selective serotonin reuptake inhibitors (SSRIs), chronobiotic melatonin therapy, prescription digital therapeutics (DTx), and pharmacist-led counseling—are appraised alongside global regulations including the European Union Digital Services Act, the United Kingdom Online Safety Act 2023, and Australia's under-16 minimum age law.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Omega Intelligence (AOI): An Ethics and Values Perspective on Deep Artificial Intelligence](<https://doi.org/10.5281/zenodo.25776504>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-19; **run:** `20261231T114612Z`.
+- **Record ID:** `20f9038e5b8910e9bfe974cae7fd844afb369fd477ca0e169dcd54871b89c779`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-19. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `38217240e0c3939404b8c7862a424b5d2445b349c98cd1dd7b47b31a38229c85`.
+
+> This paper reviews value alignment (Gabriel, 2020; Tang, 2026; Chen & Xie, 2026), the moral circle and machine ethics (Floridi & Cowls, 2019; Jobin, Ienca & Vayena, 2019), the moral status and consciousness of machines (Butlin et al., 2024), bias and fairness, responsibility and accountability (Matthias, 2004), and living regulation such as the European Union's AI Act (Regulation 2024/1689).
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Personal Data Protection and AI Reforms in Kazakhstan, Kyrgyzstan and Uzbekistan: Doctrinal Convergence, Institutional Divergence](<https://doi.org/10.47344/2mea4830>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Law Journal; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `9e23863eba7d23402b1f22e05259bef5c0e47a1642ba8b959c23e5c54ef1047d`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Law Journal and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `87ce30772afc9ec42262ca3e3d583179b6a56e6f2a73a731df0b8702b1b92601`.
+
+> The paper measures the new frameworks against two separate European benchmarks: the General Data Protection Regulation (GDPR) for personal data processing and the EU Artificial Intelligence Act (AI Act) for AI-related aspects of automated decision-making.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Profitability of Leading EU Technology Companies amid the Transformation of the Regulatory Environment](<https://doi.org/10.33146/2518-1181-2026-4(114)-193-201>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Oblik i finansi; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `026adedbb100d4ecc1b0365517c96b11ea7ac19da4190976c9ae84e8f24fc7cb`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Oblik i finansi and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act, Data Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `c63a996f73247eaa23980c70e7e1a12bb0bf2a488b3c175c71b8d0c936dfc75e`.
+
+> The findings indicate that, starting in 2022, the EU adopted a series of regulatory instruments—including the DMA, DSA, Digital Decade 2030, Data Act, and AI Act—aimed at establishing a competitive and secure digital environment.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [The Hybrid Production Standard (HPS-1.0): An Open Multi-Axis Framework for AI Attestation, Deterministic Process Classification, and Cryptographic Provenance in Music Production](<https://doi.org/10.5281/zenodo.25814359>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-10-01; **run:** `20261231T114612Z`.
+- **Record ID:** `139d0748f5438e8bd9f59c43a37cb5b0c43e79524abac825a78364d5b2e5c326`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-10-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `fdd812f8fe8c0366a5818e7b5ffd78fd8052ebb9cd053f61c9a47187c5061fd8`.
+
+> This Archival PDF Edition (Standard Version 1.0.0) is aligned to the live production reference workstation at https://hps.trustnodelogic.com/ (v1.0.8 Production), documenting 100% Local File Processing across 8 DAW ecosystems (12 file extensions), a five-point cryptographic binding architecture (DAW container SHA-256, header-agnostic Master WAV PCM SHA-256, Ed25519 signatures over RFC 8785 JCS canonical JSON with multi-signature co-signing, an RFC 8785 JCS 4-node Forensic Merkle root, and OpenTimestamps 2-of-4 Bitcoin calendar proofs), and downstream interoperability with DDEX ERN 4.3 XML, C2PA Content Credentials, and EU AI Act Article 50 (Regulation (EU) 2024/1689) transparency review.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [The Irreplaceable Teacher? Pedagogical Presence and the Relational Limits of AI Tutoring Systems](<https://doi.org/10.35765/hw.2026.2576.05>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Horyzonty Wychowania; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `9bf5daa0f8de12a2b2b9e46e638533d20f2bd251a6c0829c0ae21d1becc12b57`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Horyzonty Wychowania and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `f53b77a4c80259258cb5ba08fc9f10fbe435494534cdde7e553387338d78ab82`.
+
+> Because it engages the international regulatory context (the EU AI Act, UNESCO guidance), the argument applies to any education system that integrates brings in AI tutors.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Who Answers for the Model? Ethical Governance of Generative AI in Bioinformatics Research and Publication](<https://doi.org/10.20944/preprints202612.3203.v1>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Preprints.org; **published:** 2026-12-29; **run:** `20261231T114612Z`.
+- **Record ID:** `e0b89a80a868d88b0493984bc28fc16e0f43f3b02858840ec57064bb3ad6cc34`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Preprints.org and is dated 2026-12-29. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `83d421aa109404479f645f92e39cde0dd2aacc5dbf1d0c35792f0ed500908757`.
+
+> Drawing on guidance from the Committee on Publication Ethics, the International Committee of Medical Journal Editors, UNESCO, the World Health Organization and the European Union AI Act, I argue that disclosure alone is insufficient.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [ŽMOGAUS DIFUZINIS INDĖLIS GENERATYVINIO DIRBTINIO INTELEKTO KŪRYBOS GRANDINĖJE: ES AUTORIŲ TEISIŲ DOKTRINOS RIBOS](<https://doi.org/10.13165/jur-26-33-2-08>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Jurisprudencija; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `74f377062c97c97b61f15caeda02974ad0de21e0c8dd2925b1d457d6280b2844`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Jurisprudencija and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `12f6e514f1163e18a737f979063994ecf05500af6e0b0e2656fab91d040c1397`.
+
+> Keywords: generative artificial intelligence; EU copyright law; originality; diffuse human contribution; text and data mining; AI Act; limits of copyright doctrine.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Трансшекаралық электрондық саудадағы онлайн-платформалардың құқықтық статусы мен рөлі](<https://doi.org/10.47344/taztdy78>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Law Journal; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `1e92d568a8510dcbf05698a123b1bbf66333d03aa257cb1d2489fc6515902dcf`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Law Journal and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Digital Services Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `67ba7ef477081abefd61cf733a94e5eee984aa32ad67c81cbf2afc75038f9f21`.
+
+> The article provides a comparative-legal analysis of the legal status and role of online platforms in cross-border electronic commerce, drawing on UNCITRAL model instruments, the EU Digital Services Act (DSA), the law of the EAEU, and the national legislation of the Republic of Kazakhstan.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Человек - ИИ, часть 3. / Human – AI, part 3. Splitting the Internet into Two Isolated Circuits: "Facts & Primary Sources" vs. "Entertainment, Opinions & Synthetic Media" / Разделение интернета на два изолированных контура: «Факты и первоисточники» и «Развлечения, мнения и синтетика»](<https://doi.org/10.5281/zenodo.25779570>)
+
+- **Topic/query:** Digital / digital_laws; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `7c8db4ff3b7b7c6cb67c9510139f27784851bb5267d5779bba407e0d9d217365`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Digital with query `digital_laws`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** AI Act.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `3609b1fc3d5de13f72b24f289c338fb3772e1d4dfc5531989ae11a17bb1dfc48`.
+
+> The paper examines the societal risks of unlabelled synthetic media, assesses five structural implementation barriers, and presents a 4-phase roadmap built on open standards (C2PA, SynthID, EU AI Act Art.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `778d73fd4f9864686408deceea59750c8a3df5333cc65e9c0c583f1684824135`.
+
+> 50, Zenodo, Wikidata) and the Unambiguous Meaning Registry (DOI: 10.5281/zenodo.25237371). В настоящем открытом техническом предложении (RFC-2026/UMR) представлена архитектура разделения интернет-контента на уровне протоколов и интерфейсов на два изолированных контура: Контур 1 («Факты и первоисточники» — материалы с аппаратной подписью C2PA, проверенные архивные и музейные данные, телеметрия и документы с DOI) и Контур 2 («Развлечения, мнения и синтетика» — ИИ-контент с маркировкой SynthID, вымысел, мемы и гипотезы). В работе показаны риски смешения контуров для общества, разобраны пять системных барьеров внедрения и предложена поэтапная дорожная карта на базе открытых стандартов (C2PA, SynthID, EU AI Act ст.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [A Comparison of the Design of Border Carbon Adjustments in the EU, the United Kingdom and Australia — Exploring measures to avoid confusion caused by disorderly proliferation — (Japanese)](<https://www.rieti.go.jp/jp/publications/pdp/26p023.pdf>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** RePEc: Research Papers in Economics; **published:** 2026-10-01; **run:** `20261231T114612Z`.
+- **Record ID:** `ecc9bad629a568dffc33a7fbe7ac4f754f6137c42dc2f5e3a95ec726d00fde0b`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from RePEc: Research Papers in Economics and is dated 2026-10-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `b7c3ea009e3639d0de8f82edd7b7c76771f19b3099a55e5aea7d7bb79384487d`.
+
+> In 2023, the European Union (EU) became the first jurisdiction in the world to legislate a carbon border adjustment mechanism (CBAM).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `0f043844c83fd6f35c655533ffa2339022b0524e01bcbb78f467d1fba6b2e34f`.
+
+> A CBAM is a policy instrument under which a country or region that bears carbon pricing costs imposes taxes, levies, or similar charges on goods imported from other countries, with the aim of preventing carbon leakage to jurisdictions with less stringent climate policies.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Carbon Border Adjustment in Its Definitive Phase: Trade Exposure, Embedded Emissions and Logistics Implications for Türkiye](<https://doi.org/10.58830/ozgur.pub1893.c8629>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** Özgür Yayınları eBooks; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `ccc4e94e4e3145d55af2fa0943da1d8cabbfc6a67226a5b1a7d8ba9b776ee5a7`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from Özgür Yayınları eBooks and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism, Emissions Trading System.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `ab861aa36efb30642d8f2f87c056f4a2334320dd94ad10f27175984a476cfc36`.
+
+> The definitive phase of the European Union’s Carbon Border Adjustment Mechanism (CBAM) started on 1 January 2026.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `d7d53fb2554403b07908bcbd097872cd95946b847a8757cad62206906ebcfc55`.
+
+> In 2025, CBAM goods made up 10.4 percent of EU imports from Türkiye.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `52c95405763a1e7e81d0a0d38a2028db88377ad0699adcbb161798a9827c7ded`.
+
+> The chapter further argues that CBAM makes emissions data part of trade documentation that customs representatives, freight forwarders and ports will have to handle.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `b78367a688b85dc8693de1584199f8101359acd2f4c176c9d06b843fd0129829`.
+
+> The Turkish Emissions Trading System can reduce the burden, but only after its pilot phase.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Carbon Pricing and Gender Inequality: Distributional and Welfare Effects in Europe](<https://docs.iza.org/dp19194.pdf>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** RePEc: Research Papers in Economics; **published:** 2026-12-01; **run:** `20261231T114612Z`.
+- **Record ID:** `d5e59f20e461c66466a1c939d32d9aed88274e9531e4bfa4137006f982e9c7fa`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from RePEc: Research Papers in Economics and is dated 2026-12-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Emissions Trading System, Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `61034de78a4747aa373208bebbbf2e324a483ef19a736004a83eae60091d3f65`.
+
+> Using Green EUROMOD, we simulate carbon pricing on household heating and transport fuels, in line with the second EU Emissions Trading System (ETS2).
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `ac168aacb15a11b8336d80cd534f73a4c34412c53d9b6f26ff1b3188461113a4`.
+
+> Carbon Pricing and Gender Inequality: Distributional and Welfare Effects in Europe
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Climate conditionality, trade policy shifts, and the green squeeze: Navigating post‐ LDC graduation challenges in Bangladesh](<https://doi.org/10.1111/dpr.70120>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** Development Policy Review; **published:** 2026-12-29; **run:** `20261231T114612Z`.
+- **Record ID:** `6799a63d8a2d2bd972bd84c5874a046217543f3d09fdb2c40c203eaca5334e26`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from Development Policy Review and is dated 2026-12-29. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `a6bb85c71b8f8d0103051837ca957d0acc4ab235d10b52fe4f92859ec4412d79`.
+
+> Approach and methods A customized Global Trade Analysis Project–Energy (GTAP‐E) computable general‐equilibrium model is used to simulate current exposure to the European Union (EU) Carbon Border Adjustment Mechanism (CBAM) and prospective extensions to textiles and apparel, together with changes in Bangladesh's post‐graduation tariff treatment, preferential EU market access for India and Viet Nam, improved carbon efficiency among major competitors, and differentiated sustainability‐compliance costs.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `824584cfbbc17f704365af1b203a95f763b0a9e7b6875dd90ceeeea340ec5a19`.
+
+> Findings The simulations show that the adverse economic effects on Bangladesh intensify as preference erosion, carbon‐related measures, and sustainability requirements accumulate, even though the current scope of CBAM alone produces relatively modest economy‐wide effects.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `63f6c1e512f52aaf4215f137d11d45c7d8ee01c2b0de4de688c3b3bd210c7941`.
+
+> Extending CBAM prospectively to textiles and apparel deepens these losses to 47.9% and 43.3%, respectively.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Product-level carbon cost pressure and export performance under the EU CBAM — Türkiye dataset](<https://doi.org/10.5281/zenodo.25780538>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `e162668abe2dd5cd2f7f0d7fdba864b92c004ff4f57643da53bbf615c24071cf`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism.
+- **Review reasons (not silently promoted):** publication_type_requires_review:dataset.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `ffafec6d8c87cf68caff521f81f1d011aca38375a0581836449cbdde3cc5a4aa`.
+
+> Product-level carbon cost pressure and export performance under the EU CBAM — Türkiye dataset
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `a1b0c685dcc366cf98f09a57d80dd31d9f55b7ed5c79cb3e8bca918cd1df438d`.
+
+> Derived product-level dataset and analysis code supporting the article "Carbon cost pressure and export performance under the EU Carbon Border Adjustment Mechanism: product-level evidence for Türkiye's low-carbon transition."
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `da8ef3e50ddfa70a03c242cb2be4b420e2a7f7de6d4a771a9a760e127369190e`.
+
+> For 229 CBAM-covered product categories (Türkiye's 2025 exports to the EU) the dataset provides gross and relative carbon cost pressure, monetary carbon cost magnitudes, quantity-based EU market shares (2022-2026), the carbon-trade classification (K1-K4) and candidate-selection outputs.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Ukraine’s Tax System within the Framework of European Integration and Security Challenges](<https://doi.org/10.33146/2518-1181-2026-4(114)-161-183>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** Oblik i finansi; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `fe048883c383179321dc46766aaacc8629baf332fe50fbc30606b91a67fc1fe8`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from Oblik i finansi and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** CBAM, Carbon Border Adjustment Mechanism, Ukraine.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `26c97e8e603bb2586f94ed2766d047d25118e0f166777f901b3cb31f65895d54`.
+
+> It also provides a quantitative assessment of the fiscal risks and opportunities arising from the implementation of the EU’s Carbon Border Adjustment Mechanism (CBAM).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `9970f322cbbe2067a91b324b36b3a8f87426bc94a17384afeef5a3c07d531050`.
+
+> The study substantiates a “mirror” carbon pricing principle for installations within sectors covered by the Carbon Border Adjustment Mechanism (CBAM).
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `717e1c54473b07b84cec1af90b7822614b8e21a2cbeda4ed318a663d0d8b7331`.
+
+> Ukraine’s Tax System within the Framework of European Integration and Security Challenges
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Uneven Burdens: Heterogeneity in Compliance Costs under the EU ETS](<https://repec.deps.unisi.it/quaderni/950.pdf>)
+
+- **Topic/query:** Energy and climate / energy_climate; **source:** RePEc: Research Papers in Economics; **published:** 2026-11-01; **run:** `20261231T114612Z`.
+- **Record ID:** `7f991eb15e4fc5eeef9c8004c88a2925a7f7ad5118ed04c7b5b5db969ee71a62`; **status:** `review`; **type:** `numeric_review`.
+- **In plain language:** This entry is filed under Energy and climate with query `energy_climate`. It comes from RePEc: Research Papers in Economics and is dated 2026-11-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU ETS.
+- **Review reasons (not silently promoted):** geography_not_explicit_in_value_clause, reference_period_not_explicit.
+- **Parent main record:** `5eea3b5f1452bead4dc6f69d249eb0281f1e31e2327a4db0275c4d2cd5f252f4`.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `9bcd22c015e75075618a59698b3d967fcf0cfebc9d6f2d6751e1674e3b51737e`.
+
+> Applying the method to Phase III of the EU ETS (2013–2020), we document that, on average, compliance costs amount to about €1.4 per ton of output, or equivalently about €5.4 per ton of CO2.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Investment Partnership Between Central Asia and the European Union: Key Features and Trends](<https://doi.org/10.52209/1609-1825_2026_4_281>)
+
+- **Topic/query:** Industry / industry_policy; **source:** Trudy Universiteta; **published:** 2026-12-21; **run:** `20261231T114612Z`.
+- **Record ID:** `aea3f188bb7d2006dfc2fb98e1448c21b7932b54ba0674c5185eb10b382b9b96`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Industry with query `industry_policy`. It comes from Trudy Universiteta and is dated 2026-12-21. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Critical Raw Materials Act, European Union.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `e143d69e31e3e2bed1399d94dd6fd86c6d1f340eb122149635009341eb5c7521`.
+
+> It emphasizes the emergence of a new polycentric investment paradigm shaped by the European Green Deal, the Critical Raw Materials Act, and the Global Gateway initiative.
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `26647371e538b4daababc6fe354dfc6b9695c56900cc36740bb4092fe1f50c8f`.
+
+> Investment Partnership Between Central Asia and the European Union: Key Features and Trends
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [CLIMATE-ADAPT4EOSC D7.2 Communication and Dissemination Plan](<https://doi.org/10.5281/zenodo.25797442>)
+
+- **Topic/query:** Research / research_era_and_open_science; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `41af20714a9785f0890fbaf7458a6bd217474a5f2a965423dc735e6b74421020`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_era_and_open_science`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Open Science Cloud, European Union, open science.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `96d8a07f505d352be5b59a543b35efd9646999a220f81b4d3defe540adf41f3d`.
+
+> It also establishes Key Performance Indicators (KPIs) and monitoring mechanisms to evaluate the effectiveness and impact of these activities, while promoting alignment with Open Science principles and the European Open Science Cloud (EOSC) ecosystem.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `b1c5042fc1564474437b18ba9a96730c33e4493b59d90ca2838db9f1651515d6`.
+
+> The project has received funding from the European Union's Horizon Europe Programme under Grant Agreement No.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [ClimateAdapt4EOSC D7.4 – Data Management Plan](<https://doi.org/10.5281/zenodo.25797872>)
+
+- **Topic/query:** Research / research_era_and_open_science; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `a47185930cf9a526173ba0f9afb4a2d7a82ccf9e08c75decf058806a93b3cf32`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_era_and_open_science`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Open Science Cloud, European Union, open science.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `7f9ef24cc9bdba8e97e7fac5c83f2f14b82cbab5862094a8c821a887994d7fec`.
+
+> It also addresses data management responsibilities, stakeholder engagement, and the development of data services and tools supporting climate adaptation through the European Open Science Cloud (EOSC).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `b1c5042fc1564474437b18ba9a96730c33e4493b59d90ca2838db9f1651515d6`.
+
+> The project has received funding from the European Union's Horizon Europe Programme under Grant Agreement No.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [D3.5 Policy Brief 2](<https://doi.org/10.5281/zenodo.25797513>)
+
+- **Topic/query:** Research / research_era_and_open_science; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-01; **run:** `20261231T114612Z`.
+- **Record ID:** `ffc8a35205b01889fe11a246f1ba1111fc6fc2754c15f21cfca017dc44c2a3a7`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_era_and_open_science`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Research Area.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `305066e9f1733fece8467f9959068cc806eb3f95c1fd488c4f6ec9f30ab2a897`.
+
+> The RE4GREEN project responds to this critical gap by developing recommendations to embed environmental and climate ethics into RE&RI governance across the European Research Area.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [CAPABLE Representatives Survey](<https://doi.org/10.17605/osf.io/xd2pm>)
+
+- **Topic/query:** Research / research_horizon; **source:** Open Science Framework; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `728fc5c0a5f57388c992347a7f60ef034e3262cec189d61af968e76a88476191`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Open Science Framework and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `28ceeb59902d63e713d0e4c834ff7969a2012e9a538bf13de7fbb3bc38350ef2`.
+
+> The project is part of the Horizon Europe Project CAPABLE, funded by the European Union’s Horizon Europe Research and Innovation Programme under grant agreement No 101056891.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [CAPABLE Representatives Survey](<https://doi.org/10.17605/osf.io/tdkw2>)
+
+- **Topic/query:** Research / research_horizon; **source:** Open Science Framework; **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `ed1a9e3b99cbefde60bc0004f48255b61b230b38756a8eb179e2ff35e3a702f5`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Open Science Framework and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `28ceeb59902d63e713d0e4c834ff7969a2012e9a538bf13de7fbb3bc38350ef2`.
+
+> The project is part of the Horizon Europe Project CAPABLE, funded by the European Union’s Horizon Europe Research and Innovation Programme under grant agreement No 101056891.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [CLIMATE-ADAPT4EOSC D7.2 Communication and Dissemination Plan](<https://doi.org/10.5281/zenodo.25797442>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `3d919d21d167cd5e33a4229abe1b86b7cd462e5522e3c845e2c4c6bddaf8d692`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `b1c5042fc1564474437b18ba9a96730c33e4493b59d90ca2838db9f1651515d6`.
+
+> The project has received funding from the European Union's Horizon Europe Programme under Grant Agreement No.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [ClimateAdapt4EOSC D7.4 – Data Management Plan](<https://doi.org/10.5281/zenodo.25797872>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `c4ba37e6d76a9c9a1aa500f4bd21f399a7cb90bd016188adb099ab85faf26d9d`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `b1c5042fc1564474437b18ba9a96730c33e4493b59d90ca2838db9f1651515d6`.
+
+> The project has received funding from the European Union's Horizon Europe Programme under Grant Agreement No.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Designing Degradable Conjugated Networks: DPP–Thiophene Polymers with Dynamic Imine Backbones](<https://doi.org/10.5281/zenodo.25791896>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `26f835ef80db81505d015c5e08b41fb9c8c1536e1d706e84e74596d9893cf87a`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe, Marie Skłodowska-Curie Actions.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `56c0cc295087a834e7c6464d18b9c3b696d2f6461c64b06075eb329b3e187f0d`.
+
+> This work forms part of the BioCP-3DInk project, funded by the European Union under the Horizon Europe Marie Skłodowska-Curie Actions (MSCA), Grant Agreement No.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Embracing Gaia: XR Labs for Climate Experiences of the Future](<https://doi.org/10.5281/zenodo.25729327>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-28; **run:** `20261231T114612Z`.
+- **Record ID:** `e4c63f6013a698232e29fc709c080d82f3703b3d44d8f056c13e84b524e1b9de`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-28. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe, Marie Skłodowska-Curie Actions.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `3f5f1cb91b024384921d5d44995079a73bd2d60a0ba66a911ed665fe7eee635d`.
+
+> FundingThis work was carried out within the project CAPHE – Communities and Artistic Participation in Hybrid Environment, funded by the European Union under Horizon Europe, Marie Skłodowska-Curie Actions Staff Exchanges, grant agreement No 101086391.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [HOTSPOT: Forest sensor telemetry from three LoRaWAN nodes in Trentino, 26–30 December 2026](<https://doi.org/10.5281/zenodo.25721515>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-28; **run:** `20261231T114612Z`.
+- **Record ID:** `e1de9d5502c51c833a96fa2854dea2e33cba785430feb4ea0d326d2cce90b275`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-28. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match, publication_type_requires_review:dataset.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `ebca0b24982ffbd420edc7b23aaf0c720b281be106ad890633ce15f042887711`.
+
+> The data contain no labelled fire events.HOTSPOT received indirect funding from the European Union’s Horizon Europe programme through ELIAS Open Call #2 (grant agreement 101120237).
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Innovation Handbook: Built to Last: A Roadmap to Sustainable Battery Gigafactories](<https://doi.org/10.5281/zenodo.25788275>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `30a6827530e6f651cb8f89cdfa58b269265c79db43a14bf3ad681ff90c1a4c71`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `336ef66e7b24560625893ea0ad24f4dac0acb06ca602688115d509c86f2caf94`.
+
+> That is the central finding of Built to Last: A Roadmap to Sustainable Battery Gigafactories, the Final Innovation Handbook of GIGABAT, a Horizon Europe project that brought together two European cell makers, equipment manufacturers, research centres and digital specialists between July 2023 and December 2026.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Inscribed Crowns on Attic Stones, 400-1 BC: A Dataset](<https://doi.org/10.5281/zenodo.25789042>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `763b4f58c976210575597056c0f67558cea5e8a7dbbc57d74d4d3170f79b79f5`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Marie Skłodowska-Curie Actions.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match, publication_type_requires_review:dataset.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `e7dfe6cf41f49cfd1417f625315a53fed9f222434c03cf16d8c0daf879f0ed92`.
+
+> Both are outputs of the project CoROnA: Charting the Roles of Crowns in Ancient Greece, funded by the European Union under the Marie Skłodowska-Curie Actions (grant agreement No.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [NUTRIA: Neuro-Nutritional Implementation and Acoustic Screening for Early Childhood Development — Operationalizing the Prenatal-to-Postnatal Three-Phase Mineral Inadequacy Model](<https://doi.org/10.5281/zenodo.25790734>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `0ba9abfb789ac70293c9d8973a8db2c974b18b141266723deae9d36efb675ca9`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `5e50e5d7c1e4ab628aa5296ce5a6824f4ebb02f186f290861f1f9e4d71f7ed66`.
+
+> Across a 48-month Horizon Europe Research & Innovation Action centered on a 24-month cluster-randomized Hybrid Type 2 trial in 16 primary health clinics (640 caregiver-toddler dyads aged 12–23 months), NUTRIA pairs standard WHO MNP sachets with an offline-first, open-source mobile acoustic screening tool (NUTRIA-Screen, EUPL v1.2 / HL7 FHIR), ASQ-3 assessments, and brief maternal-prenatal risk profiling.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Numerical integration of OpenFOAM with BioDynaMo using preCICE for multiscale and multiphysics problems in (bio)physics](<https://doi.org/10.5281/zenodo.25803262>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-07-19; **run:** `20261231T114612Z`.
+- **Record ID:** `dce3ffd8dda819ee756cdefeebe8c37f6c8bb7893fda68b3fc009d2b00c97370`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-07-19. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Union, Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `1543992a5448364e59891d4d10c72b8a55ebd6c24c8a3b313b3c2c8653d8c3ae`.
+
+> UK participants in Horizon Europe Project 'A minimally Invasive surgical platform aGainst paNcreatIc and biliary Tract cancErs using cold atmospheric PLASMA' are supported by UKRI grant number 10106237 to Synnous Limited.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `8925ad02d88d606fa17e14961cad3fb4628c4298447aef5d01844b5fd892874c`.
+
+> Presenter: Alexandros Iosif Acknowledgement:The project IgnitePLASMA is funded by the European Union (Call: HORIZON-EIC-2023-PATHFINDER OPEN-01; grant number: 101129853).
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [OpenAgri SIP7 – AgriVision ADS Pipeline Results and Processed Dataset](<https://doi.org/10.5281/zenodo.24833721>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-04; **run:** `20261231T114612Z`.
+- **Record ID:** `afcc99e54706bac773b6eb4905665344a27c1d826878e4357b307355d97b63a9`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-04. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `481a44554eb7d7fe9bdb44b35e360e2d7123bc1e29d93efb2a88c56eda317cc4`.
+
+> This resource contains geotagged aerial imagery, processed datasets, georeferenced mosaics, analytical results and open hardware documentation developed within the European Horizon Europe project OpenAgri, Sustainable Innovation Pilot 7 (SIP7 – Co-AgriADS).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `744e4084647601a4b8fa9a6a007fe17af5f5b7e0dc0d727eed3c848b2040bfea`.
+
+> This project has received funding from the European Union’s Horizon Europe research and innovation programme under Grant Agreement No.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Participation under Constraints.](<https://doi.org/10.7346/se-022026-14>)
+
+- **Topic/query:** Research / research_horizon; **source:** STUDIUM EDUCATIONIS; **published:** 2026-12-27; **run:** `20261231T114612Z`.
+- **Record ID:** `5e242656bef4383b48c0f422553c68f66e450a0d94081a79f1fbe494389a11b0`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from STUDIUM EDUCATIONIS and is dated 2026-12-27. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `6b51bfddfd9a6803f68314e8a27f9e0ff40abcdfbb69572b86a2b605b5efc5f6`.
+
+> This article analyses its use in the Horizon Europe project Project Name, which worked with four communities in Germany, Italy, Norway and Serbia through the performing arts.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Regional security and sustainable development of Polissia under war-time challenges through the prism of forest restoration strategies and international environmental cooperation between Ukraine and the EU](<https://doi.org/10.5281/zenodo.25786584>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-15; **run:** `20261231T114612Z`.
+- **Record ID:** `4181d5110f85ecd5051389e6784401a36e8a80a026ceacb0fbc7ee4a8e702638`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-15. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `e98eea58d9c380e7e93d7ed3b2e945f4aa8c7abd20bd7cf90d123a8e3f76f0d3`.
+
+> A roadmap for utilizing EU grant programs (including LIFE and Horizon Europe) for the reclamation of disturbed forest lands in Polissia is proposed.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Supporting Dataset for the article "On-Chip Nonlinear Frequency Conversion via Hybrid Integration of 2D Materials"](<https://doi.org/10.5281/zenodo.23207705>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-11-17; **run:** `20261231T114612Z`.
+- **Record ID:** `e3839745d959ff4e7187e1d6a79485b0db84a40bc736c0d1dfd14c671cbd0c99`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-11-17. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match, publication_type_requires_review:dataset.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `f4202653457c92d90f6469f3d9c12a2ea28bcf1fa904821f0ca9c360e8811bd7`.
+
+> 2022.1.9345.1.2; the European Union's Horizon Europe research and innovation programme under the Marie Skłodowska-Curie Postdoctoral Fellowship (Grant No.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Tracing Climate Risk Knowledge from Local Priorities to Adaptation Visions: Linking Hazard Evidence and Socioeconomic Vulnerability across Eight European Metropolitan Regions](<https://openalex.org/W7255284773>)
+
+- **Topic/query:** Research / research_horizon; **source:** RePEc: Research Papers in Economics; **published:** 2026-10-29; **run:** `20261231T114612Z`.
+- **Record ID:** `9be0f32d1fefb33c60ef5660a8de55dbe76ff7ccaaa879632172b477c1307dea`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from RePEc: Research Papers in Economics and is dated 2026-10-29. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `01f9cc1fffc6cc996e5882e5a627305c9bfcd841e9f23b93e21cfe5c8a9b619b`.
+
+> We trace how climate-risk knowledge evolved in the eight metropolitan case study areas of the Horizon Europe CARMINE project: Athens, Barcelona, Birmingham, Bologna, Brasov, Funen-Odense, Leipzig and Prague.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Unveiling European cancer funding: insights from the European Commission’s cancer projects tool](<https://doi.org/10.1186/s12961-026-01535-9>)
+
+- **Topic/query:** Research / research_horizon; **source:** Health Research Policy and Systems; **published:** 2026-09-25; **run:** `20261231T114612Z`.
+- **Record ID:** `cc369dafa579dcbf45b3666b2a1bbd6bf932c57d07f2bc7b8ad6e8f213e38a91`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Health Research Policy and Systems and is dated 2026-09-25. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Commission, Horizon Europe.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `8a19e10557f21ab3401e383016ef5e6aedef0ad82499afcdaece7fc9aa0aabf8`.
+
+> Results The analysis covers 102 projects funded under Horizon Europe, European Union for Health (EU4Health), and the Digital Europe Programme, representing a combined investment of over €840 million.
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `0751ae75fb8c901ffa3dc77a36c683648a3cbee5af90ec3ccacac2c2992a7147`.
+
+> Unveiling European cancer funding: insights from the European Commission’s cancer projects tool
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [XR Urban Fabrics: Searching for Materialities in the City](<https://doi.org/10.5281/zenodo.25793339>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `0673e958f6c4519d33a5271188cd01a07e39e4345e4547137d32042c380fcb20`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe, Marie Skłodowska-Curie Actions.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `3f5f1cb91b024384921d5d44995079a73bd2d60a0ba66a911ed665fe7eee635d`.
+
+> FundingThis work was carried out within the project CAPHE – Communities and Artistic Participation in Hybrid Environment, funded by the European Union under Horizon Europe, Marie Skłodowska-Curie Actions Staff Exchanges, grant agreement No 101086391.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [XR Urban Skins: Creating a Digital Footprint of the Exploration of Urban Materiality](<https://doi.org/10.5281/zenodo.25799116>)
+
+- **Topic/query:** Research / research_horizon; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `714ae501e49d83ef3a4423b54c579dd6bf47e37fcfbc618b3e509309c9ae0309`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Research with query `research_horizon`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Horizon Europe, Marie Skłodowska-Curie Actions.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match, publication_type_requires_review:software.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `3f5f1cb91b024384921d5d44995079a73bd2d60a0ba66a911ed665fe7eee635d`.
+
+> FundingThis work was carried out within the project CAPHE – Communities and Artistic Participation in Hybrid Environment, funded by the European Union under Horizon Europe, Marie Skłodowska-Curie Actions Staff Exchanges, grant agreement No 101086391.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [DIGITAL RISKS OF THE STOCK MARKET AND THE MECHANISM FOR ENSURING ITS FINANCIAL SECURITY](<https://doi.org/10.30890/2567-5273.2026-48-02-137>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** Modern engineering and innovative technologies; **published:** 2026-12-31; **run:** `20261231T114612Z`.
+- **Record ID:** `1d1eb90cf0616be728dbb2e378eacd30899c5b5f51827c47197177ec064ea92e`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from Modern engineering and innovative technologies and is dated 2026-12-31. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** European Union, cyber resilience.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `66ee110794c8a7a545b22c6c34474c4efd8808bf0ef473041aeac7c1d7e6163e`.
+
+> The scientific novelty of the study lies in integrating cyber resilience with the continuity of the core financial functions of the stock market.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `4cdef1884f06bb13451241b2a4bfeeca104fc5bd1ccb445327fca3a6cb3aeab6`.
+
+> The information base comprises regulatory and methodological documents of international organizations, European Union legislation, materials published by regulatory authorities, ENISA and IMF reports, and academic publications.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Test procedures for credential export, account recovery and passkeys in password managers](<https://doi.org/10.5281/zenodo.25780871>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `45ca94f67994473cbab4d5cc8dc49c813fcc8680674e6a3fa59521985c2621f4`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Cyber Resilience Act, European Union, Regulation (EU) 2024/2847, cyber resilience.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `fdd0a315d4c34541a5069a4f68eeeae309c939593a11bad0445c1c9767ddc281`.
+
+> An informative annex relates each procedure to the essential cybersecurity requirements of Annex I, Part I of the Cyber Resilience Act (Regulation (EU) 2024/2847).
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `f2551439fa30001a336352711e53791aa749c64cda83409887c97cf655a6aa99`.
+
+> 101158521), a project funded by the European Union under the Digital Europe Programme.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [VulnProof™ — Intelligent Vulnerability Evidence, Cryptographic Assurance, Software Product Impact Intelligence & Cyber Resilience Regulatory Response System](<https://doi.org/10.5281/zenodo.24412342>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-11-21; **run:** `20261231T114612Z`.
+- **Record ID:** `0dd3a53fe6a5cd9df61940d1cab5866a0177208f851ff2b410fc0bc31dea7a8a`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-11-21. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Cyber Resilience Act, cyber resilience.
+- **Review reasons (not silently promoted):** publication_type_requires_review:software.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_title_metadata`; **field:** `title`; **quote SHA-256:** `b900cabc8d402f2c07b86cb27f5d8d5229bce88674493ba786879f5f6363478f`.
+
+> VulnProof™ — Intelligent Vulnerability Evidence, Cryptographic Assurance, Software Product Impact Intelligence & Cyber Resilience Regulatory Response System
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `ddf5d34fcf869d94f5b0630d5e8301d47101eca10747361e00479baeb70bf311`.
+
+> 3.4 Regulatory-Response Documentation The package includes time-aware regulatory-response milestone calculations associated with selected provisions of the European Union Cyber Resilience Act (CRA), together with supporting response records, technical implementation notes and regulatory-reference materials.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [sbom-license-gate-c17: Zero-Dependency Deterministic License Inventory and SPDX/EU CRA Compliance Gate in ISO C17 and Z3](<https://doi.org/10.5281/zenodo.25803397>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `4ea51cffb1410ec95ab2467400cdaf3f9b7e1bc7e9360ab89dee91a297d3f97b`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Cyber Resilience Act, cyber resilience.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `44717a4dbaacdb5f5e45e6068d3932516415db0b9b357350eac988c24715e885`.
+
+> Compliance with the EU Cyber Resilience Act (EU CRA) requires reproducible Software Bills of Materials (SBOMs) that prevent accidental copyleft or unknown-license contamination.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [sbom-license-gate-c17: Zero-Dependency Deterministic License Inventory and SPDX/EU CRA Compliance Gate in ISO C17 and Z3](<https://doi.org/10.5281/zenodo.25802183>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `849de907282199ea94b41b513198e53277e105fd11ab43c982921733b3389f38`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Cyber Resilience Act, cyber resilience.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `44717a4dbaacdb5f5e45e6068d3932516415db0b9b357350eac988c24715e885`.
+
+> Compliance with the EU Cyber Resilience Act (EU CRA) requires reproducible Software Bills of Materials (SBOMs) that prevent accidental copyleft or unknown-license contamination.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [sbom-license-gate-c17: Zero-Dependency Deterministic License Inventory and SPDX/EU CRA Compliance Gate in ISO C17 and Z3](<https://doi.org/10.5281/zenodo.25802184>)
+
+- **Topic/query:** Security / security_cyber_resilience; **source:** Zenodo (CERN European Organization for Nuclear Research); **published:** 2026-12-30; **run:** `20261231T114612Z`.
+- **Record ID:** `efc109183aebcaf8962eb67eed083411cf33a0ffd2ed41213b05d77492335993`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_cyber_resilience`. It comes from Zenodo (CERN European Organization for Nuclear Research) and is dated 2026-12-30. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Cyber Resilience Act, cyber resilience.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `44717a4dbaacdb5f5e45e6068d3932516415db0b9b357350eac988c24715e885`.
+
+> Compliance with the EU Cyber Resilience Act (EU CRA) requires reproducible Software Bills of Materials (SBOMs) that prevent accidental copyleft or unknown-license contamination.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Business Process Reengineering for Intelligent Gas Distribution Networks: An Architectural Framework](<https://doi.org/10.1109/ciees71228.2026.11847152>)
+
+- **Topic/query:** Security / security_nis2; **source:** International Conference on Communications, Information, Electronic and Energy Systems (CIEES); **published:** 2026-11-01; **run:** `20261231T114612Z`.
+- **Record ID:** `e22fe66a60d5b06edf633aa547aab9bead02db6492af9742dcab41ccbc6cdcaf`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_nis2`. It comes from International Conference on Communications, Information, Electronic and Energy Systems (CIEES) and is dated 2026-11-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** EU, NIS2.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `4acdf6d10b2f4ee0a8ed62d3f39bb9beb28a33e19aab419d5b790402b0091181`.
+
+> Regulated small-to-medium gas distribution operators (GDOs) in Bulgaria face three concurrent pressures: tightening EWRC reporting cadence, NIS2 cyber-resilience requirements, and the hydrogen-readiness commitments of the national gas-grid plan.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `41b72a90dff30cdad77d267622d280772a31c7255fe12092a1c42afa50b04791`.
+
+> The paper contributes an integrated architectural-process-regulatory lens that unifies cyber-physical gas distribution with Principal-Agent Theory, directly transferable to the ongoing digitalisation of licensed operators under the Bulgarian Energy Act and the EU Third Energy Package.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
+
+### [Computable Compliance as Institutional Technology - A Demand-side Entry Point for Peripheral Tech Ecosystems — The Case of Burgas](<https://uni-sofia.bg/index.php/eng/content/download/360018/2306858/file/BEP-2026-03.pdf>)
+
+- **Topic/query:** Security / security_nis2; **source:** RePEc: Research Papers in Economics; **published:** 2026-07-01; **run:** `20261231T114612Z`.
+- **Record ID:** `b97a6bc2917e3e47191eb04174d1f03b1e3b84c83e2863c043d909f0464352d1`; **status:** `review`; **type:** `openalex_candidate_review`.
+- **In plain language:** This entry is filed under Security with query `security_nis2`. It comes from RePEc: Research Papers in Economics and is dated 2026-07-01. This label only aids navigation. Read the exact wording below; the monitor has not inferred what it means or independently verified it.
+- **Exact matched phrase(s):** Europe, NIS2.
+- **Review reasons (not silently promoted):** abstract_only_or_cross_field_match.
+- **Access/evidence boundary:** OpenAlex metadata only. No publisher full text was retrieved or read by the main pipeline; abstract wording is metadata, not publisher full text.
+
+**Extractive summary and source-provided reading text (exact normalized excerpts; no added facts):**
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `c7a8b189bd89bc85d5cf66bc5a36c5031b3c708825cbd83280ef0818987c6621`.
+
+> The EU regulatory stack (DORA, NIS2, the AI Act, the CRA) and Bulgaria's euro adoption convert compliance capability into a tradable product: a demand-side entry point for peripheral ecosystems.
+
+- **Scope:** `openalex_abstract_metadata`; **field:** `abstract`; **quote SHA-256:** `c9e90f68fcd9f34a3fc31790f4820f3b5c8b0f3617ddc11fef24fa4d13917215`.
+
+> Peripheral technology ecosystems in Eastern Europe are institutionally thin: lacking the social embeddedness that makes metropolitan firms contractible at a distance, they remain locked out of high-value markets even where cost and skill fundamentals are favorable.
+
+- **Audit links:** [active main evidence](../data/findings.jsonl) · [active review evidence](../data/review.jsonl) · [earlier compressed history](../data/history/) · [full review view](review.md) · [full main stockpile](stockpile.md).
 
 ### Run `20261231T062621Z`: 3 record(s)
 
