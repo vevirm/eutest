@@ -1,6 +1,6 @@
 # Last 24 hours: newly verified source statements (UTC)
 
-882 exact source statements from 387 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
+1550 exact source statements from 700 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts](../data/facts.jsonl) and [bibliographies](../data/sources.jsonl).
 
@@ -56,33 +56,33 @@ Statements are verified against the captured source text and bibliography, not i
   - PDF page 56 · [retrieved source](https://publications.europa.eu/resource/cellar/3b9b43d2-f5db-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `d7c3ff3fdfb68206` · SHA-256 `705e730d9f8160c1`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 5. Joint Declaration of the European Parliament, the Council of the European Union and the European Commission on the EU legislative priorities for 2027
-
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Commission; Council of the European Union; European Parliament.
-**CELEX:** 32026C06694 · **Cellar work:** http://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Document types (Cellar):** C.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Official Journal of the European Union EN C series C/2026/6694 29.12.2026 Joint Declaration of the European Parliament, the Council of the European Union and the European Commission on the EU legislative priorities for 2027 (C/2026/6694) At the start of the second half of the mandate, our shared focus must be on delivering on political priorities, implementing what we have agreed and enforcing the adopted legislation.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `0115126106a333dc` · SHA-256 `56eb2889917a351e`.
-- 2 additional statements retained in the cumulative ledger.
-
-## 6. EU agricultural outlook 2026-2035
+## 5. 2026 annual report on the implementation of the European Union's external action instruments in 2025
 
 **Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/7854e29b-fdb6-11f1-b38b-01aa75ed71a1.
-**Document date(s):** 2026-12-21.
-**Date:** 2026-12-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/7854e29b-fdb6-11f1-b38b-01aa75ed71a1)
+**Issuing agents (Cellar):** Directorate-General for International Partnerships.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/7dc92e0d-f05c-11f1-a9c0-01aa75ed71a1.
+**Document date(s):** 2026-12-07.
+**Date:** 2026-12-07 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/7dc92e0d-f05c-11f1-a9c0-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “While PPWR core rules and some immediate restrictions on packaging have applied since 12 August 2026, several separate implementing acts, which will support reaching 2030 circularity targets, are still to be adopted.”
-  - PDF page 15 · [retrieved source](https://publications.europa.eu/resource/cellar/7854e29b-fdb6-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `0bad8f20f73020a5` · SHA-256 `5044bcb5ba974660`.
+- “The Global Gateway Investment Hub (3) for Sub-Saharan Africa, Latin America and the Caribbean, and the Asia-Pacific region was launched in October 2025 as the central platform to streamline and amplify private sector involvement, allowing EU companies to submit investment proposals via Team Nationals (4) in EU Member States.”
+  - PDF page 9 · [retrieved source](https://publications.europa.eu/resource/cellar/7dc92e0d-f05c-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `da7574c5da49004c` · SHA-256 `ddbfe5174c144277`.
+- 2 additional statements retained in the cumulative ledger.
+
+## 6. Regulation (EU) 2026/2835 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 and (EU) 2024/573 as regards the extension of certain mitigating measures available for small and medium-sized enterprises to small mid-cap enterprises and further simplification measures (Text with EEA relevance)
+
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** Council of the European Union; European Parliament.
+**CELEX:** 32026R2835 · **Cellar work:** http://publications.europa.eu/resource/cellar/1e3b13e8-0328-11f2-ac06-01aa75ed71a1.
+**Document date(s):** 2026-12-16.
+**Document types (Cellar):** R.
+**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/1e3b13e8-0328-11f2-ac06-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “The Member States, the supervisory authorities, the Board and the Commission shall encourage, in particular at Union level, the establishment of data protection certification mechanisms and of data protection seals and marks, for the purpose of demonstrating compliance with this Regulation of processing operations by controllers and processors.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/1e3b13e8-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `8dea5978e944b068` · SHA-256 `8e0c0522ab92c571`.
 - 2 additional statements retained in the cumulative ledger.
 
 ## 7. Communication from the Commission – Guidelines on State aid for rescuing and restructuring non-financial undertakings in difficulty
@@ -171,4 +171,4 @@ Statements are verified against the captured source text and bibliography, not i
 - “Any non-organic animals which use organic land shall have been raised in the holding that is subject to conditionality requirements under the Common Agricultural Policy or to an equivalent regime under that policy that is applicable after 31 December 2027.’; (v) in point 1.4.2.2.1, point (b) is deleted; (vi) point 1.5.2.5 is replaced by the following: ‘1.5.2.5.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f01352d8-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `3c009bb44fdb3b66` · SHA-256 `fa0f25201c260cb6`.
 
-375 additional sources in the cumulative ledger.
+688 additional sources in the cumulative ledger.
