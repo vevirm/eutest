@@ -1,8 +1,13 @@
-name: Evidence-preserving EU monitor v2 (20-minute budget)
+name: EU strict evidence register v3
 'on':
   schedule:
     - cron: '20 0,6,12,18 * * *'
   workflow_dispatch:
+    inputs:
+      remove_legacy_results:
+        description: 'Remove old scanner data/, output/ and evidence-v2/ from the current branch after a successful v3 audit'
+        type: boolean
+        default: true
 permissions:
   contents: write
 concurrency:
@@ -17,52 +22,63 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Confirm v2 files were uploaded
+      - name: Confirm strict v3 code is present
         run: |
           test -f monitor.py
+          test -f evidence_register.py
+          test -f audit_register.py
+          test -f verify.py
           test -f tests/test_monitor.py
+          test -f tests/test_evidence_register.py
           test -f config/feeds.json
           test -f config/journals.json
           test -f config/research_queries.json
           test -f config/topics.json
       - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -p test_monitor.py -v
-      - name: Scan official and research sources
+      - name: Test v3 and verification gates
+        run: |
+          python -m unittest discover -s tests -p test_monitor.py -v
+          python -m unittest discover -s tests -p test_evidence_register.py -v
+      - name: Collect and verify source statements
         id: scan
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
-        run: python monitor.py --workspace evidence-v2 --budget-minutes 20
+        run: python monitor.py --workspace evidence-v3 --days 14 --preparatory-days 14 --research-days 21 --budget-minutes 20
+      - name: Independently recheck published statements
+        id: audit
+        run: python audit_register.py --workspace evidence-v3
       - name: Preserve source response snapshots
         if: always() && steps.scan.outcome != 'skipped'
         uses: actions/upload-artifact@v4
         with:
-          name: source-responses-${{ github.run_id }}
-          path: evidence-v2/snapshots/
+          name: v3-source-responses-${{ github.run_id }}
+          path: evidence-v3/snapshots/
           if-no-files-found: warn
           retention-days: 14
-      - name: Publish records and coverage report
-        if: always() && steps.scan.outcome != 'skipped'
+      - name: Publish only after the verification audit passes
+        if: steps.scan.outcome == 'success' && steps.audit.outcome == 'success'
+        env:
+          REMOVE_LEGACY: ${{ github.event_name == 'workflow_dispatch' && inputs.remove_legacy_results }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ ! -d evidence-v2/data ] || [ ! -d evidence-v2/output ]; then
-            echo "::warning::No v2 scan data to publish."
-            exit 0
+          git add -- evidence-v3/data evidence-v3/output
+          if [ "$REMOVE_LEGACY" = "true" ]; then
+            git rm -r --ignore-unmatch -- data output evidence-v2
           fi
-          git add -- evidence-v2/data evidence-v2/output
           if ! git diff --cached --quiet; then
-            git commit -m "Evidence scan $(date -u +%FT%TZ)"
+            git commit -m "Verified EU source statements $(date -u +%FT%TZ)"
             git push
           fi
-      - name: Coverage check
+      - name: Coverage and yield status
         if: always() && steps.scan.outcome == 'success'
         run: |
           python - <<'PY'
           import json,sys
-          s=json.load(open('evidence-v2/output/status.json'))
-          # A partial scan remains visible in GitHub as a warning, not a claim of full coverage.
+          s=json.load(open('evidence-v3/output/status.json'))
+          print(json.dumps(s['verified_register'],indent=2))
           if s['coverage'] != 'ok':
-              print('::warning::Incomplete coverage; inspect evidence-v2/output/status.json for gaps and deferred work.')
-          if all(x['status'] in ('error','missing_secret') for x in s['statuses']):
-              sys.exit('All collectors failed')
+              print('::warning::Incomplete coverage; inspect evidence-v3/output/status.json. No claim of exhaustive coverage.')
+          if not any(x['status']=='ok' for x in s['statuses']):
+              sys.exit('No collector returned an OK status; inspect the coverage report.')
           PY
