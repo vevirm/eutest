@@ -20,6 +20,8 @@ from urllib.parse import urlencode, urlsplit, urlunsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from lxml import etree, html
 from pypdf import PdfReader
+from evidence_register import (POLICY, Register, statement_candidates, pick_statements,
+    citation_for_feed, citation_for_openalex, citation_for_cellar)
 
 ROOT = Path(__file__).resolve().parent
 CELLAR = "https://publications.europa.eu/webapi/rdf/sparql"
@@ -28,8 +30,8 @@ WORK_RE = re.compile(r"https?://publications\.europa\.eu/resource/cellar/[0-9a-f
 ITEM_RE = re.compile(r"https?://publications\.europa\.eu/resource/cellar/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.\d+\.\d+/DOC_\d+$", re.I)
 BLOCK = re.compile(r"access denied|verify (?:that )?you are human|enable javascript|request blocked|attention required|checking your browser|captcha|temporary unavailability of services", re.I)
 EU_CONTEXT = re.compile(r"(?<!\w)(?:European Union|European|Europe|EU|euro area|eurozone|Horizon Europe|ECB|European Commission)(?!\w)",re.I)
-SELECT = "id,doi,title,publication_date,type,language,primary_location,abstract_inverted_index,is_retracted,open_access,best_oa_location"
-UA = "EU-Evidence-Preserving-Monitor/2.0 (public document retrieval)"
+SELECT = "id,doi,title,publication_date,type,language,primary_location,abstract_inverted_index,is_retracted,open_access,best_oa_location,authorships,biblio,publication_date_precision"
+UA = "EU-Evidence-Preserving-Monitor/3.0 (public document retrieval)"
 MAX_BYTES = 20_000_000
 
 
@@ -247,9 +249,11 @@ def feed_items(raw):
             link = next((e.get("href") for e in options if e.get("rel", "alternate") == "alternate"), "")
         title = clean_fragment(get_field(item, "title"))
         summary = clean_fragment(get_field(item, "description", "summary", "encoded", "content"))
-        date_raw = get_field(item, "pubDate", "published", "date", "updated")
+        date_field = next((name for name in ("pubDate", "published", "date", "updated") if get_field(item,name)),None)
+        date_raw = get_field(item,date_field) if date_field else ""
+        author = clean_fragment(get_field(item,"creator","author"))
         if link and (title or summary):
-            result.append(dict(url=link, title=title, summary=summary, date=parsedate(date_raw), date_raw=date_raw))
+            result.append(dict(url=link, title=title, summary=summary, date=parsedate(date_raw), date_raw=date_raw, date_field=date_field, author=author))
     return result
 
 
@@ -393,6 +397,22 @@ SELECT DISTINCT ?work ?format ?item WHERE {{
 }} ORDER BY ?work ?format ?item LIMIT 500"""
 
 
+def cellar_bibliography_query(works):
+    if not works or any(not WORK_RE.fullmatch(w) for w in works):
+        raise ValueError("Invalid Cellar work identifier")
+    values = " ".join("<"+w+">" for w in works)
+    return f"""PREFIX cdm: <{CDM}>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT DISTINCT ?work ?agent ?agentLabel ?type ?typeLabel ?docDate WHERE {{
+ VALUES ?work {{ {values} }}
+ OPTIONAL {{ ?work cdm:work_created_by_agent ?agent .
+   OPTIONAL {{ ?agent skos:prefLabel ?agentLabel FILTER(lang(?agentLabel) = "en") }} }}
+ OPTIONAL {{ ?work cdm:resource_legal_type ?type .
+   OPTIONAL {{ ?type skos:prefLabel ?typeLabel FILTER(lang(?typeLabel) = "en") }} }}
+ OPTIONAL {{ ?work cdm:work_date_document ?docDate }}
+}} ORDER BY ?work ?agent ?type ?docDate"""
+
+
 def binding(row, key):
     return row.get(key, {}).get("value", "")
 
@@ -443,9 +463,11 @@ class Monitor:
         self.stop_reason = "interrupted"
         self.config = load_config("topics.json")
         self.topics = compile_topics(self.config)
-        self.vocab_hash = sha(json.dumps(self.config,sort_keys=True))
+        self.vocab_hash = sha(json.dumps([POLICY,self.config],sort_keys=True))
         self.state_file = self.data/"state.json"
-        self.state = json.loads(self.state_file.read_text()) if self.state_file.exists() else {"seen":{},"docs":{},"pending":{}}
+        self.state = json.loads(self.state_file.read_text()) if self.state_file.exists() else {"schema":POLICY,"seen":{},"docs":{},"pending":{}}
+        if self.state.get("schema")!=POLICY:
+            raise ValueError("This is not a blank/strict-v3 state. Use a new workspace, never migrate legacy results.")
         self.state.setdefault("feed_attempts",{})
         self.state.setdefault("feed_pending",{})
         self.state.setdefault("doc_checked",{})
@@ -457,6 +479,7 @@ class Monitor:
         self.month = self.now.strftime("%Y-%m")
         self.evidence_file = self.data / f"evidence-{self.month}.jsonl"
         self.inventory_file = self.data / f"inventory-{self.month}.jsonl"
+        self.register = Register(self.data, self.client.snapshots)
 
     def report(self, source, status, **details):
         self.status.append({"source":source,"status":status,**details})
@@ -468,31 +491,24 @@ class Monitor:
         if not fields:
             return
         field_data = [{"scope":scope,"characters":len(text),"sha256":sha(text)} for scope,text in fields]
-        version = sha(json.dumps([item["id"],item.get("date"),field_data,self.vocab_hash], sort_keys=True))
+        version = sha(json.dumps([item["id"],item.get("date"),field_data,self.vocab_hash,item.get("bibliography")], sort_keys=True))
         if version in self.current:
             return
         evidence = []
-        for scope,text in fields:
-            if scope in ("official feed title","Cellar metadata title","OpenAlex title","dataset metadata title"):
-                continue
-            evidence.extend({"field":scope,"field_sha256":sha(text),**p}
-                            for p in passages(text,self.topics,cap=1 if research else 2,word_cap=24 if research else None))
-        # Keep a diverse, bounded set per topic across PDF pages. Exact passages only.
-        by_topic = {}
-        for p in evidence:
-            by_topic.setdefault(p["topic"],[]).append(p)
-        evidence = []
-        for ps in by_topic.values():
-            unique = {p["quote_sha256"]:p for p in ps}
-            ranked = sorted(unique.values(), key=lambda p:(bool(re.search(r"\b(?:adopted|approved|allocated|awarded|proposed|disbursed|will|shall|establishes|increased|decreased|found|estimated|concluded|agreed|reported|requires)\b",p["quote"],re.I)),bool(re.search(r"\d",p["quote"]))),reverse=True)
-            evidence.extend(ranked[:3] if not research else ranked[:1])
+        if not metadata_only:
+            for scope,text in fields:
+                if scope in ("official feed title","Cellar metadata title","OpenAlex title","dataset metadata title"):
+                    continue
+                evidence.extend({"field":scope,"field_sha256":sha(text),**p}
+                    for p in statement_candidates(text,self.topics,research=research))
+        evidence = pick_statements(evidence,limit=1 if research else 3)
         title_tags = sorted(matched_topics(item.get("title",""), self.topics))
         tags = sorted(set(title_tags) | {p["topic"] for p in evidence})
         record = {"run_id":self.run_id,"retrieved_at":timestamp(),"version_id":version,
                   "document":item,"topics":tags,"title_topic_matches":title_tags,
                   "evidence":evidence,"fields":field_data,
                   "source_sha256":source_hash,"retrieval_url":retrieval_url,
-                  "normalization":"v1: whitespace collapsed; HTML text extracted; OpenAlex inverted token index reconstructed only when complete",
+                  "statement_policy":POLICY, "normalization":"v1: whitespace collapsed; HTML text extracted; OpenAlex inverted token index reconstructed only when complete",
                   "status":"source_passage" if evidence and not metadata_only else "discovery_metadata_only",
                   "body_or_excerpt_only_topics":sorted(set(p["topic"] for p in evidence)-set(title_tags)),
                   "tier":"research_venue" if research else "official_primary"}
@@ -500,11 +516,20 @@ class Monitor:
         self.counts["records_seen"] += 1
         self.counts["with_passages"] += bool(evidence)
         self.counts["title_only_or_unmatched"] += not bool(evidence)
-        if version not in self.state["seen"]:
+        accepted_before=len(self.register.new)
+        if evidence:
+            import shutil
+            ref=item.get("bibliography_refs",{}).get("catalogue",{}).get("sha256","")
+            if re.fullmatch(r"[a-f0-9]{64}",ref):
+                cached=self.data/"pending_catalogues"/(ref+".gz")
+                target=self.client.snapshots/(ref+".gz")
+                if not target.exists() and cached.exists():shutil.copyfile(cached,target)
+            self.register.ingest(record)
+        if version not in self.state["seen"] or len(self.register.new)>accepted_before:
             file = self.evidence_file if evidence else self.inventory_file
             with file.open("a",encoding="utf-8") as f:
                 f.write(json.dumps(record,ensure_ascii=False)+"\n")
-            self.state["seen"][version]=self.run_id
+            self.state["seen"].setdefault(version,self.run_id)
             self.new.append(record)
 
     def discover_feeds(self):
@@ -534,6 +559,8 @@ class Monitor:
                 unique.add(key);valid+=1;undated+=not bool(item["date"])
                 meta={"id":"feed:"+url,"url":url,"title":item["title"] or "(no title supplied)",
                       "publisher":src["publisher"],"date":item["date"],"date_raw":item["date_raw"],"date_kind":"feed date","source":sid}
+                meta["bibliography"]=citation_for_feed(item,src["publisher"],sid)
+                meta["bibliography_refs"]={"catalogue":{"sha256":h,"url":final}}
                 fields=[("official feed title",item["title"])]
                 if src.get("dataset_metadata_only"):
                     fields=[("dataset metadata title",item["title"])]
@@ -541,7 +568,7 @@ class Monitor:
                     fields.append(("official feed excerpt",item["summary"]))
                 self.record(meta, fields,h,final,metadata_only=src.get("dataset_metadata_only",False))
                 if not src.get("dataset_metadata_only"):
-                    version=sha(json.dumps([meta,item["summary"],self.vocab_hash],sort_keys=True))
+                    version=sha(json.dumps([{k:v for k,v in meta.items() if k!="bibliography_refs"},item["summary"],self.vocab_hash],sort_keys=True))
                     self.state["feed_pending"][url]={"meta":meta,"hosts":src["allowed_item_hosts"],"version":version}
             self.report(sid,"ok" if valid else "no_in_window",received=len(items),unique_in_window=valid,undated=undated,excluded=ignored,source_sha256=h)
     def feed_queue(self):
@@ -601,7 +628,7 @@ class Monitor:
         for index,mode in enumerate(modes):
             self.budget.phase_deadline=parent_deadline
             self.budget.phase(self.budget.remaining()/(len(modes)-index))
-            start=self.start if mode=="official_journal" else (self.today-dt.timedelta(days=max(self.args.days,60))).isoformat()
+            start=self.start if mode=="official_journal" else (self.today-dt.timedelta(days=getattr(self.args,"preparatory_days",14))).isoformat()
             seen_pages=set(); received=0; valid=0; bad=0; partial=False
             try:
                 for p in range(self.args.cellar_pages):
@@ -619,9 +646,10 @@ class Monitor:
                         meta={"id":"cellar:"+work.rsplit("/",1)[1],"url":work.replace("http://","https://",1),"title":title,
                               "publisher":"EU Publications Office (Cellar)","date":date[:10],"date_kind":"OJ publication date" if mode=="official_journal" else "document date (not necessarily upload date)",
                               "source":"cellar:"+mode,"celex":binding(row,"celex"),"work_uri":work}
+                        meta["bibliography_refs"]={"catalogue":{"sha256":h,"url":url}}
                         self.record(meta,[("Cellar metadata title",title)],h,url,metadata_only=True)
                         # Persistent queue: body candidates survive the lookback window and capped runs.
-                        version=sha(json.dumps([meta,self.vocab_hash],sort_keys=True))
+                        version=sha(json.dumps([{k:v for k,v in meta.items() if k!="bibliography_refs"},self.vocab_hash],sort_keys=True))
                         if self.state["docs"].get(meta["id"])!=version or self.state["doc_checked"].get(meta["id"],"") < (self.today-dt.timedelta(days=7)).isoformat():
                             prev=self.state["pending"].get(meta["id"],{})
                             self.state["pending"][meta["id"]]={"meta":meta,"version":version,"last_failed_run":prev.get("last_failed_run","")}
@@ -653,7 +681,7 @@ class Monitor:
     def read_cellar_batch(self,batch):
         result={"attempted":0,"read":0,"failed":0,"deferred":0,"failures":[]}
         try:
-            rows,_,_=sparql(self.client,resolution_query([p["meta"]["work_uri"] for p in batch]))
+            rows,resolution_sha,resolution_url=sparql(self.client,resolution_query([p["meta"]["work_uri"] for p in batch]))
         except BudgetExpired:
             result["deferred"]=len(batch)
             return result
@@ -664,6 +692,20 @@ class Monitor:
                 self.state["pending"][p["meta"]["id"]]["last_failed_run"]=self.run_id
             return result
         formats={}
+        try:
+            bib_rows,bib_sha,bib_url=sparql(self.client,cellar_bibliography_query([p["meta"]["work_uri"] for p in batch]))
+            for p in batch:
+                meta=p["meta"]
+                meta["bibliography"]=citation_for_cellar(meta,bib_rows)
+                meta["bibliography_refs"]["agents"]={"sha256":bib_sha,"url":bib_url}
+                meta["bibliography_refs"]["resolution"]={"sha256":resolution_sha,"url":resolution_url}
+        except BudgetExpired:
+            result["deferred"]=len(batch)
+            return result
+        except Exception as e:
+            result["attempted"]=result["failed"]=len(batch)
+            result["failures"]=[{"id":p["meta"]["id"],"url":p["meta"]["url"],"reason":"bibliography retrieval failed: "+type(e).__name__} for p in batch]
+            return result
         for r in rows:
             work=binding(r,"work"); item=binding(r,"item"); fmt=binding(r,"format")
             if ITEM_RE.fullmatch(item) and item.startswith(work+".") and fmt in ("xhtml","html","pdf","pdfa1a","pdfa1b","pdfa2a","pdfa2b"):
@@ -676,6 +718,7 @@ class Monitor:
                     self.budget.check()
                     raw,ctype,h,final=self.client.get(direct,{"publications.europa.eu"})
                     fields=document_fields(raw,ctype,cellar=True)
+                    meta["resolved_item_url"]=direct
                     return p,fields,h,final,None
                 except BudgetExpired:return p,[],None,None,"__budget__"
                 except Exception as e:reason=type(e).__name__+": "+str(e)[:120]
@@ -693,6 +736,11 @@ class Monitor:
                     self.state["pending"][meta["id"]]["last_failed_run"]=self.run_id
                     continue
                 self.record(meta,fields,h,final)
+                if not meta.get("bibliography",{}).get("issuing_agents"):
+                    result["failed"]+=1
+                    result["failures"].append({"id":meta["id"],"url":meta["url"],"reason":"issuing agent not supplied; held back"})
+                    self.state["pending"][meta["id"]]["last_failed_run"]=self.run_id
+                    continue
                 self.state["docs"][meta["id"]]=p["version"]
                 self.state["doc_checked"][meta["id"]]=self.today.isoformat()
                 self.state["pending"].pop(meta["id"],None)
@@ -748,7 +796,7 @@ class Monitor:
             self.budget.phase_deadline=parent_deadline
             self.budget.phase(self.budget.remaining()/(len(queries)-index))
             ids=cfg["journal_ids"] or list(venues)
-            start=(self.today-dt.timedelta(days=90)).isoformat()
+            start=(self.today-dt.timedelta(days=getattr(self.args,"research_days",21))).isoformat()
             cursor="*"; total=0; valid=0; rejected=0; complete=False; pages=0
             cursor_key=sha(json.dumps([name,cfg,start,self.today.isoformat()],sort_keys=True))
             saved=self.state["research_cursors"].get(name,{})
@@ -783,6 +831,8 @@ class Monitor:
                               "oa_status":(row.get("open_access") or {}).get("oa_status"),"best_oa_location":row.get("best_oa_location"),
                               "europe_context":{"field":geo[0],"exact_match":geo[1]},
                               "trust_note":"Curated journal listing; not a government statement or independent validation of article claims."}
+                        meta["bibliography"]=citation_for_openalex(row)
+                        meta["bibliography_refs"]={"catalogue":{"sha256":h,"url":safe}}
                         self.record(meta,[("OpenAlex title",title),("OpenAlex reconstructed author abstract",abstract_text)],
                                     h,safe,research=True)
                     next_cursor=(response.get("meta") or {}).get("next_cursor")
@@ -797,8 +847,8 @@ class Monitor:
                         self.state["research_cursors"][name]={"key":cursor_key,"cursor":cursor}
                 if complete and not public_probe:
                     self.state["research_cursors"].pop(name,None)
-                self.report("openalex:"+name,"ok" if complete else "partial",received=total,valid=valid,rejected=rejected,pages=pages,
-                            public_probe=public_probe,pagination_capped=not complete)
+                self.report("openalex:"+name,"ok" if complete and not public_probe else "partial",received=total,valid=valid,rejected=rejected,pages=pages,
+                            public_probe=public_probe,pagination_capped=not complete or public_probe)
             except BudgetExpired:
                 self.report("openalex:"+name,"partial",received=total,valid=valid,rejected=rejected,pages=pages,stop_reason="time_budget")
             except Exception as e:
@@ -808,6 +858,21 @@ class Monitor:
         self.budget.phase_deadline=parent_deadline
 
     def save_state(self):
+        # Keep only catalog responses referenced by pending tasks between ephemeral runners.
+        # Full source responses remain in the per-run artifact.
+        import shutil
+        catalogue=self.data/"pending_catalogues"
+        catalogue.mkdir(exist_ok=True)
+        keep=set()
+        for queue in (self.state["feed_pending"],self.state["pending"]):
+            for entry in queue.values():
+                ref=entry.get("meta",{}).get("bibliography_refs",{}).get("catalogue",{}).get("sha256","")
+                if not re.fullmatch(r"[a-f0-9]{64}",ref):continue
+                name=ref+".gz";keep.add(name)
+                src=self.client.snapshots/name;dst=catalogue/name
+                if src.exists() and not dst.exists():shutil.copyfile(src,dst)
+        for f in catalogue.glob("*.gz"):
+            if f.name not in keep:f.unlink()
         state_tmp=self.state_file.with_suffix(".tmp")
         state_tmp.write_text(json.dumps(self.state,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
         state_tmp.replace(self.state_file)
@@ -815,64 +880,19 @@ class Monitor:
     def finish(self):
         self.save_state()
         result={"run_id":self.run_id,"finished_at":timestamp(),"new_records":len(self.new),"counts":dict(self.counts),
-                "scan_version":"2.0-time-budget","budget_minutes":self.args.budget_minutes,
+                "scan_version":"3.0-strict-source-register","budget_minutes":self.args.budget_minutes,
                 "collection_elapsed_seconds":round(self.budget.elapsed(),1),
                 "collection_stop_reason":self.stop_reason,"network_requests":self.client.requests,
                 "remaining_feed_queue":len(self.state["feed_pending"]),"remaining_cellar_queue":len(self.state["pending"]),
                 "coverage":"partial" if any(s["status"] in ("partial","error","missing_secret") for s in self.status) else "ok",
                 "statuses":self.status}
+        result["verified_register"]=self.register.report(self.output,self.run_id,self.start)
+        if result["verified_register"].get("withheld_records"):
+            result["coverage"]="partial"
         (self.output/"status.json").write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
         with (self.data/f"runs-{self.month}.jsonl").open("a",encoding="utf-8") as f:
             f.write(json.dumps(result,ensure_ascii=False)+"\n")
-        # New passages and rolling digest are deliberately separate. Never rebrand old as new.
-        self.render(self.new,self.output/"latest.md","New document versions / newly obtained passages",result)
-        all_recent=[]
-        for file in sorted(self.data.glob("evidence-*.jsonl"))+sorted(self.data.glob("inventory-*.jsonl")):
-            for line in file.open(encoding="utf-8"):
-                r=json.loads(line)
-                if (r["document"].get("date") or r["retrieved_at"][:10]) >= self.start:
-                    all_recent.append(r)
-        # One newest version per source document + field scope.
-        unique={}
-        for r in sorted(all_recent,key=lambda r:r["retrieved_at"]):
-            unique[(r["document"]["id"],tuple(f["scope"] for f in r["fields"]))]=r
-        self.render(list(unique.values()),self.output/"recent.md",f"Rolling recent reading file ({self.args.days} days; includes previously seen material)",result)
         print(json.dumps({k:v for k,v in result.items() if k!="statuses"},ensure_ascii=False),flush=True)
-
-    def render(self,records,path,title,status):
-        passages_count=sum(len(r["evidence"]) for r in records)
-        doc_count=len({r["document"]["id"] for r in records})
-        lines=[f"# {title}","",f"Run {self.run_id} · {doc_count} distinct document IDs · {passages_count} exact matched passages · Coverage: **{status['coverage'].upper()}**.",
-               "", "No generated summaries or promises of completeness. Research extracts are attributed to authors; official extracts to their publisher. Dates retain their source meaning. The full machine-readable record contains offsets and SHA-256 hashes. [Collector status](status.json).",""]
-        for tier,label in [("official_primary","Official sources"),("research_venue","Research (curated journals; non-official)")]:
-            lines.extend([f"## {label}",""])
-            pool=[r for r in records if r["tier"]==tier and r["evidence"]]
-            for topic in self.config:
-                rows=[(r,p) for r in pool for p in r["evidence"] if p["topic"]==topic]
-                if not rows:continue
-                lines.extend([f"### {topic} ({len(rows)} passages)",""])
-                # At most 20 passages per topic in the reading file. The JSONL retains all.
-                for r,p in sorted(rows,key=lambda rp:rp[0]["document"].get("date") or "",reverse=True)[:20]:
-                    d=r["document"]
-                    lines.append(f"- **{markdown(d.get('date') or 'Date not supplied')} · {markdown(d['publisher'])}** — {markdown(d['title'])} ([source]({d['url']}))")
-                    lines.append(f"  - {markdown(p['field'])}, matched `{markdown(p['search_phrase'])}`: “{markdown(p['quote'])}”")
-                    # OpenAlex retrieval URL may contain long query but never secret; use item URL for reading.
-                    if r["retrieval_url"]!=d["url"] and p["field"] not in ("OpenAlex reconstructed author abstract","official feed excerpt"):
-                        lines.append(f"  - [Exact retrieval URL]({r['retrieval_url']}) · source hash `{r['source_sha256'][:12]}`")
-                if len(rows)>20:lines.append(f"- {len(rows)-20} more passages in the JSONL evidence archive.")
-                lines.append("")
-        lines.extend(["## Document discovery inventory (metadata only or no matching passages)","",
-                      "These titles indicate what was encountered; they are not extracted conclusions.",""])
-        meta=[r for r in records if not r["evidence"]]
-        for r in sorted(meta,key=lambda r:r["document"].get("date") or "",reverse=True)[:100]:
-            d=r["document"]
-            lines.append(f"- {markdown(d.get('date') or 'Date not supplied')} · {markdown(d['publisher'])} — [{markdown(d['title'])}]({d['url']})")
-        if len(meta)>100:lines.append(f"- {len(meta)-100} additional discovery records in monthly JSONL inventory.")
-        lines.extend(["","## Coverage", "", "| Collector | Status | Counts |","|---|---|---|"])
-        for s in status["statuses"]:
-            counts=", ".join(f"{k}={v}" for k,v in s.items() if type(v) in (int,bool))
-            lines.append(f"| {markdown(s['source'])} | {s['status']} | {markdown(counts)} |")
-        path.write_text("\n".join(lines)+"\n",encoding="utf-8")
 
     def run(self):
         try:
@@ -890,8 +910,10 @@ class Monitor:
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--workspace",type=Path,default=ROOT)
-    parser.add_argument("--days",type=int,default=30)
+    parser.add_argument("--workspace",type=Path,default=ROOT/"evidence-v3")
+    parser.add_argument("--days",type=int,default=14)
+    parser.add_argument("--preparatory-days",type=int,default=14)
+    parser.add_argument("--research-days",type=int,default=21)
     parser.add_argument("--budget-minutes",type=float,default=20,help="Productive scan budget, including discovery; early exit if eligible work is exhausted")
     parser.add_argument("--max-feed-pages",type=int,default=1000)
     parser.add_argument("--max-cellar-docs",type=int,default=1000)
@@ -899,7 +921,7 @@ def main():
     parser.add_argument("--openalex-pages",type=int,default=20)
     parser.add_argument("--public-openalex-probe",action="store_true",help="One free page per query; test only, never a full scan")
     args=parser.parse_args()
-    if not 1<=args.days<=60 or not 1<=args.cellar_pages<=20 or not 1<=args.openalex_pages<=20 or not 0<=args.max_cellar_docs<=2000 or not 0<=args.max_feed_pages<=2000 or not 0.2<=args.budget_minutes<=25:
+    if not 1<=args.days<=60 or not 1<=args.preparatory_days<=60 or not 1<=args.research_days<=90 or not 1<=args.cellar_pages<=20 or not 1<=args.openalex_pages<=20 or not 0<=args.max_cellar_docs<=2000 or not 0<=args.max_feed_pages<=2000 or not 0.2<=args.budget_minutes<=25:
         parser.error("invalid scan bounds")
     Monitor(args.workspace,args).run()
 

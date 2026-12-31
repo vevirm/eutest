@@ -128,5 +128,61 @@
       "forest-observatory.ec.europa.eu",
       "policy-lab.ec.europa.eu"
     ]
+  },
+  {
+    "id": "dg_research",
+    "publisher": "European Commission DG Research and Innovation",
+    "url": "https://research-and-innovation.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "research-and-innovation.ec.europa.eu",
+      "ec.europa.eu",
+      "climate.ec.europa.eu",
+      "oceans-and-fisheries.ec.europa.eu",
+      "erc.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_transport",
+    "publisher": "European Commission DG Mobility and Transport",
+    "url": "https://transport.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "transport.ec.europa.eu",
+      "ec.europa.eu",
+      "cinea.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_trade",
+    "publisher": "European Commission DG Trade and Economic Security",
+    "url": "https://policy.trade.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "policy.trade.ec.europa.eu",
+      "ec.europa.eu",
+      "ted.europa.eu"
+    ]
+  },
+  {
+    "id": "eba_news",
+    "publisher": "European Banking Authority",
+    "url": "https://www.eba.europa.eu/news-press/news/rss.xml",
+    "allowed_item_hosts": [
+      "www.eba.europa.eu"
+    ]
+  },
+  {
+    "id": "eib_press",
+    "publisher": "European Investment Bank",
+    "url": "https://www.eib.org/en/press/all/index.rss",
+    "allowed_item_hosts": [
+      "www.eib.org"
+    ]
+  },
+  {
+    "id": "eib_publications",
+    "publisher": "European Investment Bank",
+    "url": "https://www.eib.org/en/publications/index.rss",
+    "allowed_item_hosts": [
+      "www.eib.org"
+    ]
   }
 ]

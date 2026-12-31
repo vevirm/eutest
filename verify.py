@@ -26,7 +26,7 @@ def source_fields(record, raw):
         out=document_fields(raw,"application/pdf" if raw.startswith(b"%PDF-") else "text/html",cellar=d["source"].startswith("cellar:"))
     return [(scope,norm(text)) for scope,text in out if text]
 
-def verify_record(r, raw):
+def verify_record(r, raw, *, strict=False):
     if sha(raw)!=r["source_sha256"]:
         raise ValueError("raw response hash mismatch")
     lookup={(scope,sha(text)):text for scope,text in source_fields(r,raw)}
@@ -34,12 +34,23 @@ def verify_record(r, raw):
         text=lookup.get((f["scope"],f["sha256"]))
         if text is None or len(text)!=f["characters"]:
             raise ValueError("normalized field hash/length mismatch")
+    policy_lookup={}
+    if strict:
+        from monitor import compile_topics,load_config
+        from evidence_register import statement_candidates,POLICY
+        if r.get("statement_policy")!=POLICY:raise ValueError("unapproved statement policy")
+        topics=compile_topics(load_config("topics.json"))
+        for key,text in lookup.items():
+            if key[0] in ("official feed title","Cellar metadata title","OpenAlex title","dataset metadata title"):continue
+            policy_lookup[key]={(p["start"],p["end"],p["quote"],p["topic"],p["search_phrase"]) for p in statement_candidates(text,topics,research=r["tier"]=="research_venue")}
     for q in r["evidence"]:
         text=lookup.get((q["field"],q["field_sha256"]))
         if text is None or not 0<=q["start"]<q["end"]<=len(text) or text[q["start"]:q["end"]]!=q["quote"] or sha(q["quote"])!=q["quote_sha256"]:
             raise ValueError("quote is not the exact claimed source substring")
         if q["matched_text"] not in q["quote"]:
             raise ValueError("matched text not located in excerpt")
+        if strict and (q["start"],q["end"],q["quote"],q["topic"],q["search_phrase"]) not in policy_lookup.get((q["field"],q["field_sha256"]),set()):
+            raise ValueError("excerpt does not satisfy strict statement selection")
     return len(r["evidence"])
 
 def main():

@@ -14,7 +14,7 @@
     "why": "Venue-first discovery avoids missing papers without a known policy title."
   },
   "security_industry": {
-    "search": "\"European defence\" OR \"European defense\" OR \"defence industrial\" OR \"defence procurement\" OR \"military mobility\" OR \"economic security\" OR \"strategic autonomy\"",
+    "search": "\"European defence\" OR \"European defense\" OR \"defence industrial\" OR \"defence procurement\" OR \"military mobility\" OR \"economic security\" OR \"strategic autonomy\" OR \"European Defence Industry Programme\" OR \"Security Action for Europe\"",
     "journal_ids": [
       "S29557850",
       "S122406424",
@@ -24,7 +24,8 @@
       "S27717133",
       "S132665167",
       "S191005381",
-      "S108218269"
+      "S108218269",
+      "S184553475"
     ],
     "why": "Explicit European context and established security/industry vocabulary; local match and journal allowlist still required."
   },

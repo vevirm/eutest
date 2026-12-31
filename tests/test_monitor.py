@@ -23,10 +23,10 @@ class TestEvidence(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             monitor=m.Monitor(Path(d),args)
             meta={"id":"doc","title":"A report","url":"https://publications.europa.eu/example","date":monitor.today.isoformat(),"publisher":"EU","source":"cellar:preparatory"}
-            monitor.record(meta,[("Cellar document body","The European Defence Fund has been extended.")],"hash","https://publications.europa.eu/example")
+            monitor.record(meta,[("Cellar document body","The European Defence Fund has been approved for the next financial year.")],"hash","https://publications.europa.eu/example")
             self.assertEqual(len(monitor.new),1)
             self.assertIn("Security & defence",monitor.new[0]["body_or_excerpt_only_topics"])
-            monitor.record(meta,[("Cellar document body","The European Defence Fund has been extended.")],"hash","https://publications.europa.eu/example")
+            monitor.record(meta,[("Cellar document body","The European Defence Fund has been approved for the next financial year.")],"hash","https://publications.europa.eu/example")
             self.assertEqual(len(monitor.new),1)
     def test_word_boundary(self):
         self.assertFalse(m.passages("The horizon europeans examined.",self.topics))
