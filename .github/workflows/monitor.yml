@@ -47,14 +47,6 @@ jobs:
       - name: Independently recheck published statements
         id: audit
         run: python audit_register.py --workspace evidence-v3
-      - name: Preserve source response snapshots
-        if: always() && steps.scan.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
-        with:
-          name: v3-source-responses-${{ github.run_id }}
-          path: evidence-v3/snapshots/
-          if-no-files-found: warn
-          retention-days: 14
       - name: Publish only after the verification audit passes
         if: steps.scan.outcome == 'success' && steps.audit.outcome == 'success'
         env:
