@@ -1,6 +1,6 @@
 # Recent verified source statements (includes earlier observations)
 
-598 exact source statements from 272 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
+606 exact source statements from 278 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts](../data/facts.jsonl) and [bibliographies](../data/sources.jsonl).
 
@@ -616,4 +616,4 @@ Statements are verified against the captured source text and bibliography, not i
   - official article body · [retrieved source](https://www.eib.org/en/press/all/2026-537-eib-supports-with-c-eur150-million-construction-of-large-scale-energy-storage-by-poland-s-largest-utility-pge) · statement ID `d1fbecd558143ea4` · SHA-256 `fd007d86ed96dd73`.
 - 1 additional statements retained in the cumulative ledger.
 
-232 additional sources in the cumulative ledger.
+238 additional sources in the cumulative ledger.
