@@ -1,0 +1,44 @@
+{
+  "policy_journal_scan": {
+    "search": null,
+    "journal_ids": [
+      "S122406424",
+      "S22371039",
+      "S171011604",
+      "S179028992",
+      "S135158421",
+      "S202288906",
+      "S29557850",
+      "S108218269"
+    ],
+    "why": "Venue-first discovery avoids missing papers without a known policy title."
+  },
+  "security_industry": {
+    "search": "\"European defence\" OR \"European defense\" OR \"defence industrial\" OR \"defence procurement\" OR \"military mobility\" OR \"economic security\" OR \"strategic autonomy\"",
+    "journal_ids": [
+      "S29557850",
+      "S122406424",
+      "S22371039",
+      "S171011604",
+      "S79519963",
+      "S27717133",
+      "S132665167",
+      "S191005381",
+      "S108218269"
+    ],
+    "why": "Explicit European context and established security/industry vocabulary; local match and journal allowlist still required."
+  },
+  "money_research": {
+    "search": "\"European Union\" OR \"Horizon Europe\" OR \"European Research Area\" OR \"European Central Bank\" OR \"European industrial policy\" OR \"European Green Deal\" OR \"euro area\" OR \"EU industrial policy\" OR \"EU climate policy\" OR \"European research funding\"",
+    "journal_ids": [
+      "S175056054",
+      "S9731383",
+      "S4210168539",
+      "S69338747",
+      "S165087003",
+      "S199447588",
+      "S136211407"
+    ],
+    "why": "EU-specific phrases in Energy Policy and Research Policy."
+  }
+}

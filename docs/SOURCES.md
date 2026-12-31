@@ -1,105 +1,79 @@
-# Source register and validation status
+# Source registry and investigation
 
-Documentation review date: **2026-12-30**. “Inspected” below describes documentation or pages inspected during development; it does not mean the scheduled collector has successfully retrieved that endpoint live.
+Validated on 2026-12-31 from this build environment. Validation means real HTTP response and expected machine-readable structure; it does not guarantee the same service behavior on GitHub-hosted runners tomorrow.
 
-## Provenance rating rubric
+## Official sources actually tested
 
-The ratings concern **source provenance**, not political agreement and not a guarantee that an underlying claim is true:
+| Collector | What it covers | Observed capability |
+|---|---|---|
+| Commission Press Corner | Decisions, packages, statements, proposals | RSS yielded 10 items; public print PDF returned 5/6 tested documents |
+| Parliament press releases | Plenary decisions, negotiations | RSS yielded 20; linked HTML often returned 403 |
+| Council press releases | Council decisions, sanctions, agreements | RSS yielded 20; linked HTML often returned 403 |
+| ECB press | Monetary policy, finance, speeches | RSS yielded 15; direct PDF/body where available |
+| Europol | Serious crime, cybercrime, security | RSS yielded 10, with no supplied publication date |
+| ERC | Research announcements | RSS parsed but current feed stale; no records within 14 days |
+| EEA | Climate, resources, economic/industry sustainability | RSS yielded 25 |
+| EDPS | AI regulation, data protection | RSS yielded 10 |
+| EU-OSHA | Working conditions | RSS parsed; no in-window entries in test |
+| Eurostat catalogue updates | Dataset revisions, not news or numerical analysis | XML success; zero items on test date |
+| DG Energy | Energy, power, hydrogen, infrastructure | Official news page linked RSS; 30 items parsed |
+| DG GROW | Industry, Single Market, standards, industrial competitiveness | Official news page linked RSS; 30 items parsed |
+| DG Environment | Circular economy, materials, climate/environment | Official news page linked RSS; 30 items parsed |
+| DG FISMA | Finance, sanctions, capital markets, regulation | Official news page linked RSS; 30 items parsed |
+| JRC newsroom | Science for policy and research news | Official news page linked RSS; 100 items parsed |
 
-- **5/5: primary official:** the institution publishes the material or operates the official repository/metadata service itself.
-- **4/5: established aggregator:** useful discovery metadata, but original publication, context, and access routes require separate checks.
+Exact URLs and audited item hostname allowlists are in config/feeds.json. No generic web-search inference is performed by the scanner. Direct page reads are constrained to the publisher's article/main region; no navigation link crawling. Commission PDF fallback derives the precise publisher-provided print endpoint from the actual feed item's release identifier; verifies PDF magic bytes and extracts text. A PDF may not exist for every item.
 
-A high provenance rating does not compensate for an unverified endpoint, an exact-match false positive, or an ambiguous number.
+## Cellar: operational discovery and actual content
 
-## Configured feed candidates
+Documentation:
+- https://op.europa.eu/en/web/cellar/cellar-data
+- https://op.europa.eu/en/web/cellar/cellar-data/metadata/knowledge-graph
+- https://op.europa.eu/en/web/cellar/the-official-journal-act-by-act
+- https://op.europa.eu/en/web/cellar/cellar-data/rss-and-atom-feeds
+- https://op.europa.eu/documents/d/cellar/cellar_ml_dataset_guide
 
-The machine-readable register is [`config/sources.json`](../config/sources.json). Only `rss` and `atom` sources can currently be enabled as feed collectors in the main pipeline. Their allowlisted official item URLs also supply the separate bounded HTML/XHTML and direct-feed PDF document phase. Feed endpoint validation and official-document validation are separate checks; a working feed does not prove that its item pages or PDFs were read. PDFs linked only from HTML articles are not discovered.
+Use https://publications.europa.eu/webapi/rdf/sparql; issue read-only date-bounded queries with explicit English expressions, stable ordering, and pagination. Separate the Official Journal publication date from preparatory-document date. Resolve work → English expression → manifestation → item. Retrieve a returned item URI over HTTPS on the Publications Office host; prefer XHTML, then PDF, never guess a UUID or file path.
 
-| ID | Publisher | Provenance | Default | Development inspection and remaining validation |
-| --- | --- | --- | --- | --- |
-| `commission_presscorner` | European Commission | 5/5 | Enabled | Official PressCorner API RSS endpoint identified; direct feed reading was unreadable in the build environment. Validate response, XML, dates, and item links live. |
-| `parliament_press` | European Parliament | 5/5 | Enabled | Official RSS documentation inspected; automated reading hit JavaScript verification. Do not bypass it; validate from GitHub Actions or leave disabled. |
-| `council_press` | Council of the European Union | 5/5 | Enabled | Official RSS endpoint and a full official item page inspected. The live feed itself still requires validation. |
-| `ecb_press` | European Central Bank | 5/5 | Enabled | Official RSS documentation and a full monetary-policy page inspected; direct feed reading was unreadable in the build environment. The GREEN baseline skipped two direct-feed ECB PDFs. This PDF update supports explicit `application/pdf` responses, but real-parser and live ECB extraction remain Actions-pending. |
-| `europol_news` | Europol | 5/5 | Enabled | Official endpoint candidate; direct feed reading was unreadable. Confirm that the response is the intended news feed. |
-| `erc_news` | European Research Council | 5/5 | Enabled, validation pending | Official ERC RSS endpoint identified; the build reader could not parse the XML. Validate the response, dates, and item links in GitHub Actions. |
-| `eea_press` | European Environment Agency | 5/5 | Enabled, validation pending | Official EEA RSS index and XML endpoint identified; the build reader could not parse the XML. Live validation is required. |
-| `edps_news` | European Data Protection Supervisor | 5/5 | Enabled, validation pending | Official EDPS news-feed endpoint identified; the build reader could not parse the XML. Live validation is required. |
-| `eu_osha_news` | European Agency for Safety and Health at Work | 5/5 | Enabled, validation pending | Official EU-OSHA RSS index and latest-news XML endpoint identified; the build reader could not parse the XML. Live validation is required. |
-| `enisa_news` | ENISA | 5/5 | **Disabled** | The documented endpoint returned 404 in GitHub Actions. No access-control bypass is included. |
-| `enisa_press_releases` | ENISA | 5/5 | **Disabled** | The documented endpoint returned 404 in GitHub Actions. Validate separately from the news feed before any future enablement. |
-| `eurostat_euro_indicators` | Eurostat | 5/5 | **Disabled** | Listing and full item pages inspected, but the exact Euro-indicators RSS endpoint is unverified. The configured `html_index` kind is not supported by the enabled-source validator; do not merely flip `enabled`. |
-| `eurostat_statistics_update` | Eurostat | 5/5 | **Disabled** | Catalogue RSS opened, but it covers dataset updates rather than general policy news. It is intentionally off by default. |
-| `cordis` | CORDIS | 5/5 | **Disabled** | CORDIS documents RSS/XML/CSV/JSON/SPARQL services; the exact current feed URL is unverified and `rss_unverified` is not an enabled kind. |
+Two distinct production queries:
+1. Official Journal acts via `cdm:official-journal-act_date_publication`.
+2. Preparatory texts of type `cdm:act_preparatory` via `cdm:work_date_document`.
 
-Direct-feed PDF validation targets from the GREEN baseline (their presence here is not live verification of this update):
+Both require `cdm:expression_title` and `cdm:expression_uses_language` = ENG. The code checks dates and work URI shape again locally. The date-based query is intentionally not limited by topical keywords. The full body is scanned even if the title has no recognized policy phrase.
 
-- [ECB speech, 21 December 2026](https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf)
-- [ECB speech, 4 December 2026](https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf)
+The generic `work_date_document` query returned future consolidated-document dates in an exploratory test; it is not used as a broad publication-date proxy. The generic `publication_general` experiment yielded zero records and is not enabled. The ingestion notification endpoint yielded valid RSS including 1,000 work notifications, but requires additional notification-ID resolution and pagination; it is documented as a next extension, not claimed as live coverage.
 
-Exact configured endpoint links (their presence here is not live verification):
+## Research
 
-- [Commission PressCorner API RSS](https://ec.europa.eu/commission/presscorner/api/rss?language=EN)
-- [European Parliament press RSS](https://www.europarl.europa.eu/rss/doc/press-releases/en.xml)
-- [Council press RSS](https://www.consilium.europa.eu/en/rss/pressreleases.ashx)
-- [ECB press RSS](https://www.ecb.europa.eu/rss/press.html)
-- [Europol news RSS](https://www.europol.europa.eu/cms/api/rss/news)
-- [ERC RSS](https://erc.europa.eu/rss.xml)
-- [EEA press-release RSS](https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss/rss.xml)
-- [EDPS news feed](https://www.edps.europa.eu/feed/news_en)
-- [EU-OSHA latest-news RSS](https://osha.europa.eu/en/rss-feeds/latest/news.xml)
-- [ENISA news RSS](https://www.enisa.europa.eu/media/news-items/news-wires/RSS) and [ENISA press-release RSS](https://www.enisa.europa.eu/media/press-releases/press-releases/RSS)
-- [Eurostat Euro-indicators](https://ec.europa.eu/eurostat/news/euro-indicators)
-- [Eurostat statistics-update RSS](https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss)
-- [CORDIS services](https://cordis.europa.eu/about/services)
+OpenAlex API documentation: https://help.openalex.org/api/ and https://help.openalex.org/api/paging/ . Search is restricted to fixed journal identifiers looked up by ISSN. Source registry includes JCMS, Journal of European Public Policy, European Security, Journal of European Integration, West European Politics, Research Policy, Energy Policy, European Economic Review, Journal of the European Economic Association, Defence and Peace Economics, International Affairs and other verified venues. The exact IDs and queries are in config.
 
-## OpenAlex
+Venue-first scan covers the EU-oriented journals without requiring a predetermined search phrase. Security/industry and money/research queries combine a journal allowlist with named European policy phrases. A returned title/abstract must contain explicit European wording. Source scope is always OpenAlex metadata, not full-text reading. Research findings are attributed to authors and do not become official claims.
 
-**Provenance: 4/5 as an aggregator; enabled for candidate metadata, not publisher full text.**
+## Search vocabulary: examples grounded in real material
 
-OpenAlex supplies candidate works, titles, reconstructed abstract metadata, publication types, dates, open-access flags, locations, licenses, and advertised cached-content URLs. API search relevance and stemming never decide local inclusion. Every required phrase group and the European-context rule are checked again locally.
+| Observed wording or programme | Topic / why it matters |
+|---|---|
+| European defence industry; common procurement; EDIRPA | Commission evaluation, CELEX 52026DC0694 |
+| State aid; rescuing and restructuring non-financial undertakings | Official Journal work 78cee672-04ba-11f2-ac06-01aa75ed71a1 |
+| Harmonised standards; machinery; internal market | OJ, 31 Dec 2026 |
+| National and Regional Partnership Fund | Parliamentary report, 18 Dec 2026 |
+| Visa suspension mechanism | Commission report, CELEX 52026DC0714 |
+| Innovation Fund | Commission implementation report, 16 Dec 2026 |
+| Legislative priorities | Joint declaration, OJ, 29 Dec 2026 |
+| Digital euro; deposit facility; financial stability | ECB official publication vocabulary |
+| Critical raw materials; circular economy; green transition | EEA publication vocabulary |
+| Hydrogen delegated regulations; harmonised standards | Verified DG Energy / DG GROW source feeds |
+| Horizon Europe; European Research Area; research and innovation | Commission research policy and programme terminology |
+| European defence; industrial policy; strategic autonomy | Verified OpenAlex search syntax with journal filter |
 
-Official documentation inspected:
+The 219 local phrases are a starting vocabulary, not a proven exhaustive topic model. Real sensitivity/precision evaluation should continuously sample missed documents and unrelated hits; add terms based on published texts and archive the vocabulary change. One source mention is not a forecast or conclusion.
 
-- [Authentication and rate limits](https://docs.openalex.org/how-to-use-the-api/rate-limits-and-authentication)
-- [Search works, fields, phrases, and stemming](https://docs.openalex.org/api-entities/works/search-works)
-- [API quick reference](https://docs.openalex.org/api-guide-for-llms)
+## Pending extension — do not pretend these are already covered
 
-The delivered project configuration uses a rolling 183-day date window and requests 100 candidates per page and at most 20 pages per leaf date slice (up to 2,000 per slice), with a 20 MB response cap. If a multi-day slice reports more than 2,000 candidates, the client recursively splits it into disjoint inclusive date ranges; a single day over capacity remains truncated. A whole query can therefore exceed 2,000 works without relying on deep page numbers. Each leaf slice's dates, reported/fetched counts, page count, and truncation flag are stored as `openalex_slices` in the run index. `require_oa` is `false`, so lawful OA and non-OA title/abstract metadata can be collected; this does not retrieve publisher full text. Abstract-only and cross-field matches remain in review. A single-day overflow can still truncate a query, and the 20-minute budget can leave work partial or deferred; both outcomes must remain visible. OpenAlex's five-operator project limit is deliberately stricter than an API hard maximum; broader Boolean searches can fall into a lower-rate tier according to the official documentation.
-
-## EU Cellar and Publications Office
-
-**Provenance: 5/5 for the official repository service; disabled in the main pipeline.**
-
-Official documentation inspected:
-
-- [Cellar publications and REST resources](https://op.europa.eu/en/web/cellar/cellar-data/publications)
-- [Cellar RSS and Atom notifications](https://op.europa.eu/en/web/cellar/cellar-data/rss-and-atom-feeds)
-- [Cellar knowledge graph and SPARQL](https://op.europa.eu/en/web/cellar/cellar-data/metadata/knowledge-graph)
-- [Cellar metadata notices](https://op.europa.eu/en/web/cellar/cellar-data/metadata/metadata-notices)
-
-The standalone adapter constructs documented REST resource, notification Atom, and read-only SPARQL requests. It preserves raw bytes and SHA-256 sidecars. It is not yet a reviewed Cellar-to-evidence mapper. Enabling `settings.cellar.enabled` without that mapper intentionally records a configuration execution error and keeps the main run red after preserving partial output.
-
-Documentation examples may show HTTP URLs. This adapter deliberately constructs **HTTPS only** and never downgrades a request. Live HTTPS behavior, redirects, media types, notification pagination, and SPARQL results still require validation.
-
-## Query-reference inspection notes
-
-The exact references and per-reference validation notes are stored beside each rule in [`config/queries.json`](../config/queries.json).
-
-- **Full official pages inspected during development:** the Council EU–Moldova release, Commission 2028–2034 budget page, ECB monetary-policy release, several Eurostat Euro-indicator releases, the Commission ERA Act page, and the Commission 2026 enlargement-package release.
-- **Search result inspected but direct page unreadable:** several EUR-Lex legal-act pages and a digital-policy document. Their terminology is a starting hypothesis, not proof of live collector coverage.
-- **PDF search result inspected but PDF not downloaded:** the Commission Clean Industrial Deal communication reference.
-- **OpenAlex records used as fixtures:** `W7250360099` for exact ERA title evidence, `W7247612655` for research-careers/abstract-only foresight behavior, and `W7249387974` for the `FORESIGHT` project-acronym dataset false positive. Fixture replay is not a new live inspection.
-
-## Source changes require evidence
-
-When adding or enabling a source:
-
-1. Record the official documentation URL and the exact endpoint.
-2. Record what was actually inspected and the date; distinguish documentation, search results, full pages, and downloaded bytes.
-3. Use HTTPS and exact host allowlists. Do not broaden hosts merely to make a redirect pass.
-4. Confirm the response is the intended RSS/Atom feed and inspect rejected items and dates.
-5. Run query precision tests and inspect the review queue.
-6. Update the source's `validation` note. Never label an endpoint “verified” solely because it returned HTTP 200.
-
-See [`ACCESS.md`](ACCESS.md) for publication-access routes and [`VALIDATION.md`](VALIDATION.md) for the first-live-run checklist.
+- CORDIS projects/results: official services support RSS, linked data and bulk downloads (https://cordis.europa.eu/about/services/en). Need verified production feed/API query and structured project/date/funding semantics.
+- TED public procurement: official unauthenticated search API exists, POST /v3/notices/search (https://docs.ted.europa.eu/api/latest/search.html). Needs real CPV/contracting-authority/query tests and separate treatment for notices vs awards.
+- European Parliament Open Data API (https://data.europarl.europa.eu/en/developer-corner/opendata-api): endpoint tests returned 503. Re-test on GitHub runner.
+- JRC Publications Repository (https://publications.jrc.ec.europa.eu/repository/help): candidate RSS returned temporary-unavailability HTML, not valid RSS. JRC newsroom feed works separately.
+- Commission DG Research & Innovation RSS link returned 403; not enabled.
+- National ministries, UK/Norway, court opinions, think-tank reports, central-bank data series, Eurostat numerical releases and EU procurement records need their own vetted adapters.
+- An unrestricted web crawl, anonymous circumvention proxies, protected/paywalled PDFs, or broad generic news aggregator are not substitutes.

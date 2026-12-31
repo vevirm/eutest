@@ -1,0 +1,132 @@
+[
+  {
+    "id": "commission_presscorner",
+    "publisher": "European Commission",
+    "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=EN",
+    "allowed_item_hosts": [
+      "ec.europa.eu"
+    ]
+  },
+  {
+    "id": "parliament_press",
+    "publisher": "European Parliament",
+    "url": "https://www.europarl.europa.eu/rss/doc/press-releases/en.xml",
+    "allowed_item_hosts": [
+      "www.europarl.europa.eu"
+    ]
+  },
+  {
+    "id": "council_press",
+    "publisher": "Council of the European Union",
+    "url": "https://www.consilium.europa.eu/en/rss/pressreleases.ashx",
+    "allowed_item_hosts": [
+      "www.consilium.europa.eu"
+    ]
+  },
+  {
+    "id": "ecb_press",
+    "publisher": "European Central Bank",
+    "url": "https://www.ecb.europa.eu/rss/press.html",
+    "allowed_item_hosts": [
+      "www.ecb.europa.eu"
+    ]
+  },
+  {
+    "id": "europol_news",
+    "publisher": "Europol",
+    "url": "https://www.europol.europa.eu/cms/api/rss/news",
+    "allowed_item_hosts": [
+      "www.europol.europa.eu"
+    ]
+  },
+  {
+    "id": "erc_news",
+    "publisher": "European Research Council",
+    "url": "https://erc.europa.eu/rss.xml",
+    "allowed_item_hosts": [
+      "erc.europa.eu"
+    ]
+  },
+  {
+    "id": "eea_press",
+    "publisher": "European Environment Agency",
+    "url": "https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss/rss.xml",
+    "allowed_item_hosts": [
+      "www.eea.europa.eu"
+    ]
+  },
+  {
+    "id": "edps_news",
+    "publisher": "European Data Protection Supervisor",
+    "url": "https://www.edps.europa.eu/feed/news_en",
+    "allowed_item_hosts": [
+      "www.edps.europa.eu"
+    ]
+  },
+  {
+    "id": "eu_osha_news",
+    "publisher": "European Agency for Safety and Health at Work",
+    "url": "https://osha.europa.eu/en/rss-feeds/latest/news.xml",
+    "allowed_item_hosts": [
+      "osha.europa.eu"
+    ]
+  },
+  {
+    "id": "eurostat_updates",
+    "publisher": "Eurostat",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/rss/en/statistics-update.rss",
+    "allowed_item_hosts": [
+      "ec.europa.eu"
+    ],
+    "dataset_metadata_only": true
+  },
+  {
+    "id": "dg_energy",
+    "publisher": "European Commission DG Energy",
+    "url": "https://energy.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "cinea.ec.europa.eu",
+      "climate.ec.europa.eu",
+      "ec.europa.eu",
+      "energy.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_grow",
+    "publisher": "European Commission DG GROW",
+    "url": "https://single-market-economy.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "ec.europa.eu",
+      "single-market-economy.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_environment",
+    "publisher": "European Commission DG Environment",
+    "url": "https://environment.ec.europa.eu/node/92/rss_en",
+    "allowed_item_hosts": [
+      "ec.europa.eu",
+      "environment.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_finance",
+    "publisher": "European Commission DG FISMA",
+    "url": "https://finance.ec.europa.eu/node/1408/rss_en",
+    "allowed_item_hosts": [
+      "ec.europa.eu",
+      "energy.ec.europa.eu",
+      "finance.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "jrc_newsroom",
+    "publisher": "European Commission Joint Research Centre",
+    "url": "https://ec.europa.eu/newsroom/jrc/feed?item_type_id=805&lang=en&orderby=item_date",
+    "allowed_item_hosts": [
+      "ec.europa.eu",
+      "forest-observatory.ec.europa.eu",
+      "policy-lab.ec.europa.eu"
+    ]
+  }
+]

@@ -1,0 +1,729 @@
+"""EU evidence-preserving monitor. No model calls, no inferred facts."""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import datetime as dt
+import gzip
+import hashlib
+import io
+import json
+import os
+import re
+import time
+from collections import Counter
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from lxml import etree, html
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parent
+CELLAR = "https://publications.europa.eu/webapi/rdf/sparql"
+CDM = "http://publications.europa.eu/ontology/cdm#"
+WORK_RE = re.compile(r"https?://publications\.europa\.eu/resource/cellar/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$", re.I)
+ITEM_RE = re.compile(r"https?://publications\.europa\.eu/resource/cellar/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.\d+\.\d+/DOC_\d+$", re.I)
+BLOCK = re.compile(r"access denied|verify (?:that )?you are human|enable javascript|request blocked|attention required|checking your browser|captcha|temporary unavailability of services", re.I)
+EU_CONTEXT = re.compile(r"(?<!\w)(?:European Union|European|Europe|EU|euro area|eurozone|Horizon Europe|ECB|European Commission)(?!\w)",re.I)
+SELECT = "id,doi,title,publication_date,type,language,primary_location,abstract_inverted_index,is_retracted,open_access,best_oa_location"
+UA = "EU-Evidence-Preserving-Monitor/1.0 (public document retrieval)"
+MAX_BYTES = 20_000_000
+
+
+def load_config(name):
+    return json.loads((ROOT / "config" / name).read_text())
+
+
+def sha(value):
+    return hashlib.sha256(value.encode() if isinstance(value, str) else value).hexdigest()
+
+
+def norm(text):
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+def timestamp():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def parsedate(raw):
+    if not raw:
+        return None
+    try:
+        return dt.date.fromisoformat(raw[:10]).isoformat()
+    except ValueError:
+        pass
+    try:
+        return parsedate_to_datetime(raw).date().isoformat()
+    except (ValueError, TypeError, OverflowError):
+        pass
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y"):
+        try:
+            return dt.datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def safe_url(url, hosts):
+    try:
+        p = urlsplit(url)
+        return p.scheme == "https" and p.hostname in hosts and not p.username and not p.password and p.port in (None, 443)
+    except ValueError:
+        return False
+
+
+class SafeRedirect(HTTPRedirectHandler):
+    def __init__(self, hosts):
+        self.hosts = hosts
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not safe_url(newurl, self.hosts):
+            raise ValueError("redirect outside source allowlist")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class FetchError(Exception):
+    pass
+
+
+class Client:
+    def __init__(self, snapshots):
+        self.snapshots = snapshots
+        snapshots.mkdir(parents=True, exist_ok=True)
+
+    def get(self, url, hosts, accept="*/*", max_bytes=MAX_BYTES, snapshot=True, secret=None):
+        if not safe_url(url, hosts):
+            raise FetchError("URL outside source allowlist")
+        opener = build_opener(SafeRedirect(hosts))
+        for attempt in range(2):
+            try:
+                with opener.open(Request(url, headers={"User-Agent": UA, "Accept": accept}), timeout=20) as r:
+                    final = r.geturl()
+                    if not safe_url(final, hosts):
+                        raise FetchError("final URL outside source allowlist")
+                    raw = r.read(max_bytes + 1)
+                    if len(raw) > max_bytes:
+                        raise FetchError("response exceeds byte cap")
+                    ctype = r.headers.get("Content-Type", "")
+                    if not raw:
+                        raise FetchError("empty response")
+                    if secret and secret.encode() in raw:
+                        raise FetchError("response reflects secret; refused to store")
+                    digest = sha(raw)
+                    if snapshot:
+                        path = self.snapshots / (digest + ".gz")
+                        if not path.exists():
+                            path.write_bytes(gzip.compress(raw, mtime=0))
+                    return raw, ctype, digest, final
+            except HTTPError as e:
+                if e.code in (429, 502, 503, 504) and attempt == 0:
+                    time.sleep(2)
+                    continue
+                raise FetchError(f"HTTP {e.code}") from None
+            except (URLError, TimeoutError, ValueError, OSError) as e:
+                if attempt:
+                    raise FetchError(type(e).__name__) from None
+        raise FetchError("request failed")
+
+
+def element_text(el):
+    """Preserve text order; remove known non-content markup; whitespace only."""
+    for node in el.xpath(".//*[local-name()='script' or local-name()='style' or local-name()='nav' or local-name()='footer' or local-name()='header' or local-name()='aside' or local-name()='noscript']"):
+        parent = node.getparent()
+        if parent is not None:
+            parent.remove(node)
+    return norm(" ".join(el.itertext()))
+
+
+def clean_fragment(value):
+    if not value:
+        return ""
+    if "<" in value and ">" in value:
+        try:
+            return element_text(html.fragment_fromstring(value, create_parent="div"))
+        except (etree.Error, ValueError):
+            return norm(value)
+    return norm(value)
+
+
+def get_field(item, *names):
+    for name in names:
+        for el in item:
+            if etree.QName(el).localname.lower() == name.lower():
+                if el.text:
+                    return el.text
+                if len(el):
+                    return " ".join(el.itertext())
+    return ""
+
+
+def feed_items(raw):
+    xml = etree.fromstring(raw, parser=etree.XMLParser(resolve_entities=False, no_network=True, recover=False))
+    if etree.QName(xml).localname.lower() not in ("rss", "feed", "rdf"):
+        raise ValueError("not RSS/Atom")
+    result = []
+    for item in xml.xpath("//*[local-name()='item' or local-name()='entry']"):
+        link = get_field(item, "link").strip()
+        if not link:
+            options = item.xpath("./*[local-name()='link'][@href]")
+            link = next((e.get("href") for e in options if e.get("rel", "alternate") == "alternate"), "")
+        title = clean_fragment(get_field(item, "title"))
+        summary = clean_fragment(get_field(item, "description", "summary", "encoded", "content"))
+        date_raw = get_field(item, "pubDate", "published", "date", "updated")
+        if link and (title or summary):
+            result.append(dict(url=link, title=title, summary=summary, date=parsedate(date_raw), date_raw=date_raw))
+    return result
+
+
+def document_fields(raw, ctype, *, cellar=False):
+    if raw.startswith(b"%PDF-"):
+        reader = PdfReader(io.BytesIO(raw))
+        if reader.is_encrypted:
+            raise ValueError("encrypted PDF")
+        if len(reader.pages) > 180:
+            raise ValueError("PDF exceeds 180-page cap")
+        result = []
+        for i, page in enumerate(reader.pages):
+            t = norm(page.extract_text() or "")
+            if t:
+                result.append((f"PDF page {i+1}", t))
+        if sum(len(t) for _, t in result) < 200:
+            raise ValueError("PDF has no sufficient extractable text; OCR not performed")
+        return result
+    if "html" not in ctype and b"<html" not in raw[:2000].lower():
+        raise ValueError("not a supported HTML or PDF document")
+    parser = html.HTMLParser(no_network=True, recover=True)
+    tree = html.fromstring(raw, parser=parser)
+    if cellar:
+        candidates = tree.xpath("//body")
+    else:
+        candidates = tree.xpath("//main//article|//article")
+        if not candidates:
+            candidates = tree.xpath("//main|//*[@role='main']")
+    if not candidates:
+        raise ValueError("no article/main content")
+    section = max(candidates, key=lambda a: len(" ".join(a.itertext())))
+    t = element_text(section)
+    if len(t) < 200 or BLOCK.search(t[:300]):
+        raise ValueError("empty, short or verification page")
+    return [("Cellar document body" if cellar else "official article body", t)]
+
+
+def commission_pdf(url):
+    p = urlsplit(url)
+    if p.hostname != "ec.europa.eu":
+        return None
+    match = re.fullmatch(r"/commission/presscorner/detail/en/([a-z]+_\d{2}_\d+)", p.path, re.I)
+    if not match:
+        return None
+    ident = match.group(1).lower()
+    return f"https://ec.europa.eu/commission/presscorner/api/files/document/print/en/{ident}/{ident.upper()}_EN.pdf"
+
+
+def compile_topics(config):
+    return {topic: [(word, re.compile(r"(?<!\w)" + re.escape(word).replace(r"\ ", r"\s+") + r"(?!\w)", re.I)) for word in phrases]
+            for topic, phrases in config.items()}
+
+
+def matched_topics(text, topics):
+    return {k for k, patterns in topics.items() if any(p.search(text) for _, p in patterns)}
+
+
+def passages(text, topics, cap=2, word_cap=None):
+    """Take contiguous normalized-source spans, favor sentence context over fragments."""
+    result = []
+    for topic, patterns in topics.items():
+        matches = sorted((m.start(), m.end(), word) for word,p in patterns for m in p.finditer(text))
+        used = []
+        # Favor a sentence with an exact number/action word, not a glossary-only mention.
+        def score(m):
+            center = text[max(0, m[0]-130):min(len(text), m[1]+130)]
+            return (bool(re.search(r"\b(?:adopted|approved|allocated|awarded|proposed|disbursed|will|shall|establishes|increased|decreased|found|estimated|concluded|agreed|reported|requires)\b",center,re.I)),
+                    bool(re.search(r"\d",center)), -m[0])
+        for a,b,word in sorted(matches, key=score, reverse=True):
+            if any(lo <= a < hi for lo,hi in used):
+                continue
+            # Sentence-like boundaries. Never manufacture ellipses or punctuation.
+            starts = [m.end() for m in re.finditer(r"[.!?]\s+", text[max(0,a-330):a])]
+            lo = max(0,a-330) + starts[-1] if starts else max(0,a-200)
+            m = re.search(r"[.!?](?=\s|$)", text[b:min(len(text),b+330)])
+            hi = b+m.end() if m else min(len(text),b+200)
+            if hi-lo>420:
+                lo=max(0,a-140);hi=min(len(text),b+210)
+            if lo and not text[lo-1].isspace():
+                lo = text.find(" ",lo,a)+1 or a
+            if hi<len(text) and not text[hi].isspace():
+                stop = text.rfind(" ",b,hi)
+                hi = stop if stop>b else b
+            while lo<hi and text[lo].isspace():lo+=1
+            while hi>lo and text[hi-1].isspace():hi-=1
+            if word_cap:
+                tokens = list(re.finditer(r"\S+",text[lo:hi]))
+                if len(tokens)>word_cap:
+                    hit = next((i for i,t in enumerate(tokens) if lo+t.end()>a),0)
+                    start=max(0, min(hit-7,len(tokens)-word_cap))
+                    orig=lo
+                    lo=orig+tokens[start].start()
+                    hi=orig+tokens[start+word_cap-1].end()
+                    if hi<b:
+                        lo=a; hi=min(b,hi) if hi>a else b
+            quote = text[lo:hi]
+            if not (lo<=a<b<=hi and text[a:b].strip()):
+                continue
+            assert quote == text[lo:hi]
+            result.append({"topic":topic,"search_phrase":word,"matched_text":text[a:b],"start":lo,"end":hi,
+                           "quote":quote,"quote_sha256":sha(quote)})
+            used.append((lo,hi))
+            if len(used)>=cap:
+                break
+    return result
+
+
+def sparql_url(query):
+    return CELLAR + "?" + urlencode({"query":query,"format":"application/sparql-results+json"})
+
+
+def discovery_query(mode, start, end, limit, offset):
+    date_pred = "cdm:official-journal-act_date_publication" if mode == "official_journal" else "cdm:work_date_document"
+    subtype = "?work a cdm:act_preparatory ." if mode == "preparatory" else ""
+    return f"""PREFIX cdm: <{CDM}>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?work ?date ?title ?celex WHERE {{
+  {subtype}
+  ?work {date_pred} ?date .
+  ?expr cdm:expression_belongs_to_work ?work ;
+    cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> ;
+    cdm:expression_title ?title .
+  OPTIONAL {{ ?work cdm:resource_legal_id_celex ?celex }}
+  FILTER (?date >= "{start}"^^xsd:date && ?date < "{end}"^^xsd:date)
+}}
+ORDER BY DESC(?date) ?work ?title ?celex
+LIMIT {limit} OFFSET {offset}"""
+
+
+def resolution_query(works):
+    if not works or any(not WORK_RE.fullmatch(w) for w in works):
+        raise ValueError("Invalid Cellar work identifier")
+    values = " ".join("<"+w+">" for w in works)
+    return f"""PREFIX cdm: <{CDM}>
+SELECT DISTINCT ?work ?format ?item WHERE {{
+ VALUES ?work {{ {values} }}
+ ?expr cdm:expression_belongs_to_work ?work ;
+  cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> .
+ ?manif cdm:manifestation_manifests_expression ?expr ; cdm:manifestation_type ?format .
+ ?item cdm:item_belongs_to_manifestation ?manif .
+}} ORDER BY ?work ?format ?item LIMIT 500"""
+
+
+def binding(row, key):
+    return row.get(key, {}).get("value", "")
+
+
+def sparql(client, query):
+    url = sparql_url(query)
+    raw, _, digest, _ = client.get(url, {"publications.europa.eu"}, "application/sparql-results+json")
+    rows = json.loads(raw)["results"]["bindings"]
+    if not isinstance(rows,list):
+        raise ValueError("invalid SPARQL response")
+    return rows, digest, url
+
+
+def abstract(index):
+    if not isinstance(index, dict) or not index:
+        return ""
+    words = {}
+    for word, positions in index.items():
+        for i in positions:
+            if not isinstance(i,int) or i<0 or i>100000 or i in words:
+                return ""
+            words[i] = word
+    if not words or len(words) != max(words)+1:
+        return ""  # Don't invent missing words or bridge holes.
+    return norm(" ".join(words[i] for i in range(len(words))))
+
+
+def markdown(s):
+    # Prevent remote content from introducing Markdown links/HTML.
+    return re.sub(r"([\\`*_[\]<>|])", r"\\\1", norm(s))
+
+
+class Monitor:
+    def __init__(self, workspace, args):
+        self.workspace = workspace
+        self.args = args
+        self.data = workspace / "data"
+        self.output = workspace / "output"
+        self.data.mkdir(parents=True, exist_ok=True)
+        self.output.mkdir(parents=True, exist_ok=True)
+        self.now = dt.datetime.now(dt.timezone.utc)
+        self.run_id = self.now.strftime("%Y%m%dT%H%M%SZ")
+        self.today = self.now.date()
+        self.start = (self.today-dt.timedelta(days=args.days)).isoformat()
+        self.end = (self.today+dt.timedelta(days=1)).isoformat()
+        self.client = Client(workspace / "snapshots")
+        self.config = load_config("topics.json")
+        self.topics = compile_topics(self.config)
+        self.vocab_hash = sha(json.dumps(self.config,sort_keys=True))
+        self.state_file = self.data/"state.json"
+        self.state = json.loads(self.state_file.read_text()) if self.state_file.exists() else {"seen":{},"docs":{},"pending":{}}
+        self.state.setdefault("feed_attempts",{})
+        self.state.setdefault("feed_pending",{})
+        self.state.setdefault("doc_checked",{})
+        self.status = []
+        self.new = []
+        self.current = {}
+        self.counts = Counter()
+        self.month = self.now.strftime("%Y-%m")
+        self.evidence_file = self.data / f"evidence-{self.month}.jsonl"
+        self.inventory_file = self.data / f"inventory-{self.month}.jsonl"
+
+    def report(self, source, status, **details):
+        self.status.append({"source":source,"status":status,**details})
+        print(source,status,json.dumps(details,ensure_ascii=False)[:400],flush=True)
+
+    def record(self, item, fields, source_hash, retrieval_url, *, research=False, metadata_only=False):
+        """One record per item/evidence-scope/content version. No model summary."""
+        fields = [(scope,norm(t)) for scope,t in fields if norm(t)]
+        if not fields:
+            return
+        field_data = [{"scope":scope,"characters":len(text),"sha256":sha(text)} for scope,text in fields]
+        version = sha(json.dumps([item["id"],item.get("date"),field_data,self.vocab_hash], sort_keys=True))
+        if version in self.current:
+            return
+        evidence = []
+        for scope,text in fields:
+            if scope in ("official feed title","Cellar metadata title","OpenAlex title","dataset metadata title"):
+                continue
+            evidence.extend({"field":scope,"field_sha256":sha(text),**p}
+                            for p in passages(text,self.topics,cap=1 if research else 2,word_cap=24 if research else None))
+        # Keep a diverse, bounded set per topic across PDF pages. Exact passages only.
+        by_topic = {}
+        for p in evidence:
+            by_topic.setdefault(p["topic"],[]).append(p)
+        evidence = []
+        for ps in by_topic.values():
+            unique = {p["quote_sha256"]:p for p in ps}
+            ranked = sorted(unique.values(), key=lambda p:(bool(re.search(r"\b(?:adopted|approved|allocated|awarded|proposed|disbursed|will|shall|establishes|increased|decreased|found|estimated|concluded|agreed|reported|requires)\b",p["quote"],re.I)),bool(re.search(r"\d",p["quote"]))),reverse=True)
+            evidence.extend(ranked[:3] if not research else ranked[:1])
+        title_tags = sorted(matched_topics(item.get("title",""), self.topics))
+        tags = sorted(set(title_tags) | {p["topic"] for p in evidence})
+        record = {"run_id":self.run_id,"retrieved_at":timestamp(),"version_id":version,
+                  "document":item,"topics":tags,"title_topic_matches":title_tags,
+                  "evidence":evidence,"fields":field_data,
+                  "source_sha256":source_hash,"retrieval_url":retrieval_url,
+                  "normalization":"v1: whitespace collapsed; HTML text extracted; OpenAlex inverted token index reconstructed only when complete",
+                  "status":"source_passage" if evidence and not metadata_only else "discovery_metadata_only",
+                  "body_or_excerpt_only_topics":sorted(set(p["topic"] for p in evidence)-set(title_tags)),
+                  "tier":"research_venue" if research else "official_primary"}
+        self.current[version] = record
+        self.counts["records_seen"] += 1
+        self.counts["with_passages"] += bool(evidence)
+        self.counts["title_only_or_unmatched"] += not bool(evidence)
+        if version not in self.state["seen"]:
+            file = self.evidence_file if evidence else self.inventory_file
+            with file.open("a",encoding="utf-8") as f:
+                f.write(json.dumps(record,ensure_ascii=False)+"\n")
+            self.state["seen"][version]=self.run_id
+            self.new.append(record)
+
+    def feeds(self):
+        def collect(source):
+            try:
+                raw, _, h, final = self.client.get(source["url"],{urlsplit(source["url"]).hostname})
+                return source,feed_items(raw),h,final,None
+            except Exception as e:
+                return source,[],None,None,type(e).__name__+": "+str(e)[:150]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+            batches=list(pool.map(collect,load_config("feeds.json")))
+        pending={}
+        for src,items,h,final,error in batches:
+            sid=src["id"]
+            if error:
+                self.report(sid,"error",error=error)
+                continue
+            valid=0; ignored=0; undated=0; unique=set()
+            for item in items:
+                url=item["url"]
+                if not safe_url(url,set(src["allowed_item_hosts"])) or (item["date"] and not self.start<=item["date"]<self.end):
+                    ignored+=1;continue
+                key=sha(json.dumps([url,item["title"],item["summary"],item["date"]]))
+                if key in unique:continue
+                unique.add(key);valid+=1;undated+=not bool(item["date"])
+                meta={"id":"feed:"+url,"url":url,"title":item["title"] or "(no title supplied)",
+                      "publisher":src["publisher"],"date":item["date"],"date_raw":item["date_raw"],"date_kind":"feed date","source":sid}
+                fields=[("official feed title",item["title"])]
+                if src.get("dataset_metadata_only"):
+                    fields=[("dataset metadata title",item["title"])]
+                else:
+                    fields.append(("official feed excerpt",item["summary"]))
+                self.record(meta, fields,h,final,metadata_only=src.get("dataset_metadata_only",False))
+                if not src.get("dataset_metadata_only"):
+                    version=sha(json.dumps([meta,item["summary"],self.vocab_hash],sort_keys=True))
+                    self.state["feed_pending"][url]={"meta":meta,"hosts":src["allowed_item_hosts"],"version":version}
+            self.report(sid,"ok" if valid else "no_in_window",received=len(items),unique_in_window=valid,undated=undated,excluded=ignored,source_sha256=h)
+        # One fetch per direct feed URL. Never follow unrelated navigation links.
+        tasks=[]
+        for url, entry in list(self.state["feed_pending"].items()):
+            meta,hosts,version=entry["meta"],entry["hosts"],entry["version"]
+            if self.state["docs"].get("feed:"+url)==version and self.state["doc_checked"].get("feed:"+url,"") >= (self.today-dt.timedelta(days=7)).isoformat():
+                self.state["feed_pending"].pop(url,None)
+                continue
+            tasks.append((url,meta,hosts,version))
+        tasks.sort(key=lambda t:(self.state["feed_attempts"].get(t[0],""),not bool(matched_topics(t[1]["title"],self.topics)),t[0]))
+        selected=tasks[:self.args.max_feed_pages]
+        def page(task):
+            url,meta,hosts,version=task
+            try:
+                # Public publisher-produced alternate format; not a challenge bypass.
+                alt=commission_pdf(url)
+                if alt:
+                    try:
+                        raw,ctype,h,final=self.client.get(alt,set(hosts),"application/pdf")
+                        if raw.startswith(b"%PDF-"):
+                            return task,document_fields(raw,ctype),h,final,None
+                    except Exception:
+                        pass
+                raw,ctype,h,final=self.client.get(url,set(hosts))
+                return task,document_fields(raw,ctype),h,final,None
+            except Exception as e:
+                return task,[],None,None,type(e).__name__+": "+str(e)[:100]
+        fails=[]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            for task,fields,h,final,err in pool.map(page,selected):
+                url,meta,_,version=task
+                self.state["feed_attempts"][url]=self.run_id
+                if err:
+                    fails.append({"url":url,"reason":err})
+                    continue
+                self.record(meta,fields,h,final)
+                self.state["docs"]["feed:"+url]=version
+                self.state["doc_checked"]["feed:"+url]=self.today.isoformat()
+                self.state["feed_pending"].pop(url,None)
+        self.report("official_article_bodies","partial" if fails or len(tasks)>len(selected) else "ok",
+                    attempted=len(selected),read=len(selected)-len(fails),failed=len(fails),deferred=len(tasks)-len(selected),
+                    failures=fails)
+
+    def cellar(self):
+        for mode in ("official_journal","preparatory"):
+            start=self.start if mode=="official_journal" else (self.today-dt.timedelta(days=max(self.args.days,30))).isoformat()
+            seen_pages=set(); received=0; valid=0; bad=0; partial=False
+            try:
+                for p in range(self.args.cellar_pages):
+                    rows,h,url=sparql(self.client,discovery_query(mode,start,self.end,100,p*100))
+                    received+=len(rows)
+                    signature=sha(json.dumps(rows,sort_keys=True))
+                    if signature in seen_pages and rows:
+                        partial=True;break
+                    seen_pages.add(signature)
+                    for row in rows:
+                        work=binding(row,"work"); date=binding(row,"date"); title=norm(binding(row,"title"))
+                        if not WORK_RE.fullmatch(work) or not parsedate(date) or not start<=date[:10]<self.end or not title:
+                            bad+=1;continue
+                        valid+=1
+                        meta={"id":"cellar:"+work.rsplit("/",1)[1],"url":work.replace("http://","https://",1),"title":title,
+                              "publisher":"EU Publications Office (Cellar)","date":date[:10],"date_kind":"OJ publication date" if mode=="official_journal" else "document date (not necessarily upload date)",
+                              "source":"cellar:"+mode,"celex":binding(row,"celex"),"work_uri":work}
+                        self.record(meta,[("Cellar metadata title",title)],h,url,metadata_only=True)
+                        # Persistent queue: body candidates survive the lookback window and capped runs.
+                        version=sha(json.dumps([meta,self.vocab_hash],sort_keys=True))
+                        if self.state["docs"].get(meta["id"])!=version or self.state["doc_checked"].get(meta["id"],"") < (self.today-dt.timedelta(days=7)).isoformat():
+                            prev=self.state["pending"].get(meta["id"],{})
+                            self.state["pending"][meta["id"]]={"meta":meta,"version":version,"last_failed_run":prev.get("last_failed_run","")}
+                    if len(rows)<100:break
+                else:partial=True
+                self.report("cellar:"+mode,"partial" if partial or bad else "ok",rows=received,valid=valid,rejected=bad,pagination_capped=partial)
+            except Exception as e:
+                self.report("cellar:"+mode,"error",rows=received,error=type(e).__name__+": "+str(e)[:150])
+        pending=list(self.state["pending"].values())
+        # Fresh relevant titles first, then oldest deferred items. Never discard an unmatched title.
+        pending.sort(key=lambda t:(t.get("last_failed_run",""),not bool(matched_topics(t["meta"]["title"],self.topics)),-(dt.date.fromisoformat(t["meta"]["date"]).toordinal()),t["meta"]["id"]))
+        # Avoid starvation: reserve a quarter of capacity for unmatched titles and rotate retries.
+        n=self.args.max_cellar_docs
+        chosen=pending[:n]
+        if n>=4:
+            unseen=[p for p in pending if not matched_topics(p["meta"]["title"],self.topics)]
+            chosen=pending[:n-n//4]
+            chosen.extend(p for p in unseen if p not in chosen and len(chosen)<n)
+            chosen.extend(p for p in pending if p not in chosen and len(chosen)<n)
+        failed=[]; read=0
+        for offset in range(0,len(chosen),12):
+            batch=chosen[offset:offset+12]
+            try:
+                rows,_,_=sparql(self.client,resolution_query([p["meta"]["work_uri"] for p in batch]))
+            except Exception as e:
+                failed.extend({"id":p["meta"]["id"],"reason":"resolution failed: "+type(e).__name__} for p in batch)
+                continue
+            formats={}
+            for r in rows:
+                work=binding(r,"work"); item=binding(r,"item"); fmt=binding(r,"format")
+                if ITEM_RE.fullmatch(item) and item.startswith(work+".") and fmt in ("xhtml","html","pdf","pdfa1a","pdfa1b","pdfa2a","pdfa2b"):
+                    formats.setdefault(work,[]).append((0 if fmt in ("xhtml","html") else 1,item))
+            def read_doc(p):
+                meta=p["meta"]; reason="no supported English manifestation returned"
+                for _,item in sorted(set(formats.get(meta["work_uri"],[]))):
+                    direct=item.replace("http://","https://",1)
+                    try:
+                        raw,ctype,h,final=self.client.get(direct,{"publications.europa.eu"})
+                        fields=document_fields(raw,ctype,cellar=True)
+                        return p,fields,h,final,None
+                    except Exception as e:
+                        reason=type(e).__name__+": "+str(e)[:120]
+                return p,[],None,None,reason
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+                for p,fields,h,final,err in pool.map(read_doc,batch):
+                    meta=p["meta"]
+                    if err:
+                        failed.append({"id":meta["id"],"url":meta["url"],"reason":err})
+                        # Keep in backlog, but retry failed items after never-attempted work.
+                        self.state["pending"][meta["id"]]["last_failed_run"]=self.run_id
+                        continue
+                    self.record(meta,fields,h,final)
+                    self.state["docs"][meta["id"]]=p["version"]
+                    self.state["doc_checked"][meta["id"]]=self.today.isoformat()
+                    self.state["pending"].pop(meta["id"],None)
+                    read+=1
+        self.report("cellar:full_text","partial" if self.state["pending"] else "ok",
+                    attempted=len(chosen),read=read,failed=len(failed),pending=len(self.state["pending"]),failures=failed)
+
+    def openalex(self):
+        key=os.getenv("OPENALEX_API_KEY","").strip()
+        public_probe=self.args.public_openalex_probe and not key
+        if not key and not public_probe:
+            self.report("openalex","missing_secret",detail="Set GitHub Actions secret OPENALEX_API_KEY")
+            return
+        venues={v["id"]:v for v in load_config("journals.json")}
+        for name,cfg in load_config("research_queries.json").items():
+            ids=cfg["journal_ids"] or list(venues)
+            start=(self.today-dt.timedelta(days=90)).isoformat()
+            cursor="*"; total=0; valid=0; rejected=0; complete=False; pages=0
+            try:
+                for _ in range(1 if public_probe else self.args.openalex_pages):
+                    params={"filter":f"from_publication_date:{start},to_publication_date:{self.today.isoformat()},is_retracted:false,type:article|review,language:en,primary_location.source.id:"+ "|".join(ids),
+                            "per_page":50,"cursor":cursor,"select":SELECT,"sort":"publication_date:desc"}
+                    if cfg["search"]:params["search"]=cfg["search"]
+                    safe="https://api.openalex.org/works?"+urlencode(params)
+                    url=safe+("&"+urlencode({"api_key":key}) if key else "")
+                    raw,_,h,_=self.client.get(url,{"api.openalex.org"},"application/json",secret=key)
+                    response=json.loads(raw);rows=response["results"];pages+=1;total+=len(rows)
+                    for row in rows:
+                        title=norm(row.get("title"))
+                        wid=row.get("id","");date=row.get("publication_date") or ""
+                        src=(row.get("primary_location") or {}).get("source") or {}
+                        jid=(src.get("id") or "").rsplit("/",1)[-1]
+                        # Server-side search result ≠ sufficient evidence. Enforce locally.
+                        if (not re.fullmatch(r"https://openalex.org/W\d+",wid) or jid not in ids or row.get("is_retracted") is not False
+                            or row.get("type") not in ("article","review") or row.get("language")!="en" or not start<=date<=self.today.isoformat()
+                            or not title):
+                            rejected+=1;continue
+                        abstract_text=abstract(row.get("abstract_inverted_index"))
+                        geo=next(((scope,m.group()) for scope,t in (("OpenAlex title",title),("OpenAlex abstract",abstract_text))
+                                  if (m:=EU_CONTEXT.search(t))),None)
+                        if not geo:
+                            rejected+=1;continue
+                        valid+=1
+                        meta={"id":wid,"url":wid,"title":title,"publisher":venues[jid]["name"],"date":date,"date_kind":"publication date supplied by OpenAlex",
+                              "source":"openalex","doi":row.get("doi"),"work_type":row.get("type"),
+                              "oa_status":(row.get("open_access") or {}).get("oa_status"),"best_oa_location":row.get("best_oa_location"),
+                              "europe_context":{"field":geo[0],"exact_match":geo[1]},
+                              "trust_note":"Curated journal listing; not a government statement or independent validation of article claims."}
+                        self.record(meta,[("OpenAlex title",title),("OpenAlex reconstructed author abstract",abstract_text)],
+                                    h,safe,research=True)
+                    next_cursor=(response.get("meta") or {}).get("next_cursor")
+                    if not rows or not next_cursor or next_cursor==cursor:
+                        complete=not rows or not next_cursor;break
+                    cursor=next_cursor
+                self.report("openalex:"+name,"ok" if complete else "partial",received=total,valid=valid,rejected=rejected,pages=pages,
+                            public_probe=public_probe,pagination_capped=not complete)
+            except Exception as e:
+                # Do not log request URL, raw error, or API key.
+                self.report("openalex:"+name,"error",error=type(e).__name__,received=total,valid=valid,pages=pages)
+
+    def finish(self):
+        state_tmp=self.state_file.with_suffix(".tmp")
+        state_tmp.write_text(json.dumps(self.state,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+        state_tmp.replace(self.state_file)
+        result={"run_id":self.run_id,"finished_at":timestamp(),"new_records":len(self.new),"counts":dict(self.counts),
+                "coverage":"partial" if any(s["status"] in ("partial","error","missing_secret") for s in self.status) else "ok",
+                "statuses":self.status}
+        (self.output/"status.json").write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+        with (self.data/f"runs-{self.month}.jsonl").open("a",encoding="utf-8") as f:
+            f.write(json.dumps(result,ensure_ascii=False)+"\n")
+        # New passages and rolling digest are deliberately separate. Never rebrand old as new.
+        self.render(self.new,self.output/"latest.md","New document versions / newly obtained passages",result)
+        all_recent=[]
+        for file in sorted(self.data.glob("evidence-*.jsonl"))+sorted(self.data.glob("inventory-*.jsonl")):
+            for line in file.open(encoding="utf-8"):
+                r=json.loads(line)
+                if (r["document"].get("date") or r["retrieved_at"][:10]) >= self.start:
+                    all_recent.append(r)
+        # One newest version per source document + field scope.
+        unique={}
+        for r in sorted(all_recent,key=lambda r:r["retrieved_at"]):
+            unique[(r["document"]["id"],tuple(f["scope"] for f in r["fields"]))]=r
+        self.render(list(unique.values()),self.output/"recent.md",f"Rolling recent reading file ({self.args.days} days; includes previously seen material)",result)
+        print(json.dumps({k:v for k,v in result.items() if k!="statuses"},ensure_ascii=False),flush=True)
+
+    def render(self,records,path,title,status):
+        passages_count=sum(len(r["evidence"]) for r in records)
+        doc_count=len({r["document"]["id"] for r in records})
+        lines=[f"# {title}","",f"Run {self.run_id} · {doc_count} distinct document IDs · {passages_count} exact matched passages · Coverage: **{status['coverage'].upper()}**.",
+               "", "No generated summaries or promises of completeness. Research extracts are attributed to authors; official extracts to their publisher. Dates retain their source meaning. The full machine-readable record contains offsets and SHA-256 hashes. [Collector status](status.json).",""]
+        for tier,label in [("official_primary","Official sources"),("research_venue","Research (curated journals; non-official)")]:
+            lines.extend([f"## {label}",""])
+            pool=[r for r in records if r["tier"]==tier and r["evidence"]]
+            for topic in self.config:
+                rows=[(r,p) for r in pool for p in r["evidence"] if p["topic"]==topic]
+                if not rows:continue
+                lines.extend([f"### {topic} ({len(rows)} passages)",""])
+                # At most 20 passages per topic in the reading file. The JSONL retains all.
+                for r,p in sorted(rows,key=lambda rp:rp[0]["document"].get("date") or "",reverse=True)[:20]:
+                    d=r["document"]
+                    lines.append(f"- **{markdown(d.get('date') or 'Date not supplied')} · {markdown(d['publisher'])}** — {markdown(d['title'])} ([source]({d['url']}))")
+                    lines.append(f"  - {markdown(p['field'])}, matched `{markdown(p['search_phrase'])}`: “{markdown(p['quote'])}”")
+                    # OpenAlex retrieval URL may contain long query but never secret; use item URL for reading.
+                    if r["retrieval_url"]!=d["url"] and p["field"] not in ("OpenAlex reconstructed author abstract","official feed excerpt"):
+                        lines.append(f"  - [Exact retrieval URL]({r['retrieval_url']}) · source hash `{r['source_sha256'][:12]}`")
+                if len(rows)>20:lines.append(f"- {len(rows)-20} more passages in the JSONL evidence archive.")
+                lines.append("")
+        lines.extend(["## Document discovery inventory (metadata only or no matching passages)","",
+                      "These titles indicate what was encountered; they are not extracted conclusions.",""])
+        meta=[r for r in records if not r["evidence"]]
+        for r in sorted(meta,key=lambda r:r["document"].get("date") or "",reverse=True)[:100]:
+            d=r["document"]
+            lines.append(f"- {markdown(d.get('date') or 'Date not supplied')} · {markdown(d['publisher'])} — [{markdown(d['title'])}]({d['url']})")
+        if len(meta)>100:lines.append(f"- {len(meta)-100} additional discovery records in monthly JSONL inventory.")
+        lines.extend(["","## Coverage", "", "| Collector | Status | Counts |","|---|---|---|"])
+        for s in status["statuses"]:
+            counts=", ".join(f"{k}={v}" for k,v in s.items() if type(v) in (int,bool))
+            lines.append(f"| {markdown(s['source'])} | {s['status']} | {markdown(counts)} |")
+        path.write_text("\n".join(lines)+"\n",encoding="utf-8")
+
+    def run(self):
+        try:
+            self.feeds()
+            self.cellar()
+            self.openalex()
+        finally:
+            self.finish()
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workspace",type=Path,default=ROOT)
+    parser.add_argument("--days",type=int,default=14)
+    parser.add_argument("--max-feed-pages",type=int,default=45)
+    parser.add_argument("--max-cellar-docs",type=int,default=40)
+    parser.add_argument("--cellar-pages",type=int,default=6)
+    parser.add_argument("--openalex-pages",type=int,default=4)
+    parser.add_argument("--public-openalex-probe",action="store_true",help="One free page per query; test only, never a full scan")
+    args=parser.parse_args()
+    if not 1<=args.days<=60 or not 1<=args.cellar_pages<=20 or not 1<=args.openalex_pages<=20 or not 0<=args.max_cellar_docs<=150 or not 0<=args.max_feed_pages<=150:
+        parser.error("invalid scan bounds")
+    Monitor(args.workspace,args).run()
+
+
+if __name__=="__main__":
+    main()

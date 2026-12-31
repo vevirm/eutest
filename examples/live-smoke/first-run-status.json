@@ -1,0 +1,232 @@
+{
+  "run_id": "20261231T113818Z",
+  "finished_at": "2026-12-31T11:39:40+00:00",
+  "new_records": 405,
+  "counts": {
+    "records_seen": 405,
+    "with_passages": 105,
+    "title_only_or_unmatched": 300
+  },
+  "coverage": "partial",
+  "statuses": [
+    {
+      "source": "commission_presscorner",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 10,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "92318ceaeb4fea2877d93058980328191acec956c4ab52c62150c3390b3bbc3a"
+    },
+    {
+      "source": "parliament_press",
+      "status": "ok",
+      "received": 20,
+      "unique_in_window": 5,
+      "undated": 0,
+      "excluded": 15,
+      "source_sha256": "2b9a7ae24ee45ae7c8ea9936130deff8add6e0a03bef8361107aebe32299aaa4"
+    },
+    {
+      "source": "council_press",
+      "status": "ok",
+      "received": 20,
+      "unique_in_window": 15,
+      "undated": 0,
+      "excluded": 5,
+      "source_sha256": "0410296ec9dbc188ddca8c4369ce051da25e5815ce158e9cf46e6be53bc6ea33"
+    },
+    {
+      "source": "ecb_press",
+      "status": "ok",
+      "received": 15,
+      "unique_in_window": 8,
+      "undated": 0,
+      "excluded": 7,
+      "source_sha256": "3fcf8e0bd0cfd4e9129e2311ea86aae0f87077169becf9edc627052587e3e595"
+    },
+    {
+      "source": "europol_news",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 10,
+      "undated": 10,
+      "excluded": 0,
+      "source_sha256": "53aef084922b00ea45d5d5b5427840f32341f291f9f0ca0c8b07491778b07b0f"
+    },
+    {
+      "source": "erc_news",
+      "status": "no_in_window",
+      "received": 10,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 10,
+      "source_sha256": "504a9f449c621028ae0b41944b5b035a8ba1240cfb477c37a2eae46eda62b84f"
+    },
+    {
+      "source": "eea_press",
+      "status": "ok",
+      "received": 25,
+      "unique_in_window": 2,
+      "undated": 0,
+      "excluded": 23,
+      "source_sha256": "9cf554ec88b5c9932d013fd2c5adf5a42e094bebfe4866a4f20b9716cc7c3efc"
+    },
+    {
+      "source": "edps_news",
+      "status": "ok",
+      "received": 10,
+      "unique_in_window": 4,
+      "undated": 0,
+      "excluded": 6,
+      "source_sha256": "adc57fe279e1ae4eb4e546a59ed2585b902230997a4eb5a7bd025c5e8e4368f7"
+    },
+    {
+      "source": "eu_osha_news",
+      "status": "no_in_window",
+      "received": 10,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 10,
+      "source_sha256": "47646c4ed840c2fb6c89c7ffd121679108ec39811cb7d7bca18fbd15513c2444"
+    },
+    {
+      "source": "eurostat_updates",
+      "status": "no_in_window",
+      "received": 0,
+      "unique_in_window": 0,
+      "undated": 0,
+      "excluded": 0,
+      "source_sha256": "4075e87484d7a2805b6724b1b3978a5877dfbacb2f096c88cadfdea55fcb181a"
+    },
+    {
+      "source": "official_article_bodies",
+      "status": "partial",
+      "attempted": 24,
+      "read": 8,
+      "failed": 16,
+      "deferred": 30,
+      "failures": [
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-albania-provisionally-close-negotiations-on-trans-european-networks/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-and-moldova-open-negotiations-on-two-remaining-clusters/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/enlargement-eu-opens-accession-negotiations-with-ukraine-on-the-remaining-two-clusters/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/european-peace-facility-council-adopts-20-million-package-to-support-the-army-of-the-republic-of-north-macedonia/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/18/guatemala-council-upholds-restrictive-measures-for-another-year/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/22/yemen-eu-27-statement-on-the-humanitarian-situation/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-against-cyber-attacks-threatening-the-union-or-its-member-states/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-russia-s-destabilising-activities/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/23/statement-by-the-high-representative-on-behalf-of-the-eu-on-the-alignment-of-certain-countries-concerning-restrictive-measures-in-view-of-the-situation-in-the-democratic-republic-of-the-congo/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49336/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20261210IPR49337/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20261216IPR49430/",
+          "reason": "FetchError: HTTP 403"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/beyond-money-laundering-europol-exposes-financial-architecture-of-organised-crime",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/fake-carriers-real-losses-organised-crime-exploits-europes-freight-platforms",
+          "reason": "ValueError: no article/main content"
+        },
+        {
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2923",
+          "reason": "ValueError: no article/main content"
+        }
+      ]
+    },
+    {
+      "source": "cellar:official_journal",
+      "status": "ok",
+      "rows": 147,
+      "valid": 147,
+      "rejected": 0,
+      "pagination_capped": false
+    },
+    {
+      "source": "cellar:preparatory",
+      "status": "ok",
+      "rows": 55,
+      "valid": 55,
+      "rejected": 0,
+      "pagination_capped": false
+    },
+    {
+      "source": "cellar:full_text",
+      "status": "partial",
+      "attempted": 16,
+      "read": 16,
+      "failed": 0,
+      "pending": 185,
+      "failures": []
+    },
+    {
+      "source": "openalex:policy_journal_scan",
+      "status": "partial",
+      "received": 50,
+      "valid": 50,
+      "rejected": 0,
+      "pages": 1,
+      "public_probe": true,
+      "pagination_capped": true
+    },
+    {
+      "source": "openalex:security_industry",
+      "status": "ok",
+      "received": 48,
+      "valid": 48,
+      "rejected": 0,
+      "pages": 1,
+      "public_probe": true,
+      "pagination_capped": false
+    },
+    {
+      "source": "openalex:money_research",
+      "status": "partial",
+      "received": 50,
+      "valid": 50,
+      "rejected": 0,
+      "pages": 1,
+      "public_probe": true,
+      "pagination_capped": true
+    }
+  ]
+}
