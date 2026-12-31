@@ -104,7 +104,8 @@ def citation_for_cellar(meta,rows):
         if binding(r,"agent"):agents.add((binding(r,"agent"),binding(r,"agentLabel")))
         if binding(r,"type"):types.add((binding(r,"type"),binding(r,"typeLabel")))
         if binding(r,"docDate"):dates.add(binding(r,"docDate"))
-    return {"kind":"Official Journal entry" if meta["source"]=="cellar:official_journal" else "EU preparatory document",
+    return {"kind":{"cellar:official_journal":"Official Journal entry","cellar:preparatory":"EU preparatory document",
+                    "cellar:general_publications":"EU general publication (Cellar)"}[meta["source"]],
             "title":meta["title"],"issuing_agents":[{"uri":a,"label":b or None} for a,b in sorted(agents)],
             "document_types":[{"uri":a,"label":b or None} for a,b in sorted(types)],
             "document_dates":sorted(dates),"date":meta["date"],"date_kind":meta["date_kind"],

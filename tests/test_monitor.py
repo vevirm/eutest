@@ -132,4 +132,99 @@ class TestTimeBudget(unittest.TestCase):
             scanner.read_cellar_batch.assert_not_called()
             self.assertEqual(scanner.stop_reason,"eligible_body_work_attempted")
 
+class TestExpandedDiscovery(unittest.TestCase):
+    def test_exact_general_publications_query(self):
+        from evidence_register import citation_for_cellar
+        q=m.discovery_query("general_publications","2026-12-01","2027-01-01",100,0)
+        self.assertIn("cdm:publication_general",q)
+        self.assertIn("cdm:work_date_document",q)
+        self.assertNotIn("cdm:act_preparatory",q)
+        d={"work_uri":"http://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1","url":"https://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1","source":"cellar:general_publications","title":"A study","date":"2026-12-23","date_kind":"document date"}
+        b=citation_for_cellar(d,[])
+        self.assertEqual(b["kind"],"EU general publication (Cellar)")
+        self.assertEqual(b["date"],d["date"])
+
+    def test_config_venue_allowlist_and_feeds(self):
+        journals=m.load_config("journals.json");feeds=m.load_config("feeds.json");queries=m.load_config("research_queries.json")
+        self.assertEqual(len(journals),len({j["id"] for j in journals}))
+        self.assertGreaterEqual(len(journals),69)
+        self.assertGreaterEqual(len(feeds),35)
+        self.assertEqual(len(feeds),len({f["id"] for f in feeds}))
+        self.assertTrue(all(set(q["journal_ids"])<={j["id"] for j in journals} for q in queries.values()))
+        self.assertTrue(all(m.safe_url(f["url"],{m.urlsplit(f["url"]).hostname}) for f in feeds))
+
+    def test_existing_v3_state_preserved(self):
+        from evidence_register import POLICY
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);data=root/"data";data.mkdir()
+            (data/"state.json").write_text(json.dumps({"schema":POLICY,"seen":{"existing":"old-run"},"docs":{"a":"v1"},"pending":{}}))
+            scanner=m.Monitor(root,SimpleNamespace(days=14,budget_minutes=20))
+            self.assertEqual(scanner.state["seen"],{"existing":"old-run"})
+            self.assertEqual(scanner.state["docs"],{"a":"v1"})
+            self.assertEqual(scanner.state["discovery_backfill"],{})
+
+    def test_backfill_intervals_and_no_repeat(self):
+        import datetime as dt
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            args=SimpleNamespace(days=14,preparatory_days=14,research_days=21,budget_minutes=20,max_cellar_docs=1000,max_feed_pages=1000)
+            scanner=m.Monitor(Path(d),args);scanner.today=dt.date(2026,12,31)
+            plan=scanner.backfill_plan()
+            for family,_,a,b in plan:
+                self.assertLess(a,b)
+                cutoff=scanner.today-dt.timedelta(days=14 if family=="cellar" else 21)
+                self.assertLessEqual(dt.date.fromisoformat(b),cutoff)
+            now=[0.0]
+            scanner.budget=m.ScanBudget(1200,clock=lambda:now[0])
+            visits=[]
+            def collect(*,window,stage,**kw):
+                visits.append((window,stage))
+                scanner.report("test:"+stage,"ok")
+                now[0]+=20
+            def bodies():
+                now[0]+=20
+                scanner.stop_reason="eligible_body_work_attempted"
+            scanner.discover_cellar=collect;scanner.openalex=collect;scanner.scan_bodies=bodies
+            scanner.stop_reason="eligible_body_work_attempted"
+            with patch.dict("os.environ",{"OPENALEX_API_KEY":"mock-only"}):
+                scanner.backfill()
+                self.assertEqual(len(visits),len(plan))
+                self.assertEqual(scanner.stop_reason,"configured_discovery_attempted")
+                scanner.budget=m.ScanBudget(1200,clock=lambda:now[0])
+                scanner.backfill()
+                self.assertEqual(len(visits),len(plan))
+
+    def test_failed_items_not_repeated_within_run(self):
+        with tempfile.TemporaryDirectory() as d:
+            scanner=m.Monitor(Path(d),SimpleNamespace(days=14,budget_minutes=20))
+            scanner.state["feed_pending"]={"https://example.test":{"meta":{"title":"A report"},"hosts":["example.test"],"version":"v"}}
+            scanner.state["pending"]={"cellar:x":{"meta":{"id":"cellar:x","title":"A report","date":"2026-12-31"}}}
+            scanner.body_feed_attempted.add("https://example.test")
+            scanner.body_cellar_attempted.add("cellar:x")
+            self.assertEqual(scanner.feed_queue(),[])
+            self.assertEqual(scanner.cellar_queue(),[])
+            self.assertEqual(len(scanner.state["pending"]),1)
+
+    def test_single_work_resolution_retries_and_exact_provenance(self):
+        from unittest.mock import patch,Mock
+        with tempfile.TemporaryDirectory() as d:
+            scanner=m.Monitor(Path(d),SimpleNamespace(days=14,budget_minutes=20))
+            works=["http://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1","http://publications.europa.eu/resource/cellar/37755a66-fe81-11f1-b38b-01aa75ed71a1"]
+            tasks=[]
+            for w in works:
+                meta={"work_uri":w,"id":"cellar:"+w.rsplit("/",1)[1],"url":w.replace("http://","https://"),"source":"cellar:general_publications","title":"A report","date":"2026-12-23","date_kind":"document date","bibliography_refs":{"catalogue":{"sha256":"a"*64,"url":"test"}}}
+                task={"meta":meta,"version":"test"};tasks.append(task);scanner.state["pending"][meta["id"]]=task
+            def item(w):
+                return {"work":{"value":w},"item":{"value":w+".0001.01/DOC_1"},"format":{"value":"pdf"}}
+            bib=[{"work":{"value":w},"agent":{"value":"http://publications.europa.eu/resource/authority/corporate-body/COM"},"agentLabel":{"value":"European Commission"}} for w in works]
+            replies=[([item(works[0])],"b"*64,"batch"),(bib,"c"*64,"bib"),([item(works[1])],"d"*64,"single")]
+            scanner.client.get=Mock(side_effect=lambda url,*a,**kw:(b"%PDF-x","application/pdf","e"*64,url))
+            scanner.record=Mock()
+            with patch.object(m,"sparql",side_effect=replies) as sp,patch.object(m,"document_fields",return_value=[("PDF page 1","The Council approved state aid for the industrial project.")]):
+                result=scanner.read_cellar_batch(tasks)
+            self.assertEqual(result["read"],2)
+            self.assertEqual(sp.call_count,3)
+            self.assertEqual(tasks[0]["meta"]["bibliography_refs"]["resolution"]["sha256"],"b"*64)
+            self.assertEqual(tasks[1]["meta"]["bibliography_refs"]["resolution"]["sha256"],"d"*64)
+
 if __name__=="__main__":unittest.main()

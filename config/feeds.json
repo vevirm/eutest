@@ -184,5 +184,136 @@
     "allowed_item_hosts": [
       "www.eib.org"
     ]
+  },
+  {
+    "id": "dg_health",
+    "publisher": "European Commission DG Health and Food Safety",
+    "url": "https://health.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "ec.europa.eu",
+      "health.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_home",
+    "publisher": "European Commission DG Migration and Home Affairs",
+    "url": "https://home-affairs.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "home-affairs.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_oceans",
+    "publisher": "European Commission DG Maritime Affairs and Fisheries",
+    "url": "https://oceans-and-fisheries.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "cinea.ec.europa.eu",
+      "ec.europa.eu",
+      "oceans-and-fisheries.ec.europa.eu",
+      "projects.research-and-innovation.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_employment",
+    "publisher": "European Commission DG Employment, Social Affairs and Inclusion",
+    "url": "https://employment-social-affairs.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "employment-social-affairs.ec.europa.eu",
+      "european-social-fund-plus.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_enlargement",
+    "publisher": "European Commission DG Enlargement and Eastern Neighbourhood",
+    "url": "https://enlargement.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "enlargement.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_intpa",
+    "publisher": "European Commission DG International Partnerships",
+    "url": "https://international-partnerships.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "ec.europa.eu",
+      "enlargement.ec.europa.eu",
+      "international-partnerships.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_tax",
+    "publisher": "European Commission DG Taxation and Customs Union",
+    "url": "https://taxation-customs.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "ec.europa.eu",
+      "taxation-customs.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_agri",
+    "publisher": "European Commission DG Agriculture and Rural Development",
+    "url": "https://agriculture.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "agriculture.ec.europa.eu",
+      "ec.europa.eu",
+      "environment.ec.europa.eu",
+      "eu-cap-network.ec.europa.eu",
+      "rea.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "dg_climate",
+    "publisher": "European Commission DG Climate Action",
+    "url": "https://climate.ec.europa.eu/node/2/rss_en",
+    "allowed_item_hosts": [
+      "cinea.ec.europa.eu",
+      "climate.ec.europa.eu",
+      "ec.europa.eu",
+      "energy.ec.europa.eu",
+      "international-partnerships.ec.europa.eu",
+      "north-africa-middle-east-gulf.ec.europa.eu",
+      "oceans-and-fisheries.ec.europa.eu",
+      "research-and-innovation.ec.europa.eu"
+    ]
+  },
+  {
+    "id": "easa_news",
+    "publisher": "European Union Aviation Safety Agency",
+    "url": "https://www.easa.europa.eu/en/newsroom-and-events/news/feed.xml",
+    "allowed_item_hosts": [
+      "www.easa.europa.eu"
+    ]
+  },
+  {
+    "id": "euspa_press",
+    "publisher": "European Union Agency for the Space Programme",
+    "url": "https://www.euspa.europa.eu/pressroom/press-releases/rss.xml",
+    "allowed_item_hosts": [
+      "www.euspa.europa.eu"
+    ]
+  },
+  {
+    "id": "euspa_news",
+    "publisher": "European Union Agency for the Space Programme",
+    "url": "https://www.euspa.europa.eu/rss.xml",
+    "allowed_item_hosts": [
+      "www.euspa.europa.eu"
+    ]
+  },
+  {
+    "id": "eiopa_news",
+    "publisher": "European Insurance and Occupational Pensions Authority",
+    "url": "https://www.eiopa.europa.eu/node/4816/rss_en",
+    "allowed_item_hosts": [
+      "www.eiopa.europa.eu"
+    ]
+  },
+  {
+    "id": "cedefop_news",
+    "publisher": "European Centre for the Development of Vocational Training",
+    "url": "https://www.cedefop.europa.eu/en/news.rss",
+    "allowed_item_hosts": [
+      "www.cedefop.europa.eu"
+    ]
   }
 ]

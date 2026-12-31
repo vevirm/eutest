@@ -31,8 +31,9 @@ ITEM_RE = re.compile(r"https?://publications\.europa\.eu/resource/cellar/[0-9a-f
 BLOCK = re.compile(r"access denied|verify (?:that )?you are human|enable javascript|request blocked|attention required|checking your browser|captcha|temporary unavailability of services", re.I)
 EU_CONTEXT = re.compile(r"(?<!\w)(?:European Union|European|Europe|EU|euro area|eurozone|Horizon Europe|ECB|European Commission)(?!\w)",re.I)
 SELECT = "id,doi,title,publication_date,type,language,primary_location,abstract_inverted_index,is_retracted,open_access,best_oa_location,authorships,biblio,publication_date_precision"
-UA = "EU-Evidence-Preserving-Monitor/3.0 (public document retrieval)"
+UA = "EU-Evidence-Preserving-Monitor/3.1 (public document retrieval)"
 MAX_BYTES = 20_000_000
+SUPPORTED_FORMATS={"xhtml","html","pdf","pdfa1a","pdfa1b","pdfa2a","pdfa2b","pdfx"}
 
 
 def load_config(name):
@@ -367,7 +368,8 @@ def sparql_url(query):
 
 def discovery_query(mode, start, end, limit, offset):
     date_pred = "cdm:official-journal-act_date_publication" if mode == "official_journal" else "cdm:work_date_document"
-    subtype = "?work a cdm:act_preparatory ." if mode == "preparatory" else ""
+    subtype = {"official_journal":"","preparatory":"?work a cdm:act_preparatory .",
+               "general_publications":"?work a cdm:publication_general ."}[mode]
     return f"""PREFIX cdm: <{CDM}>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT DISTINCT ?work ?date ?title ?celex WHERE {{
@@ -472,6 +474,10 @@ class Monitor:
         self.state.setdefault("feed_pending",{})
         self.state.setdefault("doc_checked",{})
         self.state.setdefault("research_cursors",{})
+        self.state.setdefault("discovery_backfill",{})
+        self.body_feed_attempted=set()
+        self.body_cellar_attempted=set()
+        self.body_stage="current"
         self.status = []
         self.new = []
         self.current = {}
@@ -575,6 +581,7 @@ class Monitor:
         """Persist pending URLs and defer unchanged, recently-read versions."""
         tasks=[]
         for url, entry in list(self.state["feed_pending"].items()):
+            if url in self.body_feed_attempted:continue
             meta,hosts,version=entry["meta"],entry["hosts"],entry["version"]
             if self.state["docs"].get("feed:"+url)==version and self.state["doc_checked"].get("feed:"+url,"") >= (self.today-dt.timedelta(days=7)).isoformat():
                 self.state["feed_pending"].pop(url,None)
@@ -622,17 +629,20 @@ class Monitor:
                 result["read"]+=1
         return result
 
-    def discover_cellar(self):
-        modes=("official_journal","preparatory")
+    def discover_cellar(self, modes=None, window=None, stage="current"):
+        modes=modes or ("official_journal","preparatory","general_publications")
         parent_deadline=self.budget.phase_deadline
         for index,mode in enumerate(modes):
             self.budget.phase_deadline=parent_deadline
             self.budget.phase(self.budget.remaining()/(len(modes)-index))
             start=self.start if mode=="official_journal" else (self.today-dt.timedelta(days=getattr(self.args,"preparatory_days",14))).isoformat()
+            end=self.end
+            if window:start,end=window
+            report_source="cellar:"+mode+("" if stage=="current" else ":"+stage)
             seen_pages=set(); received=0; valid=0; bad=0; partial=False
             try:
                 for p in range(self.args.cellar_pages):
-                    rows,h,url=sparql(self.client,discovery_query(mode,start,self.end,100,p*100))
+                    rows,h,url=sparql(self.client,discovery_query(mode,start,end,100,p*100))
                     received+=len(rows)
                     signature=sha(json.dumps(rows,sort_keys=True))
                     if signature in seen_pages and rows:
@@ -640,7 +650,7 @@ class Monitor:
                     seen_pages.add(signature)
                     for row in rows:
                         work=binding(row,"work"); date=binding(row,"date"); title=norm(binding(row,"title"))
-                        if not WORK_RE.fullmatch(work) or not parsedate(date) or not start<=date[:10]<self.end or not title:
+                        if not WORK_RE.fullmatch(work) or not parsedate(date) or not start<=date[:10]<end or not title:
                             bad+=1;continue
                         valid+=1
                         meta={"id":"cellar:"+work.rsplit("/",1)[1],"url":work.replace("http://","https://",1),"title":title,
@@ -650,20 +660,24 @@ class Monitor:
                         self.record(meta,[("Cellar metadata title",title)],h,url,metadata_only=True)
                         # Persistent queue: body candidates survive the lookback window and capped runs.
                         version=sha(json.dumps([{k:v for k,v in meta.items() if k!="bibliography_refs"},self.vocab_hash],sort_keys=True))
+                        if meta["id"] in self.body_cellar_attempted:continue
                         if self.state["docs"].get(meta["id"])!=version or self.state["doc_checked"].get(meta["id"],"") < (self.today-dt.timedelta(days=7)).isoformat():
                             prev=self.state["pending"].get(meta["id"],{})
+                            # For works in more than one category prefer the source-native OJ or preparatory date.
+                            existing=prev.get("meta",{})
+                            if existing and existing.get("source") in ("cellar:official_journal","cellar:preparatory") and mode=="general_publications":continue
                             self.state["pending"][meta["id"]]={"meta":meta,"version":version,"last_failed_run":prev.get("last_failed_run","")}
                     if len(rows)<100:break
                 else:partial=True
-                self.report("cellar:"+mode,"partial" if partial or bad else "ok",rows=received,valid=valid,rejected=bad,pagination_capped=partial)
+                self.report(report_source,"partial" if partial or bad else "ok",rows=received,valid=valid,rejected=bad,pagination_capped=partial,window_start=start,window_end_exclusive=end,stage=stage)
             except BudgetExpired:
-                self.report("cellar:"+mode,"partial",rows=received,valid=valid,rejected=bad,stop_reason="time_budget")
+                self.report(report_source,"partial",rows=received,valid=valid,rejected=bad,stop_reason="time_budget",window_start=start,window_end_exclusive=end,stage=stage)
             except Exception as e:
-                self.report("cellar:"+mode,"error",rows=received,error=type(e).__name__+": "+str(e)[:150])
+                self.report(report_source,"error",rows=received,error=type(e).__name__+": "+str(e)[:150],window_start=start,window_end_exclusive=end,stage=stage)
         self.budget.phase_deadline=parent_deadline
 
     def cellar_queue(self):
-        pending=list(self.state["pending"].values())
+        pending=[p for p in self.state["pending"].values() if p["meta"]["id"] not in self.body_cellar_attempted]
         # Fresh relevant titles first, then oldest deferred items. Never discard an unmatched title.
         pending.sort(key=lambda t:(t.get("last_failed_run",""),not bool(matched_topics(t["meta"]["title"],self.topics)),-(dt.date.fromisoformat(t["meta"]["date"]).toordinal()),t["meta"]["id"]))
         # Interleave unknown/weak title matches so bodies, not title keywords, determine yield.
@@ -708,11 +722,24 @@ class Monitor:
             return result
         for r in rows:
             work=binding(r,"work"); item=binding(r,"item"); fmt=binding(r,"format")
-            if ITEM_RE.fullmatch(item) and item.startswith(work+".") and fmt in ("xhtml","html","pdf","pdfa1a","pdfa1b","pdfa2a","pdfa2b"):
+            if ITEM_RE.fullmatch(item) and item.startswith(work+".") and fmt in SUPPORTED_FORMATS:
                 formats.setdefault(work,[]).append((0 if fmt in ("xhtml","html") else 1,item))
         def read_doc(p):
             meta=p["meta"]; reason="no supported English manifestation returned"
-            for _,item in sorted(set(formats.get(meta["work_uri"],[]))):
+            candidates=formats.get(meta["work_uri"],[])
+            if not candidates:
+                try:
+                    rr,rr_sha,rr_url=sparql(self.client,resolution_query([meta["work_uri"]]))
+                    candidates=[]
+                    for row in rr:
+                        item=binding(row,"item");fmt=binding(row,"format")
+                        if binding(row,"work")==meta["work_uri"] and ITEM_RE.fullmatch(item) and item.startswith(meta["work_uri"]+".") and fmt in SUPPORTED_FORMATS:
+                            candidates.append((0 if fmt in ("xhtml","html") else 1,item))
+                    if candidates:
+                        meta["bibliography_refs"]["resolution"]={"sha256":rr_sha,"url":rr_url}
+                except BudgetExpired:return p,[],None,None,"__budget__"
+                except Exception as e:reason="single-work resolution failed: "+type(e).__name__
+            for _,item in sorted(set(candidates)):
                 direct=item.replace("http://","https://",1)
                 try:
                     self.budget.check()
@@ -751,8 +778,8 @@ class Monitor:
         """Alternate source families until eligible work is exhausted, capped or time expires."""
         feeds=self.feed_queue()
         cellar=self.cellar_queue()
-        f_limit=min(len(feeds),self.args.max_feed_pages)
-        c_limit=min(len(cellar),self.args.max_cellar_docs)
+        f_limit=min(len(feeds),max(0,self.args.max_feed_pages-len(self.body_feed_attempted)))
+        c_limit=min(len(cellar),max(0,self.args.max_cellar_docs-len(self.body_cellar_attempted)))
         f=0;c=0
         totals={k:{"attempted":0,"read":0,"failed":0,"deferred":0,"failures":[]} for k in ("official_article_bodies","cellar:full_text")}
         def update(key,result):
@@ -762,11 +789,19 @@ class Monitor:
         while (f<f_limit or c<c_limit) and self.budget.remaining()>1:
             if f<f_limit:
                 batch=feeds[f:min(f+8,f_limit)]
-                update("official_article_bodies",self.read_feed_batch(batch))
+                result=self.read_feed_batch(batch)
+                update("official_article_bodies",result)
+                # The batch was attempted or deferred; never hammer the same URL again within a run.
+                if not result["deferred"]:self.body_feed_attempted.update(t[0] if isinstance(t,tuple) else t for t in batch)
+                else:self.body_feed_attempted.update(t[0] for t in batch if self.state["feed_attempts"].get(t[0])==self.run_id)
                 f+=len(batch)
             if c<c_limit and self.budget.remaining()>1:
                 batch=cellar[c:min(c+12,c_limit)]
-                update("cellar:full_text",self.read_cellar_batch(batch))
+                result=self.read_cellar_batch(batch)
+                update("cellar:full_text",result)
+                if not result["deferred"]:self.body_cellar_attempted.update(t["meta"]["id"] if isinstance(t,dict) else t for t in batch)
+                else:
+                    self.body_cellar_attempted.update(t["meta"]["id"] for t in batch if t["meta"]["id"] not in self.state["pending"] or self.state["pending"][t["meta"]["id"]].get("last_failed_run")==self.run_id)
                 c+=len(batch)
             print("body progress",json.dumps({"elapsed_seconds":round(self.budget.elapsed()),"remaining_seconds":round(self.budget.remaining()),"feed_attempted":totals["official_article_bodies"]["attempted"],"cellar_attempted":totals["cellar:full_text"]["attempted"],"feed_pending":len(self.state["feed_pending"]),"cellar_pending":len(self.state["pending"])}),flush=True)
             self.save_state()
@@ -775,7 +810,7 @@ class Monitor:
             result["deferred"]=len(all_tasks)-result["attempted"]
             result["pending"]=len(pending)
             result["eligible_at_start"]=len(all_tasks)
-            self.report(key,"partial" if result["failed"] or result["deferred"] else "ok",**result)
+            self.report(key+("" if self.body_stage=="current" else ":"+self.body_stage),"partial" if result["failed"] or result["deferred"] else "ok",stage=self.body_stage,**result)
         if self.budget.remaining()<=1 or any(x["deferred"] for x in totals.values()) and (f<f_limit or c<c_limit):
             self.stop_reason="time_budget"
         elif f_limit<len(feeds) or c_limit<len(cellar):
@@ -783,27 +818,31 @@ class Monitor:
         else:
             self.stop_reason="eligible_body_work_attempted"
 
-    def openalex(self):
+    def openalex(self, window=None, stage="current", venue_only=False):
         key=os.getenv("OPENALEX_API_KEY","").strip()
         public_probe=self.args.public_openalex_probe and not key
         if not key and not public_probe:
             self.report("openalex","missing_secret",detail="Set GitHub Actions secret OPENALEX_API_KEY")
             return
         venues={v["id"]:v for v in load_config("journals.json")}
-        queries=list(load_config("research_queries.json").items())
+        queries=[(name,cfg) for name,cfg in load_config("research_queries.json").items() if not venue_only or not cfg["search"]]
         parent_deadline=self.budget.phase_deadline
         for index,(name,cfg) in enumerate(queries):
             self.budget.phase_deadline=parent_deadline
             self.budget.phase(self.budget.remaining()/(len(queries)-index))
             ids=cfg["journal_ids"] or list(venues)
             start=(self.today-dt.timedelta(days=getattr(self.args,"research_days",21))).isoformat()
+            end=self.today.isoformat()
+            if window:start,end=window
+            report_source="openalex:"+name+("" if stage=="current" else ":"+stage)
+            state_key=name if stage=="current" else name+":"+start+":"+end
             cursor="*"; total=0; valid=0; rejected=0; complete=False; pages=0
-            cursor_key=sha(json.dumps([name,cfg,start,self.today.isoformat()],sort_keys=True))
-            saved=self.state["research_cursors"].get(name,{})
+            cursor_key=sha(json.dumps([name,cfg,start,end],sort_keys=True))
+            saved=self.state["research_cursors"].get(state_key,{})
             resume=saved.get("cursor") if saved.get("key")==cursor_key else None
             try:
                 for page_number in range(1 if public_probe else self.args.openalex_pages):
-                    params={"filter":f"from_publication_date:{start},to_publication_date:{self.today.isoformat()},is_retracted:false,type:article|review,language:en,primary_location.source.id:"+ "|".join(ids),
+                    params={"filter":f"from_publication_date:{start},to_publication_date:{end},is_retracted:false,type:article|review,language:en,primary_location.source.id:"+ "|".join(ids),
                             "per_page":50,"cursor":cursor,"select":SELECT,"sort":"publication_date:desc"}
                     if cfg["search"]:params["search"]=cfg["search"]
                     safe="https://api.openalex.org/works?"+urlencode(params)
@@ -817,7 +856,7 @@ class Monitor:
                         jid=(src.get("id") or "").rsplit("/",1)[-1]
                         # Server-side search result ≠ sufficient evidence. Enforce locally.
                         if (not re.fullmatch(r"https://openalex.org/W\d+",wid) or jid not in ids or row.get("is_retracted") is not False
-                            or row.get("type") not in ("article","review") or row.get("language")!="en" or not start<=date<=self.today.isoformat()
+                            or row.get("type") not in ("article","review") or row.get("language")!="en" or not start<=date<=end
                             or not title):
                             rejected+=1;continue
                         abstract_text=abstract(row.get("abstract_inverted_index"))
@@ -844,18 +883,87 @@ class Monitor:
                     else:
                         cursor=next_cursor
                     if not public_probe:
-                        self.state["research_cursors"][name]={"key":cursor_key,"cursor":cursor}
+                        self.state["research_cursors"][state_key]={"key":cursor_key,"cursor":cursor}
                 if complete and not public_probe:
-                    self.state["research_cursors"].pop(name,None)
-                self.report("openalex:"+name,"ok" if complete and not public_probe else "partial",received=total,valid=valid,rejected=rejected,pages=pages,
-                            public_probe=public_probe,pagination_capped=not complete or public_probe)
+                    self.state["research_cursors"].pop(state_key,None)
+                self.report(report_source,"ok" if complete and not public_probe else "partial",received=total,valid=valid,rejected=rejected,pages=pages,
+                            public_probe=public_probe,pagination_capped=not complete or public_probe,window_start=start,window_end_inclusive=end,stage=stage)
             except BudgetExpired:
-                self.report("openalex:"+name,"partial",received=total,valid=valid,rejected=rejected,pages=pages,stop_reason="time_budget")
+                self.report(report_source,"partial",received=total,valid=valid,rejected=rejected,pages=pages,stop_reason="time_budget",window_start=start,window_end_inclusive=end,stage=stage)
             except Exception as e:
                 # Invalid/expired cursors start fresh next run. Do not log the key or cursor.
-                self.state["research_cursors"].pop(name,None)
-                self.report("openalex:"+name,"error",error=type(e).__name__,received=total,valid=valid,pages=pages)
+                self.state["research_cursors"].pop(state_key,None)
+                self.report(report_source,"error",error=type(e).__name__,received=total,valid=valid,pages=pages,window_start=start,window_end_inclusive=end,stage=stage)
         self.budget.phase_deadline=parent_deadline
+
+    def backfill_plan(self):
+        """Finite productive lookback for late-indexed documents; no repeated query loops.
+        Windows are fixed calendar weeks. Complete windows refresh after seven days;
+        incomplete windows may be retried after one day, not repeatedly in the same run.
+        """
+        latest=self.today-dt.timedelta(days=max(self.args.days,getattr(self.args,"preparatory_days",14)))
+        cutoff=latest-dt.timedelta(days=latest.weekday())
+        plan=[]
+        for i in range(3):
+            end=cutoff-dt.timedelta(days=7*i);start=end-dt.timedelta(days=7)
+            label="archive_cellar_"+start.isoformat()
+            plan.append(("cellar",label,start.isoformat(),end.isoformat()))
+        latest=self.today-dt.timedelta(days=getattr(self.args,"research_days",21))
+        cutoff=latest-dt.timedelta(days=latest.weekday())
+        for i in range(5):
+            end=cutoff-dt.timedelta(days=7*i);start=end-dt.timedelta(days=7)
+            label="archive_research_"+start.isoformat()
+            plan.append(("research",label,start.isoformat(),(end-dt.timedelta(days=1)).isoformat()))
+        # Alternate families starting with the nearest older bands.
+        return sorted(plan,key=lambda x:(x[2],x[0]),reverse=True)
+
+    def backfill(self):
+        if getattr(self.args,"public_openalex_probe",False) or self.budget.remaining()<75:
+            return
+        schedule=self.state["discovery_backfill"]
+        plan=self.backfill_plan()
+        key_for=lambda x:":".join(x)
+        upcoming={key_for(x) for x in plan}
+        for key in list(schedule):
+            if key not in upcoming:schedule.pop(key,None)
+        self.backfill_due=0
+        self.backfill_attempted=0
+        for task in plan:
+            key=key_for(task);prior=schedule.get(key,{})
+            try:
+                elapsed=(self.today-dt.date.fromisoformat(prior["date"])).days
+            except (ValueError,TypeError,KeyError):elapsed=999
+            if elapsed >= (7 if prior.get("complete") else 1):self.backfill_due+=1
+        for family,label,start,end in plan:
+            if self.budget.remaining()<75:break
+            key=key_for((family,label,start,end));prior=schedule.get(key,{})
+            try:elapsed=(self.today-dt.date.fromisoformat(prior["date"])).days
+            except (ValueError,TypeError,KeyError):elapsed=999
+            if elapsed < (7 if prior.get("complete") else 1):continue
+            if family=="research" and not os.getenv("OPENALEX_API_KEY","").strip():continue
+            if family=="cellar" and len(self.body_cellar_attempted)>=self.args.max_cellar_docs:continue
+            # Reserve substantial time for reading the newly discovered work.
+            self.budget.phase(min(120,self.budget.remaining()*0.4))
+            before=len(self.status)
+            if family=="cellar":self.discover_cellar(window=(start,end),stage=label)
+            else:self.openalex(window=(start,end),stage=label,venue_only=True)
+            statuses=self.status[before:]
+            complete=bool(statuses) and all(x["status"]=="ok" for x in statuses)
+            schedule[key]={"date":self.today.isoformat(),"complete":complete}
+            self.backfill_attempted+=1
+            self.save_state()
+            self.budget.phase()
+            self.body_stage=label
+            # Process new queue only, never restart an already-attempted work in this run.
+            self.scan_bodies()
+            if self.stop_reason in ("time_budget","safety_cap"):break
+        self.budget.phase()
+        if self.stop_reason=="eligible_body_work_attempted":
+            self.stop_reason=("configured_discovery_attempted" if self.backfill_attempted==self.backfill_due
+                              else "productive_discovery_deferred")
+        self.report("discovery_backfill","partial" if self.backfill_attempted<self.backfill_due else "ok",
+                    bands_due=self.backfill_due,bands_attempted=self.backfill_attempted,
+                    productive_seconds_remaining=round(self.budget.remaining(),1))
 
     def save_state(self):
         # Keep only catalog responses referenced by pending tasks between ephemeral runners.
@@ -880,7 +988,7 @@ class Monitor:
     def finish(self):
         self.save_state()
         result={"run_id":self.run_id,"finished_at":timestamp(),"new_records":len(self.new),"counts":dict(self.counts),
-                "scan_version":"3.0-strict-source-register","budget_minutes":self.args.budget_minutes,
+                "scan_version":"3.0-strict-source-register","discovery_version":"3.1-expanded-discovery","budget_minutes":self.args.budget_minutes,
                 "collection_elapsed_seconds":round(self.budget.elapsed(),1),
                 "collection_stop_reason":self.stop_reason,"network_requests":self.client.requests,
                 "remaining_feed_queue":len(self.state["feed_pending"]),"remaining_cellar_queue":len(self.state["pending"]),
@@ -904,6 +1012,8 @@ class Monitor:
                 self.save_state()
             self.budget.phase()
             self.scan_bodies()
+            if self.stop_reason=="eligible_body_work_attempted":
+                self.backfill()
         finally:
             self.finish()
 

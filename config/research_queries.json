@@ -41,5 +41,108 @@
       "S136211407"
     ],
     "why": "EU-specific phrases in Energy Policy and Research Policy."
+  },
+  "venue_security_foreign": {
+    "search": null,
+    "journal_ids": [
+      "S40975480",
+      "S41834288",
+      "S199078552",
+      "S200906791",
+      "S99767407",
+      "S71119591",
+      "S142883598",
+      "S143550000",
+      "S17594912",
+      "S157128309"
+    ],
+    "why": "Verified journal-first discovery. Existing strict Europe-context and exact statement filters still apply locally."
+  },
+  "venue_institutions_law": {
+    "search": null,
+    "journal_ids": [
+      "S2764397878",
+      "S2764536841",
+      "S62730910",
+      "S117125115",
+      "S127459061",
+      "S127320246",
+      "S4387279466",
+      "S20475639"
+    ],
+    "why": "Verified journal-first discovery. Existing strict Europe-context and exact statement filters still apply locally."
+  },
+  "venue_economy_trade": {
+    "search": null,
+    "journal_ids": [
+      "S100134864",
+      "S2875300",
+      "S146242404",
+      "S198098467",
+      "S160194987",
+      "S71783669"
+    ],
+    "why": "Verified journal-first discovery. Existing strict Europe-context and exact statement filters still apply locally."
+  },
+  "venue_research_industry": {
+    "search": null,
+    "journal_ids": [
+      "S70698675",
+      "S36209479",
+      "S39307421",
+      "S16793705",
+      "S185905316",
+      "S192056284",
+      "S2181421"
+    ],
+    "why": "Verified journal-first discovery. Existing strict Europe-context and exact statement filters still apply locally."
+  },
+  "venue_energy_environment": {
+    "search": null,
+    "journal_ids": [
+      "S113876312",
+      "S123005105",
+      "S44419007",
+      "S2764593084",
+      "S94499970",
+      "S194185345",
+      "S39803240"
+    ],
+    "why": "Verified journal-first discovery. Existing strict Europe-context and exact statement filters still apply locally."
+  },
+  "venue_society_transport": {
+    "search": null,
+    "journal_ids": [
+      "S187013691",
+      "S178021067",
+      "S118409008",
+      "S149872823",
+      "S2735101957",
+      "S4210209709",
+      "S4210220588",
+      "S186558940",
+      "S63571384",
+      "S120991925",
+      "S4394735566"
+    ],
+    "why": "Verified journal-first discovery. Existing strict Europe-context and exact statement filters still apply locally."
+  },
+  "venue_original_specialists": {
+    "search": null,
+    "journal_ids": [
+      "S132665167",
+      "S136211407",
+      "S165087003",
+      "S175056054",
+      "S184553475",
+      "S191005381",
+      "S199447588",
+      "S27717133",
+      "S4210168539",
+      "S69338747",
+      "S79519963",
+      "S9731383"
+    ],
+    "why": "Venue-first discovery of previously keyword-only specialist journals; no relaxation of the verification gate."
   }
 }
