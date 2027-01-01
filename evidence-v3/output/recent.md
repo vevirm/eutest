@@ -1,6 +1,6 @@
 # Recent verified source statements (includes earlier observations)
 
-389 exact source statements from 192 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
+429 exact source statements from 209 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts](../data/facts.jsonl) and [bibliographies](../data/sources.jsonl).
 
@@ -414,7 +414,24 @@ Statements are verified against the captured source text and bibliography, not i
 - “We argue that these peace discourses are structured around three competing logics: Russia’s colonial entitlement, mediators’ colonial enablement and Ukraine’s anti-colonial resistance.”
   - OpenAlex reconstructed author abstract · [retrieved source](https://api.openalex.org/works?filter=from_publication_date%3A2026-12-10%2Cto_publication_date%3A2026-12-31%2Cis_retracted%3Afalse%2Ctype%3Aarticle%7Creview%2Clanguage%3Aen%2Cprimary_location.source.id%3AS132665167%7CS136211407%7CS165087003%7CS175056054%7CS184553475%7CS191005381%7CS199447588%7CS27717133%7CS4210168539%7CS69338747%7CS79519963%7CS9731383&per_page=50&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_date%2Ctype%2Clanguage%2Cprimary_location%2Cabstract_inverted_index%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cauthorships%2Cbiblio%2Cpublication_date_precision&sort=publication_date%3Adesc) · statement ID `aa5efbc302fa7276` · SHA-256 `24cb299822bd391c`.
 
-## 27. Joint Statement of the European Parliament, the Council and the Commission
+## 27. Comprehensive Economic Partnership Agreement between the European Union and the Republic of Indonesia
+
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** European Union; Indonesia.
+**CELEX:** 22026A02586 · **Cellar work:** http://publications.europa.eu/resource/cellar/8576699c-fe73-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-11-21.
+**Document types (Cellar):** A.
+**Date:** 2026-12-23 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/8576699c-fe73-11f1-b38b-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Notwithstanding paragraphs 1 and 2, a Party shall not be obliged to extend to investors of the other Party or to their covered enterprises the benefits of any treatment accorded to investors and enterprises of any third country pursuant to any international investment treaty or other trade agreement in force or signed prior to the date of entry into force of this Agreement.”
+  - PDF page 74 · [retrieved source](https://publications.europa.eu/resource/cellar/8576699c-fe73-11f1-b38b-01aa75ed71a1.0006.01/DOC_1) · statement ID `0be1ebc1e15c238d` · SHA-256 `38b575872ec8a364`.
+- “Notwithstanding paragraph 1, a Party shall not be obliged to extend to services and service suppliers of the other Party the benefits of any treatment accorded to services and service suppliers of any third country pursuant to any international investment treaty or other trade agreement signed or in force prior to the date of entry into force of this Agreement.”
+  - PDF page 79 · [retrieved source](https://publications.europa.eu/resource/cellar/8576699c-fe73-11f1-b38b-01aa75ed71a1.0006.01/DOC_1) · statement ID `5955cf612cc8411e` · SHA-256 `38b575872ec8a364`.
+- 1 additional statements retained in the cumulative ledger.
+
+## 28. Joint Statement of the European Parliament, the Council and the Commission
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Commission; Council of the European Union; European Parliament.
@@ -428,7 +445,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Accordingly, the duration of the suspension is linked to the application of the Circular Economy Act, whose more comprehensive provisions are expected to supersede this temporary suspension.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/d675b113-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `0ef57a1ae64385d8` · SHA-256 `3fa64a763300761c`.
 
-## 28. Non-opposition to a notified concentration (Case M.12667 – HSAM / KENON / ANTIN / VICINITY ENERGY)
+## 29. Non-opposition to a notified concentration (Case M.12667 – HSAM / KENON / ANTIN / VICINITY ENERGY)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
@@ -442,7 +459,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6698 23.12.2026 Non-opposition to a notified concentration (Case M.12667 – HSAM / KENON / ANTIN / VICINITY ENERGY) (Text with EEA relevance) (C/2026/6698) On 17 December 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/dff0e84b-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `fa0e4de6bc434f6b` · SHA-256 `6fbe1acbf93b8981`.
 
-## 29. Opinion of the European Committee of the Regions – Skills for the future
+## 30. Opinion of the European Committee of the Regions – Skills for the future
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Committee of the Regions.
@@ -456,7 +473,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Instruments such as ESF+, the ERDF and the Just Transition Fund, within their respective objectives, can contribute to this regional link-up; 35. concludes that Europe’s competitiveness will depend not only on whether it develops groundbreaking technologies and trains more specialists, but also on whether people, businesses and regions across the EU can absorb, critically assess, apply and contribute to shaping technological change.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f301ffdc-fe71-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `1d31ea47b3162db4` · SHA-256 `9cd339fe2d5ed45e`.
 
-## 30. Non-opposition to a notified concentration (Case M.12697 – LBG / APOLLO FUNDS / FERNANDO GROUP)
+## 31. Non-opposition to a notified concentration (Case M.12697 – LBG / APOLLO FUNDS / FERNANDO GROUP)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
@@ -470,7 +487,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6704 23.12.2026 Non-opposition to a notified concentration (Case M.12697 – LBG / APOLLO FUNDS / FERNANDO GROUP) (Text with EEA relevance) (C/2026/6704) On 9 December 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/b84e6184-fe71-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `8c5b173423815805` · SHA-256 `72ad243fb1acec1c`.
 
-## 31. Commission Implementing Regulation (EU) 2026/2643 of 1 December 2026 amending Annexes III and V to Implementing Regulation (EU) 2020/2235 as regards model animal health certificates, model official certificates, model animal health/official certificates and model private attestation, for the entry into or transit through the Union of consignments of certain categories of animals, certain products of animal origin, highly refined products and composite products intended for human consumption
+## 32. Commission Implementing Regulation (EU) 2026/2643 of 1 December 2026 amending Annexes III and V to Implementing Regulation (EU) 2020/2235 as regards model animal health certificates, model official certificates, model animal health/official certificates and model private attestation, for the entry into or transit through the Union of consignments of certain categories of animals, certain products of animal origin, highly refined products and composite products intended for human consumption
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Commission; Directorate-General for Health and Food Safety.
@@ -486,7 +503,7 @@ Statements are verified against the captured source text and bibliography, not i
 - ““Manufacturing plant”: Introduce the approval numbers of the treatment or processing establishments, or both approved for the entry into the Union.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/90b34339-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `ab0e46b3848001f5` · SHA-256 `cdaac2d0ddba5125`.
 
-## 32. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
+## 33. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; European Commission.
@@ -500,7 +517,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6643 23.12.2026 Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27 ( 1 ) (C/2026/6643) COMMUNICATION OF APPROVAL OF A STANDARD AMENDMENT (Article 24 of Regulation (EU) 2024/1143) ‘Ladoix’ EU reference number: PDO-FR-A0590-AM01 – 23.9.2026 1.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/868827be-fe73-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `10d334295e123af9` · SHA-256 `c9a54ce82e49c24c`.
 
-## 33. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
+## 34. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; European Commission.
@@ -514,7 +531,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6672 23.12.2026 Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27 ( 1 ) (C/2026/6672) COMMUNICATION OF APPROVAL OF A STANDARD AMENDMENT (Article 24 of Regulation (EU) 2024/1143) ‘Mahón-Menorca’ EU reference number: PDO-ES-9083-AM01 – 29.9.2026 1.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/4dace81e-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `5b0d833efa14b60f` · SHA-256 `d7d93e0b3905c2b4`.
 
-## 34. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
+## 35. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; European Commission.
@@ -528,7 +545,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6703 23.12.2026 Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27 ( 1 ) (C/2026/6703) COMMUNICATION OF APPROVAL OF A STANDARD AMENDMENT (Article 24 of Regulation (EU) 2024/1143) ‘Chosco de Tineo’ EU reference number: PGI-ES-0696-AM04 – 28.9.2026 1.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/59a7ec61-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `8a3bfc7281594a30` · SHA-256 `1f53ce3ecb88b158`.
 
-## 35. Opinion of the European Committee of the Regions – EU Defence Industry Transformation Roadmap
+## 36. Opinion of the European Committee of the Regions – EU Defence Industry Transformation Roadmap
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Committee of the Regions.
@@ -542,7 +559,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “At the same time, they are places where dual-use solutions can be tested more easily; calls, therefore, for targeted EU support and investment incentives for these regions, ensuring that dual-use projects also strengthen local infrastructure, public services, economic development and territorial resilience; EU Defence Industry Transformation Roadmap – core concepts 16. notes that European industry will evolve as the geopolitical environment changes.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/835b6e13-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `d22f2c34b689e9ea` · SHA-256 `7cae5151da50660b`.
 
-## 36. Investment Protection Agreement between the European Union and the Republic of Indonesia
+## 37. Investment Protection Agreement between the European Union and the Republic of Indonesia
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Union; Indonesia.
@@ -559,7 +576,7 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/305d977d-fe73-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `4fe70c68cbc9eb3e` · SHA-256 `5e21e321142e2532`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 37. EUSPA/OP/06/26 Provision of technical and business support for space downstream market development
+## 38. EUSPA/OP/06/26 Provision of technical and business support for space downstream market development
 
 **Source type:** official feed item.
 **Issuing feed:** European Union Agency for the Space Programme · **Byline:** EUSPA.
@@ -570,7 +587,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “The tender will be structured in 5 lots: Lot 1: Monitoring of the EU competitiveness in space, user technologies, and user relationship Lot 2: Studies in all market segments and support to Research and Innovation Lot 3: Proof of Concept and user support Lot 4: CASSINI Business Accelerator and Manufacturing Accelerator Lot 5: CASSINI space commercialisation support, business and investment networks.”
   - official article body · [retrieved source](https://www.euspa.europa.eu/opportunities/procurement-grants/procurements/euspaop0626-provision-technical-and-business-support) · statement ID `9b27dcf686280edb` · SHA-256 `eaafa041c6cd032f`.
 
-## 38. Strategic project LUERN
+## 39. Strategic project LUERN
 
 **Source type:** EU general publication (Cellar).
 **Issuing agents (Cellar):** Directorate-General for Internal Market, Industry, Entrepreneurship and SMEs.
@@ -583,7 +600,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Benefit for the EU The project provides cross - border benefits through a pan - European manufacturing footprint through the integration of Airbus and Safran supply chains (major manufacturing operations in France, Germany, Spain and other countries ).”
   - PDF page 1 · [retrieved source](https://publications.europa.eu/resource/cellar/eb5d6d7f-ff49-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `d31261bffed1ed38` · SHA-256 `fd5fb548ffc9dbd6`.
 
-## 39. Single programming document 2027-2029
+## 40. Single programming document 2027-2029
 
 **Source type:** EU general publication (Cellar).
 **Issuing agents (Cellar):** European Union Agency for Railways.
@@ -599,18 +616,4 @@ Statements are verified against the captured source text and bibliography, not i
   - PDF page 68 · [retrieved source](https://publications.europa.eu/resource/cellar/d9e3442d-fee2-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `742a00cbd005f56c` · SHA-256 `6e56253230e61b4a`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 40. Commission reports on partner countries' compliance with visa-free travel requirements
-
-**Source type:** official feed item.
-**Issuing feed:** European Commission DG Migration and Home Affairs · **Byline:** not supplied.
-**Date:** 2026-12-23 (pubDate). [Source](https://home-affairs.ec.europa.eu/news/commission-reports-partner-countries-compliance-visa-free-travel-requirements-2026-12-23_en)
-
-**What the source states (exact normalized excerpts):**
-
-- “Lack of compliance on other key benchmarks by Georgia Following the activation of the visa suspension mechanism for Georgian holders of diplomatic, service and official passports on 6 March 2026 for an initial period of 12 months, the Commission engaged in an 'enhanced dialogue' with Georgia to enquire how Georgia will remedy the circumstances that led to the suspension, in accordance with the Visa Regulation.”
-  - official article body · [retrieved source](https://home-affairs.ec.europa.eu/news/commission-reports-partner-countries-compliance-visa-free-travel-requirements-2026-12-23_en) · statement ID `8fb260aaf49d136e` · SHA-256 `08412af2b6da07ad`.
-- “Summary The Commission adopted its ninth Visa Suspension Mechanism report, monitoring the EU visa-free regimes.”
-  - official article body · [retrieved source](https://home-affairs.ec.europa.eu/news/commission-reports-partner-countries-compliance-visa-free-travel-requirements-2026-12-23_en) · statement ID `a82e0597ef05549d` · SHA-256 `08412af2b6da07ad`.
-- 1 additional statements retained in the cumulative ledger.
-
-152 additional sources in the cumulative ledger.
+169 additional sources in the cumulative ledger.

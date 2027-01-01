@@ -1,6 +1,6 @@
 # Last 24 hours: newly verified source statements (UTC)
 
-1705 exact source statements from 781 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
+2113 exact source statements from 960 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts](../data/facts.jsonl) and [bibliographies](../data/sources.jsonl).
 
@@ -171,4 +171,4 @@ Statements are verified against the captured source text and bibliography, not i
 - “Any non-organic animals which use organic land shall have been raised in the holding that is subject to conditionality requirements under the Common Agricultural Policy or to an equivalent regime under that policy that is applicable after 31 December 2027.’; (v) in point 1.4.2.2.1, point (b) is deleted; (vi) point 1.5.2.5 is replaced by the following: ‘1.5.2.5.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f01352d8-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `3c009bb44fdb3b66` · SHA-256 `fa0f25201c260cb6`.
 
-769 additional sources in the cumulative ledger.
+948 additional sources in the cumulative ledger.
