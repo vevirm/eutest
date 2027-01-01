@@ -4,7 +4,7 @@ import argparse
 import gzip
 import json
 from pathlib import Path
-from monitor import ROOT, sha, norm, feed_items, document_fields, abstract, binding
+from monitor import ROOT, sha, norm, feed_items, document_fields, abstract, binding, exact_item_fields
 
 def source_fields(record, raw):
     d=record["document"]
@@ -22,6 +22,9 @@ def source_fields(record, raw):
         for row in json.loads(raw)["results"]:
             if row["id"]==d["id"]:
                 out.extend([("OpenAlex title",norm(row["title"])),("OpenAlex reconstructed author abstract",abstract(row.get("abstract_inverted_index")))])
+    elif d["source"].startswith("cellar:") and d.get("resolved_format"):
+        # Reconstruct new item formats through exactly the same deterministic parser.
+        out=exact_item_fields(raw,"application/octet-stream",d["resolved_format"])
     else:
         out=document_fields(raw,"application/pdf" if raw.startswith(b"%PDF-") else "text/html",cellar=d["source"].startswith("cellar:"))
     return [(scope,norm(text)) for scope,text in out if text]

@@ -171,7 +171,8 @@ class TestExpandedDiscovery(unittest.TestCase):
             scanner=m.Monitor(Path(d),args);scanner.today=dt.date(2026,12,31)
             plan=scanner.backfill_plan()
             for family,_,a,b in plan:
-                self.assertLess(a,b)
+                self.assertLessEqual(a,b)
+                if family=="cellar":self.assertLess(a,b)
                 cutoff=scanner.today-dt.timedelta(days=14 if family=="cellar" else 21)
                 self.assertLessEqual(dt.date.fromisoformat(b),cutoff)
             now=[0.0]
@@ -188,11 +189,16 @@ class TestExpandedDiscovery(unittest.TestCase):
             scanner.stop_reason="eligible_body_work_attempted"
             with patch.dict("os.environ",{"OPENALEX_API_KEY":"mock-only"}):
                 scanner.backfill()
+                self.assertGreater(len(visits),8)
+                self.assertLess(len(visits),len(plan))
+                self.assertEqual(scanner.stop_reason,"productive_discovery_deferred")
+                for _ in range(3):
+                    scanner.stop_reason="eligible_body_work_attempted"
+                    scanner.budget=m.ScanBudget(1200,clock=lambda:now[0])
+                    scanner.backfill()
                 self.assertEqual(len(visits),len(plan))
+                self.assertEqual(len(set(visits)),len(plan))
                 self.assertEqual(scanner.stop_reason,"configured_discovery_attempted")
-                scanner.budget=m.ScanBudget(1200,clock=lambda:now[0])
-                scanner.backfill()
-                self.assertEqual(len(visits),len(plan))
 
     def test_failed_items_not_repeated_within_run(self):
         with tempfile.TemporaryDirectory() as d:
@@ -226,5 +232,87 @@ class TestExpandedDiscovery(unittest.TestCase):
             self.assertEqual(sp.call_count,3)
             self.assertEqual(tasks[0]["meta"]["bibliography_refs"]["resolution"]["sha256"],"b"*64)
             self.assertEqual(tasks[1]["meta"]["bibliography_refs"]["resolution"]["sha256"],"d"*64)
+
+class TestRetrievalRecovery(unittest.TestCase):
+    def test_formats_and_identity(self):
+        work="http://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1"
+        row=lambda w,item,fmt:{"work":{"value":w},"item":{"value":item},"format":{"value":fmt}}
+        good=work+".0001.01/DOC_1"
+        self.assertEqual(m.candidate_items([row(work,good,"http://example.test/format/PDFA3"),row(work,"https://evil.test/file","pdf"),row(work,good,"rdf")],work),[(1,good,"pdfa3")])
+        q=m.resolution_query([work],alternate=True)
+        self.assertIn("^cdm:work_has_expression",q)
+        self.assertIn("cdm:expression_uses_language",q)
+        with self.assertRaises(ValueError):m.exact_item_fields(b"<html><body>Not PDF</body></html>","text/html","pdf")
+
+    def test_docx_exact_blocks_and_zip_rejection(self):
+        import io,zipfile
+        body="The Council approved additional state aid for the industrial project in December."
+        raw=io.BytesIO()
+        with zipfile.ZipFile(raw,"w") as z:
+            z.writestr("[Content_Types].xml","<Types/>")
+            z.writestr("word/document.xml",'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+('<w:p><w:r><w:t>'+body+'</w:t></w:r></w:p>')*3+'</w:body></w:document>')
+        fields=m.exact_item_fields(raw.getvalue(),"application/octet-stream","docx")
+        self.assertEqual(fields[0],("DOCX paragraph 1",body))
+        self.assertEqual(len(fields),3)
+        with self.assertRaises(ValueError):m.docx_fields(b"PK\x03\x04invalid")
+
+    def test_formex_leaf_and_reject_metadata(self):
+        body="The Council approved additional state aid for the industrial project in December."
+        raw=("<ACT>"+("<ALINEA>"+body+"</ALINEA>")*3+"</ACT>").encode()
+        self.assertEqual(m.exact_item_fields(raw,"application/xml","fmx4")[0],("Formex text block 1",body))
+        with self.assertRaises(ValueError):m.exact_item_fields(raw.replace(b"ACT",b"RDF"),"application/xml","fmx4")
+
+    def test_large_pdf_bounded_pages_not_discarded(self):
+        from unittest.mock import patch,Mock
+        page=Mock();page.extract_text.return_value="A sufficiently long exact source page with no fabricated words. "*5
+        reader=Mock();reader.is_encrypted=False;reader.pages=[page]*196
+        with patch.object(m,"PdfReader",return_value=reader):
+            self.assertRaisesRegex(ValueError,"180-page cap",m.document_fields,b"%PDF-","application/pdf")
+            fields=m.exact_item_fields(b"%PDF-","application/pdf","pdf")
+        self.assertEqual(len(fields),180)
+        self.assertEqual(fields[-1][0],"PDF page 180")
+
+    def test_required_agent_query_not_optional(self):
+        work="http://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1"
+        query=m.cellar_bibliography_query([work],require_agent=True)
+        self.assertIn("?work cdm:work_created_by_agent ?agent .",query)
+        self.assertNotIn("OPTIONAL { ?work cdm:work_created_by_agent",query)
+
+    def test_body_slice_reserves_productive_time(self):
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as d:
+            scanner=m.Monitor(Path(d),SimpleNamespace(days=14,budget_minutes=20))
+            now=[0.0];scanner.budget=m.ScanBudget(1200,clock=lambda:now[0])
+            def consume():
+                now[0]+=scanner.budget.remaining();scanner.stop_reason="time_budget"
+            scanner.scan_bodies=Mock(side_effect=consume)
+            scanner.scan_body_slice(0.55,600)
+            self.assertEqual(scanner.stop_reason,"body_phase_deferred")
+            self.assertGreater(scanner.budget.remaining(),500)
+
+    def test_backoff_persists_without_removing_queue(self):
+        with tempfile.TemporaryDirectory() as d:
+            scanner=m.Monitor(Path(d),SimpleNamespace(days=14,budget_minutes=20))
+            url="https://example.test/item"
+            scanner.state["feed_pending"][url]={"meta":{"title":"A report"},"hosts":["example.test"],"version":"v"}
+            scanner.defer_failed("feed_retry_after",url,"FetchError: HTTP 403")
+            self.assertEqual(scanner.feed_queue(),[])
+            self.assertIn(url,scanner.state["feed_pending"])
+            scanner.save_state()
+            self.assertIn(url,m.Monitor(Path(d),SimpleNamespace(days=14,budget_minutes=20)).state["feed_retry_after"])
+
+    def test_expired_current_query_split_not_repeat(self):
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as d:
+            scanner=m.Monitor(Path(d),SimpleNamespace(days=14,budget_minutes=20))
+            scanner.status=[{"source":"cellar:official_journal","status":"error","stage":"current","window_start":"2026-12-18","window_end_exclusive":"2027-01-02"}]
+            scanner.discover_cellar=Mock();scanner.scan_bodies=Mock()
+            scanner.retry_current_cellar()
+            windows=[call.kwargs["window"] for call in scanner.discover_cellar.call_args_list]
+            self.assertEqual(len(windows),8)
+            self.assertEqual(len(set(windows)),8)
+            self.assertEqual(windows[0][1],"2027-01-02")
+            self.assertEqual(windows[-1][0],"2026-12-18")
+            scanner.scan_bodies.assert_called_once()
 
 if __name__=="__main__":unittest.main()

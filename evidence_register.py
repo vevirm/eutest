@@ -131,7 +131,7 @@ def validate_bibliography(record, snapshots):
     """Reconstruct bibliography from independently re-opened captured API/feed responses.
     Missing source fields are not filled from guesses.
     """
-    from monitor import feed_items, parsedate, norm, load_config, commission_pdf, document_fields
+    from monitor import feed_items, parsedate, norm, load_config, commission_pdf, document_fields, candidate_items
     d=record["document"]; b=d.get("bibliography"); refs=d.get("bibliography_refs",{})
     if not isinstance(b,dict) or not b.get("title") or not b.get("date"):
         raise ValueError("bibliographic title or dated source missing")
@@ -160,6 +160,8 @@ def validate_bibliography(record, snapshots):
         if direct!=record["retrieval_url"] or not any(binding(r,"work")==d["work_uri"] and
                 binding(r,"item").replace("http://","https://",1)==direct for r in resolution):
             raise ValueError("Cellar retrieved document is not the resolved work item")
+        if d.get("resolved_format") and not any(item.replace("http://","https://",1)==direct and fmt==d["resolved_format"] for _,item,fmt in candidate_items(resolution,d["work_uri"])):
+            raise ValueError("Cellar format not proven by resolved English item metadata")
     else:
         config=next((x for x in load_config("feeds.json") if x["id"]==d["source"]),None)
         if not config or config["publisher"]!=d["publisher"]:raise ValueError("unapproved feed source")

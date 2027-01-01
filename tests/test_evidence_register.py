@@ -89,4 +89,33 @@ class TestStrictRegister(unittest.TestCase):
         self.assertEqual(b["date"],"2026-12-31")
         self.assertNotEqual(b["repository"],b["issuing_agents"][0]["label"])
 
+class TestNewCellarFormatAudit(unittest.TestCase):
+    def test_formex_captured_item_replayed_and_mismatch_withheld(self):
+        from evidence_register import citation_for_cellar
+        from verify import verify_record
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);scan=m.Monitor(root,SimpleNamespace(days=14,budget_minutes=20))
+            work="http://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1"
+            item=work+".0001.01/DOC_1"; direct=item.replace("http://","https://",1)
+            row=lambda **kw:{k:{"value":v} for k,v in kw.items()}
+            catalogue=[row(work=work,date="2026-12-30",title="A policy report",celex="32026R0001")]
+            agents=[row(work=work,agent="http://publications.europa.eu/resource/authority/corporate-body/CONSIL",agentLabel="Council of the European Union")]
+            resolution=[row(work=work,format="fmx4",item=item)]
+            def snapshot(raw):
+                h=m.sha(raw);(scan.client.snapshots/(h+".gz")).write_bytes(gzip.compress(raw));return h
+            def ref(rows):
+                return {"sha256":snapshot(json.dumps({"results":{"bindings":rows}}).encode()),"url":"https://publications.europa.eu/webapi/rdf/sparql"}
+            meta={"id":"cellar:"+work.split("/")[-1],"url":work.replace("http://","https://",1),"work_uri":work,"source":"cellar:official_journal","title":"A policy report","date":"2026-12-30","date_kind":"OJ publication date","celex":"32026R0001","resolved_item_url":direct,"resolved_format":"fmx4"}
+            meta["bibliography"]=citation_for_cellar(meta,agents)
+            meta["bibliography_refs"]={"catalogue":ref(catalogue),"agents":ref(agents),"resolution":ref(resolution)}
+            sentence="The Council approved additional state aid for the industrial project in December."
+            raw=("<ACT>"+("<ALINEA>"+sentence+"</ALINEA>")*3+"</ACT>").encode();h=snapshot(raw)
+            scan.record(meta,m.exact_item_fields(raw,"application/xml","fmx4"),h,direct)
+            self.assertEqual(len(list(iter_jsonl(scan.register.facts))),1)
+            scan.finish();self.assertEqual(audit(root),1)
+            from evidence_register import validate_bibliography
+            record=scan.new[0];record["document"]["resolved_format"]="docx"
+            with self.assertRaisesRegex(ValueError,"format not proven"):
+                validate_bibliography(record,scan.client.snapshots)
+
 if __name__=="__main__":unittest.main()

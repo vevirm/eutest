@@ -12,6 +12,7 @@ import os
 import re
 import time
 import threading
+import zipfile
 from collections import Counter
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -31,9 +32,45 @@ ITEM_RE = re.compile(r"https?://publications\.europa\.eu/resource/cellar/[0-9a-f
 BLOCK = re.compile(r"access denied|verify (?:that )?you are human|enable javascript|request blocked|attention required|checking your browser|captcha|temporary unavailability of services", re.I)
 EU_CONTEXT = re.compile(r"(?<!\w)(?:European Union|European|Europe|EU|euro area|eurozone|Horizon Europe|ECB|European Commission)(?!\w)",re.I)
 SELECT = "id,doi,title,publication_date,type,language,primary_location,abstract_inverted_index,is_retracted,open_access,best_oa_location,authorships,biblio,publication_date_precision"
-UA = "EU-Evidence-Preserving-Monitor/3.1 (public document retrieval)"
+UA = "EU-Evidence-Preserving-Monitor/3.2 (public document retrieval)"
 MAX_BYTES = 20_000_000
-SUPPORTED_FORMATS={"xhtml","html","pdf","pdfa1a","pdfa1b","pdfa2a","pdfa2b","pdfx"}
+SUPPORTED_FORMATS={"xhtml","html","pdf","pdf1x","pdfa1a","pdfa1b","pdfa2a","pdfa2b","pdfa2u","pdfa3","pdfa3a","pdfa3b","pdfa3u","pdfx","docx","fmx4"}
+PDF_FORMATS={f for f in SUPPORTED_FORMATS if f.startswith("pdf")}
+DOCX_MIME="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+
+def cellar_format(value):
+    f=value.strip().lower().rsplit("/",1)[-1].rsplit("#",1)[-1]
+    return f if f in SUPPORTED_FORMATS else None
+
+
+def candidate_items(rows, work):
+    result=set()
+    for row in rows:
+        item=binding(row,"item"); fmt=cellar_format(binding(row,"format"))
+        if (binding(row,"work")==work and ITEM_RE.fullmatch(item) and
+            item.replace("http://","https://",1).startswith(work.replace("http://","https://",1)+".") and fmt):
+            result.add((0 if fmt in ("xhtml","html") else 1 if fmt in PDF_FORMATS else 2,item,fmt))
+    return sorted(result)
+
+
+def item_accept(fmt):
+    if fmt in PDF_FORMATS:return "application/pdf"
+    if fmt=="docx":return DOCX_MIME
+    if fmt=="fmx4":return "application/xml"
+    return "application/xhtml+xml,text/html;q=0.9"
+
+
+def exact_item_fields(raw,ctype,fmt):
+    if fmt=="fmx4":return formex_fields(raw)
+    if fmt in PDF_FORMATS and not raw.startswith(b"%PDF-"):
+        raise ValueError("resolved PDF item did not return PDF bytes")
+    if fmt=="docx" and not raw.startswith(b"PK\x03\x04"):
+        raise ValueError("resolved DOCX item did not return OOXML bytes")
+    if fmt in ("xhtml","html") and (raw.startswith(b"%PDF-") or raw.startswith(b"PK\x03\x04")):
+        raise ValueError("resolved HTML item returned an unexpected format")
+    return document_fields(raw,"application/octet-stream",cellar=True,allow_partial_pdf=True)
+
 
 
 def load_config(name):
@@ -258,22 +295,66 @@ def feed_items(raw):
     return result
 
 
-def document_fields(raw, ctype, *, cellar=False):
+def formex_fields(raw):
+    # Direct Formex XML document only, not a zip, RDF record or arbitrary XML.
+    # The leaf text blocks preserve the original wording and cannot import a second source.
+    try:
+        tree=etree.fromstring(raw,parser=etree.XMLParser(resolve_entities=False,no_network=True,recover=False))
+    except etree.Error as e:raise ValueError("unsupported or malformed Formex XML") from e
+    if tree.getroottree().docinfo.doctype or etree.QName(tree).localname not in {"ACT","DOC","ANNEX","CONS.ACT","CONS.ANNEX"}:
+        raise ValueError("not a supported direct Formex document")
+    if any(isinstance(x,etree._Entity) for x in tree.iter()):raise ValueError("unresolved XML entity in Formex")
+    blocks=[]
+    for i,node in enumerate(tree.xpath("//*[local-name()='P' or local-name()='ALINEA'][not(.//*[local-name()='P' or local-name()='ALINEA' or local-name()='LIST' or local-name()='TABLE'])]"),1):
+        t=norm("".join(node.itertext()))
+        if t:blocks.append((f"Formex text block {i}",t))
+    if sum(len(t) for _,t in blocks)<200:raise ValueError("Formex has no sufficient extractable text")
+    return blocks
+
+
+def docx_fields(raw):
+    # Read only actual main-document OOXML; no external relationships or embedded files.
+    ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            if z.namelist().count("word/document.xml")!=1 or "[Content_Types].xml" not in z.namelist():
+                raise ValueError("not a supported DOCX document")
+            info=z.getinfo("word/document.xml")
+            if info.file_size>MAX_BYTES or info.flag_bits&1:raise ValueError("DOCX XML too large or encrypted")
+            tree=etree.fromstring(z.read(info),parser=etree.XMLParser(resolve_entities=False,no_network=True,recover=False))
+        if tree.tag!="{"+ns["w"]+"}document":raise ValueError("not a Word document root")
+        blocks=[]
+        for i,para in enumerate(tree.xpath("./w:body//w:p[not(ancestor::w:del) and not(ancestor::w:txbxContent)]",namespaces=ns),1):
+            toks=para.xpath(".//w:t[not(ancestor::w:del) and not(ancestor::w:txbxContent)]|.//w:tab|.//w:br",namespaces=ns)
+            t=norm("".join((x.text or "") if etree.QName(x).localname=="t" else " " for x in toks))
+            if t:blocks.append((f"DOCX paragraph {i}",t))
+        if sum(len(t) for _,t in blocks)<200:raise ValueError("DOCX has no sufficient extractable text")
+        return blocks
+    except (zipfile.BadZipFile,etree.Error,KeyError,RuntimeError) as e:
+        raise ValueError("invalid DOCX document") from e
+
+
+def document_fields(raw, ctype, *, cellar=False, allow_partial_pdf=False):
+    if cellar and raw.startswith(b"PK\x03\x04"):
+        return docx_fields(raw)
     if raw.startswith(b"%PDF-"):
         reader = PdfReader(io.BytesIO(raw))
         if reader.is_encrypted:
             raise ValueError("encrypted PDF")
-        if len(reader.pages) > 180:
+        page_count=len(reader.pages)
+        if page_count > 180 and not allow_partial_pdf:
             raise ValueError("PDF exceeds 180-page cap")
         result = []
-        for i, page in enumerate(reader.pages):
+        # New resolved PDF route: quote exact available pages rather than discard long reports.
+        for i in range(min(page_count,180)):
+            page=reader.pages[i]
             t = norm(page.extract_text() or "")
             if t:
                 result.append((f"PDF page {i+1}", t))
         if sum(len(t) for _, t in result) < 200:
             raise ValueError("PDF has no sufficient extractable text; OCR not performed")
         return result
-    if "html" not in ctype and b"<html" not in raw[:2000].lower():
+    if "html" not in ctype.lower() and not re.search(rb"<(?:[a-zA-Z0-9_-]+:)?html(?:\s|>)",raw[:8192],re.I):
         raise ValueError("not a supported HTML or PDF document")
     parser = html.HTMLParser(no_network=True, recover=True)
     tree = html.fromstring(raw, parser=parser)
@@ -283,6 +364,9 @@ def document_fields(raw, ctype, *, cellar=False):
         candidates = tree.xpath("//main//article|//article")
         if not candidates:
             candidates = tree.xpath("//main|//*[@role='main']")
+        if not candidates:
+            # Specific article-body markup only; independent title/date checks still apply.
+            candidates=tree.xpath("//*[@itemprop='articleBody']|//*[contains(concat(' ',normalize-space(@class),' '),' field--name-body ')]|//*[contains(concat(' ',normalize-space(@class),' '),' ecl-editor ')]|//*[contains(concat(' ',normalize-space(@class),' '),' article-body ')]|//*[contains(concat(' ',normalize-space(@class),' '),' press-release-body ')]")
     if not candidates:
         raise ValueError("no article/main content")
     section = max(candidates, key=lambda a: len(" ".join(a.itertext())))
@@ -385,30 +469,37 @@ ORDER BY DESC(?date) ?work ?title ?celex
 LIMIT {limit} OFFSET {offset}"""
 
 
-def resolution_query(works):
+def resolution_query(works, alternate=False):
     if not works or any(not WORK_RE.fullmatch(w) for w in works):
         raise ValueError("Invalid Cellar work identifier")
     values = " ".join("<"+w+">" for w in works)
+    # Single-work recovery follows both documented directions of the WEMI links.
+    expr="(cdm:expression_belongs_to_work|^cdm:work_has_expression)" if alternate else "cdm:expression_belongs_to_work"
+    manif="(cdm:manifestation_manifests_expression|^cdm:expression_manifested_by_manifestation)" if alternate else "cdm:manifestation_manifests_expression"
+    item="(cdm:item_belongs_to_manifestation|^cdm:manifestation_has_item)" if alternate else "cdm:item_belongs_to_manifestation"
+    formats=", ".join('"'+v+'"' for v in sorted(SUPPORTED_FORMATS))
     return f"""PREFIX cdm: <{CDM}>
 SELECT DISTINCT ?work ?format ?item WHERE {{
  VALUES ?work {{ {values} }}
- ?expr cdm:expression_belongs_to_work ?work ;
+ ?expr {expr} ?work ;
   cdm:expression_uses_language <http://publications.europa.eu/resource/authority/language/ENG> .
- ?manif cdm:manifestation_manifests_expression ?expr ; cdm:manifestation_type ?format .
- ?item cdm:item_belongs_to_manifestation ?manif .
-}} ORDER BY ?work ?format ?item LIMIT 500"""
+ ?manif {manif} ?expr ; cdm:manifestation_type ?format .
+ ?item {item} ?manif .
+ FILTER(LCASE(REPLACE(STR(?format), "^.*[/#]", "")) IN ({formats}))
+}} ORDER BY ?work ?format ?item LIMIT 1000"""
 
 
-def cellar_bibliography_query(works):
+def cellar_bibliography_query(works, require_agent=False):
     if not works or any(not WORK_RE.fullmatch(w) for w in works):
         raise ValueError("Invalid Cellar work identifier")
     values = " ".join("<"+w+">" for w in works)
+    agent_pattern='?work cdm:work_created_by_agent ?agent . OPTIONAL { ?agent skos:prefLabel ?agentLabel FILTER(lang(?agentLabel) = "en") }'
+    if not require_agent:agent_pattern="OPTIONAL { "+agent_pattern+" }"
     return f"""PREFIX cdm: <{CDM}>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?work ?agent ?agentLabel ?type ?typeLabel ?docDate WHERE {{
  VALUES ?work {{ {values} }}
- OPTIONAL {{ ?work cdm:work_created_by_agent ?agent .
-   OPTIONAL {{ ?agent skos:prefLabel ?agentLabel FILTER(lang(?agentLabel) = "en") }} }}
+ {agent_pattern}
  OPTIONAL {{ ?work cdm:resource_legal_type ?type .
    OPTIONAL {{ ?type skos:prefLabel ?typeLabel FILTER(lang(?typeLabel) = "en") }} }}
  OPTIONAL {{ ?work cdm:work_date_document ?docDate }}
@@ -471,6 +562,8 @@ class Monitor:
         if self.state.get("schema")!=POLICY:
             raise ValueError("This is not a blank/strict-v3 state. Use a new workspace, never migrate legacy results.")
         self.state.setdefault("feed_attempts",{})
+        self.state.setdefault("feed_retry_after",{})
+        self.state.setdefault("cellar_retry_after",{})
         self.state.setdefault("feed_pending",{})
         self.state.setdefault("doc_checked",{})
         self.state.setdefault("research_cursors",{})
@@ -581,7 +674,7 @@ class Monitor:
         """Persist pending URLs and defer unchanged, recently-read versions."""
         tasks=[]
         for url, entry in list(self.state["feed_pending"].items()):
-            if url in self.body_feed_attempted:continue
+            if url in self.body_feed_attempted or self.state["feed_retry_after"].get(url,"")>timestamp():continue
             meta,hosts,version=entry["meta"],entry["hosts"],entry["version"]
             if self.state["docs"].get("feed:"+url)==version and self.state["doc_checked"].get("feed:"+url,"") >= (self.today-dt.timedelta(days=7)).isoformat():
                 self.state["feed_pending"].pop(url,None)
@@ -621,11 +714,19 @@ class Monitor:
                 if err:
                     result["failed"]+=1
                     result["failures"].append({"url":url,"reason":err})
+                    self.defer_failed("feed_retry_after",url,err)
                     continue
+                before=self.register.stats["withheld_records"]
                 self.record(meta,fields,h,final)
+                if self.register.stats["withheld_records"]>before:
+                    result["failed"]+=1
+                    result["failures"].append({"url":url,"reason":"body identity/quotation audit withheld record"})
+                    self.defer_failed("feed_retry_after",url,"verification page")
+                    continue
                 self.state["docs"]["feed:"+url]=version
                 self.state["doc_checked"]["feed:"+url]=self.today.isoformat()
                 self.state["feed_pending"].pop(url,None)
+                self.state["feed_retry_after"].pop(url,None)
                 result["read"]+=1
         return result
 
@@ -661,7 +762,7 @@ class Monitor:
                         # Persistent queue: body candidates survive the lookback window and capped runs.
                         version=sha(json.dumps([{k:v for k,v in meta.items() if k!="bibliography_refs"},self.vocab_hash],sort_keys=True))
                         if meta["id"] in self.body_cellar_attempted:continue
-                        if self.state["docs"].get(meta["id"])!=version or self.state["doc_checked"].get(meta["id"],"") < (self.today-dt.timedelta(days=7)).isoformat():
+                        if self.state["docs"].get(meta["id"])!=version or (stage=="current" and self.state["doc_checked"].get(meta["id"],"") < (self.today-dt.timedelta(days=7)).isoformat()):
                             prev=self.state["pending"].get(meta["id"],{})
                             # For works in more than one category prefer the source-native OJ or preparatory date.
                             existing=prev.get("meta",{})
@@ -677,7 +778,7 @@ class Monitor:
         self.budget.phase_deadline=parent_deadline
 
     def cellar_queue(self):
-        pending=[p for p in self.state["pending"].values() if p["meta"]["id"] not in self.body_cellar_attempted]
+        pending=[p for p in self.state["pending"].values() if p["meta"]["id"] not in self.body_cellar_attempted and self.state["cellar_retry_after"].get(p["meta"]["id"],"")<=timestamp()]
         # Fresh relevant titles first, then oldest deferred items. Never discard an unmatched title.
         pending.sort(key=lambda t:(t.get("last_failed_run",""),not bool(matched_topics(t["meta"]["title"],self.topics)),-(dt.date.fromisoformat(t["meta"]["date"]).toordinal()),t["meta"]["id"]))
         # Interleave unknown/weak title matches so bodies, not title keywords, determine yield.
@@ -699,15 +800,11 @@ class Monitor:
         except BudgetExpired:
             result["deferred"]=len(batch)
             return result
-        except Exception as e:
-            result["attempted"]=result["failed"]=len(batch)
-            result["failures"]=[{"id":p["meta"]["id"],"reason":"resolution failed: "+type(e).__name__} for p in batch]
-            for p in batch:
-                self.state["pending"][p["meta"]["id"]]["last_failed_run"]=self.run_id
-            return result
-        formats={}
+        except Exception:
+            # A failed batch need not imply every work is unresolvable.
+            rows=[];resolution_sha="";resolution_url=""
         try:
-            bib_rows,bib_sha,bib_url=sparql(self.client,cellar_bibliography_query([p["meta"]["work_uri"] for p in batch]))
+            bib_rows,bib_sha,bib_url=sparql(self.client,cellar_bibliography_query([p["meta"]["work_uri"] for p in batch],require_agent=True))
             for p in batch:
                 meta=p["meta"]
                 meta["bibliography"]=citation_for_cellar(meta,bib_rows)
@@ -716,39 +813,57 @@ class Monitor:
         except BudgetExpired:
             result["deferred"]=len(batch)
             return result
-        except Exception as e:
-            result["attempted"]=result["failed"]=len(batch)
-            result["failures"]=[{"id":p["meta"]["id"],"url":p["meta"]["url"],"reason":"bibliography retrieval failed: "+type(e).__name__} for p in batch]
-            return result
-        for r in rows:
-            work=binding(r,"work"); item=binding(r,"item"); fmt=binding(r,"format")
-            if ITEM_RE.fullmatch(item) and item.startswith(work+".") and fmt in SUPPORTED_FORMATS:
-                formats.setdefault(work,[]).append((0 if fmt in ("xhtml","html") else 1,item))
+        except Exception:
+            for p in batch:
+                meta=p["meta"]
+                meta["bibliography"]=citation_for_cellar(meta,[])
         def read_doc(p):
-            meta=p["meta"]; reason="no supported English manifestation returned"
-            candidates=formats.get(meta["work_uri"],[])
-            if not candidates:
+            meta=p["meta"]; work=meta["work_uri"]
+            reason="no supported English manifestation returned"
+            if not meta["bibliography"]["issuing_agents"]:
                 try:
-                    rr,rr_sha,rr_url=sparql(self.client,resolution_query([meta["work_uri"]]))
-                    candidates=[]
-                    for row in rr:
-                        item=binding(row,"item");fmt=binding(row,"format")
-                        if binding(row,"work")==meta["work_uri"] and ITEM_RE.fullmatch(item) and item.startswith(meta["work_uri"]+".") and fmt in SUPPORTED_FORMATS:
-                            candidates.append((0 if fmt in ("xhtml","html") else 1,item))
-                    if candidates:
-                        meta["bibliography_refs"]["resolution"]={"sha256":rr_sha,"url":rr_url}
+                    rr,rr_sha,rr_url=sparql(self.client,cellar_bibliography_query([work],require_agent=True))
+                    meta["bibliography"]=citation_for_cellar(meta,rr)
+                    meta["bibliography_refs"]["agents"]={"sha256":rr_sha,"url":rr_url}
                 except BudgetExpired:return p,[],None,None,"__budget__"
-                except Exception as e:reason="single-work resolution failed: "+type(e).__name__
-            for _,item in sorted(set(candidates)):
-                direct=item.replace("http://","https://",1)
-                try:
-                    self.budget.check()
-                    raw,ctype,h,final=self.client.get(direct,{"publications.europa.eu"})
-                    fields=document_fields(raw,ctype,cellar=True)
-                    meta["resolved_item_url"]=direct
-                    return p,fields,h,final,None
-                except BudgetExpired:return p,[],None,None,"__budget__"
-                except Exception as e:reason=type(e).__name__+": "+str(e)[:120]
+                except Exception:return p,[],None,None,"single-work bibliography retrieval failed"
+                if not meta["bibliography"]["issuing_agents"]:return p,[],None,None,"issuing agent not supplied; held back"
+            tried=set()
+            for alternate in (False,True):
+                if alternate:
+                    try:
+                        rr,rr_sha,rr_url=sparql(self.client,resolution_query([work],alternate=True))
+                        candidates=candidate_items(rr,work)
+                        proof={"sha256":rr_sha,"url":rr_url}
+                    except BudgetExpired:return p,[],None,None,"__budget__"
+                    except Exception as e:
+                        if not tried:reason="single-work resolution failed: "+type(e).__name__
+                        break
+                else:
+                    candidates=candidate_items(rows,work)
+                    proof={"sha256":resolution_sha,"url":resolution_url}
+                for _,item,fmt in candidates:
+                    direct=item.replace("http://","https://",1)
+                    if direct in tried:continue
+                    tried.add(direct)
+                    seen_payloads=set()
+                    for accept in (item_accept(fmt),"*/*"):
+                        try:
+                            self.budget.check()
+                            raw,ctype,h,final=self.client.get(direct,{"publications.europa.eu"},accept)
+                            if final!=direct:raise ValueError("item redirected away from verified identifier")
+                            if h in seen_payloads:break
+                            seen_payloads.add(h)
+                            fields=exact_item_fields(raw,ctype,fmt)
+                            meta["resolved_item_url"]=direct
+                            meta["resolved_format"]=fmt
+                            if fmt in PDF_FORMATS:meta["retrieval_scope_note"]="Text extraction limited to first 180 PDF pages; exact page is recorded."
+                            meta["bibliography_refs"]["resolution"]=proof
+                            return p,fields,h,final,None
+                        except BudgetExpired:return p,[],None,None,"__budget__"
+                        except Exception as e:
+                            reason=type(e).__name__+": "+str(e)[:120]
+                            if isinstance(e,FetchError) and "HTTP 406" not in str(e):break
             return p,[],None,None,reason
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
             for p,fields,h,final,err in pool.map(read_doc,batch):
@@ -761,8 +876,16 @@ class Monitor:
                     result["failed"]+=1
                     result["failures"].append({"id":meta["id"],"url":meta["url"],"reason":err})
                     self.state["pending"][meta["id"]]["last_failed_run"]=self.run_id
+                    self.defer_failed("cellar_retry_after",meta["id"],err)
                     continue
+                before=self.register.stats["withheld_records"]
                 self.record(meta,fields,h,final)
+                if self.register.stats["withheld_records"]>before:
+                    result["failed"]+=1
+                    result["failures"].append({"id":meta["id"],"url":meta["url"],"reason":"body identity/quotation audit withheld record"})
+                    self.state["pending"][meta["id"]]["last_failed_run"]=self.run_id
+                    self.defer_failed("cellar_retry_after",meta["id"],"verification page")
+                    continue
                 if not meta.get("bibliography",{}).get("issuing_agents"):
                     result["failed"]+=1
                     result["failures"].append({"id":meta["id"],"url":meta["url"],"reason":"issuing agent not supplied; held back"})
@@ -771,8 +894,14 @@ class Monitor:
                 self.state["docs"][meta["id"]]=p["version"]
                 self.state["doc_checked"][meta["id"]]=self.today.isoformat()
                 self.state["pending"].pop(meta["id"],None)
+                self.state["cellar_retry_after"].pop(meta["id"],None)
                 result["read"]+=1
         return result
+
+    def defer_failed(self,state_key,identifier,reason):
+        # Do not keep hammering unchanged blocked/unreadable content four times daily.
+        if any(s in reason for s in ("HTTP 403","HTTP 404","manifestation","not a supported","issuing agent","no article/main content","verification page","did not return","cap")):
+            self.state[state_key][identifier]=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=24)).isoformat(timespec="seconds")
 
     def scan_bodies(self):
         """Alternate source families until eligible work is exhausted, capped or time expires."""
@@ -809,6 +938,8 @@ class Monitor:
             result=totals[key]
             result["deferred"]=len(all_tasks)-result["attempted"]
             result["pending"]=len(pending)
+            cooldown=self.state["feed_retry_after" if key=="official_article_bodies" else "cellar_retry_after"]
+            result["cooldown_pending"]=sum(cooldown.get(k,"")>timestamp() for k in pending)
             result["eligible_at_start"]=len(all_tasks)
             self.report(key+("" if self.body_stage=="current" else ":"+self.body_stage),"partial" if result["failed"] or result["deferred"] else "ok",stage=self.body_stage,**result)
         if self.budget.remaining()<=1 or any(x["deferred"] for x in totals.values()) and (f<f_limit or c<c_limit):
@@ -896,6 +1027,29 @@ class Monitor:
                 self.report(report_source,"error",error=type(e).__name__,received=total,valid=valid,pages=pages,window_start=start,window_end_inclusive=end,stage=stage)
         self.budget.phase_deadline=parent_deadline
 
+    def retry_current_cellar(self):
+        failed=[x for x in self.status if x.get("source") in ("cellar:official_journal","cellar:preparatory","cellar:general_publications") and x.get("status") in ("error","partial") and x.get("stage")=="current"]
+        if not failed or self.budget.remaining()<150:return
+        self.budget.phase(min(180,self.budget.remaining()*0.4))
+        for status in failed:
+            mode=status["source"].split(":",1)[1]
+            start=dt.date.fromisoformat(status["window_start"]); end=dt.date.fromisoformat(status["window_end_exclusive"])
+            while end>start and self.budget.remaining()>12:
+                lo=max(start,end-dt.timedelta(days=2))
+                self.discover_cellar(modes=(mode,),window=(lo.isoformat(),end.isoformat()),stage="retry_"+lo.isoformat())
+                end=lo
+        self.budget.phase()
+        self.body_stage="current_recovery"
+        self.scan_body_slice(0.35,150)
+
+    def scan_body_slice(self,fraction,cap):
+        # Protect discovery from a large queue of failing downloads. Deferred work stays queued.
+        self.budget.phase(min(cap,self.budget.remaining()*fraction))
+        self.scan_bodies()
+        self.budget.phase()
+        if self.stop_reason=="time_budget" and self.budget.remaining()>1:
+            self.stop_reason="body_phase_deferred"
+
     def backfill_plan(self):
         """Finite productive lookback for late-indexed documents; no repeated query loops.
         Windows are fixed calendar weeks. Complete windows refresh after seven days;
@@ -904,13 +1058,18 @@ class Monitor:
         latest=self.today-dt.timedelta(days=max(self.args.days,getattr(self.args,"preparatory_days",14)))
         cutoff=latest-dt.timedelta(days=latest.weekday())
         plan=[]
-        for i in range(3):
+        if cutoff<latest:
+            # This partial week is only the gap, never newer than the current lookback.
+            plan.append(("cellar","archive_cellar_gap_"+cutoff.isoformat(),cutoff.isoformat(),latest.isoformat()))
+        for i in range(26):
             end=cutoff-dt.timedelta(days=7*i);start=end-dt.timedelta(days=7)
             label="archive_cellar_"+start.isoformat()
             plan.append(("cellar",label,start.isoformat(),end.isoformat()))
         latest=self.today-dt.timedelta(days=getattr(self.args,"research_days",21))
         cutoff=latest-dt.timedelta(days=latest.weekday())
-        for i in range(5):
+        if cutoff<latest:
+            plan.append(("research","archive_research_gap_"+cutoff.isoformat(),cutoff.isoformat(),(latest-dt.timedelta(days=1)).isoformat()))
+        for i in range(26):
             end=cutoff-dt.timedelta(days=7*i);start=end-dt.timedelta(days=7)
             label="archive_research_"+start.isoformat()
             plan.append(("research",label,start.isoformat(),(end-dt.timedelta(days=1)).isoformat()))
@@ -934,6 +1093,8 @@ class Monitor:
                 elapsed=(self.today-dt.date.fromisoformat(prior["date"])).days
             except (ValueError,TypeError,KeyError):elapsed=999
             if elapsed >= (7 if prior.get("complete") else 1):self.backfill_due+=1
+        # Progress into never-attempted weeks before refreshing already-searched weeks.
+        plan=sorted(plan,key=lambda x:bool(schedule.get(key_for(x))))
         for family,label,start,end in plan:
             if self.budget.remaining()<75:break
             key=key_for((family,label,start,end));prior=schedule.get(key,{})
@@ -955,10 +1116,10 @@ class Monitor:
             self.budget.phase()
             self.body_stage=label
             # Process new queue only, never restart an already-attempted work in this run.
-            self.scan_bodies()
-            if self.stop_reason in ("time_budget","safety_cap"):break
+            self.scan_body_slice(0.55,180)
+            if self.stop_reason=="safety_cap" or self.budget.remaining()<75:break
         self.budget.phase()
-        if self.stop_reason=="eligible_body_work_attempted":
+        if self.stop_reason in ("eligible_body_work_attempted","body_phase_deferred"):
             self.stop_reason=("configured_discovery_attempted" if self.backfill_attempted==self.backfill_due
                               else "productive_discovery_deferred")
         self.report("discovery_backfill","partial" if self.backfill_attempted<self.backfill_due else "ok",
@@ -988,10 +1149,12 @@ class Monitor:
     def finish(self):
         self.save_state()
         result={"run_id":self.run_id,"finished_at":timestamp(),"new_records":len(self.new),"counts":dict(self.counts),
-                "scan_version":"3.0-strict-source-register","discovery_version":"3.1-expanded-discovery","budget_minutes":self.args.budget_minutes,
+                "scan_version":"3.0-strict-source-register","discovery_version":"3.2-retrieval-recovery","budget_minutes":self.args.budget_minutes,
                 "collection_elapsed_seconds":round(self.budget.elapsed(),1),
                 "collection_stop_reason":self.stop_reason,"network_requests":self.client.requests,
                 "remaining_feed_queue":len(self.state["feed_pending"]),"remaining_cellar_queue":len(self.state["pending"]),
+                "feed_retry_cooldown":sum(self.state["feed_retry_after"].get(k,"")>timestamp() for k in self.state["feed_pending"]),
+                "cellar_retry_cooldown":sum(self.state["cellar_retry_after"].get(k,"")>timestamp() for k in self.state["pending"]),
                 "coverage":"partial" if any(s["status"] in ("partial","error","missing_secret") for s in self.status) else "ok",
                 "statuses":self.status}
         result["verified_register"]=self.register.report(self.output,self.run_id,self.start)
@@ -1011,9 +1174,19 @@ class Monitor:
                 phase()
                 self.save_state()
             self.budget.phase()
-            self.scan_bodies()
-            if self.stop_reason=="eligible_body_work_attempted":
+            self.scan_body_slice(0.55,600)
+            if self.budget.remaining()>150 and self.stop_reason!="safety_cap":
+                self.retry_current_cellar()
+            if self.budget.remaining()>75:
                 self.backfill()
+            # After discovery, use any residual time for genuinely unattempted eligible items.
+            # Preserve discovery outcome if the final queues have no eligible work.
+            if self.budget.remaining()>1 and (self.feed_queue() or self.cellar_queue()):
+                self.body_stage="final_queue"
+                prior=self.stop_reason
+                self.scan_bodies()
+                if self.stop_reason=="eligible_body_work_attempted" and prior in ("productive_discovery_deferred","configured_discovery_attempted"):
+                    self.stop_reason=prior
         finally:
             self.finish()
 
