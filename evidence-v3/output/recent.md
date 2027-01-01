@@ -1,6 +1,6 @@
 # Recent verified source statements (includes earlier observations)
 
-606 exact source statements from 278 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
+389 exact source statements from 192 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts](../data/facts.jsonl) and [bibliographies](../data/sources.jsonl).
 
@@ -414,7 +414,79 @@ Statements are verified against the captured source text and bibliography, not i
 - “We argue that these peace discourses are structured around three competing logics: Russia’s colonial entitlement, mediators’ colonial enablement and Ukraine’s anti-colonial resistance.”
   - OpenAlex reconstructed author abstract · [retrieved source](https://api.openalex.org/works?filter=from_publication_date%3A2026-12-10%2Cto_publication_date%3A2026-12-31%2Cis_retracted%3Afalse%2Ctype%3Aarticle%7Creview%2Clanguage%3Aen%2Cprimary_location.source.id%3AS132665167%7CS136211407%7CS165087003%7CS175056054%7CS184553475%7CS191005381%7CS199447588%7CS27717133%7CS4210168539%7CS69338747%7CS79519963%7CS9731383&per_page=50&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_date%2Ctype%2Clanguage%2Cprimary_location%2Cabstract_inverted_index%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cauthorships%2Cbiblio%2Cpublication_date_precision&sort=publication_date%3Adesc) · statement ID `aa5efbc302fa7276` · SHA-256 `24cb299822bd391c`.
 
-## 27. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
+## 27. Joint Statement of the European Parliament, the Council and the Commission
+
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** European Commission; Council of the European Union; European Parliament.
+**CELEX:** 32026C06699 · **Cellar work:** http://publications.europa.eu/resource/cellar/d675b113-fe72-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-18.
+**Document types (Cellar):** C.
+**Date:** 2026-12-23 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/d675b113-fe72-11f1-b38b-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Accordingly, the duration of the suspension is linked to the application of the Circular Economy Act, whose more comprehensive provisions are expected to supersede this temporary suspension.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/d675b113-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `0ef57a1ae64385d8` · SHA-256 `3fa64a763300761c`.
+
+## 28. Non-opposition to a notified concentration (Case M.12667 – HSAM / KENON / ANTIN / VICINITY ENERGY)
+
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
+**CELEX:** 52026M12667(01) · **Cellar work:** http://publications.europa.eu/resource/cellar/dff0e84b-fe72-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-17.
+**Document types (Cellar):** M.
+**Date:** 2026-12-23 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/dff0e84b-fe72-11f1-b38b-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Official Journal of the European Union EN C series C/2026/6698 23.12.2026 Non-opposition to a notified concentration (Case M.12667 – HSAM / KENON / ANTIN / VICINITY ENERGY) (Text with EEA relevance) (C/2026/6698) On 17 December 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/dff0e84b-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `fa0e4de6bc434f6b` · SHA-256 `6fbe1acbf93b8981`.
+
+## 29. Opinion of the European Committee of the Regions – Skills for the future
+
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** European Committee of the Regions.
+**CELEX:** 52026AR2145 · **Cellar work:** http://publications.europa.eu/resource/cellar/f301ffdc-fe71-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-10-14.
+**Document types (Cellar):** AR.
+**Date:** 2026-12-23 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/f301ffdc-fe71-11f1-b38b-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Instruments such as ESF+, the ERDF and the Just Transition Fund, within their respective objectives, can contribute to this regional link-up; 35. concludes that Europe’s competitiveness will depend not only on whether it develops groundbreaking technologies and trains more specialists, but also on whether people, businesses and regions across the EU can absorb, critically assess, apply and contribute to shaping technological change.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f301ffdc-fe71-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `1d31ea47b3162db4` · SHA-256 `9cd339fe2d5ed45e`.
+
+## 30. Non-opposition to a notified concentration (Case M.12697 – LBG / APOLLO FUNDS / FERNANDO GROUP)
+
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
+**CELEX:** 52026M12697(01) · **Cellar work:** http://publications.europa.eu/resource/cellar/b84e6184-fe71-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-09.
+**Document types (Cellar):** M.
+**Date:** 2026-12-23 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/b84e6184-fe71-11f1-b38b-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Official Journal of the European Union EN C series C/2026/6704 23.12.2026 Non-opposition to a notified concentration (Case M.12697 – LBG / APOLLO FUNDS / FERNANDO GROUP) (Text with EEA relevance) (C/2026/6704) On 9 December 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/b84e6184-fe71-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `8c5b173423815805` · SHA-256 `72ad243fb1acec1c`.
+
+## 31. Commission Implementing Regulation (EU) 2026/2643 of 1 December 2026 amending Annexes III and V to Implementing Regulation (EU) 2020/2235 as regards model animal health certificates, model official certificates, model animal health/official certificates and model private attestation, for the entry into or transit through the Union of consignments of certain categories of animals, certain products of animal origin, highly refined products and composite products intended for human consumption
+
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** European Commission; Directorate-General for Health and Food Safety.
+**CELEX:** 32026R2643 · **Cellar work:** http://publications.europa.eu/resource/cellar/90b34339-fe72-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-01.
+**Document types (Cellar):** R.
+**Date:** 2026-12-23 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/90b34339-fe72-11f1-b38b-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- ““Manufacturing plant”: Introduce the approval number of the production holding(s), collection centre or standardization centre approved for the entry into the Union.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/90b34339-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `84072253d654bd0c` · SHA-256 `cdaac2d0ddba5125`.
+- ““Manufacturing plant”: Introduce the approval numbers of the treatment or processing establishments, or both approved for the entry into the Union.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/90b34339-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `ab0e46b3848001f5` · SHA-256 `cdaac2d0ddba5125`.
+
+## 32. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; European Commission.
@@ -428,7 +500,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6643 23.12.2026 Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27 ( 1 ) (C/2026/6643) COMMUNICATION OF APPROVAL OF A STANDARD AMENDMENT (Article 24 of Regulation (EU) 2024/1143) ‘Ladoix’ EU reference number: PDO-FR-A0590-AM01 – 23.9.2026 1.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/868827be-fe73-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `10d334295e123af9` · SHA-256 `c9a54ce82e49c24c`.
 
-## 28. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
+## 33. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; European Commission.
@@ -442,7 +514,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6672 23.12.2026 Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27 ( 1 ) (C/2026/6672) COMMUNICATION OF APPROVAL OF A STANDARD AMENDMENT (Article 24 of Regulation (EU) 2024/1143) ‘Mahón-Menorca’ EU reference number: PDO-ES-9083-AM01 – 29.9.2026 1.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/4dace81e-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `5b0d833efa14b60f` · SHA-256 `d7d93e0b3905c2b4`.
 
-## 29. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
+## 34. Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; European Commission.
@@ -456,7 +528,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6703 23.12.2026 Publication of the communication of an approved standard amendment to a product specification of a geographical indication in accordance with Article 5(4) of Commission Delegated Regulation (EU) 2025/27 ( 1 ) (C/2026/6703) COMMUNICATION OF APPROVAL OF A STANDARD AMENDMENT (Article 24 of Regulation (EU) 2024/1143) ‘Chosco de Tineo’ EU reference number: PGI-ES-0696-AM04 – 28.9.2026 1.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/59a7ec61-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `8a3bfc7281594a30` · SHA-256 `1f53ce3ecb88b158`.
 
-## 30. Opinion of the European Committee of the Regions – EU Defence Industry Transformation Roadmap
+## 35. Opinion of the European Committee of the Regions – EU Defence Industry Transformation Roadmap
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Committee of the Regions.
@@ -470,7 +542,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “At the same time, they are places where dual-use solutions can be tested more easily; calls, therefore, for targeted EU support and investment incentives for these regions, ensuring that dual-use projects also strengthen local infrastructure, public services, economic development and territorial resilience; EU Defence Industry Transformation Roadmap – core concepts 16. notes that European industry will evolve as the geopolitical environment changes.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/835b6e13-fe72-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `d22f2c34b689e9ea` · SHA-256 `7cae5151da50660b`.
 
-## 31. Investment Protection Agreement between the European Union and the Republic of Indonesia
+## 36. Investment Protection Agreement between the European Union and the Republic of Indonesia
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Union; Indonesia.
@@ -487,7 +559,7 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/305d977d-fe73-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `4fe70c68cbc9eb3e` · SHA-256 `5e21e321142e2532`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 32. EUSPA/OP/06/26 Provision of technical and business support for space downstream market development
+## 37. EUSPA/OP/06/26 Provision of technical and business support for space downstream market development
 
 **Source type:** official feed item.
 **Issuing feed:** European Union Agency for the Space Programme · **Byline:** EUSPA.
@@ -498,7 +570,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “The tender will be structured in 5 lots: Lot 1: Monitoring of the EU competitiveness in space, user technologies, and user relationship Lot 2: Studies in all market segments and support to Research and Innovation Lot 3: Proof of Concept and user support Lot 4: CASSINI Business Accelerator and Manufacturing Accelerator Lot 5: CASSINI space commercialisation support, business and investment networks.”
   - official article body · [retrieved source](https://www.euspa.europa.eu/opportunities/procurement-grants/procurements/euspaop0626-provision-technical-and-business-support) · statement ID `9b27dcf686280edb` · SHA-256 `eaafa041c6cd032f`.
 
-## 33. Strategic project LUERN
+## 38. Strategic project LUERN
 
 **Source type:** EU general publication (Cellar).
 **Issuing agents (Cellar):** Directorate-General for Internal Market, Industry, Entrepreneurship and SMEs.
@@ -511,7 +583,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Benefit for the EU The project provides cross - border benefits through a pan - European manufacturing footprint through the integration of Airbus and Safran supply chains (major manufacturing operations in France, Germany, Spain and other countries ).”
   - PDF page 1 · [retrieved source](https://publications.europa.eu/resource/cellar/eb5d6d7f-ff49-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `d31261bffed1ed38` · SHA-256 `fd5fb548ffc9dbd6`.
 
-## 34. Single programming document 2027-2029
+## 39. Single programming document 2027-2029
 
 **Source type:** EU general publication (Cellar).
 **Issuing agents (Cellar):** European Union Agency for Railways.
@@ -527,7 +599,7 @@ Statements are verified against the captured source text and bibliography, not i
   - PDF page 68 · [retrieved source](https://publications.europa.eu/resource/cellar/d9e3442d-fee2-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `742a00cbd005f56c` · SHA-256 `6e56253230e61b4a`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 35. Commission reports on partner countries' compliance with visa-free travel requirements
+## 40. Commission reports on partner countries' compliance with visa-free travel requirements
 
 **Source type:** official feed item.
 **Issuing feed:** European Commission DG Migration and Home Affairs · **Byline:** not supplied.
@@ -541,79 +613,4 @@ Statements are verified against the captured source text and bibliography, not i
   - official article body · [retrieved source](https://home-affairs.ec.europa.eu/news/commission-reports-partner-countries-compliance-visa-free-travel-requirements-2026-12-23_en) · statement ID `a82e0597ef05549d` · SHA-256 `08412af2b6da07ad`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 36. JTP groundwork : supporting Europe in just transition : lessons learned from technical assistance implemented in 2026
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Regional and Urban Policy.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/801dd4a7-ff49-11f1-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-23.
-**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/801dd4a7-ff49-11f1-ac06-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “12 Aligning labour market trajectories, educational needs, and skills profiles: the SAŠA Skills and Education Forum Just transition in the territory The transition away from coal in the SAŠA region will require not only new industries and technologies, but also a fundamental transformation of the education and skills ecosystem.”
-  - PDF page 12 · [retrieved source](https://publications.europa.eu/resource/cellar/801dd4a7-ff49-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `e5d8f97ff04bd5e3` · SHA-256 `60d7b2b61489ee05`.
-- “15 Mobilisation of SMEs for calls on economic diversification Just transition in the territory The Wallonia TJTP supports the transformation of the carbon-intensive territories of Mons, Tournai, and Charleroi through investments in industrial decarbonisation, renewable energy, and economic diversification.”
-  - PDF page 15 · [retrieved source](https://publications.europa.eu/resource/cellar/801dd4a7-ff49-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `dd1a032d94d24909` · SHA-256 `60d7b2b61489ee05`.
-- 1 additional statements retained in the cumulative ledger.
-
-## 37. Study on CAP governance and new delivery model CAP 2023-2027 : executive summary
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; http://publications.europa.eu/resource/cellar/41b10bb5-bed1-11f1-988f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/42ae7e86-bed1-11f1-988f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/c7ee51f0-f9ff-4492-9529-74ddf2728ad8.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/2c155d9f-fe81-11f1-b38b-01aa75ed71a1.
-**Document date(s):** 2026-12-23.
-**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/2c155d9f-fe81-11f1-b38b-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Future policy design should prioritise building these foundations rather than expanding indicator sets without corresponding analytical capacity. • Administrative simplification cannot be achieved through rule changes alone but requires parallel investment in digital infrastructure, process redesign, and institutional adaptation.”
-  - PDF page 15 · [retrieved source](https://publications.europa.eu/resource/cellar/2c155d9f-fe81-11f1-b38b-01aa75ed71a1.0002.01/DOC_1) · statement ID `cca337e8c82aa7a7` · SHA-256 `759e9426130feb89`.
-
-## 38. Study on CAP governance and the new delivery model for CAP 2023-2027 : final report
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Agriculture and Rural Development; http://publications.europa.eu/resource/cellar/183a8e44-383d-11e6-a825-01aa75ed71a1; http://publications.europa.eu/resource/cellar/31633ed0-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/3260d8b1-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/33629142-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/34566723-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/35553984-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/364f50f5-fe81-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/41b10bb5-bed1-11f1-988f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/42ae7e86-bed1-11f1-988f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/92e146ab-00af-11f1-825d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/94353dec-00af-11f1-825d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/98242b5f-00af-11f1-825d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/c7ee51f0-f9ff-4492-9529-74ddf2728ad8.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/37755a66-fe81-11f1-b38b-01aa75ed71a1.
-**Document date(s):** 2026-12-23.
-**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/37755a66-fe81-11f1-b38b-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Context and background In 2017, the European Commission (EC) presented a vision for the future of the Common Agricultural Policy (CAP), emphasising increased results-orientation, modernisation, and simplification (1).”
-  - PDF page 11 · [retrieved source](https://publications.europa.eu/resource/cellar/37755a66-fe81-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `73acbc7051a1c663` · SHA-256 `10a2e22c1c8053df`.
-- “Case study: Italy – National and Regional Partnership Tables A central role in the design process was played by the National Partnership Table, established by the Ministry of Agriculture, Food and Forestry Policies.”
-  - PDF page 116 · [retrieved source](https://publications.europa.eu/resource/cellar/37755a66-fe81-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `5a45270925843c5a` · SHA-256 `10a2e22c1c8053df`.
-- 1 additional statements retained in the cumulative ledger.
-
-## 39. A study of convergence in EMCO’s job quality framework main indicators
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Eurofound; http://publications.europa.eu/resource/cellar/89645f0c-7273-11e5-9317-01aa75ed71a1; http://publications.europa.eu/resource/cellar/a18aa170-3dfc-11e8-b5fe-01aa75ed71a1; http://publications.europa.eu/resource/cellar/dc72f84e-1d51-11ea-95ab-01aa75ed71a1; http://publications.europa.eu/resource/cellar/ee3a702c-fec7-11f1-ac06-01aa75ed71a1; http://publications.europa.eu/resource/cellar/f68d53fe-fec7-11f1-ac06-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-23.
-**Date:** 2026-12-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “The first systematic application of the Eurofound upward convergence methodology to job quality and working conditions used EWCS data for 2005–2015 and found upward convergence in most job quality dimensions (though with uneven progress across Member States), downward convergence in prospects linked to job security and career advancement, and mixed results for gender gaps (Eurofound, 2019).”
-  - PDF page 13 · [retrieved source](https://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `9d107a1f15a603fc` · SHA-256 `b4daace7d969b226`.
-- “The Quality Jobs Roadmap explicitly frames quality jobs as central to EU competitiveness and social cohesion, echoing the Draghi report finding (Draghi, 2025) that higher productivity goes hand in hand with improved job quality and increased labour market participation.”
-  - PDF page 7 · [retrieved source](https://publications.europa.eu/resource/cellar/001ef860-fec8-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `39d821e3ffb0ecdb` · SHA-256 `b4daace7d969b226`.
-- 1 additional statements retained in the cumulative ledger.
-
-## 40. EIB supports with c. €150 million construction of large-scale energy storage by Poland’s largest utility PGE
-
-**Source type:** official feed item.
-**Issuing feed:** European Investment Bank · **Byline:** not supplied.
-**Date:** 2026-12-23 (pubDate). [Source](https://www.eib.org/en/press/all/2026-537-eib-supports-with-c-eur150-million-construction-of-large-scale-energy-storage-by-poland-s-largest-utility-pge)
-
-**What the source states (exact normalized excerpts):**
-
-- “In 2025, the EIB Group signed €100 billion in new financing and advisory services for over 870 high-impact projects under eight core priorities that support EU policy objectives : climate action and the environment, digitalisation and technological innovation, security and defence, territorial cohesion, agriculture and the bioeconomy, social infrastructure, strong global partnerships and the savings and investments union.”
-  - official article body · [retrieved source](https://www.eib.org/en/press/all/2026-537-eib-supports-with-c-eur150-million-construction-of-large-scale-energy-storage-by-poland-s-largest-utility-pge) · statement ID `bb019b933bb3bdbc` · SHA-256 `fd007d86ed96dd73`.
-- “The financing secured from the European Investment Bank, which we will use to build PGE Group’s two largest battery energy storage facilities, Żarnowiec and Gryfino, with a combined capacity of more than 1.8 GWh, represents a significant contribution to Poland’s energy security,” said Dariusz Lubera, President of the Management Board of PGE Polska Grupa Energetyczna.”
-  - official article body · [retrieved source](https://www.eib.org/en/press/all/2026-537-eib-supports-with-c-eur150-million-construction-of-large-scale-energy-storage-by-poland-s-largest-utility-pge) · statement ID `d1fbecd558143ea4` · SHA-256 `fd007d86ed96dd73`.
-- 1 additional statements retained in the cumulative ledger.
-
-238 additional sources in the cumulative ledger.
+152 additional sources in the cumulative ledger.
