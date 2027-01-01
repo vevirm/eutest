@@ -37,6 +37,50 @@ class TestStrictRegister(unittest.TestCase):
         self.scan.finish()
         self.assertEqual(audit(self.root),1)
 
+    def test_compressed_ledger_roundtrip_and_next_scan(self):
+        self.write_record()
+        original=self.scan.register.facts.read_bytes()
+        evidence=self.scan.evidence_file.read_bytes()
+        self.scan.finish()
+        packed=self.root/"data"/"facts.jsonl.gz"
+        self.assertFalse(self.scan.register.facts.exists())
+        self.assertEqual(gzip.decompress(packed.read_bytes()),original)
+        self.assertEqual(gzip.decompress((self.root/"data"/(self.scan.evidence_file.name+".gz")).read_bytes()),evidence)
+        self.assertEqual(audit(self.root),1)
+        another=m.Monitor(self.root,SimpleNamespace(days=14,budget_minutes=20))
+        another.run_id="20500101T010000Z"  # separate fixture run; no live date assumptions
+        second=self.raw.replace(b"additional state aid for the European industrial project in December",b"new state aid for the industrial transition in January")
+        item=m.feed_items(second)[0];h=m.sha(second)
+        (another.client.snapshots/(h+".gz")).write_bytes(gzip.compress(second))
+        meta=dict(self.meta);meta["bibliography"]=citation_for_feed(item,meta["publisher"],meta["source"])
+        meta["bibliography_refs"]={"catalogue":{"sha256":h,"url":self.meta["bibliography_refs"]["catalogue"]["url"]}}
+        another.record(meta,[("official feed title",item["title"]),("official feed excerpt",item["summary"])],h,meta["bibliography_refs"]["catalogue"]["url"])
+        another.finish()
+        self.assertTrue(gzip.decompress(packed.read_bytes()).startswith(original))
+        self.assertEqual(len(list(iter_jsonl(packed))),2)
+        self.assertEqual(audit(self.root),1)
+        compressed=packed.read_bytes()
+        third=m.Monitor(self.root,SimpleNamespace(days=14,budget_minutes=20))
+        third.run_id="20500101T070000Z";third.finish()
+        self.assertEqual(packed.read_bytes(),compressed)
+        self.assertEqual(audit(self.root),0)
+
+    def test_conflicting_plain_and_compressed_ledgers_are_not_overwritten(self):
+        self.write_record();self.scan.finish()
+        packed=self.root/"data"/"facts.jsonl.gz";before=packed.read_bytes()
+        self.scan.register.facts.write_bytes(b"not the previous ledger")
+        with self.assertRaisesRegex(ValueError,"conflicting compressed and plain ledgers"):
+            m.Monitor(self.root,SimpleNamespace(days=14,budget_minutes=20))
+        self.assertEqual(packed.read_bytes(),before)
+        self.assertEqual(self.scan.register.facts.read_bytes(),b"not the previous ledger")
+
+    def test_gzip_payload_tampering_blocks_audit(self):
+        self.write_record();self.scan.finish()
+        packed=self.root/"data"/"facts.jsonl.gz"
+        packed.write_bytes(gzip.compress(gzip.decompress(packed.read_bytes())+b"\n"))
+        with self.assertRaisesRegex(ValueError,"incorrect compressed ledger|compressed ledger payload changed"):
+            audit(self.root)
+
     def test_altered_author_or_title_is_withheld(self):
         self.meta["bibliography"]["title"]="Different title"
         self.write_record()

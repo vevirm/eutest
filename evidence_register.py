@@ -5,6 +5,9 @@ import hashlib
 import datetime as dt
 import json
 import re
+import shutil
+import tempfile
+import os
 from collections import Counter
 from pathlib import Path
 
@@ -198,9 +201,94 @@ def validate_bibliography(record, snapshots):
                     raise ValueError("article title cannot be matched to the feed")
     return b,refs
 
-def iter_jsonl(path):
+def gzip_path(path):
+    return path.with_name(path.name+".gz")
+
+
+def stream_fingerprint(stream):
+    h=hashlib.sha256(); size=0
+    for chunk in iter(lambda:stream.read(1024*1024),b""):
+        h.update(chunk);size+=len(chunk)
+    return size,h.hexdigest()
+
+
+def ledger_fingerprint(path):
+    opener=gzip.open if path.suffix==".gz" else open
+    with opener(path,"rb") as stream:return stream_fingerprint(stream)
+
+
+def prepare_jsonl(path):
+    """Restore a writable working copy; leave the last committed gzip untouched.
+    A conflicting pair is never silently merged, truncated, or overwritten.
+    """
+    packed=gzip_path(path)
+    if not packed.exists():return
     if path.exists():
-        with path.open(encoding="utf-8") as f:
+        if ledger_fingerprint(path)!=ledger_fingerprint(packed):
+            raise ValueError(f"conflicting compressed and plain ledgers: {path.name}")
+        return
+    temp=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent,prefix=".ledger-",delete=False) as out:
+            temp=Path(out.name)
+            with gzip.open(packed,"rb") as source:shutil.copyfileobj(source,out,1024*1024)
+        os.replace(temp,path)
+    finally:
+        if temp is not None:temp.unlink(missing_ok=True)
+
+
+def assert_previous_prefix(path,packed):
+    """The decompressed previous version must be the exact prefix of the new ledger."""
+    if not packed.exists():return
+    with gzip.open(packed,"rb") as previous,path.open("rb") as current:
+        for chunk in iter(lambda:previous.read(1024*1024),b""):
+            if current.read(len(chunk))!=chunk:
+                raise ValueError(f"existing compressed ledger is not an exact prefix: {path.name}")
+
+
+def pack_jsonl(path):
+    """Deterministic, streamed, lossless gzip; remove plain only after round-trip check."""
+    packed=gzip_path(path);temp=None
+    assert_previous_prefix(path,packed)
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent,prefix=".ledger-",delete=False) as out:
+            temp=Path(out.name)
+            with path.open("rb") as source,gzip.GzipFile(filename="",fileobj=out,mode="wb",compresslevel=6,mtime=0) as zipped:
+                h=hashlib.sha256();size=0
+                for chunk in iter(lambda:source.read(1024*1024),b""):
+                    zipped.write(chunk);h.update(chunk);size+=len(chunk)
+        with gzip.open(temp,"rb") as check:
+            if stream_fingerprint(check)!=(size,h.hexdigest()):
+                raise ValueError(f"gzip round-trip verification failed: {path.name}")
+        os.replace(temp,packed)
+        path.unlink()
+        return {"file":packed.name,"uncompressed_bytes":size,"gzip_bytes":packed.stat().st_size,"uncompressed_sha256":h.hexdigest()}
+    finally:
+        if temp is not None:temp.unlink(missing_ok=True)
+
+
+def managed_ledger_name(name):
+    return bool(re.fullmatch(r"(?:facts|sources|(?:evidence|inventory)-\d{4}-\d{2})\.jsonl(?:\.gz)?",name))
+
+
+def pack_register_ledgers(data):
+    # Only the cumulative ledgers and monthly evidence/inventory. Keep run diagnostics readable.
+    paths=sorted(p for p in data.iterdir() if p.is_file() and p.suffix==".jsonl" and managed_ledger_name(p.name))
+    return [pack_jsonl(p) for p in paths]
+
+
+def jsonl_paths(data,pattern):
+    """Find both storage formats, refuse double reading of an ambiguous ledger."""
+    plain=set(data.glob(pattern));packed=set(data.glob(pattern+".gz"))
+    if any(gzip_path(p) in packed for p in plain):raise ValueError("duplicate plain and gzip ledger paths")
+    return sorted(plain|packed)
+
+
+def iter_jsonl(path):
+    if path.suffix!=".gz" and not path.exists():path=gzip_path(path)
+    if path.exists():
+        opener=gzip.open if path.suffix==".gz" else open
+        with opener(path,"rt",encoding="utf-8") as f:
             for line in f:
                 if line.strip():yield json.loads(line)
 
@@ -211,6 +299,7 @@ class Register:
     def __init__(self,data,snapshots):
         self.data=data;self.snapshots=snapshots
         self.facts=data/"facts.jsonl";self.sources=data/"sources.jsonl"
+        prepare_jsonl(self.facts);prepare_jsonl(self.sources)
         self.facts.touch(exist_ok=True);self.sources.touch(exist_ok=True)
         self.fact_ids={r["fact_id"] for r in iter_jsonl(self.facts)}
         self.source_keys={r["bibliography_id"] for r in iter_jsonl(self.sources)}
@@ -269,7 +358,8 @@ class Register:
         self.render(output/"latest.md",new_rows,"New verified source statements",12,1)
         self.render(output/"daily.md",daily,"Last 24 hours: newly verified source statements (UTC)",12,1)
         self.render(output/"recent.md",recent,"Recent verified source statements (includes earlier observations)",40,2)
-        return {**self.stats,"cumulative_statements":len(self.fact_ids),"cumulative_bibliographies":len(self.source_keys),
+        packed=pack_register_ledgers(self.data)
+        return {**self.stats,"ledger_storage":{"format":"gzip-jsonl-v1","roundtrip_verified":True,"files":packed},"cumulative_statements":len(self.fact_ids),"cumulative_bibliographies":len(self.source_keys),
                 "new_source_ids":len({r["source_id"] for r in new_rows}),"withheld_reasons":dict(self.withheld_reasons)}
     @staticmethod
     def render(path,rows,title,limit,per_source):
@@ -295,7 +385,7 @@ class Register:
                 selected.append(g);remaining.remove(g);covered.update(t for r in g for t in r["topics"])
             ordered=selected+remaining
         lines=[f"# {title}","",f"{len(rows)} exact source statements from {len(groups)} distinct source IDs. Showing up to {limit} sources, {per_source} statement(s) each. The complete ledger is not truncated.",
-               "", "Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts](../data/facts.jsonl) and [bibliographies](../data/sources.jsonl).",""]
+               "", "Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts (gzip)](../data/facts.jsonl.gz) and [bibliographies (gzip)](../data/sources.jsonl.gz).",""]
         for i,g in enumerate(ordered[:limit],1):
             # Prefer full body over feed excerpt, and concrete statements over repeated windows.
             g=sorted(g,key=lambda r:(r["scope"]!="official feed excerpt",bool(re.search(r"\d",r["statement"]))),reverse=True)

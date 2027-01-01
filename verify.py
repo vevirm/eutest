@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 from pathlib import Path
+from evidence_register import iter_jsonl,jsonl_paths
 from monitor import ROOT, sha, norm, feed_items, document_fields, abstract, binding, exact_item_fields
 
 def source_fields(record, raw):
@@ -65,9 +66,8 @@ def main():
     directory=a.snapshots or a.workspace/"snapshots"
     verified=0;passages=0;missing=0;failed=0
     for glob in ("evidence-*.jsonl","inventory-*.jsonl"):
-        for path in sorted((a.workspace/"data").glob(glob)):
-            for line in path.open(encoding="utf-8"):
-                r=json.loads(line)
+        for path in jsonl_paths(a.workspace/"data",glob):
+            for r in iter_jsonl(path):
                 if a.run_id and r["run_id"]!=a.run_id:continue
                 try:
                     raw=gzip.decompress((directory/(r["source_sha256"]+".gz")).read_bytes())

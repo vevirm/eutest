@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from evidence_register import canonical,digest,iter_jsonl,read_snapshot,validate_bibliography,POLICY
+from evidence_register import canonical,digest,iter_jsonl,read_snapshot,validate_bibliography,POLICY,jsonl_paths,ledger_fingerprint,managed_ledger_name
 from verify import verify_record
 
 def audit(workspace):
@@ -11,13 +11,26 @@ def audit(workspace):
     status=json.loads((workspace/"output"/"status.json").read_text())
     if status.get("scan_version")!="3.0-strict-source-register":raise ValueError("not a strict v3 scan")
     run=status["run_id"]
+    storage=status["verified_register"].get("ledger_storage")
+    if storage is not None:
+        if storage.get("format")!="gzip-jsonl-v1" or storage.get("roundtrip_verified") is not True:raise ValueError("unknown/unverified ledger compression")
+        entries=storage["files"]
+        names={entry["file"] for entry in entries}
+        if len(names)!=len(entries) or not {"facts.jsonl.gz","sources.jsonl.gz"}<=names:raise ValueError("compressed register files missing or duplicated")
+        for entry in entries:
+            name=entry["file"]
+            if not managed_ledger_name(name) or not name.endswith(".gz"):raise ValueError("unexpected compressed ledger name")
+            path=data/name
+            if path.with_suffix("").exists() or not path.is_file() or path.stat().st_size!=entry["gzip_bytes"]:raise ValueError("incorrect compressed ledger layout or size")
+            if ledger_fingerprint(path)!=(entry["uncompressed_bytes"],entry["uncompressed_sha256"]):raise ValueError("compressed ledger payload changed")
+        if any(p.suffix==".jsonl" and managed_ledger_name(p.name) for p in data.iterdir()):raise ValueError("uncompressed managed ledger remains")
     sources={}
     for s in iter_jsonl(data/"sources.jsonl"):
         bid=digest(canonical([s["source_id"],s["bibliography"]]))
         if bid!=s["bibliography_id"] or bid in sources:raise ValueError("invalid or duplicate bibliography")
         sources[bid]=s
     records={}
-    for path in data.glob("evidence-*.jsonl"):
+    for path in jsonl_paths(data,"evidence-*.jsonl"):
         for r in iter_jsonl(path):
             if r.get("run_id")==run:records[r["version_id"]]=r
     checked=set(); seen=set(); current=0

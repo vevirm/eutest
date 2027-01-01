@@ -22,7 +22,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from lxml import etree, html
 from pypdf import PdfReader
 from evidence_register import (POLICY, Register, statement_candidates, pick_statements,
-    citation_for_feed, citation_for_openalex, citation_for_cellar)
+    citation_for_feed, citation_for_openalex, citation_for_cellar, prepare_jsonl)
 
 ROOT = Path(__file__).resolve().parent
 CELLAR = "https://publications.europa.eu/webapi/rdf/sparql"
@@ -578,6 +578,7 @@ class Monitor:
         self.month = self.now.strftime("%Y-%m")
         self.evidence_file = self.data / f"evidence-{self.month}.jsonl"
         self.inventory_file = self.data / f"inventory-{self.month}.jsonl"
+        prepare_jsonl(self.evidence_file);prepare_jsonl(self.inventory_file)
         self.register = Register(self.data, self.client.snapshots)
 
     def report(self, source, status, **details):

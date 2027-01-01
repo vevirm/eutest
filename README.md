@@ -21,12 +21,14 @@ All new files go under **`evidence-v3/`**, never the old result directories. Ini
 | `output/daily.md` | Read this once a day: newly verified statements in the last 24 hours (UTC), up to 12 sources, one statement each. |
 | `output/latest.md` | Statements newly added in the last run, up to 12 sources, one statement each. |
 | `output/recent.md` | Wider recent selection, up to 40 sources, two statements each. |
-| `data/facts.jsonl` | Cumulative append-only, deduplicated source-statement register (not independently established factual truth). |
-| `data/sources.jsonl` | Cumulative append-only bibliographic records, with metadata provenance and bibliography IDs. |
+| `data/facts.jsonl.gz` | Cumulative append-only, deduplicated source-statement register (not independently established factual truth). |
+| `data/sources.jsonl.gz` | Cumulative append-only bibliographic records, with metadata provenance and bibliography IDs. |
 | `output/status.json` | Source counts, collection limits, withheld candidates, coverage and verified-register counts. |
-| `data/evidence-YYYY-MM.jsonl` | Candidate source extracts, including withheld items; NOT the trusted ledger. |
-| `data/inventory-YYYY-MM.jsonl` | Discovery records without an eligible statement; NOT evidence or findings. |
+| `data/evidence-YYYY-MM.jsonl.gz` | Candidate source extracts, including withheld items; NOT the trusted ledger. |
+| `data/inventory-YYYY-MM.jsonl.gz` | Discovery records without an eligible statement; NOT evidence or findings. |
 | `data/state.json` | Discovery state with explicit v3 schema; legacy state is rejected. |
+
+The register and monthly evidence/inventory are stored as lossless gzip-compressed JSONL. The next scan automatically opens these ledgers, appends newly verified records, checks the exact prior bytes, compresses them, verifies the round-trip hash, and publishes only after the independent audit. Existing plain JSONL is automatically migrated; do not delete, replace or upload any data yourself. Download and decompress the `.gz` files for a normal JSONL copy. Run diagnostics, readable Markdown, and state remain uncompressed. Prior Git history is not rewritten.
 
 The concise report deliberately omits many statements. It is not a completeness or relevance ranking and not an event summary. Check the cumulative ledger when you want more detail.
 
@@ -49,9 +51,9 @@ An additional audit step reopens the raw source snapshots for **every newly publ
 
 21 tested RSS/Atom endpoints, EU Cellar Official Journal and preparatory documents, and 20 curated journal IDs via OpenAlex. See `docs/SOURCES.md` and the editable `config/` lists. These are institutional and research sources, not an exhaustive map of all European national, media or think-tank sources.
 
-Primary source full text is preferred. The official Press Corner PDF publication route and Cellar's public work/item interface are used where available. 403 errors, empty pages, unsupported formats, large/image-only PDFs and incomplete metadata are reported rather than bypassed or guessed. Unreadable PDFs over 180 pages remain a known limitation; the scanner does not silently truncate them.
+Primary source full text is preferred. The official Press Corner PDF publication route and Cellar's public work/item interface are used where available. 403 errors, empty pages, unsupported formats, large/image-only PDFs and incomplete metadata are reported rather than bypassed or guessed. Resolved Cellar PDF extraction is bounded to the first 180 pages; every accepted passage retains its exact page.
 
-Raw source responses (including metadata) are uploaded as searchable-by-hash GitHub Actions artifacts for 14 days. The cumulative statement records, full bibliographic fields, exact source URLs, locator/offsets and hashes remain in Git indefinitely unless deleted. Download/archive the raw artifact if you require independent byte-level verification after the retention period. This repository does not accumulate entire raw publications in Git.
+Raw source responses are used transiently for the current run’s audit. The configured scanner workflow does not upload a raw-content archive. Cumulative statement records, full bibliographic fields, exact source URLs, locators/offsets and hashes remain in Git unless deleted. This means older raw content cannot necessarily be re-audited byte-for-byte later. This repository does not accumulate entire raw publications in Git.
 
 ## Run locally
 
