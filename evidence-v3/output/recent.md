@@ -2,7 +2,7 @@
 
 429 exact source statements from 209 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
 
-Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts](../data/facts.jsonl) and [bibliographies](../data/sources.jsonl).
+Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts (gzip)](../data/facts.jsonl.gz) and [bibliographies (gzip)](../data/sources.jsonl.gz).
 
 ## 1. List of members of the primary dealer network
 
