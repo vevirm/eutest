@@ -1,22 +1,22 @@
 {
-  "run_id": "20270101T132314Z",
-  "finished_at": "2027-01-01T13:42:14+00:00",
-  "new_records": 1404,
+  "run_id": "20270101T195536Z",
+  "finished_at": "2027-01-01T20:14:38+00:00",
+  "new_records": 1812,
   "counts": {
-    "records_seen": 1854,
-    "with_passages": 263,
-    "title_only_or_unmatched": 1591
+    "records_seen": 2254,
+    "with_passages": 323,
+    "title_only_or_unmatched": 1931
   },
   "scan_version": "3.0-strict-source-register",
   "discovery_version": "3.2-retrieval-recovery",
   "budget_minutes": 20.0,
-  "collection_elapsed_seconds": 1140.2,
+  "collection_elapsed_seconds": 1142.6,
   "collection_stop_reason": "time_budget",
-  "network_requests": 1099,
-  "remaining_feed_queue": 42,
-  "remaining_cellar_queue": 409,
-  "feed_retry_cooldown": 42,
-  "cellar_retry_cooldown": 177,
+  "network_requests": 1111,
+  "remaining_feed_queue": 43,
+  "remaining_cellar_queue": 587,
+  "feed_retry_cooldown": 43,
+  "cellar_retry_cooldown": 217,
   "coverage": "partial",
   "statuses": [
     {
@@ -35,16 +35,16 @@
       "unique_in_window": 0,
       "undated": 0,
       "excluded": 20,
-      "source_sha256": "4d6c3ea8d7debcbc2ed5436350f65a6c51f9ea52894170500efac51f05e73ba5"
+      "source_sha256": "fd0dc4ee81b0f1aa045812122d2501274aa5ff8678046b7d890cda0b8d649dcb"
     },
     {
       "source": "council_press",
       "status": "ok",
       "received": 20,
-      "unique_in_window": 12,
+      "unique_in_window": 13,
       "undated": 0,
-      "excluded": 8,
-      "source_sha256": "0410296ec9dbc188ddca8c4369ce051da25e5815ce158e9cf46e6be53bc6ea33"
+      "excluded": 7,
+      "source_sha256": "d16f210d1286a93bbd729fa5d033bbf05686c7c56f65cd6fea74943a4ff32a8a"
     },
     {
       "source": "ecb_press",
@@ -80,7 +80,7 @@
       "unique_in_window": 1,
       "undated": 0,
       "excluded": 24,
-      "source_sha256": "04e71dd59787ae8f3801165a691afc9c0c4e9d731e77333bd58437de2760673e"
+      "source_sha256": "7ff59c6ed0a27e59d79c009689e181dc30867985f5d20a5e10b3bba573e9ac83"
     },
     {
       "source": "edps_news",
@@ -161,7 +161,7 @@
       "unique_in_window": 1,
       "undated": 0,
       "excluded": 29,
-      "source_sha256": "9158fbb4f294324fd358e0c4471926161d6cd8b1ddf66809c47d421833d6f788"
+      "source_sha256": "516bbf503beee05bcbc260fd5391ea213af6669bfe8b47a132d579e88aa7d12d"
     },
     {
       "source": "dg_transport",
@@ -197,7 +197,7 @@
       "unique_in_window": 10,
       "undated": 0,
       "excluded": 0,
-      "source_sha256": "b5e0a74bc8deb5e83372163eefddd6daf3385c777ed5c10c7149dbc5451cba84"
+      "source_sha256": "cbdf73bc370d58797aa27c40b9a207fb97c3145a2a48fb04f070e5b3fb779790"
     },
     {
       "source": "eib_publications",
@@ -206,7 +206,7 @@
       "unique_in_window": 0,
       "undated": 0,
       "excluded": 10,
-      "source_sha256": "942fe93a92d11f41bf177ab59e342a3ce1b9a06776be4888906fec523ce3dfa7"
+      "source_sha256": "95167601e859cbbe8e4af3ffe0f7f0d93d1ec82455e177b5605f28bf00a728a7"
     },
     {
       "source": "dg_health",
@@ -233,7 +233,7 @@
       "unique_in_window": 1,
       "undated": 0,
       "excluded": 29,
-      "source_sha256": "427eaaaf9d84a3c99b21ea243860d15e993db71d7d4f8949220ba3372998afab"
+      "source_sha256": "6664005e7776a26af98fafbb4c270a25d10e88a4461e7d98e54936d26502b769"
     },
     {
       "source": "dg_employment",
@@ -242,7 +242,7 @@
       "unique_in_window": 6,
       "undated": 0,
       "excluded": 24,
-      "source_sha256": "4104c3f775c01ba532a844c241ba2d9b57e5d633fd463eea1b6cddcded81f347"
+      "source_sha256": "5f45410d2d3f929ce84b479761b34cc45db1a2a678ed2437b770b64be1d41faa"
     },
     {
       "source": "dg_enlargement",
@@ -269,7 +269,7 @@
       "unique_in_window": 7,
       "undated": 0,
       "excluded": 23,
-      "source_sha256": "c12ea2c4115ff21b0118a50700f95c8a5b8bdc14bcb07b61b9299ebb98055aee"
+      "source_sha256": "9d5e05d71b095321dd9f3755f11f105c42f95d5fdb62130c96b6d02ecdb2e353"
     },
     {
       "source": "dg_agri",
@@ -323,7 +323,7 @@
       "unique_in_window": 1,
       "undated": 0,
       "excluded": 29,
-      "source_sha256": "d0829393741a571a9869d37e6fb1858894a4a9fb16cb90dacc01c587f958a433"
+      "source_sha256": "bdf3e665bf6687bbbe4b14b4f38fe186ebcdbca57f66703c00d383395d04eb4e"
     },
     {
       "source": "cedefop_news",
@@ -359,8 +359,8 @@
     {
       "source": "cellar:general_publications",
       "status": "ok",
-      "rows": 160,
-      "valid": 160,
+      "rows": 149,
+      "valid": 149,
       "rejected": 0,
       "pagination_capped": false,
       "window_start": "2026-12-18",
@@ -499,663 +499,689 @@
     },
     {
       "source": "official_article_bodies",
-      "status": "ok",
+      "status": "partial",
       "stage": "current",
-      "attempted": 0,
+      "attempted": 1,
       "read": 0,
-      "failed": 0,
+      "failed": 1,
       "deferred": 0,
-      "failures": [],
-      "pending": 42,
-      "cooldown_pending": 42,
-      "eligible_at_start": 0
+      "failures": [
+        {
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2027/01/01/weekly-schedule-of-president-antonio-costa/",
+          "reason": "FetchError: HTTP 403"
+        }
+      ],
+      "pending": 43,
+      "cooldown_pending": 43,
+      "eligible_at_start": 1
     },
     {
       "source": "cellar:full_text",
       "status": "partial",
       "stage": "current",
-      "attempted": 432,
-      "read": 376,
-      "failed": 56,
-      "deferred": 8,
+      "attempted": 232,
+      "read": 213,
+      "failed": 19,
+      "deferred": 0,
       "failures": [
         {
-          "id": "cellar:ddeb175f-fdb7-11f1-b38b-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/ddeb175f-fdb7-11f1-b38b-01aa75ed71a1",
+          "id": "cellar:e4f41160-df0f-11f1-ba80-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/e4f41160-df0f-11f1-ba80-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:9482b69c-eac4-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/9482b69c-eac4-11f1-b745-01aa75ed71a1",
+          "id": "cellar:61cc48e8-e48f-11f1-b745-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/61cc48e8-e48f-11f1-b745-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:97d4879d-f900-11f1-b38b-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/97d4879d-f900-11f1-b38b-01aa75ed71a1",
+          "id": "cellar:3ceb36d5-e48f-11f1-b745-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/3ceb36d5-e48f-11f1-b745-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:98d79fbe-f900-11f1-b38b-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/98d79fbe-f900-11f1-b38b-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:b6e9e091-f901-11f1-b38b-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/b6e9e091-f901-11f1-b38b-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:bca78ff0-f900-11f1-b38b-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/bca78ff0-f900-11f1-b38b-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:4ea91a15-e862-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/4ea91a15-e862-11f1-b745-01aa75ed71a1",
-          "reason": "issuing agent not supplied; held back"
-        },
-        {
-          "id": "cellar:5350890c-e948-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/5350890c-e948-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:55abb71e-e948-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/55abb71e-e948-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:55c13aef-e948-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/55c13aef-e948-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:55d55f30-e948-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/55d55f30-e948-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:55e9d191-e948-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/55e9d191-e948-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:76bf4678-e948-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/76bf4678-e948-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:b230decf-e7b5-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/b230decf-e7b5-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:fc5c5566-f50f-11f1-a9c0-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/fc5c5566-f50f-11f1-a9c0-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:fe25cac7-f50f-11f1-a9c0-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/fe25cac7-f50f-11f1-a9c0-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:3add0833-e559-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/3add0833-e559-11f1-b745-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        },
-        {
-          "id": "cellar:5edba984-e559-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/5edba984-e559-11f1-b745-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        },
-        {
-          "id": "cellar:5ef15465-e559-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/5ef15465-e559-11f1-b745-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        },
-        {
-          "id": "cellar:8a17a961-e47c-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/8a17a961-e47c-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:a41622aa-e559-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/a41622aa-e559-11f1-b745-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        },
-        {
-          "id": "cellar:0e7cdd6e-e947-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/0e7cdd6e-e947-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:3b40057a-e946-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/3b40057a-e946-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:5612d2c2-e947-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/5612d2c2-e947-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:5cac2e72-e87d-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/5cac2e72-e87d-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:6050279b-e29b-11f1-aefc-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/6050279b-e29b-11f1-aefc-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        },
-        {
-          "id": "cellar:60be68fd-e946-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/60be68fd-e946-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:60e3561e-e946-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/60e3561e-e946-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:7945e6b4-e947-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/7945e6b4-e947-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:844b467d-e29b-11f1-aefc-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/844b467d-e29b-11f1-aefc-01aa75ed71a1",
+          "id": "cellar:349bd3f6-d46c-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/349bd3f6-d46c-11f1-9458-01aa75ed71a1",
           "reason": "FetchError: response exceeds byte cap"
         },
         {
-          "id": "cellar:8604a582-e946-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/8604a582-e946-11f1-b745-01aa75ed71a1",
+          "id": "cellar:3f38f0e5-dd7e-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/3f38f0e5-dd7e-11f1-8501-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:a6d33c95-e946-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/a6d33c95-e946-11f1-b745-01aa75ed71a1",
+          "id": "cellar:60e388e3-e3c6-11f1-b745-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/60e388e3-e3c6-11f1-b745-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:a71108e6-e946-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/a71108e6-e946-11f1-b745-01aa75ed71a1",
+          "id": "cellar:fc54b4a3-de47-11f1-ba80-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/fc54b4a3-de47-11f1-ba80-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:e591e676-e947-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/e591e676-e947-11f1-b745-01aa75ed71a1",
+          "id": "cellar:37d2a141-df0f-11f1-ba80-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/37d2a141-df0f-11f1-ba80-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:ef235a2b-e946-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/ef235a2b-e946-11f1-b745-01aa75ed71a1",
+          "id": "cellar:5c26dca5-df0f-11f1-ba80-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/5c26dca5-df0f-11f1-ba80-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:ef3c606c-e946-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/ef3c606c-e946-11f1-b745-01aa75ed71a1",
+          "id": "cellar:6f7e35b1-da5a-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/6f7e35b1-da5a-11f1-8501-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:18b9bd15-e29b-11f1-aefc-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/18b9bd15-e29b-11f1-aefc-01aa75ed71a1",
+          "id": "cellar:a8ab27d6-d7fe-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/a8ab27d6-d7fe-11f1-8501-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:324fa529-e490-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/324fa529-e490-11f1-b745-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        },
-        {
-          "id": "cellar:403a88e0-e87d-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/403a88e0-e87d-11f1-b745-01aa75ed71a1",
+          "id": "cellar:f5d0c048-f059-11f1-a9c0-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/f5d0c048-f059-11f1-a9c0-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:40fd7c79-e3eb-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/40fd7c79-e3eb-11f1-b745-01aa75ed71a1",
+          "id": "cellar:f76454c6-ef91-11f1-a9c0-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/f76454c6-ef91-11f1-a9c0-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:b367b0dd-e372-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/b367b0dd-e372-11f1-b745-01aa75ed71a1",
+          "id": "cellar:5390d51a-e87e-11f1-b745-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/5390d51a-e87e-11f1-b745-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:ddcca765-e948-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/ddcca765-e948-11f1-b745-01aa75ed71a1",
+          "id": "cellar:562dc71b-e87e-11f1-b745-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/562dc71b-e87e-11f1-b745-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:135accbb-ea10-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/135accbb-ea10-11f1-b745-01aa75ed71a1",
+          "id": "cellar:564df94c-e87e-11f1-b745-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/564df94c-e87e-11f1-b745-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:283f3e6e-e87f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/283f3e6e-e87f-11f1-b745-01aa75ed71a1",
+          "id": "cellar:76a52ec7-e948-11f1-b745-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/76a52ec7-e948-11f1-b745-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:38cf9350-ea10-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/38cf9350-ea10-11f1-b745-01aa75ed71a1",
+          "id": "cellar:7f0e8f7d-e87e-11f1-b745-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/7f0e8f7d-e87e-11f1-b745-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:4d977c51-e87f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/4d977c51-e87f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:5bf25394-ea10-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/5bf25394-ea10-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:b486bb2f-f059-11f1-a9c0-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/b486bb2f-f059-11f1-a9c0-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:b48a1690-f059-11f1-a9c0-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/b48a1690-f059-11f1-a9c0-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:d6504614-ea0f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/d6504614-ea0f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:d68a1ac5-ea0f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/d68a1ac5-ea0f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:de7c6197-e87f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/de7c6197-e87f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:f0ed79c8-ea0f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/f0ed79c8-ea0f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:f0f47ea9-ea0f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/f0f47ea9-ea0f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:f290d3b5-ef91-11f1-a9c0-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/f290d3b5-ef91-11f1-a9c0-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:f5ceeb87-f059-11f1-a9c0-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/f5ceeb87-f059-11f1-a9c0-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
+          "id": "cellar:106121c4-f763-11f1-a9c0-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/106121c4-f763-11f1-a9c0-01aa75ed71a1",
+          "reason": "ValueError: unsupported or malformed Formex XML"
         }
       ],
-      "pending": 165,
-      "cooldown_pending": 157,
-      "eligible_at_start": 440
+      "pending": 196,
+      "cooldown_pending": 195,
+      "eligible_at_start": 232
     },
     {
-      "source": "cellar:official_journal:archive_cellar_2026-11-09",
+      "source": "cellar:official_journal:archive_cellar_2026-10-26",
       "status": "ok",
-      "rows": 196,
-      "valid": 196,
+      "rows": 260,
+      "valid": 260,
       "rejected": 0,
       "pagination_capped": false,
-      "window_start": "2026-11-09",
-      "window_end_exclusive": "2026-11-16",
-      "stage": "archive_cellar_2026-11-09"
+      "window_start": "2026-10-26",
+      "window_end_exclusive": "2026-11-02",
+      "stage": "archive_cellar_2026-10-26"
     },
     {
-      "source": "cellar:preparatory:archive_cellar_2026-11-09",
+      "source": "cellar:preparatory:archive_cellar_2026-10-26",
       "status": "ok",
-      "rows": 14,
-      "valid": 14,
+      "rows": 19,
+      "valid": 19,
       "rejected": 0,
       "pagination_capped": false,
-      "window_start": "2026-11-09",
-      "window_end_exclusive": "2026-11-16",
-      "stage": "archive_cellar_2026-11-09"
+      "window_start": "2026-10-26",
+      "window_end_exclusive": "2026-11-02",
+      "stage": "archive_cellar_2026-10-26"
     },
     {
-      "source": "cellar:general_publications:archive_cellar_2026-11-09",
+      "source": "cellar:general_publications:archive_cellar_2026-10-26",
       "status": "ok",
-      "rows": 132,
-      "valid": 132,
+      "rows": 110,
+      "valid": 110,
       "rejected": 0,
       "pagination_capped": false,
-      "window_start": "2026-11-09",
-      "window_end_exclusive": "2026-11-16",
-      "stage": "archive_cellar_2026-11-09"
+      "window_start": "2026-10-26",
+      "window_end_exclusive": "2026-11-02",
+      "stage": "archive_cellar_2026-10-26"
     },
     {
-      "source": "official_article_bodies:archive_cellar_2026-11-09",
+      "source": "official_article_bodies:archive_cellar_2026-10-26",
       "status": "ok",
-      "stage": "archive_cellar_2026-11-09",
+      "stage": "archive_cellar_2026-10-26",
       "attempted": 0,
       "read": 0,
       "failed": 0,
       "deferred": 0,
       "failures": [],
-      "pending": 42,
-      "cooldown_pending": 42,
+      "pending": 43,
+      "cooldown_pending": 43,
       "eligible_at_start": 0
     },
     {
-      "source": "cellar:full_text:archive_cellar_2026-11-09",
+      "source": "cellar:full_text:archive_cellar_2026-10-26",
       "status": "partial",
-      "stage": "archive_cellar_2026-11-09",
-      "attempted": 145,
-      "read": 140,
-      "failed": 5,
-      "deferred": 203,
+      "stage": "archive_cellar_2026-10-26",
+      "attempted": 166,
+      "read": 160,
+      "failed": 6,
+      "deferred": 223,
       "failures": [
         {
-          "id": "cellar:67de146a-e00d-11f1-b50a-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/67de146a-e00d-11f1-b50a-01aa75ed71a1",
+          "id": "cellar:09ca66dc-da59-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/09ca66dc-da59-11f1-8501-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:de3665a2-e3c7-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/de3665a2-e3c7-11f1-b745-01aa75ed71a1",
+          "id": "cellar:3d74ddcc-d7fe-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/3d74ddcc-d7fe-11f1-8501-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:f38e2d42-dfe2-11f1-b50a-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/f38e2d42-dfe2-11f1-b50a-01aa75ed71a1",
+          "id": "cellar:9600f08c-dc59-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/9600f08c-dc59-11f1-8501-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:f3f00444-df10-11f1-ba80-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/f3f00444-df10-11f1-ba80-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
+          "id": "cellar:c61a595e-d1b4-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/c61a595e-d1b4-11f1-9458-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
         },
         {
-          "id": "cellar:622c4339-e48f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/622c4339-e48f-11f1-b745-01aa75ed71a1",
+          "id": "cellar:02d7423a-d9b7-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/02d7423a-d9b7-11f1-8501-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:210c1b9b-d9b7-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/210c1b9b-d9b7-11f1-8501-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         }
       ],
-      "pending": 365,
-      "cooldown_pending": 162,
-      "eligible_at_start": 348
+      "pending": 425,
+      "cooldown_pending": 201,
+      "eligible_at_start": 389
     },
     {
-      "source": "cellar:official_journal:archive_cellar_2026-11-02",
+      "source": "openalex:policy_journal_scan:archive_research_2026-10-19",
       "status": "ok",
-      "rows": 137,
-      "valid": 137,
-      "rejected": 0,
-      "pagination_capped": false,
-      "window_start": "2026-11-02",
-      "window_end_exclusive": "2026-11-09",
-      "stage": "archive_cellar_2026-11-02"
-    },
-    {
-      "source": "cellar:preparatory:archive_cellar_2026-11-02",
-      "status": "ok",
-      "rows": 23,
-      "valid": 23,
-      "rejected": 0,
-      "pagination_capped": false,
-      "window_start": "2026-11-02",
-      "window_end_exclusive": "2026-11-09",
-      "stage": "archive_cellar_2026-11-02"
-    },
-    {
-      "source": "cellar:general_publications:archive_cellar_2026-11-02",
-      "status": "ok",
-      "rows": 114,
-      "valid": 114,
-      "rejected": 0,
-      "pagination_capped": false,
-      "window_start": "2026-11-02",
-      "window_end_exclusive": "2026-11-09",
-      "stage": "archive_cellar_2026-11-02"
-    },
-    {
-      "source": "official_article_bodies:archive_cellar_2026-11-02",
-      "status": "ok",
-      "stage": "archive_cellar_2026-11-02",
-      "attempted": 0,
-      "read": 0,
-      "failed": 0,
-      "deferred": 0,
-      "failures": [],
-      "pending": 42,
-      "cooldown_pending": 42,
-      "eligible_at_start": 0
-    },
-    {
-      "source": "cellar:full_text:archive_cellar_2026-11-02",
-      "status": "partial",
-      "stage": "archive_cellar_2026-11-02",
-      "attempted": 148,
-      "read": 136,
-      "failed": 12,
-      "deferred": 329,
-      "failures": [
-        {
-          "id": "cellar:d3517d2f-e29a-11f1-aefc-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/d3517d2f-e29a-11f1-aefc-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        },
-        {
-          "id": "cellar:5c62d436-df0f-11f1-ba80-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/5c62d436-df0f-11f1-ba80-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:f1322503-d8c8-11f1-8501-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/f1322503-d8c8-11f1-8501-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:f135ce84-d8c8-11f1-8501-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/f135ce84-d8c8-11f1-8501-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:de41fe63-e3c7-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/de41fe63-e3c7-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:5d385355-e296-11f1-aefc-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/5d385355-e296-11f1-aefc-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:a0af719a-e296-11f1-aefc-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/a0af719a-e296-11f1-aefc-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:a292626d-e296-11f1-aefc-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/a292626d-e296-11f1-aefc-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:a80ee33f-e48f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/a80ee33f-e48f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:c3ca8fc2-e296-11f1-aefc-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/c3ca8fc2-e296-11f1-aefc-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        },
-        {
-          "id": "cellar:c6ae3d40-e48f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/c6ae3d40-e48f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        },
-        {
-          "id": "cellar:839f309b-e48f-11f1-b745-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/839f309b-e48f-11f1-b745-01aa75ed71a1",
-          "reason": "no supported English manifestation returned"
-        }
-      ],
-      "pending": 503,
-      "cooldown_pending": 174,
-      "eligible_at_start": 477
-    },
-    {
-      "source": "openalex:policy_journal_scan:archive_research_2026-10-26",
-      "status": "ok",
-      "received": 20,
-      "valid": 14,
+      "received": 10,
+      "valid": 4,
       "rejected": 6,
       "pages": 1,
       "public_probe": false,
       "pagination_capped": false,
-      "window_start": "2026-10-26",
-      "window_end_inclusive": "2026-11-01",
-      "stage": "archive_research_2026-10-26"
+      "window_start": "2026-10-19",
+      "window_end_inclusive": "2026-10-25",
+      "stage": "archive_research_2026-10-19"
     },
     {
-      "source": "openalex:venue_security_foreign:archive_research_2026-10-26",
+      "source": "openalex:venue_security_foreign:archive_research_2026-10-19",
       "status": "ok",
-      "received": 17,
+      "received": 7,
       "valid": 2,
-      "rejected": 15,
+      "rejected": 5,
       "pages": 1,
       "public_probe": false,
       "pagination_capped": false,
-      "window_start": "2026-10-26",
-      "window_end_inclusive": "2026-11-01",
-      "stage": "archive_research_2026-10-26"
+      "window_start": "2026-10-19",
+      "window_end_inclusive": "2026-10-25",
+      "stage": "archive_research_2026-10-19"
     },
     {
-      "source": "openalex:venue_institutions_law:archive_research_2026-10-26",
+      "source": "openalex:venue_institutions_law:archive_research_2026-10-19",
       "status": "ok",
-      "received": 3,
-      "valid": 2,
-      "rejected": 1,
+      "received": 7,
+      "valid": 3,
+      "rejected": 4,
       "pages": 1,
       "public_probe": false,
       "pagination_capped": false,
-      "window_start": "2026-10-26",
-      "window_end_inclusive": "2026-11-01",
-      "stage": "archive_research_2026-10-26"
+      "window_start": "2026-10-19",
+      "window_end_inclusive": "2026-10-25",
+      "stage": "archive_research_2026-10-19"
     },
     {
-      "source": "openalex:venue_economy_trade:archive_research_2026-10-26",
+      "source": "openalex:venue_economy_trade:archive_research_2026-10-19",
+      "status": "ok",
+      "received": 13,
+      "valid": 6,
+      "rejected": 7,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-19",
+      "window_end_inclusive": "2026-10-25",
+      "stage": "archive_research_2026-10-19"
+    },
+    {
+      "source": "openalex:venue_research_industry:archive_research_2026-10-19",
       "status": "ok",
       "received": 14,
-      "valid": 6,
-      "rejected": 8,
+      "valid": 2,
+      "rejected": 12,
       "pages": 1,
       "public_probe": false,
       "pagination_capped": false,
-      "window_start": "2026-10-26",
-      "window_end_inclusive": "2026-11-01",
-      "stage": "archive_research_2026-10-26"
+      "window_start": "2026-10-19",
+      "window_end_inclusive": "2026-10-25",
+      "stage": "archive_research_2026-10-19"
     },
     {
-      "source": "openalex:venue_research_industry:archive_research_2026-10-26",
+      "source": "openalex:venue_energy_environment:archive_research_2026-10-19",
       "status": "ok",
-      "received": 17,
-      "valid": 0,
-      "rejected": 17,
+      "received": 22,
+      "valid": 1,
+      "rejected": 21,
       "pages": 1,
       "public_probe": false,
       "pagination_capped": false,
-      "window_start": "2026-10-26",
-      "window_end_inclusive": "2026-11-01",
-      "stage": "archive_research_2026-10-26"
+      "window_start": "2026-10-19",
+      "window_end_inclusive": "2026-10-25",
+      "stage": "archive_research_2026-10-19"
     },
     {
-      "source": "openalex:venue_energy_environment:archive_research_2026-10-26",
+      "source": "openalex:venue_society_transport:archive_research_2026-10-19",
       "status": "ok",
-      "received": 52,
+      "received": 37,
+      "valid": 5,
+      "rejected": 32,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-19",
+      "window_end_inclusive": "2026-10-25",
+      "stage": "archive_research_2026-10-19"
+    },
+    {
+      "source": "openalex:venue_original_specialists:archive_research_2026-10-19",
+      "status": "ok",
+      "received": 30,
       "valid": 4,
-      "rejected": 48,
-      "pages": 2,
-      "public_probe": false,
-      "pagination_capped": false,
-      "window_start": "2026-10-26",
-      "window_end_inclusive": "2026-11-01",
-      "stage": "archive_research_2026-10-26"
-    },
-    {
-      "source": "openalex:venue_society_transport:archive_research_2026-10-26",
-      "status": "ok",
-      "received": 32,
-      "valid": 7,
-      "rejected": 25,
+      "rejected": 26,
       "pages": 1,
       "public_probe": false,
       "pagination_capped": false,
-      "window_start": "2026-10-26",
-      "window_end_inclusive": "2026-11-01",
-      "stage": "archive_research_2026-10-26"
+      "window_start": "2026-10-19",
+      "window_end_inclusive": "2026-10-25",
+      "stage": "archive_research_2026-10-19"
     },
     {
-      "source": "openalex:venue_original_specialists:archive_research_2026-10-26",
+      "source": "official_article_bodies:archive_research_2026-10-19",
       "status": "ok",
-      "received": 46,
-      "valid": 6,
-      "rejected": 40,
-      "pages": 1,
-      "public_probe": false,
-      "pagination_capped": false,
-      "window_start": "2026-10-26",
-      "window_end_inclusive": "2026-11-01",
-      "stage": "archive_research_2026-10-26"
-    },
-    {
-      "source": "official_article_bodies:archive_research_2026-10-26",
-      "status": "ok",
-      "stage": "archive_research_2026-10-26",
+      "stage": "archive_research_2026-10-19",
       "attempted": 0,
       "read": 0,
       "failed": 0,
       "deferred": 0,
       "failures": [],
-      "pending": 42,
-      "cooldown_pending": 42,
+      "pending": 43,
+      "cooldown_pending": 43,
       "eligible_at_start": 0
     },
     {
-      "source": "cellar:full_text:archive_research_2026-10-26",
+      "source": "cellar:full_text:archive_research_2026-10-19",
       "status": "partial",
-      "stage": "archive_research_2026-10-26",
-      "attempted": 36,
-      "read": 34,
-      "failed": 2,
-      "deferred": 293,
+      "stage": "archive_research_2026-10-19",
+      "attempted": 110,
+      "read": 107,
+      "failed": 3,
+      "deferred": 113,
       "failures": [
         {
-          "id": "cellar:add376a3-dfd9-11f1-b50a-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/add376a3-dfd9-11f1-b50a-01aa75ed71a1",
+          "id": "cellar:af610afb-d8c7-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/af610afb-d8c7-11f1-8501-01aa75ed71a1",
           "reason": "ValueError: resolved PDF item did not return PDF bytes"
         },
         {
-          "id": "cellar:cb633664-dfd9-11f1-b50a-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/cb633664-dfd9-11f1-b50a-01aa75ed71a1",
+          "id": "cellar:1b15857d-d347-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/1b15857d-d347-11f1-9458-01aa75ed71a1",
+          "reason": "ValueError: resolved PDF item did not return PDF bytes"
+        },
+        {
+          "id": "cellar:6274da6f-d347-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/6274da6f-d347-11f1-9458-01aa75ed71a1",
           "reason": "no supported English manifestation returned"
         }
       ],
-      "pending": 469,
-      "cooldown_pending": 176,
-      "eligible_at_start": 329
+      "pending": 318,
+      "cooldown_pending": 204,
+      "eligible_at_start": 223
+    },
+    {
+      "source": "cellar:official_journal:archive_cellar_2026-10-19",
+      "status": "ok",
+      "rows": 169,
+      "valid": 169,
+      "rejected": 0,
+      "pagination_capped": false,
+      "window_start": "2026-10-19",
+      "window_end_exclusive": "2026-10-26",
+      "stage": "archive_cellar_2026-10-19"
+    },
+    {
+      "source": "cellar:preparatory:archive_cellar_2026-10-19",
+      "status": "ok",
+      "rows": 8,
+      "valid": 8,
+      "rejected": 0,
+      "pagination_capped": false,
+      "window_start": "2026-10-19",
+      "window_end_exclusive": "2026-10-26",
+      "stage": "archive_cellar_2026-10-19"
+    },
+    {
+      "source": "cellar:general_publications:archive_cellar_2026-10-19",
+      "status": "ok",
+      "rows": 89,
+      "valid": 89,
+      "rejected": 0,
+      "pagination_capped": false,
+      "window_start": "2026-10-19",
+      "window_end_exclusive": "2026-10-26",
+      "stage": "archive_cellar_2026-10-19"
+    },
+    {
+      "source": "official_article_bodies:archive_cellar_2026-10-19",
+      "status": "ok",
+      "stage": "archive_cellar_2026-10-19",
+      "attempted": 0,
+      "read": 0,
+      "failed": 0,
+      "deferred": 0,
+      "failures": [],
+      "pending": 43,
+      "cooldown_pending": 43,
+      "eligible_at_start": 0
+    },
+    {
+      "source": "cellar:full_text:archive_cellar_2026-10-19",
+      "status": "partial",
+      "stage": "archive_cellar_2026-10-19",
+      "attempted": 140,
+      "read": 135,
+      "failed": 5,
+      "deferred": 239,
+      "failures": [
+        {
+          "id": "cellar:f724c6da-d346-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/f724c6da-d346-11f1-9458-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:0da48ee1-d1b5-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/0da48ee1-d1b5-11f1-9458-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:6ae9154d-cd1a-11f1-8b4c-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/6ae9154d-cd1a-11f1-8b4c-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:b826e7c0-dcb3-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/b826e7c0-dcb3-11f1-8501-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:2d9dd97e-da59-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/2d9dd97e-da59-11f1-8501-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        }
+      ],
+      "pending": 449,
+      "cooldown_pending": 209,
+      "eligible_at_start": 379
+    },
+    {
+      "source": "openalex:policy_journal_scan:archive_research_2026-10-12",
+      "status": "ok",
+      "received": 13,
+      "valid": 9,
+      "rejected": 4,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_inclusive": "2026-10-18",
+      "stage": "archive_research_2026-10-12"
+    },
+    {
+      "source": "openalex:venue_security_foreign:archive_research_2026-10-12",
+      "status": "ok",
+      "received": 16,
+      "valid": 4,
+      "rejected": 12,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_inclusive": "2026-10-18",
+      "stage": "archive_research_2026-10-12"
+    },
+    {
+      "source": "openalex:venue_institutions_law:archive_research_2026-10-12",
+      "status": "ok",
+      "received": 12,
+      "valid": 4,
+      "rejected": 8,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_inclusive": "2026-10-18",
+      "stage": "archive_research_2026-10-12"
+    },
+    {
+      "source": "openalex:venue_economy_trade:archive_research_2026-10-12",
+      "status": "ok",
+      "received": 16,
+      "valid": 1,
+      "rejected": 15,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_inclusive": "2026-10-18",
+      "stage": "archive_research_2026-10-12"
+    },
+    {
+      "source": "openalex:venue_research_industry:archive_research_2026-10-12",
+      "status": "ok",
+      "received": 18,
+      "valid": 1,
+      "rejected": 17,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_inclusive": "2026-10-18",
+      "stage": "archive_research_2026-10-12"
+    },
+    {
+      "source": "openalex:venue_energy_environment:archive_research_2026-10-12",
+      "status": "ok",
+      "received": 38,
+      "valid": 4,
+      "rejected": 34,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_inclusive": "2026-10-18",
+      "stage": "archive_research_2026-10-12"
+    },
+    {
+      "source": "openalex:venue_society_transport:archive_research_2026-10-12",
+      "status": "ok",
+      "received": 35,
+      "valid": 12,
+      "rejected": 23,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_inclusive": "2026-10-18",
+      "stage": "archive_research_2026-10-12"
+    },
+    {
+      "source": "openalex:venue_original_specialists:archive_research_2026-10-12",
+      "status": "ok",
+      "received": 35,
+      "valid": 5,
+      "rejected": 30,
+      "pages": 1,
+      "public_probe": false,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_inclusive": "2026-10-18",
+      "stage": "archive_research_2026-10-12"
+    },
+    {
+      "source": "official_article_bodies:archive_research_2026-10-12",
+      "status": "ok",
+      "stage": "archive_research_2026-10-12",
+      "attempted": 0,
+      "read": 0,
+      "failed": 0,
+      "deferred": 0,
+      "failures": [],
+      "pending": 43,
+      "cooldown_pending": 43,
+      "eligible_at_start": 0
+    },
+    {
+      "source": "cellar:full_text:archive_research_2026-10-12",
+      "status": "partial",
+      "stage": "archive_research_2026-10-12",
+      "attempted": 100,
+      "read": 95,
+      "failed": 5,
+      "deferred": 139,
+      "failures": [
+        {
+          "id": "cellar:c618d2bd-d1b4-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/c618d2bd-d1b4-11f1-9458-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:d7d02a18-d7fc-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/d7d02a18-d7fc-11f1-8501-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:e9d7fa0f-d1b4-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/e9d7fa0f-d1b4-11f1-9458-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:e9dab930-d1b4-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/e9dab930-d1b4-11f1-9458-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:dc5aa2d4-dcb3-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/dc5aa2d4-dcb3-11f1-8501-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        }
+      ],
+      "pending": 354,
+      "cooldown_pending": 214,
+      "eligible_at_start": 239
+    },
+    {
+      "source": "cellar:official_journal:archive_cellar_2026-10-12",
+      "status": "ok",
+      "rows": 186,
+      "valid": 186,
+      "rejected": 0,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_exclusive": "2026-10-19",
+      "stage": "archive_cellar_2026-10-12"
+    },
+    {
+      "source": "cellar:preparatory:archive_cellar_2026-10-12",
+      "status": "ok",
+      "rows": 7,
+      "valid": 7,
+      "rejected": 0,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_exclusive": "2026-10-19",
+      "stage": "archive_cellar_2026-10-12"
+    },
+    {
+      "source": "cellar:general_publications:archive_cellar_2026-10-12",
+      "status": "ok",
+      "rows": 124,
+      "valid": 124,
+      "rejected": 0,
+      "pagination_capped": false,
+      "window_start": "2026-10-12",
+      "window_end_exclusive": "2026-10-19",
+      "stage": "archive_cellar_2026-10-12"
+    },
+    {
+      "source": "official_article_bodies:archive_cellar_2026-10-12",
+      "status": "ok",
+      "stage": "archive_cellar_2026-10-12",
+      "attempted": 0,
+      "read": 0,
+      "failed": 0,
+      "deferred": 0,
+      "failures": [],
+      "pending": 43,
+      "cooldown_pending": 43,
+      "eligible_at_start": 0
+    },
+    {
+      "source": "cellar:full_text:archive_cellar_2026-10-12",
+      "status": "partial",
+      "stage": "archive_cellar_2026-10-12",
+      "attempted": 42,
+      "read": 39,
+      "failed": 3,
+      "deferred": 392,
+      "failures": [
+        {
+          "id": "cellar:a6adac0b-cb8e-11f1-8b4c-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/a6adac0b-cb8e-11f1-8b4c-01aa75ed71a1",
+          "reason": "ValueError: not a supported HTML or PDF document"
+        },
+        {
+          "id": "cellar:49ce31b0-ce88-11f1-9458-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/49ce31b0-ce88-11f1-9458-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        },
+        {
+          "id": "cellar:b82dc591-dcb3-11f1-8501-01aa75ed71a1",
+          "url": "https://publications.europa.eu/resource/cellar/b82dc591-dcb3-11f1-8501-01aa75ed71a1",
+          "reason": "no supported English manifestation returned"
+        }
+      ],
+      "pending": 610,
+      "cooldown_pending": 217,
+      "eligible_at_start": 434
     },
     {
       "source": "discovery_backfill",
       "status": "partial",
-      "bands_due": 43,
-      "bands_attempted": 3,
-      "productive_seconds_remaining": 59.0
+      "bands_due": 40,
+      "bands_attempted": 5,
+      "productive_seconds_remaining": 42.7
     },
     {
       "source": "official_article_bodies:final_queue",
@@ -1166,82 +1192,64 @@
       "failed": 0,
       "deferred": 0,
       "failures": [],
-      "pending": 42,
-      "cooldown_pending": 42,
+      "pending": 43,
+      "cooldown_pending": 43,
       "eligible_at_start": 0
     },
     {
       "source": "cellar:full_text:final_queue",
       "status": "partial",
       "stage": "final_queue",
-      "attempted": 61,
-      "read": 60,
-      "failed": 1,
-      "deferred": 232,
-      "failures": [
-        {
-          "id": "cellar:766f915d-df10-11f1-ba80-01aa75ed71a1",
-          "url": "https://publications.europa.eu/resource/cellar/766f915d-df10-11f1-ba80-01aa75ed71a1",
-          "reason": "ValueError: resolved PDF item did not return PDF bytes"
-        }
-      ],
-      "pending": 409,
-      "cooldown_pending": 177,
-      "eligible_at_start": 293
+      "attempted": 23,
+      "read": 23,
+      "failed": 0,
+      "deferred": 369,
+      "failures": [],
+      "pending": 587,
+      "cooldown_pending": 217,
+      "eligible_at_start": 392
     }
   ],
   "verified_register": {
-    "candidate_records": 263,
+    "candidate_records": 323,
     "withheld_records": 2,
     "withheld_ValueError": 2,
-    "deduplicated_candidate_records": 17,
-    "verified_records": 244,
-    "new_verified_statements": 558,
+    "deduplicated_candidate_records": 18,
+    "verified_records": 303,
+    "new_verified_statements": 683,
     "ledger_storage": {
       "format": "gzip-jsonl-v1",
       "roundtrip_verified": true,
       "files": [
         {
-          "file": "evidence-2026-12.jsonl.gz",
-          "uncompressed_bytes": 9674431,
-          "gzip_bytes": 1720927,
-          "uncompressed_sha256": "b6c13d52cdb839a119b635778774bfb43590d37993df195c52f66457a62590a2"
-        },
-        {
           "file": "evidence-2027-01.jsonl.gz",
-          "uncompressed_bytes": 6909622,
-          "gzip_bytes": 1495395,
-          "uncompressed_sha256": "64e4d3999e10561322752f25f7db3928cb3cdab0a8d44d966a578a78f579057f"
+          "uncompressed_bytes": 11331132,
+          "gzip_bytes": 2373223,
+          "uncompressed_sha256": "4e4fc152838b4759f801f10ac2c1c802ac05a06ad7516a58208b69c181ad81cd"
         },
         {
           "file": "facts.jsonl.gz",
-          "uncompressed_bytes": 19389881,
-          "gzip_bytes": 1330710,
-          "uncompressed_sha256": "e0faff7fc11ef4ca97cb6dcbd488ba06ce5e624bf8b017ce1d41af8072c4b137"
-        },
-        {
-          "file": "inventory-2026-12.jsonl.gz",
-          "uncompressed_bytes": 14031232,
-          "gzip_bytes": 1095637,
-          "uncompressed_sha256": "57cf5076a30100c863fa0a8b1dbad85484ddacfd648c2be3baeeb6524992e568"
+          "uncompressed_bytes": 24653426,
+          "gzip_bytes": 1683069,
+          "uncompressed_sha256": "260c7f0e98ba5c68bf63c2546382a2824410b6354d009bb659b6af347dd441ff"
         },
         {
           "file": "inventory-2027-01.jsonl.gz",
-          "uncompressed_bytes": 9951127,
-          "gzip_bytes": 730484,
-          "uncompressed_sha256": "814a5393aadc24f54ad269c6429301880cce82b8c89053fadf4c69c0b737ba93"
+          "uncompressed_bytes": 17366220,
+          "gzip_bytes": 1239829,
+          "uncompressed_sha256": "22c2a8422d7c722814490e26c0c933ae623f0cf8a28f575f9504fa68a79f85c7"
         },
         {
           "file": "sources.jsonl.gz",
-          "uncompressed_bytes": 7273478,
-          "gzip_bytes": 336064,
-          "uncompressed_sha256": "deccbce81045cb45449df88db0da33010a9661acb13b4e42e96a9ed36de3f2f3"
+          "uncompressed_bytes": 9235051,
+          "gzip_bytes": 425694,
+          "uncompressed_sha256": "f679e2c7ac44c2724356cb8e3007af5ec0cea01aa7afc720908da348b832eb58"
         }
       ]
     },
-    "cumulative_statements": 2671,
-    "cumulative_bibliographies": 1205,
-    "new_source_ids": 244,
+    "cumulative_statements": 3354,
+    "cumulative_bibliographies": 1508,
+    "new_source_ids": 303,
     "withheld_reasons": {
       "explicit feed header date differs from feed publication date": 2
     }

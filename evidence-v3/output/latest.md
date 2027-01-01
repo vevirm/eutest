@@ -1,171 +1,177 @@
 # New verified source statements
 
-558 exact source statements from 244 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
+683 exact source statements from 303 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts (gzip)](../data/facts.jsonl.gz) and [bibliographies (gzip)](../data/sources.jsonl.gz).
 
-## 1. Case T-611/26: Action brought on 14 September 2026 – Alfa-Bank v Council
-
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** General Court.
-**CELEX:** 62026TN0611 · **Cellar work:** http://publications.europa.eu/resource/cellar/f7f63f27-f75f-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-09-14.
-**Document types (Cellar):** TN.
-**Date:** 2026-12-14 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/f7f63f27-f75f-11f1-a9c0-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “The contested acts were adopted in the absence of any genuine and thorough review of the applicant’s situation and in violation of Article 41 of the Charter and of the applicant’s due process rights. ( 1 ) Council Decision 2014/512/CFSP of 31 July 2014 concerning restrictive measures in view of Russia’s actions destabilising the situation in Ukraine ( OJ 2014 L 229, p.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f7f63f27-f75f-11f1-a9c0-01aa75ed71a1.0006.03/DOC_1) · statement ID `c93d3b7313aa0284` · SHA-256 `c3027cf0ec9497f1`.
-
-## 2. Supervisory priorities 2027-29
+## 1. Climate action progress report 2026
 
 **Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** European Central Bank.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/150b5492-e559-11f1-b745-01aa75ed71a1.
-**Document date(s):** 2026-11-19.
-**Date:** 2026-11-19 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/150b5492-e559-11f1-b745-01aa75ed71a1)
+**Issuing agents (Cellar):** Directorate-General for Climate Action.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/eed789a4-dcb5-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-11-09.
+**Date:** 2026-11-09 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/eed789a4-dcb5-11f1-8501-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Over the medium term, domestic demand is expected to continue to be the main driver of economic growth in the euro area, supported by a recovery in real incomes, a resilient labour market and rising government spending on infrastructure and defence, complemented by investments related to AI.7 However, elevated energy prices and tighter financing conditions have increased fiscal vulnerabilities, limiting governments’ capacity to shield households and firms from future shocks.”
-  - PDF page 4 · [retrieved source](https://publications.europa.eu/resource/cellar/150b5492-e559-11f1-b745-01aa75ed71a1.0013.02/DOC_1) · statement ID `e57488ab945d02e1` · SHA-256 `f6373239d1f90ac6`.
+- “In 2025, the Commission proposed a targeted extension of the Carbon Border Adjustment Mechanism (CBAM) to certain downstream goods to reduce the risk of carbon leakage from more processed products and to preserve the effectiveness of the instrument as the definitive regime entered into force on 1 January 2026.”
+  - PDF page 28 · [retrieved source](https://publications.europa.eu/resource/cellar/eed789a4-dcb5-11f1-8501-01aa75ed71a1.0001.01/DOC_1) · statement ID `9704f1ea508e9451` · SHA-256 `a5ef21ad2d85f19a`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 3. Proposal for a COUNCIL RECOMMENDATION on Advanced Materials \[Advanced Materials for Europe\]
+## 2. Exploring public opinion and support for compliance with EU values with Eurobarometer data
+
+**Source type:** research article.
+**Authors (OpenAlex):** Henri Koblischke.
+**Journal:** Journal of European Integration; ISSN 0703-6337; volume not supplied, issue not supplied, pages 1–22.
+**DOI:** https://doi.org/10.1080/07036337.2026.2744885 · **OpenAlex:** https://openalex.org/W7222187621.
+**Date:** 2026-10-15 (OpenAlex publication date, day precision). [Source](https://doi.org/10.1080/07036337.2026.2744885)
+
+**What the source states (exact normalized excerpts):**
+
+- “For the EU, this suggests that sanctions against backsliding member states are unlikely to provoke public backlash and could encourage more value-based arguments.”
+  - OpenAlex reconstructed author abstract · [retrieved source](https://api.openalex.org/works?filter=from_publication_date%3A2026-10-12%2Cto_publication_date%3A2026-10-18%2Cis_retracted%3Afalse%2Ctype%3Aarticle%7Creview%2Clanguage%3Aen%2Cprimary_location.source.id%3AS122406424%7CS22371039%7CS171011604%7CS179028992%7CS135158421%7CS202288906%7CS29557850%7CS108218269&per_page=50&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_date%2Ctype%2Clanguage%2Cprimary_location%2Cabstract_inverted_index%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cauthorships%2Cbiblio%2Cpublication_date_precision&sort=publication_date%3Adesc) · statement ID `d58a433700637dbc` · SHA-256 `dfae3f3f0649fe45`.
+
+## 3. Connecting the dots : towards a holistic approach for EU regulatory sandboxes
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Joint Research Centre; http://publications.europa.eu/resource/cellar/75432b6c-dd7e-11f1-8501-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b5f19b61-1d83-11e6-ba9a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/eb762a43-5828-11ee-9220-01aa75ed71a1; http://publications.europa.eu/resource/cellar/ee4eecc4-5828-11ee-9220-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/82966caf-dd7e-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-11-05.
+**Date:** 2026-11-05 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/82966caf-dd7e-11f1-8501-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “8.1 Science for policy: holistic policy and implementation guidance To achieve a holistic and streamlined approach to regulatory sandboxes in the EU, a coordinated set of policy actions and best practices could be adopted by both EU policymakers and national regulators: 1.”
+  - PDF page 72 · [retrieved source](https://publications.europa.eu/resource/cellar/82966caf-dd7e-11f1-8501-01aa75ed71a1.0001.01/DOC_1) · statement ID `7c411c7a22fc1154` · SHA-256 `c938a4eb19d512bd`.
+- 2 additional statements retained in the cumulative ledger.
+
+## 4. REPORT FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT AND THE COUNCIL on contingent liabilities arising from budgetary guarantees and financial assistance and the sustainability of those contingent liabilities Situation at 31 December 2025
 
 **Source type:** EU preparatory document.
-**Issuing agents (Cellar):** European Commission; Directorate-General for Research and Innovation.
-**CELEX:** 52026DC0833 · **Cellar work:** http://publications.europa.eu/resource/cellar/907f4911-e40b-11f1-b745-01aa75ed71a1.
-**Document date(s):** 2026-11-18.
+**Issuing agents (Cellar):** Directorate-General for Budget; European Commission.
+**CELEX:** 52026DC0614 · **Cellar work:** http://publications.europa.eu/resource/cellar/e7391c7f-d8f6-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-11-04.
 **Document types (Cellar):** DC.
-**Date:** 2026-11-18 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/907f4911-e40b-11f1-b745-01aa75ed71a1)
+**Date:** 2026-11-04 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/e7391c7f-d8f6-11f1-8501-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “As set out in greater detail in the accompanying staff working document, the need for EU action is consistent with the needs outlined in the impact assessments accompanying, among others, the Critical Raw Materials Act, the proposed Chips Act 2.0 and the proposed European Competitiveness Fund.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/907f4911-e40b-11f1-b745-01aa75ed71a1.0001.03/DOC_1) · statement ID `60a3b373be9609b6` · SHA-256 `f7a52f1649f1a83e`.
+- “Box 1: Looking ahead: an overview of future contingent liabilities On 27 May 2025, the Council of the European Union adopted SAFE (Security Action for Europe) 42 to provide financial support of up to EUR 150 billion to Member States to speed up defence readiness by allowing urgent and major investment in support of the European defence industry.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e7391c7f-d8f6-11f1-8501-01aa75ed71a1.0001.03/DOC_1) · statement ID `5452e1d23b310dbd` · SHA-256 `25292405f1e460fd`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 4. Citizenship education at school in Europe 2026 : executive summary : Eurydice report
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** European Education and Culture Executive Agency.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/8326d8e7-f5db-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-12-14.
-**Date:** 2026-12-14 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/8326d8e7-f5db-11f1-a9c0-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “The strongest presence of citizenship education is typically found in general upper secondary education, where students engage most systematically with democratic institutions, civic participation, human rights, political processes and contemporary societal issues.”
-  - PDF page 13 · [retrieved source](https://publications.europa.eu/resource/cellar/8326d8e7-f5db-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `3ca86c37e286f001` · SHA-256 `837205f632135809`.
-
-## 5. A classification of measures for the Marine Strategy Framework Directive : a tool to support coherent reporting and implementation
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Joint Research Centre; http://publications.europa.eu/resource/cellar/0b5efb56-87cf-11f1-bf5e-01aa75ed71a1; http://publications.europa.eu/resource/cellar/a2947308-ea10-11f1-b745-01aa75ed71a1; http://publications.europa.eu/resource/cellar/a3add249-ea10-11f1-b745-01aa75ed71a1; http://publications.europa.eu/resource/cellar/a4a9976a-ea10-11f1-b745-01aa75ed71a1; http://publications.europa.eu/resource/cellar/a5e8f53b-ea10-11f1-b745-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b06c8cba-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b170682b-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b26639dc-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b46a6e4e-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b57ec47f-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b6807d10-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b7959691-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b8bc1532-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/b9c017b3-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/bbcbc635-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/bcc23426-5e29-11f1-aa6d-01aa75ed71a1; http://publications.europa.eu/resource/cellar/bdc8a7a8-5e29-11f1-aa6d-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/a795badc-ea10-11f1-b745-01aa75ed71a1.
-**Document date(s):** 2026-11-25.
-**Date:** 2026-11-25 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/a795badc-ea10-11f1-b745-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “For instance, the ‘Safer Pharma’ campaign launched in 2016 by Health Care Without Harm Europe76 targeted healthcare professionals, patients, and the general public to influence behaviour related to the prescription, use, and disposal of pharmaceuticals. — Stakeholder involvement, by actively including relevant actors in the design, implementation, and evaluation of actions to reduce chemical pollution in the marine environment.”
-  - PDF page 83 · [retrieved source](https://publications.europa.eu/resource/cellar/a795badc-ea10-11f1-b745-01aa75ed71a1.0001.01/DOC_1) · statement ID `afedefbc63e75fc4` · SHA-256 `aff3e63d131ef763`.
-- 2 additional statements retained in the cumulative ledger.
-
-## 6. Mapadomo : technical annex for Latvia (v1.0) : data release : December 2026
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Joint Research Centre; http://publications.europa.eu/resource/cellar/2da70139-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/2eacb16b-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/30adffad-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/31ac83ee-dfda-11f1-b50a-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/ed050e96-f836-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-12-14.
-**Date:** 2026-12-14 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/ed050e96-f836-11f1-a9c0-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Price-to-income ratio The price-to-income ratio (indicator PTI) follows the reference calculation in the Annex to the proposed Affordable Housing Act (European Commission, 2026a).”
-  - PDF page 13 · [retrieved source](https://publications.europa.eu/resource/cellar/ed050e96-f836-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `ecd9bc3cb4c06c9a` · SHA-256 `10f9d0183e8422bf`.
-
-## 7. Mapadomo : technical annex for Romania (v1.0) : data release : December 2026
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Joint Research Centre; http://publications.europa.eu/resource/cellar/2da70139-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/2eacb16b-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/30adffad-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/31ac83ee-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/e78dd374-f836-11f1-a9c0-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/e8d48445-f836-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-12-14.
-**Date:** 2026-12-14 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/e8d48445-f836-11f1-a9c0-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “12 Price-to-income ratio The price-to-income ratio (indicator PTI) follows the reference calculation in the Annex to the proposed Affordable Housing Act (European Commission, 2026a).”
-  - PDF page 14 · [retrieved source](https://publications.europa.eu/resource/cellar/e8d48445-f836-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `ff7e15505b3bb71f` · SHA-256 `2072a4cbb6020306`.
-
-## 8. Mapadomo : technical annex for Italy (v1.0) : data release : December 2026
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Joint Research Centre; http://publications.europa.eu/resource/cellar/2da70139-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/2eacb16b-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/30adffad-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/31ac83ee-dfda-11f1-b50a-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/e425a233-f836-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-12-14.
-**Date:** 2026-12-14 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/e425a233-f836-11f1-a9c0-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Price-to-income ratio The price-to-income ratio (indicator PTI) follows the reference calculation in the Annex to the proposed Affordable Housing Act (European Commission, 2026a).”
-  - PDF page 16 · [retrieved source](https://publications.europa.eu/resource/cellar/e425a233-f836-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `bb83cb8abc9c8591` · SHA-256 `707770f64c5cea1d`.
-
-## 9. Mapadomo : technical annex for Ireland (v1.0) : data release : December 2026
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Joint Research Centre; http://publications.europa.eu/resource/cellar/2da70139-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/2eacb16b-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/30adffad-dfda-11f1-b50a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/31ac83ee-dfda-11f1-b50a-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/decdfd02-f836-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-12-14.
-**Date:** 2026-12-14 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/decdfd02-f836-11f1-a9c0-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “11 Price-to-income ratio The price-to-income ratio (indicator PTI) follows the reference calculation in the Annex to the proposed Affordable Housing Act (European Commission, 2026a).”
-  - PDF page 13 · [retrieved source](https://publications.europa.eu/resource/cellar/decdfd02-f836-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `dc757cb22081b7e9` · SHA-256 `a474916109e74349`.
-
-## 10. The 2026 EU industrial R&D investment scoreboard
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Joint Research Centre; http://publications.europa.eu/resource/cellar/17ba20cb-9da6-11ee-b164-01aa75ed71a1; http://publications.europa.eu/resource/cellar/230e717f-4080-11e7-a9b0-01aa75ed71a1; http://publications.europa.eu/resource/cellar/407558fa-f510-11f1-a9c0-01aa75ed71a1; http://publications.europa.eu/resource/cellar/458ce7eb-f510-11f1-a9c0-01aa75ed71a1; http://publications.europa.eu/resource/cellar/4ec61787-b6e5-4f94-9e2f-ef484bc66d99; http://publications.europa.eu/resource/cellar/75e8e449-cc6f-4bc7-a08f-50484974a031; http://publications.europa.eu/resource/cellar/86661b4f-00c1-11ed-b94a-01aa75ed71a1; http://publications.europa.eu/resource/cellar/89759e8f-7b6a-11ed-9887-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d8794358-f5d9-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-12-14.
-**Date:** 2026-12-14 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d8794358-f5d9-11f1-a9c0-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Against this backdrop, and alongside negotiations on the 2028-2034 multiannual financial frame- work, the Commission proposed initiatives to strengthen the EU’s research and innovation environ- ment.”
-  - PDF page 8 · [retrieved source](https://publications.europa.eu/resource/cellar/d8794358-f5d9-11f1-a9c0-01aa75ed71a1.0001.01/DOC_1) · statement ID `441593d5b036d195` · SHA-256 `3aa080111d588c4b`.
-- 2 additional statements retained in the cumulative ledger.
-
-## 11. Case C-904/26 P: Appeal brought on 7 August 2026 by the European Commission against the judgment of the General Court (Seventh Chamber) delivered on 3 June 2026 in Cases T-775/20 RENV and T-407/21 RENV, PB v Commission
+## 5. Commission Implementing Regulation (EU) 2026/2393 of 29 October 2026 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports of PET Spunbond originating in People’s Republic of China
 
 **Source type:** Official Journal entry.
-**Issuing agents (Cellar):** Court of Justice.
-**CELEX:** 62026CN0904 · **Cellar work:** http://publications.europa.eu/resource/cellar/a9e33767-f75f-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-08-07.
-**Document types (Cellar):** CN.
-**Date:** 2026-12-14 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/a9e33767-f75f-11f1-a9c0-01aa75ed71a1)
+**Issuing agents (Cellar):** European Commission; Directorate-General for Trade and Economic Security.
+**CELEX:** 32026R2393 · **Cellar work:** http://publications.europa.eu/resource/cellar/1e01a336-d403-11f1-9458-01aa75ed71a1.
+**Document date(s):** 2026-10-29.
+**Document types (Cellar):** R.
+**Date:** 2026-10-30 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/1e01a336-d403-11f1-9458-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Second error: failure to have regard to the case-law in Chambre de commerce et d’industrie de l’Indre (Case C-465/10), from which it follows that an infringement of the public procurement rules continues throughout the entire period of performance of the unlawfully concluded contract and therefore constitutes a continuous irregularity.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/a9e33767-f75f-11f1-a9c0-01aa75ed71a1.0006.03/DOC_1) · statement ID `2d6300300b87a392` · SHA-256 `9f34160be4fc9fc7`.
+- “Definitive collection of the provisional duties (162) In view of the dumping margins found and given the level of the injury caused to the Union industry, the amounts secured by way of provisional anti-dumping duties imposed by the provisional Regulation, should be definitively collected up to the levels established under the present regulation.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/1e01a336-d403-11f1-9458-01aa75ed71a1.0006.03/DOC_1) · statement ID `024ada0c3535e74e` · SHA-256 `4ad071c2ee03262a`.
+- 2 additional statements retained in the cumulative ledger.
 
-## 12. Non-opposition to a notified concentration (Case M.12637 – REDEVCO / CBRE IM / GESTOR PORTAL MEDITERRANEO)
+## 6. Climate change adaptation and resilience : scaling regional solutions, quantifying economic risk, and shifting adaptation behaviour : case study
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Climate Action.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d0c34cf6-dcb4-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-11-05.
+**Date:** 2026-11-05 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d0c34cf6-dcb4-11f1-8501-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “To drive this transformation, the EU Mission on Adaptation to Climate Change¹ was established under Horizon Europe, targeting the adaptation journey of at least 150 European regions and communities towards climate resilience by 2030.”
+  - PDF page 5 · [retrieved source](https://publications.europa.eu/resource/cellar/d0c34cf6-dcb4-11f1-8501-01aa75ed71a1.0001.01/DOC_1) · statement ID `bb4a7d7094923552` · SHA-256 `7c599cecadc1b2b1`.
+- 1 additional statements retained in the cumulative ledger.
+
+## 7. Az Európai Beruházási Bank Csoport Magyarországon
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** European Investment Bank.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/e50a0a61-df0f-11f1-ba80-01aa75ed71a1.
+**Document date(s):** 2026-11-09.
+**Date:** 2026-11-09 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/e50a0a61-df0f-11f1-ba80-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “With €200 million in EIB financing to the Hungarian Electrical Works, the project will integrate renewable electricity into the grid and help meet future needs.”
+  - PDF page 25 · [retrieved source](https://publications.europa.eu/resource/cellar/e50a0a61-df0f-11f1-ba80-01aa75ed71a1.0001.01/DOC_1) · statement ID `077d88c44951df75` · SHA-256 `05ee14116abd0d5f`.
+- 2 additional statements retained in the cumulative ledger.
+
+## 8. Commission Recommendation (EU) 2026/2394 of 29 October 2026 on non-binding model contractual terms on data access and use and non-binding standard contractual clauses for cloud computing contracts
 
 **Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
-**CELEX:** 52026M12637(01) · **Cellar work:** http://publications.europa.eu/resource/cellar/9581f93b-f760-11f1-a9c0-01aa75ed71a1.
-**Document date(s):** 2026-11-18.
-**Document types (Cellar):** M.
-**Date:** 2026-12-14 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/9581f93b-f760-11f1-a9c0-01aa75ed71a1)
+**Issuing agents (Cellar):** European Commission; Directorate-General for Justice and Consumers.
+**CELEX:** 32026H2394 · **Cellar work:** http://publications.europa.eu/resource/cellar/fea1d35a-d982-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-10-29.
+**Document types (Cellar):** H.
+**Date:** 2026-11-06 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/fea1d35a-d982-11f1-8501-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Official Journal of the European Union EN C series C/2026/6616 14.12.2026 Non-opposition to a notified concentration (Case M.12637 – REDEVCO / CBRE IM / GESTOR PORTAL MEDITERRANEO) (Text with EEA relevance) (C/2026/6616) On 18 November 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/9581f93b-f760-11f1-a9c0-01aa75ed71a1.0006.03/DOC_1) · statement ID `ead2ba7a1571a71d` · SHA-256 `a9e9d0ed7a25272b`.
+- “The testing tools for switching and the Provider’s reasonable support of the Customer in testing as agreed in the Plan should be regarded as forming part of the switching process and consequently, the charges for such services should be gradually withdrawn in accordance with Article 29 of the Data Act.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/fea1d35a-d982-11f1-8501-01aa75ed71a1.0006.03/DOC_1) · statement ID `4f4e527a500299f1` · SHA-256 `e4108fd6f6032fcd`.
+- 2 additional statements retained in the cumulative ledger.
 
-232 additional sources in the cumulative ledger.
+## 9. Notice of initiation of a safeguard investigation concerning imports of certain polyethylene terephthalate resin chemicals
+
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** European Commission; Directorate-General for Trade and Economic Security.
+**CELEX:** 52026XC05775 · **Cellar work:** http://publications.europa.eu/resource/cellar/fe1d12f8-d982-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-11-06.
+**Document types (Cellar):** XC.
+**Date:** 2026-11-06 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/fe1d12f8-d982-11f1-8501-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “By using TRON.tdi or email, interested parties express their agreement with the rules applicable to electronic submissions contained in the document ‘CORRESPONDENCE WITH THE EUROPEAN COMMISSION IN TRADE DEFENCE CASES’ published on the website of the Directorate-General for Trade and Economic Security: https://europa.eu/!7tHpY3 .”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/fe1d12f8-d982-11f1-8501-01aa75ed71a1.0006.03/DOC_1) · statement ID `391493db2d7c1237` · SHA-256 `c747b72919bce1ab`.
+- 2 additional statements retained in the cumulative ledger.
+
+## 10. Europe is our business : EESC Employers’ Group priorities
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** European Economic and Social Committee.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/f45ff82a-dcb4-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-11-06.
+**Date:** 2026-11-06 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/f45ff82a-dcb4-11f1-8501-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “To be able to scale across borders, businesses need EU-wide infrastructure that supports reliable access to clean and affordable energy, an efficient and sustainable materials economy, and well-functioning logistics and supply chains.”
+  - PDF page 3 · [retrieved source](https://publications.europa.eu/resource/cellar/f45ff82a-dcb4-11f1-8501-01aa75ed71a1.0001.01/DOC_1) · statement ID `e41c37968611ba3c` · SHA-256 `b2c931b4bbcffd3d`.
+
+## 11. Designing transition pathways for transformative change : foresight tools in practice
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Joint Research Centre; http://publications.europa.eu/resource/cellar/9aeb282a-4598-11eb-b59f-01aa75ed71a1; http://publications.europa.eu/resource/cellar/a1c537d3-933e-11e5-983e-01aa75ed71a1; http://publications.europa.eu/resource/cellar/ad9861e6-f044-11ec-a534-01aa75ed71a1; http://publications.europa.eu/resource/cellar/eff96d02-24a5-11f0-ac85-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d0d35287-dcb4-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-11-06.
+**Date:** 2026-11-06 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d0d35287-dcb4-11f1-8501-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “First, accelerating healthy and sustainable diets requires stronger demand-side measures, including fiscal tools, food labelling, marketing restrictions, and public procurement, combined with social policies to ensure affordability.”
+  - PDF page 43 · [retrieved source](https://publications.europa.eu/resource/cellar/d0d35287-dcb4-11f1-8501-01aa75ed71a1.0001.02/DOC_1) · statement ID `c95e06cf60e481b4` · SHA-256 `5d11c089714c9863`.
+- 2 additional statements retained in the cumulative ledger.
+
+## 12. National policy instruments related to the Council Recommendation on ILAs : Hungary
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Cedefop; http://publications.europa.eu/resource/cellar/a71ef11d-dcb5-11f1-8501-01aa75ed71a1; http://publications.europa.eu/resource/cellar/a844ac6e-dcb5-11f1-8501-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/a978235f-dcb5-11f1-8501-01aa75ed71a1.
+**Document date(s):** 2026-11-06.
+**Date:** 2026-11-06 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/a978235f-dcb5-11f1-8501-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Broader outcomes In addition to direct outcomes such as increased participation and skill development, the broader outcomes of the ILA system include improvements in employability, labour market resilience, and social inclusion.”
+  - PDF page 16 · [retrieved source](https://publications.europa.eu/resource/cellar/a978235f-dcb5-11f1-8501-01aa75ed71a1.0001.01/DOC_1) · statement ID `1b345d65338bce9a` · SHA-256 `31aed03c7b8ad90a`.
+- 2 additional statements retained in the cumulative ledger.
+
+291 additional sources in the cumulative ledger.
