@@ -1,6 +1,6 @@
 # Last 24 hours: newly verified source statements (UTC)
 
-1655 exact source statements from 731 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
+2337 exact source statements from 1051 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts (gzip)](../data/facts.jsonl.gz) and [bibliographies (gzip)](../data/sources.jsonl.gz).
 
@@ -173,4 +173,4 @@ Statements are verified against the captured source text and bibliography, not i
   - PDF page 149 · [retrieved source](https://publications.europa.eu/resource/cellar/a988a9f5-ff48-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `7deb4a9d6c9768b5` · SHA-256 `3095092699868f02`.
 - 2 additional statements retained in the cumulative ledger.
 
-719 additional sources in the cumulative ledger.
+1039 additional sources in the cumulative ledger.
