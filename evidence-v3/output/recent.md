@@ -1,10 +1,24 @@
 # Recent verified source statements (includes earlier observations)
 
-325 exact source statements from 156 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
+335 exact source statements from 160 distinct source IDs. Showing up to 40 sources, 2 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts (gzip)](../data/facts.jsonl.gz) and [bibliographies (gzip)](../data/sources.jsonl.gz).
 
-## 1. List of members of the primary dealer network
+## 1. EU-Indonesia trade and investment agreements start applying
+
+**Source type:** official feed item.
+**Issuing feed:** European Commission DG Trade and Economic Security · **Byline:** not supplied.
+**Date:** 2027-01-01 (pubDate). [Source](https://ec.europa.eu/commission/presscorner/detail/en/IP_26_2912)
+
+**What the source states (exact normalized excerpts):**
+
+- “European Commission - Press release EU-Indonesia trade and investment agreements start applying Brussels, 1 January 2027 Today, 1 January 2027, the EU-Indonesia Comprehensive Economic Partnership Agreement (CEPA) and Investment Protection Agreement (IPA) will start being provisionally applied.”
+  - PDF page 1 · [retrieved source](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2912/IP_26_2912_EN.pdf) · statement ID `cfdd15581fc70795` · SHA-256 `1229c9fc0bd5317e`.
+- “In the long term, the deal will remove import duties on 98.5% of tariff lines and simplify procedures for EU goods exports to Indonesia, helping EU exporters save over €600 million a year in customs duties.”
+  - PDF page 1 · [retrieved source](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2912/IP_26_2912_EN.pdf) · statement ID `a561f100f05b26f8` · SHA-256 `1229c9fc0bd5317e`.
+- 2 additional statements retained in the cumulative ledger.
+
+## 2. List of members of the primary dealer network
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Directorate-General for Budget; European Commission.
@@ -16,20 +30,6 @@ Statements are verified against the captured source text and bibliography, not i
 
 - “The published list reflects the membership of the primary dealer network on the day of publication, but is without prejudice to further changes in the list, in accordance with the provisions of Decision 2023/1602, prior to the next publication date.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/78b45991-04ba-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `c5fdd220ade8a142` · SHA-256 `dd1f2876a009e056`.
-
-## 2. EIB sign €250 million loan with the Portuguese Republic to support the reconstruction and climate adaptation of infrastructures affected by Storm Kristin
-
-**Source type:** official feed item.
-**Issuing feed:** European Investment Bank · **Byline:** not supplied.
-**Date:** 2026-12-30 (pubDate). [Source](https://www.eib.org/en/press/all/2026-538-eib-sign-eur250-million-loan-with-the-portuguese-republic-to-support-the-reconstruction-and-climate-adaptation-of-infrastructures-affected-by-storm-kristin)
-
-**What the source states (exact normalized excerpts):**
-
-- “In 2025, the EIB Group signed €100 billion in new financing and advisory services for over 870 high-impact projects under eight core priorities that support EU policy objectives : climate action and the environment, digitalisation and technological innovation, security and defence, territorial cohesion, agriculture and the bioeconomy, social infrastructure, strong global partnerships and the savings and investments union.”
-  - official article body · [retrieved source](https://www.eib.org/en/press/all/2026-538-eib-sign-eur250-million-loan-with-the-portuguese-republic-to-support-the-reconstruction-and-climate-adaptation-of-infrastructures-affected-by-storm-kristin) · statement ID `9808cde0ca12ea1f` · SHA-256 `fa52c74c702d14fd`.
-- “The programme will support the repair, reconstruction and modernisation of damaged infrastructure, including roads, water supply and wastewater networks, energy and telecommunications facilities, schools, healthcare centres, public buildings and cultural heritage sites.”
-  - official article body · [retrieved source](https://www.eib.org/en/press/all/2026-538-eib-sign-eur250-million-loan-with-the-portuguese-republic-to-support-the-reconstruction-and-climate-adaptation-of-infrastructures-affected-by-storm-kristin) · statement ID `b8c07df757cc5c2d` · SHA-256 `fa52c74c702d14fd`.
-- 1 additional statements retained in the cumulative ledger.
 
 ## 3. Energy policy complexity, renewables and geopolitical risk: Dose-response evidence from EU imports of secondary materials
 
@@ -61,37 +61,38 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/b248fe94-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `367ac2d969b7c626` · SHA-256 `9d886bc578a6fda7`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 5. Open data maturity report 2026
+## 5. Joint Declaration of the European Parliament, the Council of the European Union and the European Commission on the EU legislative priorities for 2027
 
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Communications Networks, Content and Technology; Publications Office of the European Union; http://publications.europa.eu/resource/cellar/70ede7e5-fd26-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/722ca976-fd26-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/c4eb623e-5e69-4dc8-934e-c7b7ee3af327; http://publications.europa.eu/resource/cellar/e9419091-cccf-11f0-8da2-01aa75ed71a1; http://publications.europa.eu/resource/cellar/ebcccf53-cccf-11f0-8da2-01aa75ed71a1; http://publications.europa.eu/resource/cellar/f3fca675-0d72-11f1-8870-01aa75ed71a1; http://publications.europa.eu/resource/cellar/f98df947-0d72-11f1-8870-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/73ae6777-fd26-11f1-b38b-01aa75ed71a1.
-**Document date(s):** 2026-12-21.
-**Date:** 2026-12-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/73ae6777-fd26-11f1-b38b-01aa75ed71a1)
+**Source type:** Official Journal entry.
+**Issuing agents (Cellar):** European Commission; Council of the European Union; European Parliament.
+**CELEX:** 32026C06694 · **Cellar work:** http://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.
+**Document date(s):** 2026-12-16.
+**Document types (Cellar):** C.
+**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “The government progress report, approved on 1 April 2026, provides a roadmap for implementing the Data Act and Data Governance Act.”
-  - PDF page 42 · [retrieved source](https://publications.europa.eu/resource/cellar/73ae6777-fd26-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `715622de6ace51d8` · SHA-256 `ea1ff93fe91af189`.
-- “Ukraine and North Macedonia are the two candidate countries whose overall maturity scores increased since the previous assessment, by 2 pp each.”
-  - PDF page 25 · [retrieved source](https://publications.europa.eu/resource/cellar/73ae6777-fd26-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `f57dfa98a45321a9` · SHA-256 `ea1ff93fe91af189`.
+- “Official Journal of the European Union EN C series C/2026/6694 29.12.2026 Joint Declaration of the European Parliament, the Council of the European Union and the European Commission on the EU legislative priorities for 2027 (C/2026/6694) At the start of the second half of the mandate, our shared focus must be on delivering on political priorities, implementing what we have agreed and enforcing the adopted legislation.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `0115126106a333dc` · SHA-256 `56eb2889917a351e`.
+- “Usher in a new era for European defence and security In the context of the Russia’s war of aggression against Ukraine and in an environment of intensifying hybrid attacks against the EU and Member States, we will accelerate efforts to achieve the 2030 readiness objective, so that Europe is better equipped to act and deal independently, in a coordinated way, and with a comprehensive 360 o approach.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `be09d39d8c4811d0` · SHA-256 `56eb2889917a351e`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 6. Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius
+## 6. Protocol on the Implementation of the Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius (2026-2030)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Union; Mauritius.
-**CELEX:** 22026A02831 · **Cellar work:** http://publications.europa.eu/resource/cellar/df08d5ed-0328-11f2-ac06-01aa75ed71a1.
+**CELEX:** 22026A02832 · **Cellar work:** http://publications.europa.eu/resource/cellar/aca3fcaf-0328-11f2-ac06-01aa75ed71a1.
 **Document date(s):** 2026-12-10.
 **Document types (Cellar):** A.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/df08d5ed-0328-11f2-ac06-01aa75ed71a1)
+**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/aca3fcaf-0328-11f2-ac06-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “The employment and working conditions of fishers on board Union vessels shall not contravene the instruments applicable to fishers of the International Labour Organization (ILO) and the International Maritime Organisation (IMO), in particular the ILO Declaration on Fundamental Principles and Rights at Work, adopted in 1998 and amended in 2022, and the ILO Work in Fishing Convention, 2007 (No.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/df08d5ed-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `ee4e1b7095bca0cc` · SHA-256 `f79b3149c2253017`.
-- “The Parties shall implement this Agreement in accordance with Article 9 of Part I (General Provisions) of the Samoa Agreement on the essential elements concerning human rights, democratic principles, and the rule of law, and the fundamental element concerning good governance.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/df08d5ed-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `644a9ffe2dedb6de` · SHA-256 `f79b3149c2253017`.
+- “Personal data already transferred shall continue to be processed in accordance with this Chapter. ( 1 ) Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) ( OJ EU L 119, 4.5.2016, p.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/aca3fcaf-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `75b7ae4806b32611` · SHA-256 `b4cfa5537b2957b4`.
+- “Official Journal of the European Union EN L series 2026/2832 29.12.2026 Protocol on the Implementation of the Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius (2026-2030) Article 1 Definitions For the purposes of this Protocol, the definitions set out in Article 1 of the Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius shall apply.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/aca3fcaf-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `242b8c625503a584` · SHA-256 `b4cfa5537b2957b4`.
 - 1 additional statements retained in the cumulative ledger.
 
 ## 7. Communication from the Commission – Guidelines on State aid for rescuing and restructuring non-financial undertakings in difficulty
@@ -142,7 +143,21 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/71da5a1a-04ba-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `4c1e5778968b6e06` · SHA-256 `428d07cc1b26aaaf`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 10. STATE AID – Belgium – State aid SA.121924 (2026/N) – Restructuring aid to Lineas Group – Invitation to submit comments pursuant to Article 108(2) of the Treaty on the Functioning of the European Union.
+## 10. EIB sign €250 million loan with the Portuguese Republic to support the reconstruction and climate adaptation of infrastructures affected by Storm Kristin
+
+**Source type:** official feed item.
+**Issuing feed:** European Investment Bank · **Byline:** not supplied.
+**Date:** 2026-12-30 (pubDate). [Source](https://www.eib.org/en/press/all/2026-538-eib-sign-eur250-million-loan-with-the-portuguese-republic-to-support-the-reconstruction-and-climate-adaptation-of-infrastructures-affected-by-storm-kristin)
+
+**What the source states (exact normalized excerpts):**
+
+- “In 2025, the EIB Group signed €100 billion in new financing and advisory services for over 870 high-impact projects under eight core priorities that support EU policy objectives : climate action and the environment, digitalisation and technological innovation, security and defence, territorial cohesion, agriculture and the bioeconomy, social infrastructure, strong global partnerships and the savings and investments union.”
+  - official article body · [retrieved source](https://www.eib.org/en/press/all/2026-538-eib-sign-eur250-million-loan-with-the-portuguese-republic-to-support-the-reconstruction-and-climate-adaptation-of-infrastructures-affected-by-storm-kristin) · statement ID `9808cde0ca12ea1f` · SHA-256 `fa52c74c702d14fd`.
+- “The programme will support the repair, reconstruction and modernisation of damaged infrastructure, including roads, water supply and wastewater networks, energy and telecommunications facilities, schools, healthcare centres, public buildings and cultural heritage sites.”
+  - official article body · [retrieved source](https://www.eib.org/en/press/all/2026-538-eib-sign-eur250-million-loan-with-the-portuguese-republic-to-support-the-reconstruction-and-climate-adaptation-of-infrastructures-affected-by-storm-kristin) · statement ID `b8c07df757cc5c2d` · SHA-256 `fa52c74c702d14fd`.
+- 1 additional statements retained in the cumulative ledger.
+
+## 11. STATE AID – Belgium – State aid SA.121924 (2026/N) – Restructuring aid to Lineas Group – Invitation to submit comments pursuant to Article 108(2) of the Treaty on the Functioning of the European Union.
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
@@ -159,7 +174,7 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/6cf0d24c-03f1-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `3bdb437d005bf77f` · SHA-256 `82b1a94b9f13d68f`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 11. Directive (EU) 2026/2867 of the European Parliament and of the Council of 16 December 2026 amending Directives 2000/14/EC, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU and 2014/90/EU as regards digitalisation and common specifications (Text with EEA relevance)
+## 12. Directive (EU) 2026/2867 of the European Parliament and of the Council of 16 December 2026 amending Directives 2000/14/EC, 2011/65/EU, 2013/53/EU, 2014/29/EU, 2014/30/EU, 2014/31/EU, 2014/32/EU, 2014/33/EU, 2014/34/EU, 2014/35/EU, 2014/53/EU, 2014/68/EU and 2014/90/EU as regards digitalisation and common specifications (Text with EEA relevance)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Council of the European Union; European Parliament.
@@ -176,7 +191,7 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f02f1839-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `b2dc5d7a0839670e` · SHA-256 `c00960a61a0ced92`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 12. Regulation (EU) 2026/2818 of the European Parliament and of the Council of 16 December 2026 amending Regulation (EU) 2018/848 as regards certain production, labelling and certification rules and certain rules on trade with third countries (Text with EEA relevance)
+## 13. Regulation (EU) 2026/2818 of the European Parliament and of the Council of 16 December 2026 amending Regulation (EU) 2018/848 as regards certain production, labelling and certification rules and certain rules on trade with third countries (Text with EEA relevance)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Council of the European Union; European Parliament.
@@ -190,7 +205,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Any non-organic animals which use organic land shall have been raised in the holding that is subject to conditionality requirements under the Common Agricultural Policy or to an equivalent regime under that policy that is applicable after 31 December 2027.’; (v) in point 1.4.2.2.1, point (b) is deleted; (vi) point 1.5.2.5 is replaced by the following: ‘1.5.2.5.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/f01352d8-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `3c009bb44fdb3b66` · SHA-256 `fa0f25201c260cb6`.
 
-## 13. Regulation (EU) 2026/2810 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 and (EU) 2024/1781 as regards digitalisation and common specifications (Text with EEA relevance)
+## 14. Regulation (EU) 2026/2810 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/424, (EU) 2016/425, (EU) 2016/426, (EU) 2023/1230, (EU) 2023/1542 and (EU) 2024/1781 as regards digitalisation and common specifications (Text with EEA relevance)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Council of the European Union; European Parliament.
@@ -207,7 +222,7 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e68afc44-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `3c117d57b1bb511c` · SHA-256 `daeed2b3503fd006`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 14. Regulation (EU) 2026/2655 of the European Parliament and of the Council of 25 November 2026 amending Regulations (EC) No 1272/2008, (EC) No 1223/2009, (EU) 2019/1009 and (EU) 2024/2865 as regards simplification of certain requirements and procedures for chemical products (Text with EEA relevance)
+## 15. Regulation (EU) 2026/2655 of the European Parliament and of the Council of 25 November 2026 amending Regulations (EC) No 1272/2008, (EC) No 1223/2009, (EU) 2019/1009 and (EU) 2024/2865 as regards simplification of certain requirements and procedures for chemical products (Text with EEA relevance)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Council of the European Union; European Parliament.
@@ -224,7 +239,7 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/b2a85ca7-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `5d40cd51ccfb2795` · SHA-256 `468d579cf5d8f615`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 15. Regulation (EU) 2026/2835 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 and (EU) 2024/573 as regards the extension of certain mitigating measures available for small and medium-sized enterprises to small mid-cap enterprises and further simplification measures (Text with EEA relevance)
+## 16. Regulation (EU) 2026/2835 of the European Parliament and of the Council of 16 December 2026 amending Regulations (EU) 2016/679, (EU) 2016/1036, (EU) 2016/1037, (EU) 2017/1129, (EU) 2023/1542 and (EU) 2024/573 as regards the extension of certain mitigating measures available for small and medium-sized enterprises to small mid-cap enterprises and further simplification measures (Text with EEA relevance)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Council of the European Union; European Parliament.
@@ -241,7 +256,7 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/1e3b13e8-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `557f52d09c618dac` · SHA-256 `8e0c0522ab92c571`.
 - 1 additional statements retained in the cumulative ledger.
 
-## 16. Non-opposition to a notified concentration (Case M.12478 – SMO / MERMEC)
+## 17. Non-opposition to a notified concentration (Case M.12478 – SMO / MERMEC)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
@@ -255,7 +270,7 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6301 29.12.2026 Non-opposition to a notified concentration (Case M.12478 – SMO / MERMEC) (Text with EEA relevance) (C/2026/6301) On 19 October 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/1dfc0f17-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `8f5b88b7b133962b` · SHA-256 `21ed31ce03384cfb`.
 
-## 17. Regulation (EU) 2026/2830 of the European Parliament and of the Council of 16 December 2026 establishing a framework to strengthen the security of supply and the availability of critical medicinal products, as well as the availability and accessibility of medicinal products of common interest, and amending Regulation (EU) 2024/795 (Text with EEA relevance)
+## 18. Regulation (EU) 2026/2830 of the European Parliament and of the Council of 16 December 2026 establishing a framework to strengthen the security of supply and the availability of critical medicinal products, as well as the availability and accessibility of medicinal products of common interest, and amending Regulation (EU) 2024/795 (Text with EEA relevance)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** Council of the European Union; European Parliament.
@@ -270,23 +285,6 @@ Statements are verified against the captured source text and bibliography, not i
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/ea102b66-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `5b605130b4a6ca84` · SHA-256 `7b52afec340d0e6e`.
 - “By diversifying supply sources and investing in local manufacturing, the Union can reduce its risk of exposure to shortages of medicinal products. (4) Industrial challenges and a lack of investment in manufacturing capacity in the Union have contributed to increased dependency on third country suppliers, in particular, for key starting materials and active substances.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/ea102b66-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `149ced1e1b2848f8` · SHA-256 `7b52afec340d0e6e`.
-- 1 additional statements retained in the cumulative ledger.
-
-## 18. Joint Declaration of the European Parliament, the Council of the European Union and the European Commission on the EU legislative priorities for 2027
-
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Commission; Council of the European Union; European Parliament.
-**CELEX:** 32026C06694 · **Cellar work:** http://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.
-**Document date(s):** 2026-12-16.
-**Document types (Cellar):** C.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Official Journal of the European Union EN C series C/2026/6694 29.12.2026 Joint Declaration of the European Parliament, the Council of the European Union and the European Commission on the EU legislative priorities for 2027 (C/2026/6694) At the start of the second half of the mandate, our shared focus must be on delivering on political priorities, implementing what we have agreed and enforcing the adopted legislation.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `0115126106a333dc` · SHA-256 `56eb2889917a351e`.
-- “Usher in a new era for European defence and security In the context of the Russia’s war of aggression against Ukraine and in an environment of intensifying hybrid attacks against the EU and Member States, we will accelerate efforts to achieve the 2030 readiness objective, so that Europe is better equipped to act and deal independently, in a coordinated way, and with a comprehensive 360 o approach.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e9b70ee5-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `be09d39d8c4811d0` · SHA-256 `56eb2889917a351e`.
 - 1 additional statements retained in the cumulative ledger.
 
 ## 19. Commission Implementing Decision (EU) 2026/2826 of 16 December 2026 amending Implementing Decision (EU) 2016/2323 as regards updates to the European List of ship recycling facilities
@@ -319,21 +317,21 @@ Statements are verified against the captured source text and bibliography, not i
 - “Official Journal of the European Union EN C series C/2026/6303 29.12.2026 Non-opposition to a notified concentration (Case M.12682 – DVV / EVH GE / HSBC / EGE-DVV) (Text with EEA relevance) (C/2026/6303) On 17 December 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
   - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/11c7d259-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `340b8ee8e20f8aa1` · SHA-256 `dbc2d7415427fc7e`.
 
-## 21. Protocol on the Implementation of the Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius (2026-2030)
+## 21. Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Union; Mauritius.
-**CELEX:** 22026A02832 · **Cellar work:** http://publications.europa.eu/resource/cellar/aca3fcaf-0328-11f2-ac06-01aa75ed71a1.
+**CELEX:** 22026A02831 · **Cellar work:** http://publications.europa.eu/resource/cellar/df08d5ed-0328-11f2-ac06-01aa75ed71a1.
 **Document date(s):** 2026-12-10.
 **Document types (Cellar):** A.
-**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/aca3fcaf-0328-11f2-ac06-01aa75ed71a1)
+**Date:** 2026-12-29 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/df08d5ed-0328-11f2-ac06-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Personal data already transferred shall continue to be processed in accordance with this Chapter. ( 1 ) Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) ( OJ EU L 119, 4.5.2016, p.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/aca3fcaf-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `75b7ae4806b32611` · SHA-256 `b4cfa5537b2957b4`.
-- “Official Journal of the European Union EN L series 2026/2832 29.12.2026 Protocol on the Implementation of the Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius (2026-2030) Article 1 Definitions For the purposes of this Protocol, the definitions set out in Article 1 of the Sustainable Fisheries Partnership Agreement between the European Union and the Republic of Mauritius shall apply.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/aca3fcaf-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `242b8c625503a584` · SHA-256 `b4cfa5537b2957b4`.
+- “The employment and working conditions of fishers on board Union vessels shall not contravene the instruments applicable to fishers of the International Labour Organization (ILO) and the International Maritime Organisation (IMO), in particular the ILO Declaration on Fundamental Principles and Rights at Work, adopted in 1998 and amended in 2022, and the ILO Work in Fishing Convention, 2007 (No.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/df08d5ed-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `ee4e1b7095bca0cc` · SHA-256 `f79b3149c2253017`.
+- “The Parties shall implement this Agreement in accordance with Article 9 of Part I (General Provisions) of the Samoa Agreement on the essential elements concerning human rights, democratic principles, and the rule of law, and the fundamental element concerning good governance.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/df08d5ed-0328-11f2-ac06-01aa75ed71a1.0006.03/DOC_1) · statement ID `644a9ffe2dedb6de` · SHA-256 `f79b3149c2253017`.
 - 1 additional statements retained in the cumulative ledger.
 
 ## 22. Council Decision (EU) 2026/2863 of 15 December 2026 on the position to be taken on behalf of the European Union within the Joint Committee established by the Agreement between the European Union and Ukraine on the carriage of freight by road concerning the continuation of the Agreement
@@ -616,4 +614,4 @@ Statements are verified against the captured source text and bibliography, not i
   - PDF page 68 · [retrieved source](https://publications.europa.eu/resource/cellar/d9e3442d-fee2-11f1-ac06-01aa75ed71a1.0001.01/DOC_1) · statement ID `742a00cbd005f56c` · SHA-256 `6e56253230e61b4a`.
 - 1 additional statements retained in the cumulative ledger.
 
-116 additional sources in the cumulative ledger.
+120 additional sources in the cumulative ledger.

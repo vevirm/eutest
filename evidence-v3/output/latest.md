@@ -1,175 +1,175 @@
 # New verified source statements
 
-682 exact source statements from 320 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
+772 exact source statements from 334 distinct source IDs. Showing up to 12 sources, 1 statement(s) each. The complete ledger is not truncated.
 
 Statements are verified against the captured source text and bibliography, not independently established as true. No LLM-generated text. Date meanings and unavailable metadata are explicit. [Coverage](status.json). Complete cumulative records: [facts (gzip)](../data/facts.jsonl.gz) and [bibliographies (gzip)](../data/sources.jsonl.gz).
 
-## 1. Environmental goods and services sector accounts : handbook : 2026 edition
+## 1. EU-Indonesia trade and investment agreements start applying
 
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Eurostat.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/fc7a65e8-ce88-11f1-9458-01aa75ed71a1.
-**Document date(s):** 2026-10-21.
-**Date:** 2026-10-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/fc7a65e8-ce88-11f1-9458-01aa75ed71a1)
+**Source type:** official feed item.
+**Issuing feed:** European Commission DG Trade and Economic Security · **Byline:** not supplied.
+**Date:** 2027-01-01 (pubDate). [Source](https://ec.europa.eu/commission/presscorner/detail/en/IP_26_2912)
 
 **What the source states (exact normalized excerpts):**
 
-- “3 Methods 58 Environmental goods and services sector accounts – Handbook Finally, it is important to note that working at an insufficient level of industry detail can lead to biased GVA estimates, particularly in sectors like renewable energy.”
-  - PDF page 60 · [retrieved source](https://publications.europa.eu/resource/cellar/fc7a65e8-ce88-11f1-9458-01aa75ed71a1.0001.01/DOC_1) · statement ID `00a20950d9f3fea6` · SHA-256 `ba2527ac5a1b6799`.
-- 2 additional statements retained in the cumulative ledger.
+- “European Commission - Press release EU-Indonesia trade and investment agreements start applying Brussels, 1 January 2027 Today, 1 January 2027, the EU-Indonesia Comprehensive Economic Partnership Agreement (CEPA) and Investment Protection Agreement (IPA) will start being provisionally applied.”
+  - PDF page 1 · [retrieved source](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2912/IP_26_2912_EN.pdf) · statement ID `cfdd15581fc70795` · SHA-256 `1229c9fc0bd5317e`.
+- 3 additional statements retained in the cumulative ledger.
 
-## 2. Freedom of Expression of Judges, the Duty of Discretion and Judicial Independence in Danileţ v Romania: Striving for Clarity, Ending in Greater Obscurity
+## 2. Behavioural study on marketing techniques used in games that adversely affect the purchasing behaviour of children : final report
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** European Innovation Council and SMEs Executive Agency; Directorate-General for Justice and Consumers; http://publications.europa.eu/resource/cellar/1148f3d4-120a-11ed-8fa0-01aa75ed71a1; http://publications.europa.eu/resource/cellar/82f262fc-4cb5-11f0-a9d0-01aa75ed71a1; http://publications.europa.eu/resource/cellar/83e611cd-4cb5-11f0-a9d0-01aa75ed71a1; http://publications.europa.eu/resource/cellar/8b151e98-fdb9-11f1-b38b-01aa75ed71a1; http://publications.europa.eu/resource/cellar/8f50e4a4-9d58-11ee-b164-01aa75ed71a1; http://publications.europa.eu/resource/cellar/c4e3bd5c-5566-11f0-a9d0-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/8c3de729-fdb9-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-22.
+**Date:** 2026-12-22 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/8c3de729-fdb9-11f1-b38b-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “Further, participants were told their goal was to complete as many levels as possible during their session and beat the other players on the leaderboard (see Image 1). the study team expected this would increase competitiveness and encourage players to spend coins in the item shop to help them win.”
+  - PDF page 84 · [retrieved source](https://publications.europa.eu/resource/cellar/8c3de729-fdb9-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `dbf6affa3d07d614` · SHA-256 `4198967e5677f1aa`.
+- 1 additional statements retained in the cumulative ledger.
+
+## 3. Automation and employment over the technology life cycle: Evidence from European regions
 
 **Source type:** research article.
-**Authors (OpenAlex):** Mohor Fajdiga.
-**Journal:** European Constitutional Law Review; ISSN 1574-0196; volume not supplied, issue not supplied, pages 1–23.
-**DOI:** https://doi.org/10.1017/s1574019626101199 · **OpenAlex:** https://openalex.org/W7220722322.
-**Date:** 2026-10-06 (OpenAlex publication date, day precision). [Source](https://doi.org/10.1017/s1574019626101199)
+**Authors (OpenAlex):** Florencia Jaccoud; Fabien Petit; Tommaso Ciarli; Maria Savona.
+**Journal:** Research Policy; ISSN 0048-7333; volume 55, issue 10, pages 105611–105611.
+**DOI:** https://doi.org/10.1016/j.respol.2026.105611 · **OpenAlex:** https://openalex.org/W7213546698.
+**Date:** 2026-09-18 (OpenAlex publication date, day precision). [Source](https://doi.org/10.1016/j.respol.2026.105611)
 
 **What the source states (exact normalized excerpts):**
 
-- “The Court found a violation of Article 10 of the European Convention of Human Rights (the Convention) with ten votes to seven.”
-  - OpenAlex reconstructed author abstract · [retrieved source](https://api.openalex.org/works?filter=from_publication_date%3A2026-10-05%2Cto_publication_date%3A2026-10-11%2Cis_retracted%3Afalse%2Ctype%3Aarticle%7Creview%2Clanguage%3Aen%2Cprimary_location.source.id%3AS2764397878%7CS2764536841%7CS62730910%7CS117125115%7CS127459061%7CS127320246%7CS4387279466%7CS20475639&per_page=50&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_date%2Ctype%2Clanguage%2Cprimary_location%2Cabstract_inverted_index%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cauthorships%2Cbiblio%2Cpublication_date_precision&sort=publication_date%3Adesc) · statement ID `5055f37e6ce7fd5f` · SHA-256 `8c85b1256e990f07`.
+- “Early adoption is skill-biased for intangible digital technologies: exposure to SDB during early diffusion is associated with declining employment and rising wages.”
+  - OpenAlex reconstructed author abstract · [retrieved source](https://api.openalex.org/works?filter=from_publication_date%3A2026-09-14%2Cto_publication_date%3A2026-09-20%2Cis_retracted%3Afalse%2Ctype%3Aarticle%7Creview%2Clanguage%3Aen%2Cprimary_location.source.id%3AS132665167%7CS136211407%7CS165087003%7CS175056054%7CS184553475%7CS191005381%7CS199447588%7CS27717133%7CS4210168539%7CS69338747%7CS79519963%7CS9731383&per_page=50&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_date%2Ctype%2Clanguage%2Cprimary_location%2Cabstract_inverted_index%2Cis_retracted%2Copen_access%2Cbest_oa_location%2Cauthorships%2Cbiblio%2Cpublication_date_precision&sort=publication_date%3Adesc) · statement ID `aa28fa83975a0583` · SHA-256 `a99802acc786ce3f`.
 
-## 3. Opinion of the European Economic and Social Committee – Communication from the Commission to the European Parliament, the Council, the European Economic and Social Committee and the Committee of the Regions – EU Ports Strategy (COM(2026) 112 final)
+## 4. Mediterranean European transport corridor : work plan 2026 of the European coordinator Mathieu Grosch : Trans-European transport Network
 
-**Source type:** Official Journal entry.
-**Issuing agents (Cellar):** European Economic and Social Committee.
-**CELEX:** 52026AE0763 · **Cellar work:** http://publications.europa.eu/resource/cellar/b4bff479-cc1e-11f1-8b4c-01aa75ed71a1.
-**Document date(s):** 2026-07-15.
-**Document types (Cellar):** AE.
-**Date:** 2026-10-20 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/b4bff479-cc1e-11f1-8b4c-01aa75ed71a1)
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Mobility and Transport; http://publications.europa.eu/resource/cellar/d95367a6-bccf-11f1-81de-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/5d3e4f37-bcd0-11f1-81de-01aa75ed71a1.
+**Document date(s):** 2026-09-30.
+**Date:** 2026-09-30 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/5d3e4f37-bcd0-11f1-81de-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “The EESC supports energy-related port investments accompanied by strong social governance and the active involvement of social partners, recognising stakeholders, employers and workers as key contributors to resilience, security and the protection of critical infrastructure.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/b4bff479-cc1e-11f1-8b4c-01aa75ed71a1.0006.03/DOC_1) · statement ID `1b44f67fe89b222a` · SHA-256 `1c4da53275ddb2f3`.
+- “EU support is provided through both CEF (6.74 M€ approved and the Recovery and Resilience acility 289.86 M€ approved .”
+  - PDF page 134 · [retrieved source](https://publications.europa.eu/resource/cellar/5d3e4f37-bcd0-11f1-81de-01aa75ed71a1.0001.01/DOC_1) · statement ID `7d84b7457b30f7c7` · SHA-256 `f82988fc28259882`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 4. COMMISSION STAFF WORKING DOCUMENT Accompanying the document COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT, THE EUROPEAN COUNCIL, THE COUNCIL, THE EUROPEAN ECONOMIC AND SOCIAL COMMITTEE AND THE COMMITTEE OF THE REGIONS Preparing for a wider Union
+## 5. COMMISSION STAFF WORKING DOCUMENT Accompanying the document REPORT FROM THE COMMISSION TO THE COUNCIL AND THE EUROPEAN PARLIAMENT on the Commission's assessment of the Member States’ programmes of measures as updated under Article 17 of the Marine Strategy Framework Directive (2008/56/EC)
 
 **Source type:** EU preparatory document.
-**Issuing agents (Cellar):** European Commission; Secretariat-General.
-**CELEX:** 52026SC0705 · **Cellar work:** http://publications.europa.eu/resource/cellar/11be045c-c1ab-11f1-988f-01aa75ed71a1.
-**Document date(s):** 2026-10-06.
+**Issuing agents (Cellar):** European Commission; Directorate-General for Environment.
+**CELEX:** 52025SC0001(01) · **Cellar work:** http://publications.europa.eu/resource/cellar/67795a82-be60-11f1-988f-01aa75ed71a1.
+**Document date(s):** 2026-10-02.
 **Document types (Cellar):** SC.
-**Date:** 2026-10-06 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/11be045c-c1ab-11f1-988f-01aa75ed71a1)
+**Date:** 2026-10-02 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/67795a82-be60-11f1-988f-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “The instruments proposed under the MFF 2028-2034 relevant for health , including health emergency preparedness and response (notably the European Competitiveness Fund; the new Horizon Europe programme ; the National and Regional Partnership Plans; UCPM and Union support for health emergency preparedness and response (UCPM/HER) 51 ) allow for the association and participation of enlargement countries.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/11be045c-c1ab-11f1-988f-01aa75ed71a1.0001.03/DOC_1) · statement ID `9ce60a7ed9ce48dc` · SHA-256 `3a3e84f60cc310c1`.
+- “Some of the measures proposed by Member States as being applied to shipping (environmentally friendly antifouling, emission controls, cleaner ship concepts), linked to the implementation of MARPOL or IMO agreements, are also expected to have a positive impact on Member States waters, including areas beyond 12 nautical miles.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/67795a82-be60-11f1-988f-01aa75ed71a1.0001.03/DOC_1) · statement ID `db5c41466e93de40` · SHA-256 `3b16018f1de98d06`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 5. Assessment of the third river basin management plans under the Water Framework Directive : Ireland
+## 6. Artificial intelligence and financial markets
 
 **Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Environment.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/215349b3-c83e-11f1-a77b-01aa75ed71a1.
-**Document date(s):** 2026-10-14.
-**Date:** 2026-10-14 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/215349b3-c83e-11f1-a77b-01aa75ed71a1)
+**Issuing agents (Cellar):** European Central Bank; http://publications.europa.eu/resource/cellar/017b6641-7f61-4606-a195-bbea0eaa746e; http://publications.europa.eu/resource/cellar/30fa2ebe-1304-11e9-81b4-01aa75ed71a1; http://publications.europa.eu/resource/cellar/9385e5b5-0549-11ec-b5d3-01aa75ed71a1; http://publications.europa.eu/resource/cellar/9cf3a243-8ce8-48c6-9e96-1446721e8354; http://publications.europa.eu/resource/cellar/bf25ec9b-b889-11f1-81de-01aa75ed71a1; http://publications.europa.eu/resource/cellar/c028b69d-b889-11f1-81de-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/c138ee1e-b889-11f1-81de-01aa75ed71a1.
+**Document date(s):** 2026-09-23.
+**Date:** 2026-09-23 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/c138ee1e-b889-11f1-81de-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Based on available statistics, total water abstraction has increased significantly, mainly because of the high increase in the public water supply sector (+65.3 %), which may be attributed to population and economic growth, as well as to the registration of volumes that were previously unregistered / unauthorised.”
-  - PDF page 150 · [retrieved source](https://publications.europa.eu/resource/cellar/215349b3-c83e-11f1-a77b-01aa75ed71a1.0001.01/DOC_1) · statement ID `596f4ad0aa0dc6d7` · SHA-256 `95e77c2c10165b35`.
+- “5 Financial Stability In this section, we discuss the potential implications of an increased use of AI models by market participants on financial stability.”
+  - PDF page 59 · [retrieved source](https://publications.europa.eu/resource/cellar/c138ee1e-b889-11f1-81de-01aa75ed71a1.0001.01/DOC_1) · statement ID `83c24e73fcd4cccf` · SHA-256 `4eb7a2702e253056`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 6. EDIP industrial reinforcement actions 2026 call results
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Defence Industry and Space.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d8b2b315-ce88-11f1-9458-01aa75ed71a1.
-**Document date(s):** 2026-10-21.
-**Date:** 2026-10-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d8b2b315-ce88-11f1-9458-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “Defence Industry and Space EDIP Industrial Reinforcement Actions 2026 call results 8 industrial projects 168.2 million EU funding leveraging 1.26 billion industrial investment EDIP IRA follows up and amplify the impact of the Act in Support of Ammunition Production (ASAP), an emergency instrument launched to address immediate production bottlenecks and increase ammunition manufacturing capacity following Russia’s full - scale invasion of Ukraine.”
-  - PDF page 1 · [retrieved source](https://publications.europa.eu/resource/cellar/d8b2b315-ce88-11f1-9458-01aa75ed71a1.0001.01/DOC_1) · statement ID `d57774342b141c15` · SHA-256 `7dc98ffca5fe77a3`.
-
-## 7. Support contract on financial scams study : executive summary
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Communications Networks, Content and Technology; http://publications.europa.eu/resource/cellar/1d7c937e-eb81-11e5-8a81-01aa75ed71a1; http://publications.europa.eu/resource/cellar/cd158a83-02bd-11ef-a251-01aa75ed71a1.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d0d686e7-ccf5-11f1-8b4c-01aa75ed71a1.
-**Document date(s):** 2026-10-21.
-**Date:** 2026-10-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d0d686e7-ccf5-11f1-8b4c-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “The study identifies recurrent migration pathways: scams typically move from paid advertisements, organic social media content, or search engine results to private messaging applications, and then on to fraudulent external websites.”
-  - PDF page 7 · [retrieved source](https://publications.europa.eu/resource/cellar/d0d686e7-ccf5-11f1-8b4c-01aa75ed71a1.0001.01/DOC_1) · statement ID `70fa189cd3416f95` · SHA-256 `ee1a489224570bde`.
-
-## 8. Expectations for the integrated european climate resilience and risk management framework : evidence, policy gaps and recommendations
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for Economy, Transformation and Industry; http://publications.europa.eu/resource/cellar/9b5abcdd-f37d-4f10-b4b6-5130d012d3f2.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/b9880c26-cdbd-11f1-8b4c-01aa75ed71a1.
-**Document date(s):** 2026-10-21.
-**Date:** 2026-10-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/b9880c26-cdbd-11f1-8b4c-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “The 2022 Regulation on serious cross-border threats to health, adopted after the pandemic, introduced Union and national planning for prevention, preparedness and response, including reporting and stress testing.59 Since 2025, this area falls largely under the Committee on Public Health rather than this committee, but the link remains important: heat, wildfire smoke and vector-borne diseases are climate risks that ultimately appear as health impacts. - Others.”
-  - PDF page 9 · [retrieved source](https://publications.europa.eu/resource/cellar/b9880c26-cdbd-11f1-8b4c-01aa75ed71a1.0001.01/DOC_1) · statement ID `58fb502252c9bdb8` · SHA-256 `0cb1142aac77b56a`.
-- 1 additional statements retained in the cumulative ledger.
-
-## 9. CINEA, European Climate, Infrastructure and Environment Executive Agency : funding a green future for Europe.
-
-**Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** European Climate, Infrastructure and Environment Executive Agency.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/b9760ac5-cdbd-11f1-8b4c-01aa75ed71a1.
-**Document date(s):** 2026-10-21.
-**Date:** 2026-10-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/b9760ac5-cdbd-11f1-8b4c-01aa75ed71a1)
-
-**What the source states (exact normalized excerpts):**
-
-- “The European Maritime, Fisheries and Aquaculture Fund (EMFAF) provides funding to support the Common Fisheries Policy (CFP), the Union’s Maritime Policy and the EU’s agenda for international ocean governance.”
-  - PDF page 2 · [retrieved source](https://publications.europa.eu/resource/cellar/b9760ac5-cdbd-11f1-8b4c-01aa75ed71a1.0001.02/DOC_1) · statement ID `3b33d755cce38021` · SHA-256 `4cb35e78dde5ba84`.
-- 1 additional statements retained in the cumulative ledger.
-
-## 10. Non-opposition to a notified concentration (Case M.12551 – LONE STAR FUNDS / CONTITECH)
+## 7. Non-opposition to a notified concentration (Case M.12214 – DALKIA / EIFFAGE / RATP SOLUTIONS VILLE / VILLE DE PARIS / SEMOP)
 
 **Source type:** Official Journal entry.
 **Issuing agents (Cellar):** European Commission; Directorate-General for Competition.
-**CELEX:** 52026M12551(01) · **Cellar work:** http://publications.europa.eu/resource/cellar/b3b8b6d9-cd2f-11f1-8b4c-01aa75ed71a1.
-**Document date(s):** 2026-10-12.
+**CELEX:** 52026M12214(01) · **Cellar work:** http://publications.europa.eu/resource/cellar/8afee6bf-fda8-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-03-19.
 **Document types (Cellar):** M.
-**Date:** 2026-10-21 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/b3b8b6d9-cd2f-11f1-8b4c-01aa75ed71a1)
+**Date:** 2026-12-22 (OJ publication date). [Source](https://publications.europa.eu/resource/cellar/8afee6bf-fda8-11f1-b38b-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Official Journal of the European Union EN C series C/2026/5458 21.10.2026 Non-opposition to a notified concentration (Case M.12551 – LONE STAR FUNDS / CONTITECH) (Text with EEA relevance) (C/2026/5458) On 12 October 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/b3b8b6d9-cd2f-11f1-8b4c-01aa75ed71a1.0006.03/DOC_1) · statement ID `c1cca28d9ff27581` · SHA-256 `f85bdc94370758f2`.
+- “Official Journal of the European Union EN C series C/2026/6693 22.12.2026 Non-opposition to a notified concentration (Case M.12214 – DALKIA / EIFFAGE / RATP SOLUTIONS VILLE / VILLE DE PARIS / SEMOP) (Text with EEA relevance) (C/2026/6693) On 19 March 2026, the Commission decided not to oppose the above notified concentration and to declare it compatible with the internal market.”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/8afee6bf-fda8-11f1-b38b-01aa75ed71a1.0006.03/DOC_1) · statement ID `787af90db127e053` · SHA-256 `f40ef6183e6a2f4e`.
 
-## 11. Action plan on nutrition : ninth progress report : 2014 –2025
+## 8. The euro area : autumn 2026 : Eurobarometer report : November 2026
 
 **Source type:** EU general publication (Cellar).
-**Issuing agents (Cellar):** Directorate-General for International Partnerships.
-**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/fd01b22b-cc2c-11f1-8b4c-01aa75ed71a1.
-**Document date(s):** 2026-10-20.
-**Date:** 2026-10-20 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/fd01b22b-cc2c-11f1-8b4c-01aa75ed71a1)
+**Issuing agents (Cellar):** Directorate-General for Economic and Financial Affairs.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/ddeb175f-fdb7-11f1-b38b-01aa75ed71a1.
+**Document date(s):** 2026-12-21.
+**Date:** 2026-12-21 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/ddeb175f-fdb7-11f1-b38b-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “Facing forward: sustaining momentum for nutrition Looking ahead, the Commission is proposing a new Global Europe instrument for the 2028- 2034 multiannual financial framework, with a proposed budget of EUR 200 billion.”
-  - PDF page 79 · [retrieved source](https://publications.europa.eu/resource/cellar/fd01b22b-cc2c-11f1-8b4c-01aa75ed71a1.0001.01/DOC_1) · statement ID `07cee945a513838a` · SHA-256 `236795cabff17212`.
+- “The measured impact of the changeover on inflation in Croatia remained limited.3 Nevertheless, as early as 2023, seven in ten respondents (72%) in Croatia considered that ‘all prices increased’ when the euro was introduced4, and more than eight in ten held this view in 2025 (84%).”
+  - PDF page 4 · [retrieved source](https://publications.europa.eu/resource/cellar/ddeb175f-fdb7-11f1-b38b-01aa75ed71a1.0001.01/DOC_1) · statement ID `f2e3030acaeef569` · SHA-256 `cd604ff17c1a7389`.
 - 2 additional statements retained in the cumulative ledger.
 
-## 12. COMMISSION STAFF WORKING DOCUMENT EU Fisheries External Action: Achievements and Challenges Accompanying the document COMMUNICATION FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT,THE COUNCIL, THE EUROPEAN ECONOMIC AND SOCIAL COMMITTEE AND THE COMMITTEE OF THE REGIONS Vision 2040 for fisheries and aquaculture
+## 9. REPORT FROM THE COMMISSION TO THE EUROPEAN PARLIAMENT AND THE COUNCIL on the implementation of the Public Sector Loan Facility under the Just Transition Mechanism in 2026, as referred to in Article 16 of Regulation (EU) 2021/1229
 
 **Source type:** EU preparatory document.
-**Issuing agents (Cellar):** European Commission; Directorate-General for Maritime Affairs and Fisheries.
-**CELEX:** 52026SC0751 · **Cellar work:** http://publications.europa.eu/resource/cellar/e410b4dc-cd4a-11f1-8b4c-01aa75ed71a1.
-**Document date(s):** 2026-10-20.
-**Document types (Cellar):** SC.
-**Date:** 2026-10-20 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/e410b4dc-cd4a-11f1-8b4c-01aa75ed71a1)
+**Issuing agents (Cellar):** European Commission; Directorate-General for Regional and Urban Policy.
+**CELEX:** 52026DC0525 · **Cellar work:** http://publications.europa.eu/resource/cellar/e6aaea9d-be5e-11f1-988f-01aa75ed71a1.
+**Document date(s):** 2026-10-02.
+**Document types (Cellar):** DC.
+**Date:** 2026-10-02 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/e6aaea9d-be5e-11f1-988f-01aa75ed71a1)
 
 **What the source states (exact normalized excerpts):**
 
-- “The EU Global Approach to Research and Innovation 87 , which was launched in 2021, facilitates global partnerships to manage shared ocean resources, monitor ecosystems and share best practices, recognising that marine ecosystems are connected by currents and migrating species.”
-  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e410b4dc-cd4a-11f1-8b4c-01aa75ed71a1.0001.03/DOC_1) · statement ID `063db886cefb3ab3` · SHA-256 `b1611ffbafc1764f`.
+- “In particular, investment focuses on: sustainable mobility, which represents the largest share of signed grants (approximately EUR 131.8 million), including railway modernisation, tramway extensions and zero-emission transport systems; energy efficiency and energy infrastructure, such as district heating networks and upgrades to electricity systems; urban renewal and regeneration, including public infrastructure modernisation; social infrastructure, such as schools, healthcare facilities and housing; and water and waste management infrastructure.”
+  - PDF page 6 · [retrieved source](https://publications.europa.eu/resource/cellar/e6aaea9d-be5e-11f1-988f-01aa75ed71a1.0011.02/DOC_1) · statement ID `6ed68d10a7b00503` · SHA-256 `cca7534012b63e6d`.
+- 1 additional statements retained in the cumulative ledger.
+
+## 10. REPORT FROM THE COMMISSION TO THE COUNCIL AND THE EUROPEAN PARLIAMENT on the implementation of the Water Framework Directive (2000/60/EC) and the Floods Directive (2007/60/EC) Third river basin management plans Second flood risk management plans
+
+**Source type:** EU preparatory document.
+**Issuing agents (Cellar):** European Commission; Directorate-General for Environment.
+**CELEX:** 52025DC0002(01) · **Cellar work:** http://publications.europa.eu/resource/cellar/e14f509f-be3d-11f1-988f-01aa75ed71a1.
+**Document date(s):** 2026-10-02.
+**Document types (Cellar):** DC.
+**Date:** 2026-10-02 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/e14f509f-be3d-11f1-988f-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “For instance, water abstraction for cooling in manufacturing almost tripled, and abstraction for public water supply increased by 4%, with a particularly sharp increase since 2010 (14%).”
+  - Cellar document body · [retrieved source](https://publications.europa.eu/resource/cellar/e14f509f-be3d-11f1-988f-01aa75ed71a1.0020.03/DOC_1) · statement ID `06627e6cc3dfc091` · SHA-256 `de1a4aff408af5f4`.
 - 2 additional statements retained in the cumulative ledger.
 
-308 additional sources in the cumulative ledger.
+## 11. ICE Conference 2026 : book of abstracts
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Joint Research Centre.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d8a185d0-c14e-11f1-988f-01aa75ed71a1.
+**Document date(s):** 2026-10-02.
+**Date:** 2026-10-02 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d8a185d0-c14e-11f1-988f-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “AI4Tillage: an open AI-ready dataset to map tillage practices from Sentinel-1 and Sentinel-2 products Author: Davide Muraro (JRC) Under the 2023-2027 Common Agricultural Policy (CAP), European Union (EU) Member States are responsible for developing effective monitoring approaches to detect agricultural practices and verify the eligibility conditions established in their CAP strategic plans.”
+  - PDF page 43 · [retrieved source](https://publications.europa.eu/resource/cellar/d8a185d0-c14e-11f1-988f-01aa75ed71a1.0001.01/DOC_1) · statement ID `bc8c10c9b62a9175` · SHA-256 `a78203b7dcee9574`.
+- 2 additional statements retained in the cumulative ledger.
+
+## 12. Strategic intelligence for emerging and critical technologies : why Europe needs an evidence base for technology investment - and the courage to act on it
+
+**Source type:** EU general publication (Cellar).
+**Issuing agents (Cellar):** Directorate-General for Research and Innovation; Świeboda, Paweł; http://publications.europa.eu/resource/cellar/3d69e7e6-640c-11ee-9220-01aa75ed71a1; http://publications.europa.eu/resource/cellar/9388e9f2-95df-4936-b532-94b0ad328a75; http://publications.europa.eu/resource/cellar/a56bc957-7ed0-11e5-b8b7-01aa75ed71a1; http://publications.europa.eu/resource/cellar/c9984020-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/ca95b2f2-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/cba945d3-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/ccab9aa4-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/cdcd8565-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/cee8e076-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/cff40ee7-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/d0f6d8e8-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/d1f31339-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/d1f96875-5993-4710-b0c0-c7a37449de27; http://publications.europa.eu/resource/cellar/d300648a-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/d3fd622b-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/d4f4e18c-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/d5ea8c2d-be08-11f1-9aae-01aa75ed71a1; http://publications.europa.eu/resource/cellar/e272db6a-29fc-11ef-9290-01aa75ed71a1; http://publications.europa.eu/resource/cellar/ff655f79-b7e9-11ed-8912-01aa75ed71a1.
+**CELEX:** not supplied · **Cellar work:** http://publications.europa.eu/resource/cellar/d70dd67e-be08-11f1-9aae-01aa75ed71a1.
+**Document date(s):** 2026-10-02.
+**Date:** 2026-10-02 (document date (not necessarily upload date)). [Source](https://publications.europa.eu/resource/cellar/d70dd67e-be08-11f1-9aae-01aa75ed71a1)
+
+**What the source states (exact normalized excerpts):**
+
+- “A Commission-supported study published in 2025 found that, between 2020 and 2025, 34% of US venture capital funding went to Artificial intelligence, against 18% in Europe - and that while EU investors remain important in early-stage rounds, their participation drops sharply in financings above EUR 25 million (StepUp StartUps Consortium, 2025).”
+  - PDF page 9 · [retrieved source](https://publications.europa.eu/resource/cellar/d70dd67e-be08-11f1-9aae-01aa75ed71a1.0001.01/DOC_1) · statement ID `43480381b44dd608` · SHA-256 `ef2950d5ebafeae5`.
+- 1 additional statements retained in the cumulative ledger.
+
+322 additional sources in the cumulative ledger.
